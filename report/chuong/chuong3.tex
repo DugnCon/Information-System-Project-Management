@@ -6,16 +6,18 @@ Chương này tái hiện lại phần phân tích dữ liệu của bài báo. 
 \section{Quy trình tái hiện}
 \label{sec:quy-trinh}
 
-Khó khăn lớn nhất là bài báo \textbf{không công bố dữ liệu gốc}. Mục ``Data Availability Statement'' chỉ ghi rằng dữ liệu được cung cấp khi có yêu cầu hợp lý~\cite{kassem2022}. Vì vậy báo cáo tái hiện theo hai hướng bổ sung cho nhau (Hình~\ref{fig:quy-trinh}):
+Khó khăn lớn nhất là bài báo \textbf{không công bố dữ liệu gốc}. Mục ``Data Availability Statement'' chỉ ghi rằng dữ liệu được cung cấp khi có yêu cầu hợp lý~\cite{kassem2022}. Vì vậy báo cáo tái hiện theo ba hướng bổ sung cho nhau (Hình~\ref{fig:quy-trinh}):
 \begin{itemize}
-  \item \textbf{Hướng 1 -- Kiểm tra số liệu đã công bố.} Gõ lại 10 bảng số liệu của bài báo, tính lại mọi chỉ số tính lại được từ chính các bảng đó, rồi đối chiếu với số đã in. Hướng này trả lời câu hỏi: \emph{các con số trong bài có nhất quán với nhau không?}
+  \item \textbf{Hướng 1 -- Kiểm tra số liệu đã công bố.} Gõ lại 9 bảng số liệu của bài báo (Bảng 5--9 và 11--14), tính lại mọi chỉ số tính lại được từ chính các bảng đó, rồi đối chiếu với số đã in. Hướng này trả lời câu hỏi: \emph{các con số trong bài có nhất quán với nhau không?}
   \item \textbf{Hướng 2 -- Phân tích trên dữ liệu mô phỏng.} Sinh một bộ 314 phiếu khảo sát giả lập, có tương quan, loading và hệ số đúng như bài báo công bố, rồi chạy lại toàn bộ quy trình phân tích. Hướng này trả lời câu hỏi: \emph{nếu dữ liệu thật có cấu trúc như bài báo mô tả, thì quy trình chuẩn sẽ cho ra kết quả như thế nào?}
+  \item \textbf{Hướng 3 -- Áp dụng trên dữ liệu thật công khai.} Chạy đúng bốn bước phân tích của bài báo trên một bộ dữ liệu khảo sát thật có cấu trúc tương tự (68 nhà thầu ở Aceh, Indonesia). Hướng này trả lời câu hỏi: \emph{trên dữ liệu thật, quy trình của bài báo cho ra kết quả có độ lớn như bài báo công bố không?}
 \end{itemize}
+Ngoài ba hướng trên, Mục~\ref{sec:thuc-nghiem} có thêm các thực nghiệm nhỏ: tính tay trên Excel, đổi seed và đổi cỡ mẫu của dữ liệu mô phỏng.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{quy_trinh_tai_hien.png}
-\caption{Quy trình tái hiện thực nghiệm theo hai hướng}
+\caption{Quy trình tái hiện thực nghiệm theo ba hướng}
 \label{fig:quy-trinh}
 \end{figure}
 
@@ -343,7 +345,7 @@ Hai đường bậc 2 đều có ý nghĩa: rủi ro nội bộ $\to$ Y có $\be
 \centering
 \caption{Cùng một quy trình trên hai bộ dữ liệu}
 \label{tab:aceh-kassem}
-\begin{tabular}{@{}lcc@{}}
+\begin{tabularx}{\textwidth}{@{}XL{3.9cm}L{3.9cm}@{}}
 \toprule
 \textbf{Chỉ số} & \textbf{Kassem -- Yemen (công bố)} & \textbf{Aceh -- dữ liệu thật (tính lại)} \\
 \midrule
@@ -357,7 +359,7 @@ $R^2$ / $Q^2$ của biến kết quả & 0,720 / 0,369 & 0,432 / 0,359 \\
 GoF & 0,638 & 0,570 \\
 Giả thuyết được chấp nhận & 13/13 ($t$ = 26--44) & 4/10 ($t$ = 2,3--3,1) \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 So sánh hai bộ dữ liệu (Bảng~\ref{tab:aceh-kassem}) cho thấy bốn điều:
@@ -442,7 +444,7 @@ Thực nghiệm cũng cho thấy một điều thứ hai: với $n = 100$, hệ 
 \section{So sánh và thảo luận}
 \label{sec:so-sanh}
 
-Gộp kết quả của cả hai hướng, có thể chia các kết quả của bài báo thành ba nhóm (Bảng~\ref{tab:danh-gia-tong}).
+Gộp kết quả của cả ba hướng và các thực nghiệm bổ sung, có thể chia các kết quả của bài báo thành bốn nhóm (Bảng~\ref{tab:danh-gia-tong}).
 
 \begin{table}[H]
 \centering
@@ -456,14 +458,17 @@ Tái hiện được & Xếp hạng RII; AVE, CR của 13 nhóm; $Q^2$; sai số
 \addlinespace
 Tái hiện được nhưng giá trị thấp hơn & $R^2 = 0{,}720$; độ chênh giữa hai $\beta$ & Nhất quán với Bảng 9, nhưng PLS-SEM trên dữ liệu có sai số đo cho $R^2 \approx 0{,}58$ \\
 \addlinespace
-Không tái hiện được hoặc mâu thuẫn & Giá trị phân biệt; AVE của EF; AVE 0,566 trong GoF; hệ số và $t$ của 13 giả thuyết; mức PIM so với RII & Fornell--Larcker không đạt ở RM; HTMT vượt 0,85 ở 3 cặp; không có cách tính nào ra đúng số in \\
+Không tái hiện được hoặc mâu thuẫn & Giá trị phân biệt; AVE của EF; AVE 0,566 trong GoF; hệ số và $t$ của 13 giả thuyết; mức PIM so với RII & Fornell--Larcker không đạt ở RM; HTMT vượt 0,85 ở 3 cặp; không có cách tính nào ra đúng số in; $t$ = 26--44 đòi hỏi khoảng 34\,500 phiếu (Mục~\ref{sec:thuc-nghiem}) \\
+\addlinespace
+Phụ thuộc bối cảnh & Rủi ro bên ngoài mạnh hơn nhiều so với rủi ro nội bộ & Trên dữ liệu thật Aceh, hai khối mạnh ngang nhau ($\beta$ = 0,43 và 0,45), chỉ 4/10 giả thuyết được chấp nhận với $t$ = 2--3 \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Từ đó có thể rút ra ba nhận định:
+Từ đó có thể rút ra bốn nhận định:
 \begin{itemize}
-  \item \textbf{Kết luận định tính của bài báo đứng vững.} Trong bối cảnh Yemen, rủi ro bên ngoài (kinh tế, chính trị, an ninh) có ảnh hưởng lớn hơn rủi ro nội bộ tới thành công của dự án. Kết luận này thể hiện nhất quán ở ma trận tương quan, ở các hệ số bậc 2 và ở kết quả mô phỏng.
-  \item \textbf{Các kết luận chi tiết về từng nhóm rủi ro (H1--H13) cần thận trọng.} Cách tính các hệ số này không rõ ràng. Các giá trị $t$ rất lớn không tái hiện được. Nhiều nhóm lại chồng lấn nhau, như MR -- RM và EC -- PO -- SE. Vì vậy việc khẳng định ``cả 13 giả thuyết đều được ủng hộ mạnh'' là thiếu cơ sở.
+  \item \textbf{Kết luận định tính của bài báo đứng vững trong bối cảnh Yemen.} Ở đó, rủi ro bên ngoài (kinh tế, chính trị, an ninh) có ảnh hưởng lớn hơn rủi ro nội bộ tới thành công của dự án. Kết luận này thể hiện nhất quán ở ma trận tương quan, ở các hệ số bậc 2 và ở kết quả mô phỏng với cả 5 seed. Tuy nhiên, kết luận này không tự động đúng ở nơi khác: trên dữ liệu Aceh, hai khối mạnh ngang nhau.
+  \item \textbf{Các kết luận chi tiết về từng nhóm rủi ro (H1--H13) cần thận trọng.} Cách tính các hệ số này không rõ ràng. Các giá trị $t$ rất lớn không tái hiện được. Nhiều nhóm lại chồng lấn nhau, như MR -- RM và EC -- PO -- SE. Vì vậy việc khẳng định ``cả 13 giả thuyết đều được ủng hộ mạnh'' là thiếu cơ sở. Với 314 phiếu, sai số chuẩn bootstrap hợp lý là khoảng 0,06, nên giá trị $t$ thực tế chỉ có thể ở mức vài đơn vị, như trên dữ liệu Aceh.
+  \item \textbf{Bước đánh giá mô hình đo lường quyết định kết quả.} Trên dữ liệu Aceh, việc loại hay giữ 5 câu có loading thấp làm rủi ro bên ngoài chuyển từ không có ý nghĩa thành có ý nghĩa. Bài báo cần nói rõ quy tắc loại câu, thay vì chỉ ghi ``mọi loading đều trên 0,7'' trong khi Bảng 8 có hai giá trị dưới 0,6.
   \item \textbf{Bài học về phương pháp.} Một nghiên cứu PLS-SEM nên báo cáo HTMT, nói rõ cách ước lượng mô hình bậc cao, không dùng GoF làm tiêu chí phù hợp, và công bố dữ liệu hoặc ít nhất là ma trận tương quan giữa các câu hỏi để người khác kiểm chứng được~\cite{hair2019report,henseler2015,sarstedt2019hoc}.
 \end{itemize}
