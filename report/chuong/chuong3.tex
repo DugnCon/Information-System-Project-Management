@@ -190,6 +190,7 @@ Mô hình bậc 2 được ước lượng theo cách \textbf{lặp chỉ báo}~
 
 \begin{itemize}
   \item \textbf{Độ tin cậy và giá trị hội tụ.} Mọi nhóm bậc 1 đều đạt $\alpha$, CR $> 0{,}7$ và AVE $> 0{,}5$. Hai khối bậc 2 có CR bằng 0,973 và 0,969, gần với bài báo (0,976 và 0,972). Theo Hair và cộng sự~\cite{hair2019report}, CR vượt 0,95 là dấu hiệu các câu hỏi trùng lặp. Với cách lặp chỉ báo thì điều này gần như chắc chắn xảy ra, vì một khối gom tới 20--31 câu.
+  \item \textbf{Loading và cross-loading (Bảng 8, Bảng 10 của bài báo).} Loading của 55 câu nằm trong khoảng 0,699--0,922, chỉ 2 câu thấp hơn 0,708 một chút, gần với khoảng 0,721--0,924 của bài báo. Cả 55/55 câu đều có cross-loading cao nhất với đúng nhóm của mình. Khoảng cách giữa loading với nhóm mình và cross-loading lớn nhất với nhóm khác là 0,155--0,283. Trong Bảng 10 của bài báo, khoảng cách này có chỗ chỉ còn 0,077 (câu EC1: 0,886 với EC nhưng 0,809 với PO), một dấu hiệu nữa cho thấy các nhóm chồng lấn.
   \item \textbf{Fornell--Larcker.} Trên dữ liệu mô phỏng không có vi phạm. Lý do là tương quan giữa \emph{điểm biến tiềm ẩn} bị suy giảm bởi sai số đo, nên thấp hơn tương quan ``thật'' đã dùng để sinh dữ liệu.
   \item \textbf{HTMT.} Đây là tiêu chí bài báo không báo cáo. HTMT tính từ tương quan giữa các câu hỏi nên không bị suy giảm như trên. Kết quả (Hình~\ref{fig:htmt}) cho thấy 3 cặp vượt ngưỡng 0,85: \textbf{MR -- RM (0,872)}, PO -- EC (0,867) và SE -- EC (0,859). Cặp MR -- RM chính là cặp đã vi phạm Fornell--Larcker trong số liệu của bài báo (mục~\ref{sec:kiem-tra}). Hai phép kiểm tra độc lập cùng chỉ ra một vấn đề: các nhóm \emph{quản lý dự án} và \emph{nguồn lực, vật tư}, cũng như cụm \emph{kinh tế -- chính trị -- an ninh}, không thực sự phân biệt được với nhau.
 \end{itemize}
@@ -243,9 +244,15 @@ Có ba điểm đáng chú ý:
 
 Dữ liệu mô phỏng chỉ cho biết quy trình hoạt động thế nào khi mọi tham số của bài báo đều đúng. Để thử quy trình trên dữ liệu \emph{thật}, báo cáo tìm các bộ dữ liệu khảo sát công khai có cấu trúc gần với bài báo. Bộ phù hợp nhất là dữ liệu của Rauzana~\cite{rauzana2021data} (giấy phép CC BY 4.0): 68 nhà thầu ở tỉnh Aceh (Indonesia) chấm mức ảnh hưởng (thang 1--5) của 60 nguyên nhân chậm trễ, chia thành 10 nhóm, cùng 4 câu Y1--Y4. Cấu trúc này tương tự bài báo của Kassem: nhiều nhóm nguyên nhân cùng tác động lên một biến kết quả. Bài báo gốc của bộ dữ liệu~\cite{rauzana2022} chỉ dùng thống kê mô tả và Cronbach's $\alpha$, không có RII hay PLS-SEM, nên việc áp dụng quy trình của Kassem lên bộ dữ liệu này là một thực nghiệm mới.
 
-\textbf{Kiểm tra đọc dữ liệu.} Các con số tính lại khớp với bài báo gốc: $\alpha$ thấp nhất ở nhóm Chính trị (0,638), cao nhất ở nhóm Lao động (0,944); tổng điểm cao nhất là ``chậm phê duyệt ngân sách'' (327), thấp nhất là ``tin tức bất lợi trên báo chí'' (234). Bốn câu Y1--Y4 có $\alpha = 0{,}946$. Bài gốc không định nghĩa bốn câu này, nhưng hệ số cao cho thấy chúng đo cùng một khái niệm, nên báo cáo dùng chúng làm biến kết quả ``mức độ chậm trễ''. Các phép tính RII và Cronbach's $\alpha$ cũng được làm lại bằng công thức Excel (file \texttt{du-lieu-aceh.xlsx}) và cho cùng kết quả.
+Quy trình được làm đúng theo bốn bước phân tích của bài báo (Mục~\ref{sec:quy-trinh}), dùng cùng các tiêu chí đánh giá mô hình đo lường và mô hình cấu trúc như Bảng 3 của bài báo, và bootstrapping 5000 lần như bài báo. Có hai khác biệt về dữ liệu: mỗi yếu tố chỉ được chấm \emph{một lần} (mức ảnh hưởng), và cỡ mẫu 68 nhỏ so với 64 câu hỏi.
 
-Có hai khác biệt so với dữ liệu của bài báo. Thứ nhất, mỗi yếu tố chỉ được chấm \emph{một lần} (mức ảnh hưởng), nên chỉ tính được RII theo mức ảnh hưởng, không dựng được ma trận xác suất -- tác động. Thứ hai, cỡ mẫu 68 nhỏ so với mô hình 64 câu hỏi.
+\subsection{Bước 1 -- Thống kê mô tả và Cronbach's \texorpdfstring{$\alpha$}{alpha}}
+
+\textbf{Kiểm tra đọc dữ liệu.} Các con số tính lại khớp với bài báo gốc: $\alpha$ thấp nhất ở nhóm Chính trị (0,638), cao nhất ở nhóm Lao động (0,944); tổng điểm cao nhất là ``chậm phê duyệt ngân sách'' (327), thấp nhất là ``tin tức bất lợi trên báo chí'' (234). Các phép tính này cũng được làm lại bằng công thức Excel (file \texttt{du-lieu-aceh.xlsx}) và cho cùng kết quả.
+
+Điểm trung bình theo nhóm nằm trong khoảng 4,08 (Giám đốc dự án) đến 4,59 (Tài chính). Yếu tố có điểm cao nhất là chậm phê duyệt ngân sách (trung bình 4,81, độ lệch chuẩn 0,40). Theo ngưỡng $\alpha \geq 0{,}7$ của bài báo, 9/10 nhóm đạt. Riêng nhóm Chính trị chỉ có $\alpha = 0{,}638$. Bốn câu Y1--Y4 có $\alpha = 0{,}946$. Bài gốc không định nghĩa bốn câu này, nhưng hệ số cao cho thấy chúng đo cùng một khái niệm, nên báo cáo dùng chúng làm biến kết quả ``mức độ chậm trễ''.
+
+\subsection{Bước 2 và 3 -- RII và ma trận xác suất -- tác động}
 
 \begin{figure}[H]
 \centering
@@ -254,42 +261,111 @@ Có hai khác biệt so với dữ liệu của bài báo. Thứ nhất, mỗi y
 \label{fig:aceh-rii}
 \end{figure}
 
-\textbf{RII.} Đứng đầu là chậm phê duyệt ngân sách (0,962), chủ đầu tư chậm thanh toán (0,938) và tổ chức quần chúng phản đối vì lợi ích nhóm (0,935) (Hình~\ref{fig:aceh-rii}). Tính trung bình theo nhóm thì nhóm Tài chính cao nhất (0,918), nhóm Giám đốc dự án thấp nhất (0,816). Mọi RII đều rất cao (trên 0,8), vì người trả lời có xu hướng chấm mọi yếu tố đều ``ảnh hưởng cao''. Đây là hạn chế chung của RII: chỉ số này cho biết thứ hạng nhưng không cho biết khác biệt có thực sự đáng kể hay không.
+Đứng đầu theo RII là chậm phê duyệt ngân sách (0,962), chủ đầu tư chậm thanh toán (0,938) và tổ chức quần chúng phản đối vì lợi ích nhóm (0,935) (Hình~\ref{fig:aceh-rii}). Tính trung bình theo nhóm thì nhóm Tài chính cao nhất (0,918), nhóm Giám đốc dự án thấp nhất (0,816). Vì $RII = \bar{x}/5$, thứ hạng theo RII trùng với thứ hạng theo điểm trung bình ở bước 1. Mọi RII đều rất cao (trên 0,8), vì người trả lời có xu hướng chấm mọi yếu tố đều ``ảnh hưởng cao''. Đây là hạn chế chung của RII: chỉ số này cho biết thứ hạng nhưng không cho biết khác biệt có thực sự đáng kể hay không.
 
-\textbf{Mô hình đo lường.} Có 14/64 câu có loading dưới 0,708. Nhóm Chính trị và nhóm Giám đốc dự án có câu với loading âm, nhóm Tội phạm có $AVE = 0{,}33 < 0{,}5$. Như vậy bảng hỏi của Rauzana chưa được thiết kế cho PLS-SEM. Một nghiên cứu đầy đủ sẽ loại bớt các câu yếu. Ở đây báo cáo giữ nguyên để áp dụng đúng quy trình của Kassem. Ngược lại, HTMT lớn nhất chỉ 0,55, nghĩa là các nhóm phân biệt nhau tốt hơn nhiều so với các nhóm trong bài báo của Kassem.
+Bước 3 (ma trận xác suất -- tác động) \emph{không thực hiện được}, vì bảng hỏi của Rauzana không hỏi xác suất xảy ra. Đây cũng là lý do bài báo của Kassem thiết kế bảng hỏi chấm mỗi rủi ro hai lần.
+
+\subsection{Bước 4 -- Đánh giá mô hình đo lường}
+
+Ở lần ước lượng đầu tiên, 14/64 câu có loading dưới 0,708, trong đó có câu loading âm, và nhóm Tội phạm có $AVE = 0{,}33 < 0{,}5$. Bài báo của Kassem loại câu EF3 vì loading thấp, nhưng không nói rõ quy tắc. Báo cáo dùng quy tắc của Hair và cộng sự~\cite{hair2019report}, là tài liệu bài báo trích cho các tiêu chí ở Bảng 3:
+\begin{itemize}
+  \item luôn loại câu có loading $< 0{,}4$;
+  \item câu có loading từ 0,4 đến 0,708 chỉ bị loại khi nhóm của nó chưa đạt $AVE \geq 0{,}5$ hoặc $CR \geq 0{,}7$;
+  \item mỗi lần loại một câu có loading thấp nhất, rồi ước lượng lại mô hình.
+\end{itemize}
+Quy tắc này giải thích được cách làm của bài báo: EF3 (0,591) bị loại, còn EF1 (0,595) được giữ vì nhóm EF đã đạt AVE. Kết quả là 5 câu bị loại (Bảng~\ref{tab:aceh-loai-cau}).
+
+\begin{table}[H]
+\centering
+\caption{Các câu bị loại khỏi mô hình đo lường (dữ liệu Aceh)}
+\label{tab:aceh-loai-cau}
+\begin{tabularx}{\textwidth}{@{}L{1.3cm}XL{2.6cm}cL{3.6cm}@{}}
+\toprule
+\textbf{Câu} & \textbf{Nội dung} & \textbf{Nhóm} & \textbf{Loading} & \textbf{Lý do} \\
+\midrule
+X8.1 & Tin tức bất lợi trên báo chí & Chính trị & $-0{,}350$ & Loading $< 0{,}4$ \\
+X10.6 & Không thúc đẩy cả đội làm việc hết mình & Giám đốc dự án & $-0{,}013$ & Loading $< 0{,}4$ \\
+X6.1 & Chậm cấp phép & Thực hiện & 0,290 & Loading $< 0{,}4$ \\
+X9.2 & Phá hoại dụng cụ, vật tư, công trình & Tội phạm & 0,331 & Loading $< 0{,}4$ \\
+X9.6 & Công nhân đánh nhau & Tội phạm & 0,450 & Nhóm chưa đạt AVE \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Sau khi loại, mô hình đo lường đạt toàn bộ các tiêu chí mà bài báo dùng:
+\begin{itemize}
+  \item \textbf{Độ tin cậy:} CR của 11 nhóm từ 0,875 đến 0,975, $\alpha$ từ 0,819 đến 0,964. Nhóm Chính trị tăng từ $\alpha = 0{,}638$ lên 0,895 sau khi bỏ câu X8.1, tức câu này chính là nguyên nhân làm $\alpha$ thấp ở bước 1.
+  \item \textbf{Giá trị hội tụ:} AVE từ 0,643 (Tội phạm) đến 0,928 (Thực hiện), đều trên 0,5. Còn 7 câu có loading 0,598--0,708 được giữ lại theo quy tắc trên.
+  \item \textbf{Giá trị phân biệt:} 59/59 câu có cross-loading cao nhất với đúng nhóm của mình (tiêu chí Bảng 10 của bài báo). Không có cặp nhóm nào vi phạm Fornell--Larcker (tiêu chí Bảng 9). HTMT lớn nhất chỉ 0,49, nghĩa là các nhóm phân biệt nhau tốt hơn nhiều so với các nhóm trong bài báo của Kassem.
+\end{itemize}
+
+\subsection{Bước 4 -- Đánh giá mô hình cấu trúc}
+
+Mô hình bậc 2 được dựng đúng như bài báo, bằng cách lặp chỉ báo: 7 nhóm nội bộ (Vật tư, Thiết bị, Tài chính, Lao động, Thực hiện, Quản lý, Giám đốc dự án) tạo thành khối \emph{rủi ro nội bộ}, 3 nhóm bên ngoài (Môi trường, Chính trị, Tội phạm) tạo thành khối \emph{rủi ro bên ngoài}, và hai khối cùng tác động lên Y. Giống cách bài báo đặt H1--H13, mỗi nhóm ứng với một giả thuyết ``nhóm rủi ro này ảnh hưởng tới mức độ chậm trễ'', kiểm định bằng tổng hiệu ứng của nhóm lên Y (Bảng~\ref{tab:aceh-gia-thuyet}).
+
+\begin{table}[H]
+\centering
+\caption{Kiểm định giả thuyết trên dữ liệu Aceh (bootstrapping 5000 lần)}
+\label{tab:aceh-gia-thuyet}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{\textbf{Nhóm $\to$ khối bậc 2}} & \multicolumn{3}{c}{\textbf{Tổng hiệu ứng nhóm $\to$ Y}} & \\
+\cmidrule(lr){3-4} \cmidrule(lr){5-7}
+\textbf{GT} & \textbf{Nhóm (khối)} & \textbf{$\beta$} & \textbf{$t$} & \textbf{Hệ số} & \textbf{$t$} & \textbf{$p$} & \textbf{Kết luận} \\
+\midrule
+H1 & Vật tư (nội bộ) & 0,630 & 4,88 & 0,272 & 2,59 & 0,010 & Chấp nhận \\
+H2 & Thiết bị (nội bộ) & 0,101 & 2,12 & 0,044 & 1,63 & 0,104 & Bác bỏ \\
+H3 & Tài chính (nội bộ) & $-0{,}017$ & $-0{,}18$ & $-0{,}008$ & $-0{,}16$ & 0,871 & Bác bỏ \\
+H4 & Môi trường (bên ngoài) & 0,285 & 0,99 & 0,128 & 1,02 & 0,310 & Bác bỏ \\
+H5 & Lao động (nội bộ) & 0,464 & 3,24 & 0,201 & 2,28 & 0,023 & Chấp nhận \\
+H6 & Thực hiện (nội bộ) & 0,020 & 0,27 & 0,009 & 0,23 & 0,816 & Bác bỏ \\
+H7 & Quản lý (nội bộ) & 0,362 & 2,10 & 0,157 & 1,44 & 0,151 & Bác bỏ \\
+H8 & Chính trị (bên ngoài) & 0,804 & 6,09 & 0,360 & 3,09 & 0,002 & Chấp nhận \\
+H9 & Tội phạm (bên ngoài) & 0,359 & 2,66 & 0,161 & 2,49 & 0,013 & Chấp nhận \\
+H10 & Giám đốc dự án (nội bộ) & $-0{,}020$ & $-0{,}18$ & $-0{,}008$ & $-0{,}17$ & 0,867 & Bác bỏ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Hai đường bậc 2 đều có ý nghĩa: rủi ro nội bộ $\to$ Y có $\beta = 0{,}432$ ($t = 2{,}50$; $p = 0{,}013$), rủi ro bên ngoài $\to$ Y có $\beta = 0{,}448$ ($t = 3{,}06$; $p = 0{,}002$). Các chỉ số còn lại: $R^2(Y) = 0{,}432$, $f^2$ nội bộ $= 0{,}324$ và bên ngoài $= 0{,}348$ (cả hai ở mức trung bình, sát ngưỡng ảnh hưởng lớn 0,35 của Cohen~\cite{cohen1988}), $Q^2(Y) = 0{,}359 > 0$ (blindfolding $D = 7$), $GoF = 0{,}570$. Lưu ý rằng $R^2$ của hai khối bậc 2 gần bằng 1 (0,998 và 0,999). Đây là hệ quả tất yếu của cách lặp chỉ báo, vì khối bậc 2 được dựng từ chính các câu của nhóm bậc 1. Con số này không phải là kết quả nghiên cứu, và bài báo của Kassem cũng không báo cáo nó.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.8\textwidth]{aceh_he_so.png}
-\caption{Hệ số đường dẫn của 10 nhóm nguyên nhân lên mức độ chậm trễ ở Aceh, kèm khoảng tin cậy bootstrap 95\% (2000 lần)}
+\caption{Mở rộng: hệ số đường dẫn khi 10 nhóm tác động trực tiếp lên mức độ chậm trễ, kèm khoảng tin cậy bootstrap 95\% (5000 lần)}
 \label{fig:aceh-he-so}
 \end{figure}
 
-\textbf{Mô hình cấu trúc.} Với mô hình bậc 1 (10 nhóm cùng tác động lên Y), $R^2 = 0{,}683$ và $Q^2 = 0{,}576$. Chỉ có 4/10 nhóm có ý nghĩa ở mức 5\%: Chính trị ($\beta = 0{,}30$; $t = 3{,}4$), Quản lý (0,23; 3,0), Lao động (0,22; 2,3) và Tài chính (0,22; 2,6) (Hình~\ref{fig:aceh-he-so}). Với mô hình bậc 2 theo đúng cách của Kassem (7 nhóm nội bộ và 3 nhóm bên ngoài), $R^2$ giảm còn 0,343, hệ số của rủi ro nội bộ là $\beta = 0{,}47$ ($t = 2{,}6$; $f^2 = 0{,}34$) và của rủi ro bên ngoài là $\beta = 0{,}32$ ($t = 1{,}8$; $f^2 = 0{,}16$). Lưu ý rằng với mẫu 68 phiếu, nhiều mẫu bootstrap của mô hình bậc 2 hội tụ chậm, và khoảng tin cậy phân vị của cả hai hệ số đều chứa 0. Vì vậy so sánh giữa hai khối chỉ nên coi là gợi ý.
+\textbf{Mở rộng: mô hình bậc 1.} Bài báo không xét trường hợp các nhóm tác động trực tiếp lên biến kết quả. Khi bỏ tầng bậc 2 (Hình~\ref{fig:aceh-he-so}), $R^2$ tăng lên 0,663, $Q^2 = 0{,}559$, và 6/10 nhóm có ý nghĩa: Chính trị ($\beta = 0{,}32$), Giám đốc dự án (0,25), Tài chính (0,24), Quản lý (0,23), Lao động (0,22) và Vật tư (0,20).
 
 \begin{table}[H]
 \centering
 \caption{Cùng một quy trình trên hai bộ dữ liệu}
 \label{tab:aceh-kassem}
-\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lcc@{}}
 \toprule
 \textbf{Chỉ số} & \textbf{Kassem -- Yemen (công bố)} & \textbf{Aceh -- dữ liệu thật (tính lại)} \\
 \midrule
 Cỡ mẫu & 314 & 68 \\
-HTMT lớn nhất & không báo cáo (mô phỏng: 0,87) & 0,55 \\
-$\beta$ nội bộ / bên ngoài & 0,200 / 0,673 & 0,470 / 0,321 \\
-$R^2$ mô hình bậc 2 & 0,720 & 0,343 \\
-Số nhóm bậc 1 có ý nghĩa & 13/13 ($t$ = 26--44) & 4/10 ($t$ = 2,3--3,4) \\
+Số câu bị loại khi đánh giá mô hình đo lường & 1 (EF3) & 5 \\
+HTMT lớn nhất & không báo cáo (mô phỏng: 0,87) & 0,49 \\
+$\beta$ nội bộ / bên ngoài & 0,200 / 0,673 & 0,432 / 0,448 \\
+$t$ nội bộ / bên ngoài & 3,1 / 10,5 & 2,5 / 3,1 \\
+$f^2$ nội bộ / bên ngoài & 0,042 / 0,471 & 0,324 / 0,348 \\
+$R^2$ / $Q^2$ của biến kết quả & 0,720 / 0,369 & 0,432 / 0,359 \\
+GoF & 0,638 & 0,570 \\
+Giả thuyết được chấp nhận & 13/13 ($t$ = 26--44) & 4/10 ($t$ = 2,3--3,1) \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \end{table}
 
-So sánh hai bộ dữ liệu (Bảng~\ref{tab:aceh-kassem}) cho thấy ba điều:
+So sánh hai bộ dữ liệu (Bảng~\ref{tab:aceh-kassem}) cho thấy bốn điều:
 \begin{enumerate}
-  \item \textbf{Trên dữ liệu thật, các giá trị $t$ có độ lớn thông thường} (2--3), và chỉ một phần các nhóm có ý nghĩa. Các giá trị $t$ từ 26 đến 44 cho cả 13 nhóm trong bài báo của Kassem càng tỏ ra bất thường.
-  \item \textbf{Ở bối cảnh không có xung đột vũ trang, rủi ro nội bộ có xu hướng mạnh hơn.} Kết quả này ngược với Yemen nhưng nhất quán với hai ví dụ thực tế ở Chương~\ref{chuong:mo-rong}. Dù vậy, nhóm riêng lẻ mạnh nhất ở Aceh lại là \emph{Chính trị}, chủ yếu do chậm phê duyệt ngân sách và thủ tục của cơ quan nhà nước. Như vậy rủi ro từ phía nhà nước vẫn quan trọng, chỉ là ở dạng thủ tục hành chính chứ không phải chiến tranh.
-  \item \textbf{Cách gộp nhóm thay đổi kết luận.} Gộp 10 nhóm thành 2 khối làm $R^2$ giảm từ 0,68 xuống 0,34. Kết luận ``khối nào mạnh hơn'' phụ thuộc vào việc nhóm nào được xếp vào khối nào. Đây là một lý do nữa để thận trọng với mô hình bậc 2 của bài báo.
+  \item \textbf{Trên dữ liệu thật, các giá trị $t$ có độ lớn thông thường} (2--3), và chỉ một phần giả thuyết được chấp nhận. Các giá trị $t$ từ 26 đến 44 cho cả 13 giả thuyết trong bài báo của Kassem càng tỏ ra bất thường (xem thêm Mục~\ref{sec:thuc-nghiem}).
+  \item \textbf{Ở Aceh, hai khối rủi ro mạnh ngang nhau}, khác hẳn Yemen, nơi rủi ro bên ngoài có $f^2$ gấp hơn 10 lần rủi ro nội bộ. Trong khối bên ngoài, nhóm mạnh nhất là \emph{Chính trị}, chủ yếu do chậm phê duyệt ngân sách và thủ tục của cơ quan nhà nước, chứ không phải chiến tranh. Trong khối nội bộ, vật tư và lao động là hai nhóm có ý nghĩa.
+  \item \textbf{Bước đánh giá mô hình đo lường làm thay đổi kết luận.} Nếu giữ nguyên 64 câu (không loại câu yếu), mô hình bậc 2 cho $\beta$ nội bộ $= 0{,}47$ và $\beta$ bên ngoài $= 0{,}32$ với $t = 1{,}8$, tức rủi ro bên ngoài \emph{không} có ý nghĩa. Sau khi loại 5 câu yếu, rủi ro bên ngoài có ý nghĩa ($t = 3{,}1$). Bài báo của Kassem in loading 0,595 và 0,591 của biến kết quả nhưng lại viết ``mọi loading đều trên 0,7''. Nếu bước này làm không chặt, kết luận về khối rủi ro mạnh hơn có thể đảo ngược.
+  \item \textbf{Cách gộp nhóm cũng thay đổi kết luận.} Gộp 10 nhóm thành 2 khối làm $R^2$ giảm từ 0,66 xuống 0,43, và một số nhóm có ý nghĩa ở mô hình bậc 1 (Tài chính, Giám đốc dự án) mất ý nghĩa ở mô hình bậc 2. Đây là một lý do nữa để thận trọng với mô hình bậc 2 của bài báo.
 \end{enumerate}
 
 \section{Thực nghiệm bổ sung}
