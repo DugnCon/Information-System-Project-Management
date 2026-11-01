@@ -165,6 +165,7 @@ Hệ số Cronbach's $\alpha$ của 13 nhóm trên dữ liệu mô phỏng nằm
 \centering
 \caption{RII của 10 rủi ro hàng đầu: bài báo và dữ liệu mô phỏng}
 \label{tab:mp-rii}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llcccc@{}}
 \toprule
 \textbf{Mã} & \textbf{Rủi ro} & \textbf{RII bài báo} & \textbf{Hạng} & \textbf{RII mô phỏng} & \textbf{Hạng} \\
@@ -180,7 +181,7 @@ RM1 & Thiếu lao động, năng suất thấp & 0,513 & 8 & 0,492 & 10 \\
 FD1 & Nghiên cứu khả thi không đúng & 0,508 & 9 & 0,500 & 8 \\
 EC1 & Khủng hoảng kinh tế, tài chính & 0,504 & 10 & 0,482 & 13 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \subsection{Mô hình đo lường}
@@ -208,6 +209,7 @@ Bảng~\ref{tab:mp-cau-truc} so sánh các chỉ số của mô hình cấu trú
 \centering
 \caption{Mô hình cấu trúc: bài báo và dữ liệu mô phỏng}
 \label{tab:mp-cau-truc}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lccc@{}}
 \toprule
 \textbf{Chỉ số} & \textbf{Bài báo} & \textbf{Mô phỏng} & \textbf{Nhận xét} \\
@@ -219,7 +221,7 @@ $R^2$ (EF) & 0,720 & 0,581 & Thấp hơn \\
 $f^2$ nội bộ / bên ngoài & 0,042 / 0,471 & 0,067 / 0,178 & Bên ngoài vẫn lớn hơn \\
 $Q^2$ EF / nội bộ / bên ngoài & 0,369 / 0,527 / 0,590 & 0,345 / 0,505 / 0,567 & Rất gần \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 Có ba điểm đáng chú ý:
@@ -269,6 +271,7 @@ Có hai khác biệt so với dữ liệu của bài báo. Thứ nhất, mỗi y
 \centering
 \caption{Cùng một quy trình trên hai bộ dữ liệu}
 \label{tab:aceh-kassem}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lcc@{}}
 \toprule
 \textbf{Chỉ số} & \textbf{Kassem -- Yemen (công bố)} & \textbf{Aceh -- dữ liệu thật (tính lại)} \\
@@ -279,7 +282,7 @@ $\beta$ nội bộ / bên ngoài & 0,200 / 0,673 & 0,470 / 0,321 \\
 $R^2$ mô hình bậc 2 & 0,720 & 0,343 \\
 Số nhóm bậc 1 có ý nghĩa & 13/13 ($t$ = 26--44) & 4/10 ($t$ = 2,3--3,4) \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 So sánh hai bộ dữ liệu (Bảng~\ref{tab:aceh-kassem}) cho thấy ba điều:
@@ -288,6 +291,77 @@ So sánh hai bộ dữ liệu (Bảng~\ref{tab:aceh-kassem}) cho thấy ba đi�
   \item \textbf{Ở bối cảnh không có xung đột vũ trang, rủi ro nội bộ có xu hướng mạnh hơn.} Kết quả này ngược với Yemen nhưng nhất quán với hai ví dụ thực tế ở Chương~\ref{chuong:mo-rong}. Dù vậy, nhóm riêng lẻ mạnh nhất ở Aceh lại là \emph{Chính trị}, chủ yếu do chậm phê duyệt ngân sách và thủ tục của cơ quan nhà nước. Như vậy rủi ro từ phía nhà nước vẫn quan trọng, chỉ là ở dạng thủ tục hành chính chứ không phải chiến tranh.
   \item \textbf{Cách gộp nhóm thay đổi kết luận.} Gộp 10 nhóm thành 2 khối làm $R^2$ giảm từ 0,68 xuống 0,34. Kết luận ``khối nào mạnh hơn'' phụ thuộc vào việc nhóm nào được xếp vào khối nào. Đây là một lý do nữa để thận trọng với mô hình bậc 2 của bài báo.
 \end{enumerate}
+
+\section{Thực nghiệm bổ sung}
+\label{sec:thuc-nghiem}
+
+Mục này gồm ba thực nghiệm nhỏ nhằm kiểm tra lại từng bước của quy trình: tính tay các chỉ số trên Excel, đổi seed sinh dữ liệu và đổi cỡ mẫu. Mã nguồn nằm trong \texttt{src/thuc\_nghiem.py}, kết quả trong \texttt{results/thuc-nghiem.md}. Dữ liệu mô phỏng ở đây chỉ sinh trong bộ nhớ, không ghi đè bộ 314 phiếu đã dùng ở Mục~\ref{sec:mo-phong}.
+
+\subsection{Tính tay RII và Cronbach's \texorpdfstring{$\alpha$}{alpha} trên Excel}
+
+File \texttt{thuc-nghiem-tinh-tay.xlsx} tính hai chỉ số hoàn toàn bằng công thức Excel, theo đúng các bước của công thức \eqref{eq:rii}, \eqref{eq:rii-tong} và \eqref{eq:cronbach}:
+\begin{itemize}
+  \item \textbf{Ví dụ 5 người trả lời.} Năm người chấm tác động 5, 4, 4, 3, 5 và xác suất 4, 3, 4, 4, 3. Khi đó $RII_I = 21/(5 \times 5) = 0{,}84$, $RII_P = 18/25 = 0{,}72$ và RII tổng $= 0{,}84 \times 0{,}72 = 0{,}605$.
+  \item \textbf{Dữ liệu thật Aceh.} Đếm số người chấm từng mức 1--5 bằng \texttt{COUNTIF}, tính $\sum W$ bằng \texttt{SUMPRODUCT}, rồi chia cho $5 \times 68$. Kết quả cho bốn câu X8.5, X3.2, X8.6, X8.1 là 0,962; 0,938; 0,935; 0,688, trùng với kết quả của Python ở Mục~\ref{sec:aceh}.
+  \item \textbf{Cronbach's $\alpha$ nhóm Tài chính (4 câu).} Tổng phương sai của từng câu là 1,082, phương sai của tổng điểm là 3,460, nên $\alpha = \frac{4}{3}\left(1 - \frac{1{,}082}{3{,}460}\right) = 0{,}916$. Bảng tính còn tính ``$\alpha$ nếu bỏ câu'': bỏ câu X3.3 (không được ngân hàng cấp vốn bổ sung) làm $\alpha$ \emph{tăng} lên 0,969. Như vậy câu này ít liên quan tới ba câu còn lại và là ứng viên cần xem lại nếu làm lại bảng hỏi.
+\end{itemize}
+
+Bước này giúp hiểu rõ công thức: RII thực chất là điểm trung bình chia cho điểm tối đa, còn $\alpha$ đo mức độ các câu trong cùng nhóm ``cùng lên cùng xuống''.
+
+\subsection{Độ ổn định của kết quả khi đổi seed}
+
+Sinh lại bộ 314 phiếu với 5 seed khác nhau, giữ nguyên mọi tham số, rồi ước lượng lại mô hình bậc 2 (Bảng~\ref{tab:tn-seed}).
+
+\begin{table}[H]
+\centering
+\caption{Kết quả PLS-SEM trên 5 bộ dữ liệu mô phỏng khác seed (n = 314)}
+\label{tab:tn-seed}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+\textbf{Seed} & \textbf{$\beta$ nội bộ} & \textbf{$\beta$ bên ngoài} & \textbf{$R^2$} & \textbf{HTMT lớn nhất} & \textbf{Số cặp > 0,85} \\
+\midrule
+2022 & 0,302 & 0,492 & 0,581 & 0,872 & 3 \\
+1 & 0,383 & 0,432 & 0,604 & 0,869 & 2 \\
+7 & 0,287 & 0,513 & 0,593 & 0,894 & 6 \\
+42 & 0,261 & 0,522 & 0,569 & 0,871 & 2 \\
+2026 & 0,181 & 0,611 & 0,586 & 0,853 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Kết luận ``rủi ro bên ngoài mạnh hơn nội bộ'' giữ nguyên ở cả 5 lần, và $R^2$ khá ổn định (0,569--0,604). Tuy vậy, \emph{độ lớn} của từng hệ số dao động mạnh: $\beta$ nội bộ từ 0,181 đến 0,383, tức có thể gấp đôi chỉ do ngẫu nhiên khi chọn mẫu. Ở mọi seed đều có ít nhất một cặp nhóm có HTMT vượt 0,85. Điều này cho thấy vấn đề giá trị phân biệt ở Mục~\ref{sec:mo-phong} đến từ chính ma trận tương quan của Bảng 9 trong bài báo, không phải do một bộ dữ liệu ``xui''.
+
+\subsection{Cỡ mẫu và sai số chuẩn của hệ số đường dẫn}
+
+Thực nghiệm này kiểm tra trực tiếp điểm đáng nghi nhất của bài báo: sai số chuẩn bootstrap chỉ 0,003--0,006 với 314 phiếu. Sinh dữ liệu với 5 cỡ mẫu từ 68 đến 3000 phiếu, mỗi cỡ mẫu chạy bootstrap 1000 lần (Bảng~\ref{tab:tn-co-mau}, Hình~\ref{fig:tn-co-mau}).
+
+\begin{table}[H]
+\centering
+\caption{Sai số chuẩn bootstrap theo cỡ mẫu (dữ liệu mô phỏng, 1000 lần bootstrap)}
+\label{tab:tn-co-mau}
+\begin{tabular}{@{}rcccccc@{}}
+\toprule
+\textbf{n} & \textbf{$\beta$ nội bộ} & \textbf{SE} & \textbf{$t$} & \textbf{$\beta$ bên ngoài} & \textbf{SE} & \textbf{$t$} \\
+\midrule
+68 & 0,372 & 0,095 & 3,9 & 0,442 & 0,102 & 4,4 \\
+100 & 0,211 & 0,120 & 1,7 & 0,573 & 0,116 & 4,9 \\
+314 & 0,302 & 0,063 & 4,8 & 0,492 & 0,063 & 7,8 \\
+1000 & 0,177 & 0,039 & 4,6 & 0,585 & 0,036 & 16,2 \\
+3000 & 0,192 & 0,021 & 9,1 & 0,568 & 0,020 & 28,2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tn_co_mau.png}
+\caption{Sai số chuẩn giảm theo $1/\sqrt{n}$; vùng hồng là mức sai số mà bài báo công bố}
+\label{fig:tn-co-mau}
+\end{figure}
+
+Sai số chuẩn giảm gần đúng theo quy luật $SE \propto 1/\sqrt{n}$ (độ dốc ước lượng trên thang log là $-0{,}45$, lý thuyết là $-0{,}5$). Với 314 phiếu, sai số chuẩn là 0,063, trùng với kết quả 5000 lần bootstrap ở Mục~\ref{sec:mo-phong} và với hai đường bậc 2 của bài báo. Muốn sai số chỉ còn 0,006 thì cần khoảng $314 \times (0{,}063/0{,}006)^2 \approx 34\,500$ phiếu, còn 0,003 thì cần khoảng 138\,000 phiếu, tức gấp 100 đến 400 lần cỡ mẫu thực tế. Đây là bằng chứng định lượng cho nhận định ở Mục~\ref{sec:kiem-tra}: các giá trị $t$ từ 26 đến 44 của 13 giả thuyết bậc 1 khó có thể đến từ bootstrap thông thường trên 314 phiếu.
+
+Thực nghiệm cũng cho thấy một điều thứ hai: với $n = 100$, hệ số nội bộ có $t = 1{,}7$ và \emph{không} còn ý nghĩa ở mức 5\%. Một khảo sát nhỏ hoàn toàn có thể bỏ sót tác động của rủi ro nội bộ, dù tác động đó có thật trong dữ liệu.
 
 \section{So sánh và thảo luận}
 \label{sec:so-sanh}
