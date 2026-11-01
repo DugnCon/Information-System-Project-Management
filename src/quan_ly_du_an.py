@@ -16,7 +16,7 @@ from openpyxl.worksheet.datavalidation import DataValidation
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "quan-ly-du-an"
-NGAY_BAO_CAO = date(2026, 11, 1)
+NGAY_BAO_CAO = date(2026, 11, 2)
 BAT_DAU, KET_THUC = date(2026, 10, 18), date(2026, 11, 4)
 
 
@@ -61,6 +61,7 @@ CONG_VIEC = [
     ("3.8", "Kiểm chứng PLS-SEM với nghiệm giải tích và plspm", None, None, d(27), d(27), 1.0, 4, "results/kiem-chung-plspm.md", "Tái hiện"),
     ("3.9", "Chạy quy trình trên dữ liệu thật Aceh (n = 68)", None, None, d(30), d(30), 1.0, 6, "src/du_lieu_that_aceh.py", "Tái hiện"),
     ("3.10", "Excel RII và Cronbach cho dữ liệu Aceh", None, None, d(30), d(30), 1.0, 2, "du-lieu-aceh.xlsx", "Tái hiện"),
+    ("3.11", "Chuẩn hóa quy trình Aceh theo 4 bước của bài báo, thêm cross-loading", None, None, d(2, 11), d(2, 11), 1.0, 4, "results/aceh.md, chuong3.tex", "Tái hiện"),
     ("4", "Viết báo cáo", None, None, None, None, None, None, "", ""),
     ("4.1", "Dựng khung LaTeX theo mẫu KLTN", d(22), d(22), d(26), d(26), 1.0, 2, "report/main.tex", "Hình thức"),
     ("4.2", "Chương 1 – Tổng quan quản lý rủi ro dự án", d(24), d(24), d(26), d(26), 1.0, 5, "chuong1.tex", "Nội dung"),
@@ -133,6 +134,7 @@ NOI_DUNG_NGAY = {
     d(27): "Định dạng theo bài mẫu KLTN, kế hoạch ứng phó rủi ro, kiểm chứng PLS-SEM với plspm",
     d(30): "Dữ liệu thật Aceh, so sánh công cụ, slide thuyết trình",
     d(1, 11): "Áp dụng giáo trình Schwalbe, chỉnh bảng và bìa, xuất PDF, kịch bản trễ MS Project, thực nghiệm bổ sung",
+    d(2, 11): "Chuẩn hóa quy trình Aceh theo bài báo (loại câu yếu, cross-loading, H1–H10)",
 }
 
 
