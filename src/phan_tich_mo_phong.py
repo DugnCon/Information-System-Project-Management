@@ -134,6 +134,27 @@ def phan_tich_pls(td, B):
         "dấu hiệu các câu hỏi trùng lặp. Với cách lặp chỉ báo thì điều này gần như chắc chắn xảy ra, vì một khối gom tới 20–31 câu.")
     ghi()
 
+    ld = kq.loading[kq.loading.khoi.isin(NHOM + ["EF"])]
+    ghi("### Loading từng câu")
+    ghi()
+    ghi(f"Loading trong khoảng {ld.loading.min():.3f}–{ld.loading.max():.3f}; "
+        f"{int((ld.loading < 0.708).sum())}/{len(ld)} câu dưới 0.708 "
+        f"(bài báo: 0.721–0.924 cho 51 câu rủi ro; EF3 bị loại).")
+    ghi()
+
+    cl = PLSSEM.cross_loading(kq, td, khoi, NHOM + ["EF"])
+    cl.round(3).to_csv(TABLES / "mp_cross_loading.csv")
+    nha = {c: j for j in NHOM + ["EF"] for c in khoi[j]}
+    sai = [c for c in cl.index if cl.loc[c].idxmax() != nha[c]]
+    chenh = pd.Series({c: cl.loc[c, nha[c]] - cl.loc[c].drop(nha[c]).max() for c in cl.index})
+    ghi("### Cross-loading (Bảng 10 của bài báo)")
+    ghi()
+    ghi(f"{len(cl) - len(sai)}/{len(cl)} câu tải cao nhất lên đúng nhóm của mình"
+        + (f" (sai: {', '.join(sai)})" if sai else "") + f". Khoảng cách giữa loading với nhóm mình và cross-loading "
+        f"lớn nhất với nhóm khác từ {chenh.min():.3f} đến {chenh.max():.3f}, trung bình {chenh.mean():.3f}. "
+        "Trong Bảng 10 của bài báo, khoảng cách này có chỗ chỉ 0.077 (EC1: 0.886 với EC nhưng 0.809 với PO).")
+    ghi()
+
     ave = tc.ave
     fl = PLSSEM.fornell_larcker(kq, NHOM + ["EF"], ave).round(3)
     fl.to_csv(TABLES / "mp_fornell_larcker.csv")
