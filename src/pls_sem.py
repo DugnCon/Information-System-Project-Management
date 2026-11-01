@@ -122,6 +122,12 @@ class PLSSEM:
         return pd.DataFrame(R, index=ten, columns=ten)
 
     @staticmethod
+    def cross_loading(kq: KetQua, du_lieu: pd.DataFrame, khoi: dict, ten: list):
+        cols = [c for j in ten for c in khoi[j]]
+        X = du_lieu[cols].astype(float)
+        return pd.DataFrame({j: [np.corrcoef(X[c], kq.diem[j])[0, 1] for c in cols] for j in ten}, index=cols)
+
+    @staticmethod
     def htmt(du_lieu: pd.DataFrame, khoi: dict, ten: list):
         C = du_lieu[[c for j in ten for c in khoi[j]]].corr().abs()
 
