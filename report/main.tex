@@ -32,8 +32,28 @@
 \usetikzlibrary{calc}
 
 % ---------- Tài liệu tham khảo ----------
-\usepackage[backend=biber,style=numeric,sorting=none,maxbibnames=6]{biblatex}
+\usepackage[backend=biber,style=numeric,sorting=none,maxbibnames=6,date=short,urldate=short]{biblatex}
+\DeclareLanguageMapping{vietnamese}{english}
 \addbibresource{refs.bib}
+\setcounter{biburlnumpenalty}{9000}
+\setcounter{biburllcpenalty}{7000}
+\setcounter{biburlucpenalty}{8000}
+\DefineBibliographyStrings{vietnamese}{%
+  and = {và}, andothers = {và cộng sự}, andmore = {và cộng sự},
+  in = {Trong}, page = {tr\adddot}, pages = {tr\adddot},
+  byeditor = {biên tập bởi}, editor = {biên tập}, editors = {biên tập},
+  urlseen = {truy cập ngày}, version = {phiên bản}, techreport = {Báo cáo kỹ thuật},
+  january = {tháng 1}, february = {tháng 2}, march = {tháng 3}, april = {tháng 4},
+  may = {tháng 5}, june = {tháng 6}, july = {tháng 7}, august = {tháng 8},
+  september = {tháng 9}, october = {tháng 10}, november = {tháng 11}, december = {tháng 12}}
+\DefineBibliographyExtras{vietnamese}{%
+  \protected\def\mkbibdateshort#1#2#3{%
+    \iffieldundef{#3}{}{\mkdayzeros{\thefield{#3}}/}%
+    \iffieldundef{#2}{}{\mkmonthzeros{\thefield{#2}}/}%
+    \iffieldundef{#1}{}{\mkyearzeros{\thefield{#1}}}}%
+  \protected\def\mkbibdatelong#1#2#3{\mkbibdateshort{#1}{#2}{#3}}}
+\DeclareFieldFormat{edition}{\ifinteger{#1}{Tái bản lần thứ~#1}{#1}}
+\DeclareDelimFormat{finalnamedelim}{\addspace\bibstring{and}\space}
 
 \usepackage[hidelinks]{hyperref}
 
