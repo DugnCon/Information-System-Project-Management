@@ -17,13 +17,13 @@ function docCsv(f) {
 }
 const aceh = (() => {
   const bac2 = docCsv("aceh_he_so_bac2.csv");
-  const bac1 = docCsv("aceh_he_so_bac1.csv");
+  const gt = docCsv("aceh_gia_thuyet.csv");
   const rii = docCsv("aceh_rii.csv").slice(0, 3);
   const md = fs.readFileSync(path.join(ROOT, "results", "aceh.md"), "utf8");
-  const r2 = md.match(/Mô hình bậc 2[\s\S]*?R²\(Y\) = ([0-9.]+)/)[1];
+  const r2 = md.match(/cấu trúc bậc 2[\s\S]*?R²\(Y\) = ([0-9.]+)/)[1];
   return {
     bINT: +bac2[0].beta, bEXT: +bac2[1].beta, tINT: +bac2[0].t, tEXT: +bac2[1].t, r2: +r2,
-    yNghia: bac1.filter((r) => +r.p < 0.05).map((r) => r.nhom), rii,
+    yNghia: gt.filter((r) => r.ket_luan === "Chấp nhận").map((r) => r.nhom), soGt: gt.length, rii,
   };
 })();
 const so = (x, k = 2) => Number(x).toFixed(k).replace(".", ",");
@@ -220,14 +220,14 @@ function anh(s, file, x, y, w, h) {
 
 // ===== 9. Dữ liệu thật Aceh =====
 {
-  const s = slideMoi("Áp dụng quy trình trên dữ liệu thật công khai", `Bộ dữ liệu của Rauzana trên Mendeley Data, giấy phép CC BY, 68 nhà thầu ở Aceh chấm 60 nguyên nhân chậm trễ. Bài gốc chỉ làm thống kê mô tả; em chạy thêm RII và PLS-SEM như Kassem. Đọc dữ liệu khớp bài gốc. R² chỉ ${so(aceh.r2)}, β nội bộ ${so(aceh.bINT)}, bên ngoài ${so(aceh.bEXT)}. Ở bối cảnh ổn định hơn Yemen, kết quả khác hẳn bài báo.`);
+  const s = slideMoi("Áp dụng quy trình trên dữ liệu thật công khai", `Bộ dữ liệu của Rauzana trên Mendeley Data, giấy phép CC BY, 68 nhà thầu ở Aceh chấm 60 nguyên nhân chậm trễ. Bài gốc chỉ làm thống kê mô tả; em làm đúng bốn bước như Kassem: thống kê mô tả và Cronbach, RII, (ma trận PIM không làm được vì không hỏi xác suất), PLS-SEM. Đọc dữ liệu khớp bài gốc. Theo quy tắc của Hair, em loại 5 câu có loading thấp, sau đó mô hình đo lường đạt CR, AVE, cross-loading, Fornell–Larcker. R² chỉ ${so(aceh.r2)}, β nội bộ ${so(aceh.bINT)}, bên ngoài ${so(aceh.bEXT)}: hai khối mạnh ngang nhau, khác hẳn Yemen. t chỉ khoảng 2–3, không phải 26–44.`);
   anh(s, KQ("aceh_rii_top10.png"), 0.5, 1.3, 6.9, 4.2);
   soLon(s, 7.7, 1.4, 2.4, "68 × 60", "nhà thầu × yếu tố (Rauzana, 2021)");
   soLon(s, 10.3, 1.4, 2.4, so(aceh.r2), "R² (Kassem: 0,72)", C.accent2);
   soLon(s, 7.7, 3.15, 2.4, so(aceh.bINT), "β nội bộ", C.accent3);
   soLon(s, 10.3, 3.15, 2.4, so(aceh.bEXT), "β bên ngoài", C.accent1);
   gach(s, [`Top RII: ${aceh.rii.map((r) => r.yeu_to.toLowerCase()).join("; ")}`,
-    `Nhóm có ý nghĩa (p < 0,05): ${aceh.yNghia.length ? aceh.yNghia.join(", ") : "không nhóm nào"}`], 0.6, 5.75, 12.1, 1.3, 15);
+    `Giả thuyết được chấp nhận (p < 0,05): ${aceh.yNghia.length}/${aceh.soGt} – ${aceh.yNghia.join(", ") || "không có"}`], 0.6, 5.75, 12.1, 1.3, 15);
 }
 
 // ===== 10. Thái Bình 2 =====
