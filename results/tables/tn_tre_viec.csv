@@ -1,0 +1,13 @@
+viec,ten,du_tru_ngay,ket_thuc_khi_tre_5,du_an_tre_them
+T1,"Khảo sát, thu thập yêu cầu",0,95,5
+T2,"Phân tích, đặc tả yêu cầu",0,95,5
+T3,Thiết kế kiến trúc và CSDL,0,95,5
+T4,Thiết kế giao diện (UI/UX),15,90,0
+T5,Phát triển back-end,0,95,5
+T6,Phát triển front-end,15,90,0
+T7,Tích hợp với hệ thống hiện có,0,95,5
+T8,"Kiểm thử hệ thống, kiểm thử tải",0,95,5
+T9,Kiểm thử chấp nhận (UAT),0,95,5
+T10,Đào tạo người dùng,0,95,5
+T11,Chuyển đổi dữ liệu,16,90,0
+T12,Triển khai chính thức,0,95,5
