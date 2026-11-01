@@ -187,7 +187,7 @@ function anh(s, file, x, y, w, h) {
     { text: "Excel (kiểm tra bằng công thức)", options: { bullet: true, breakLine: true } },
     { text: "Kiểm chứng: trùng nghiệm giải tích tới 3×10⁻¹¹", options: { bullet: true } }],
     { x: 9.1, y: 1.55, w: 3.5, h: 2.75, fontSize: 15, valign: "top", color: C.text1, paraSpaceAfter: 6, isTextBox: true });
-  s.addText("Thêm hướng 3: chạy quy trình trên dữ liệu thật công khai (68 nhà thầu ở Aceh, Indonesia)", { x: 0.6, y: 6.0, w: 12.1, h: 0.7, fontSize: 16, bold: true, color: C.accent3, isTextBox: true });
+  s.addText("Ba hướng trả lời ba câu hỏi: số liệu có nhất quán? quy trình cho ra gì? trên dữ liệu thật thì sao?", { x: 0.6, y: 6.0, w: 12.1, h: 0.7, fontSize: 16, bold: true, color: C.accent3, isTextBox: true });
 }
 
 // ===== 7. Kiểm tra số liệu =====
