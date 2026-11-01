@@ -82,9 +82,9 @@ CONG_VIEC = [
     ("5.3", "Mở trong MS Project, lưu .mpp, chụp màn hình", d(2, 11), d(2, 11), None, None, 0.0, 2, "Hình chụp MS Project", "Mở rộng"),
     ("5.4", "Cập nhật tiến độ thực tế theo commit", None, None, d(26), None, 0.8, 2, "Nhật ký", "GitHub"),
     ("6", "Tự thực nghiệm", None, None, None, None, None, None, "", ""),
-    ("6.1", "Tính tay RII và Cronbach trên Excel", d(2, 11), d(2, 11), None, None, 0.0, 2, "docs/huong-dan-thuc-nghiem.md", "Tái hiện"),
-    ("6.2", "Đổi tham số mô phỏng, chạy lại PLS-SEM", d(2, 11), d(2, 11), None, None, 0.0, 2, "results/", "Tái hiện"),
-    ("6.3", "Thay đổi kịch bản trễ trong MS Project", d(3, 11), d(3, 11), None, None, 0.0, 1, "vi-du-httt-T5/T6-tre.xml", "Mở rộng"),
+    ("6.1", "Tính tay RII và Cronbach trên Excel", d(2, 11), d(2, 11), d(1, 11), d(1, 11), 1.0, 2, "thuc-nghiem-tinh-tay.xlsx", "Tái hiện"),
+    ("6.2", "Đổi seed, cỡ mẫu mô phỏng, chạy lại PLS-SEM", d(2, 11), d(2, 11), d(1, 11), d(1, 11), 1.0, 3, "results/thuc-nghiem.md", "Tái hiện"),
+    ("6.3", "Kịch bản trễ từng việc, kịch bản giảm rủi ro", d(3, 11), d(3, 11), d(1, 11), d(1, 11), 1.0, 2, "vi-du-httt-T5/T6-tre.xml, tn_ung_pho.csv", "Mở rộng"),
     ("7", "Thuyết trình và nộp bài", None, None, None, None, None, None, "", ""),
     ("7.1", "Làm slide (≤ 15 slide nội dung)", d(3, 11), d(3, 11), d(30), d(30), 1.0, 4, "slides/thuyet-trinh.pptx", "Thuyết trình"),
     ("7.2", "Ôn câu hỏi, tập thuyết trình 15 phút", d(3, 11), d(3, 11), None, None, 0.0, 3, "docs/cau-hoi-on-tap.md", "Thuyết trình"),
@@ -132,7 +132,7 @@ NOI_DUNG_NGAY = {
     d(26): "Số liệu, kiểm tra số liệu, mô phỏng, PLS-SEM, Monte Carlo, Excel/MS Project, Chương 1–4",
     d(27): "Định dạng theo bài mẫu KLTN, kế hoạch ứng phó rủi ro, kiểm chứng PLS-SEM với plspm",
     d(30): "Dữ liệu thật Aceh, so sánh công cụ, slide thuyết trình",
-    d(1, 11): "Áp dụng giáo trình Schwalbe, chỉnh bảng và bìa, xuất PDF, kịch bản trễ MS Project",
+    d(1, 11): "Áp dụng giáo trình Schwalbe, chỉnh bảng và bìa, xuất PDF, kịch bản trễ MS Project, thực nghiệm bổ sung",
 }
 
 
@@ -492,8 +492,11 @@ def ghi_mspdi():
     (OUT / "ke-hoach.xml").write_text(xml, encoding="utf-8")
 
 
+KHONG_VE = {"7.2", "7.3", "7.4"}
+
+
 def ve_gantt():
-    viec = [v for v in CONG_VIEC if v[6] is not None]
+    viec = [v for v in CONG_VIEC if v[6] is not None and v[0] not in KHONG_VE]
     fig, ax = plt.subplots(figsize=(11, 0.24 * len(viec) + 1.6))
     for k, (wbs, ten, kb, kk, tb, tk, pt, *_ ) in enumerate(viec):
         y = len(viec) - k
