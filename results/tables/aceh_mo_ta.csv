@@ -1,0 +1,61 @@
+ma,yeu_to,nhom,trung_binh,do_lech_chuan,hang
+X8.5,Chậm phê duyệt ngân sách,Chính trị,4.809,0.396,1
+X3.2,Chủ đầu tư chậm thanh toán,Tài chính,4.691,0.465,2
+X8.6,Tổ chức quần chúng phản đối vì lợi ích nhóm,Chính trị,4.676,0.471,3
+X3.1,Tình hình tài chính kém khi thi công,Tài chính,4.662,0.477,4
+X3.4,"Chi phí vận hành, quản lý của nhà thầu cao",Tài chính,4.662,0.477,4
+X6.3,Lỗi thiết kế của đơn vị lập kế hoạch,Thực hiện,4.632,0.571,6
+X8.3,Ý kiến cơ quan khác làm thay đổi thiết kế,Chính trị,4.603,0.493,7
+X2.1,Thiết bị hỏng,Thiết bị,4.588,0.525,8
+X6.4,Phát sinh khối lượng,Thực hiện,4.588,0.579,8
+X1.4,Vật tư hư hỏng khi lưu kho,Vật tư,4.574,0.498,10
+X6.2,Thay đổi thiết kế,Thực hiện,4.574,0.581,10
+X2.2,Thiếu thiết bị,Thiết bị,4.559,0.529,12
+X1.9,Tính sai nhu cầu vật tư,Vật tư,4.515,0.503,13
+X5.3,Chủ đầu tư can thiệp,Lao động,4.515,0.532,13
+X5.7,Công nhân nghỉ việc nhiều,Lao động,4.515,0.532,13
+X1.7,Sử dụng vật tư lãng phí,Vật tư,4.5,0.504,16
+X2.3,Năng suất thiết bị thấp,Thiết bị,4.5,0.504,16
+X7.5,Hiểu sai hồ sơ hợp đồng,Quản lý,4.5,0.504,16
+X1.2,"Thay đổi hình dạng, chức năng, quy cách vật tư",Vật tư,4.5,0.56,16
+X5.5,Công nhân thiếu ý thức an toàn lao động,Lao động,4.485,0.503,20
+X9.5,Bị tống tiền từ bên ngoài,Tội phạm,4.485,0.503,20
+X5.8,Lực lượng lao động thiếu động lực,Lao động,4.485,0.532,20
+X7.8,Chọn sai biện pháp thi công,Quản lý,4.456,0.584,23
+X8.2,Thiếu phối hợp giữa các cơ quan khi ra quyết định,Chính trị,4.441,0.632,24
+X7.4,Không có quy trình cho từng công việc,Quản lý,4.426,0.498,25
+X1.1,Thiếu vật tư xây dựng,Vật tư,4.426,0.555,25
+X1.5,Khan hiếm vật tư,Vật tư,4.426,0.555,25
+X7.6,"Quản lý an toàn, sức khỏe nghề nghiệp kém",Quản lý,4.412,0.496,28
+X4.3,Vấn đề địa chất tại công trường,Môi trường,4.382,0.49,29
+X9.3,Tham nhũng vặt,Tội phạm,4.368,0.486,30
+X7.2,Sắp xếp trình tự công việc chưa tốt,Quản lý,4.368,0.571,30
+X8.4,Thủ tục cấp phép phức tạp,Chính trị,4.368,0.621,30
+X10.3,Giám đốc dự án thiếu kinh nghiệm lập tiến độ,Giám đốc dự án,4.368,0.71,30
+X9.2,"Phá hoại dụng cụ, vật tư, công trình",Tội phạm,4.353,0.481,34
+X4.1,Ảnh hưởng của thời tiết,Môi trường,4.353,0.481,34
+X1.3,Giao vật tư chậm,Vật tư,4.353,0.617,34
+X3.3,Không được ngân hàng cấp vốn lưu động bổ sung,Tài chính,4.353,0.641,34
+X9.1,"Mất vật tư, thiết bị",Tội phạm,4.338,0.477,38
+X10.7,"Thiếu giám sát, kiểm soát khi thi công",Giám đốc dự án,4.338,0.614,38
+X5.2,Lao động thiếu năng lực,Lao động,4.324,0.679,40
+X9.4,Công nhân dùng chất cấm,Tội phạm,4.294,0.459,41
+X7.3,Không rà soát quy cách trước khi thi công,Quản lý,4.279,0.452,42
+X7.1,Kiểm soát thời gian yếu,Quản lý,4.279,0.542,42
+X1.8,Vật tư về muộn,Vật tư,4.279,0.808,42
+X9.6,Công nhân đánh nhau,Tội phạm,4.265,0.444,45
+X7.7,Quy trình quản lý chất lượng không phù hợp,Quản lý,4.265,0.536,45
+X4.2,An toàn môi trường kém,Môi trường,4.25,0.557,47
+X4.4,Nhà thầu thiếu trao đổi với cộng đồng,Môi trường,4.25,0.557,47
+X10.2,Giám đốc dự án thiếu kinh nghiệm phân công,Giám đốc dự án,4.25,0.76,47
+X1.6,Đặt hàng vật tư không chính xác,Vật tư,4.221,0.861,50
+X5.1,Thiếu lao động,Lao động,4.191,0.758,51
+X10.1,Giám đốc dự án chọn nhân sự kém,Giám đốc dự án,4.191,0.815,51
+X5.4,Lao động mệt mỏi do tăng ca,Lao động,4.147,0.815,53
+X5.6,Thay công nhân mới,Lao động,4.059,0.77,54
+X10.4,Giám đốc dự án kém giao tiếp với chủ đầu tư,Giám đốc dự án,3.956,0.781,55
+X4.5,Thiết bị nặng khó vào công trường,Môi trường,3.926,0.798,56
+X10.5,Giao tiếp kém với đội ngũ và nhà thầu phụ,Giám đốc dự án,3.868,0.827,57
+X6.1,Chậm cấp phép,Thực hiện,3.809,0.778,58
+X10.6,Không thúc đẩy cả đội làm việc hết mình,Giám đốc dự án,3.603,0.9,59
+X8.1,Tin tức bất lợi trên báo chí,Chính trị,3.441,1.084,60

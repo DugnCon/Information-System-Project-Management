@@ -67,6 +67,14 @@ Mô hình bậc 2 theo cách lặp chỉ báo: khối INT gồm 31 câu, EXT g�
 
 CR của INT và EXT vượt 0.95, giống bài báo (0.976 và 0.972). Theo Hair và cộng sự (2019), CR > 0.95 là dấu hiệu các câu hỏi trùng lặp. Với cách lặp chỉ báo thì điều này gần như chắc chắn xảy ra, vì một khối gom tới 20–31 câu.
 
+### Loading từng câu
+
+Loading trong khoảng 0.699–0.922; 2/55 câu dưới 0.708 (bài báo: 0.721–0.924 cho 51 câu rủi ro; EF3 bị loại).
+
+### Cross-loading (Bảng 10 của bài báo)
+
+55/55 câu tải cao nhất lên đúng nhóm của mình. Khoảng cách giữa loading với nhóm mình và cross-loading lớn nhất với nhóm khác từ 0.155 đến 0.283, trung bình 0.212. Trong Bảng 10 của bài báo, khoảng cách này có chỗ chỉ 0.077 (EC1: 0.886 với EC nhưng 0.809 với PO).
+
 ### Fornell–Larcker
 
 Vi phạm: không có.

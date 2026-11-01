@@ -1,0 +1,6 @@
+cau,noi_dung,nhom,loading,ly_do
+X8.1,Tin tức bất lợi trên báo chí,Chính trị,-0.35,"loading < 0,4"
+X10.6,Không thúc đẩy cả đội làm việc hết mình,Giám đốc dự án,-0.013,"loading < 0,4"
+X6.1,Chậm cấp phép,Thực hiện,0.29,"loading < 0,4"
+X9.2,"Phá hoại dụng cụ, vật tư, công trình",Tội phạm,0.331,"loading < 0,4"
+X9.6,Công nhân đánh nhau,Tội phạm,0.45,"0,4 ≤ loading < 0,708 và AVE/CR của nhóm chưa đạt"
