@@ -296,7 +296,7 @@ function anh(s, file, x, y, w, h) {
     { text: "Fornell–Larcker không đạt, không báo cáo HTMT", options: { bullet: true, breakLine: true } },
     { text: "13 giả thuyết: t = 26–44 không tái hiện được", options: { bullet: true, breakLine: true } },
     { text: "Dùng GoF; nhiều lỗi trình bày, mâu thuẫn (H5, Q²)", options: { bullet: true, breakLine: true } },
-    { text: "Cỡ mẫu không thống nhất giữa các bài (201/314/357)", options: { bullet: true, breakLine: true } },
+    { text: "Cỡ mẫu không thống nhất giữa các bài (314 và 357)", options: { bullet: true, breakLine: true } },
     { text: "Chỉ đúng cho bối cảnh xung đột ở Yemen", options: { bullet: true } }],
     { x: 7.05, y: 1.65, w: 5.4, h: 3.9, fontSize: 17, valign: "top", color: C.text1, paraSpaceAfter: 8, isTextBox: true });
   s.addText("Dùng được kết luận tổng quát; kết luận cho từng nhóm rủi ro cần kiểm chứng lại trên dữ liệu khác",
