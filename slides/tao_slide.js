@@ -230,28 +230,28 @@ function anh(s, file, x, y, w, h) {
     `Giả thuyết được chấp nhận (p < 0,05): ${aceh.yNghia.length}/${aceh.soGt} – ${aceh.yNghia.join(", ") || "không có"}`], 0.6, 5.75, 12.1, 1.3, 15);
 }
 
-// ===== 10. Thái Bình 2 =====
+// ===== 10. Hai ví dụ thực tế =====
 {
-  const s = slideMoi("Ví dụ 1: Nhiệt điện Thái Bình 2 (PVN)", "Theo kết luận thanh tra năm 2020: tổng mức đầu tư tăng 32,7%, khánh thành 4/2023, chậm khoảng 7–8 năm, lãi vay phát sinh gần 82 triệu USD. Nguyên nhân gốc là rủi ro nội bộ: chỉ định thầu sai luật, tổng thầu EPC thiếu năng lực, điều chỉnh hợp đồng sai. Ngược với Yemen nơi rủi ro bên ngoài lấn át.");
-  anh(s, KQ("bd_thai_binh_2.png"), 0.5, 1.3, 12.3, 4.5);
-  gach(s, ["Nguyên nhân gốc là rủi ro nội bộ: chỉ định thầu sai luật (TC), tổng thầu thiếu năng lực (CO), chủ đầu tư (CL)",
-    "Ngược với Yemen: kết quả của bài báo phụ thuộc mạnh vào bối cảnh; khung 13 nhóm thì dùng lại được"], 0.6, 5.95, 12.1, 1.2, 15);
+  const s = slideMoi("Hai ví dụ thực tế: dự án dầu khí Việt Nam", "Ví dụ 1, Nhiệt điện Thái Bình 2 của PVN: tổng mức đầu tư tăng 32,7%, khánh thành 4/2023, chậm khoảng 8 năm; thanh tra kết luận chỉ định thầu sai luật, tổng thầu PVC thiếu năng lực. Ví dụ 2, Lọc hóa dầu Nghi Sơn, khoảng 9,2 tỷ USD: lỗi mối hàn làm chậm khoảng 16 tháng; khi vận hành thì giá dầu, COVID và hợp đồng bao tiêu gây lỗ hơn 61.000 tỷ đồng. Xếp vào 13 nhóm của Kassem: giai đoạn xây dựng của cả hai đều do rủi ro nội bộ, ngược với Yemen; giai đoạn vận hành thì rủi ro kinh tế và hợp đồng nổi lên.");
+  const hang = [["Nhóm rủi ro (Kassem)", "Thái Bình 2", "Nghi Sơn"],
+    ["Chủ đầu tư (CL)", "Chỉ định thầu khi chưa đủ điều kiện", "Liên doanh 4 bên, góp vốn khẩn cấp 2022"],
+    ["Nhà thầu (CO)", "PVC thiếu năng lực EPC", "Lỗi mối hàn, lỗi thi công"],
+    ["Hợp đồng (TC)", "Chỉ định thầu sai luật", "Bao tiêu 15 năm, cơ chế giá"],
+    ["Quản lý dự án (MR)", "Gần như dừng thi công từ 8/2018", "Chạy thử chậm 54%"],
+    ["Kinh tế (EC)", "Lãi vay 81,9 triệu USD (2016–2019)", "Giá dầu, nhu cầu xăng giảm"]];
+  s.addTable(hang.map((r, i) => r.map((t) => ({ text: t, options: i === 0 ? { bold: true, color: C.background1, fill: { color: HEX.dk2 } } : {} }))),
+    { x: 0.6, y: 1.4, w: 12.1, colW: [2.9, 4.6, 4.6], fontSize: 14, color: C.text1, border: { type: "solid", pt: 0.5, color: "CBD2D9" }, rowH: 0.62, valign: "middle" });
+  s.addText("Giai đoạn xây dựng: rủi ro nội bộ là nguyên nhân chính (ngược với Yemen) – khung 13 nhóm dùng lại được", { x: 0.6, y: 5.6, w: 12.1, h: 0.8, fontSize: 17, bold: true, color: C.accent3, isTextBox: true });
 }
 
-// ===== 11. Nghi Sơn =====
+// ===== 11. Tiến độ trên MS Project =====
 {
-  const s = slideMoi("Ví dụ 2: Liên hợp Lọc hóa dầu Nghi Sơn", "Dự án lọc dầu lớn nhất Việt Nam, khoảng 9,2 tỷ USD, liên doanh Kuwait, Idemitsu, PVN, Mitsui; tổng thầu EPC do JGC đứng đầu. Giai đoạn xây dựng: lỗi mối hàn và lỗi thi công làm chậm khoảng 16 tháng, chạy thử chậm 54% so với kế hoạch, kiểm toán phát hiện sai phạm tài chính ở Ban quản lý dự án. Giai đoạn vận hành: giá dầu, COVID-19, hợp đồng bao tiêu khiến lỗ hơn 61.000 tỷ đồng, năm 2022 phải giảm 20% công suất. Như Thái Bình 2, giai đoạn xây dựng chủ yếu là rủi ro nội bộ; nhưng giai đoạn vận hành thì rủi ro kinh tế và hợp đồng nổi lên. Khung của bài báo nên thêm chiều giai đoạn dự án.");
-  const hang = [["Nhóm rủi ro (Kassem)", "Giai đoạn", "Biểu hiện"],
-    ["Nhà thầu (CO)", "Xây dựng", "Lỗi mối hàn, lỗi thi công"],
-    ["Quản lý dự án (MR)", "Xây dựng", "Chạy thử chậm 54%; sai phạm tài chính"],
-    ["Hợp đồng (TC)", "Vận hành", "Bao tiêu 15 năm, cơ chế giá, ưu đãi thuế"],
-    ["Khả thi (FD)", "Vận hành", "Giả định nhu cầu, biên lợi nhuận sai"],
-    ["Kinh tế (EC), bất khả kháng (FM)", "Vận hành", "Giá dầu biến động, COVID-19"]];
-  s.addTable(hang.map((r, i) => r.map((t) => ({ text: t, options: i === 0 ? { bold: true, color: C.background1, fill: { color: HEX.dk2 } } : {} }))),
-    { x: 0.6, y: 1.45, w: 8.2, colW: [2.9, 1.5, 3.8], fontSize: 13, color: C.text1, border: { type: "solid", pt: 0.5, color: "CBD2D9" }, rowH: 0.62, valign: "middle" });
-  soLon(s, 9.15, 1.45, 3.55, "~16 tháng", "chậm vận hành do lỗi thi công", C.accent2);
-  soLon(s, 9.15, 3.2, 3.55, "61.000 tỷ", "đồng lỗ lũy kế sau ~3 năm vận hành", C.accent1);
-  s.addText("Xây dựng: rủi ro nội bộ (như Thái Bình 2) – Vận hành: rủi ro kinh tế, hợp đồng nổi lên", { x: 0.6, y: 5.6, w: 12.1, h: 0.8, fontSize: 17, bold: true, color: C.accent3, isTextBox: true });
+  const s = slideMoi("Đo độ trễ của hai dự án bằng MS Project", "Bài báo đo trễ tiến độ bằng cảm nhận trên thang Likert. Em nhập các mốc lớn có nguồn chính thống vào MS Project với hai baseline: kế hoạch gốc và kế hoạch điều chỉnh, cùng ngày thực tế, và một trường ghi nhóm rủi ro của Kassem. Tracking Gantt cho thấy Nghi Sơn trễ 502 ngày ở mốc vận hành thương mại, phần lớn phát sinh khi chạy thử; kế hoạch điều chỉnh 2017 cũng vỡ 318 ngày. Thái Bình 2 trễ khoảng 8,4 năm, nhưng khi gỡ vướng thì kế hoạch 2022 gần như đạt, cho thấy nút thắt là rủi ro nội bộ và quản trị.");
+  const anhMs = path.join(ROOT, "report", "hinh", "chup", "ms_nghi_son_tracking.png");
+  anh(s, fs.existsSync(anhMs) ? anhMs : KQ("tien_do_vi_du.png"), 0.5, 1.3, 7.8, 5.5);
+  soLon(s, 8.7, 1.4, 4.0, "+502 ngày", "Nghi Sơn: vận hành thương mại so với kế hoạch gốc", C.accent2);
+  soLon(s, 8.7, 3.15, 4.0, "~8,4 năm", "Thái Bình 2: hoàn thành so với gói EPC 45 tháng", C.accent1);
+  s.addText("Baseline = kế hoạch gốc; Baseline1 = kế hoạch điều chỉnh; trường Text1 = nhóm rủi ro của Kassem", { x: 8.7, y: 4.95, w: 4.0, h: 1.2, fontSize: 13, italic: true, color: C.text2, isTextBox: true });
 }
 
 // ===== 12. Kế hoạch ứng phó =====
