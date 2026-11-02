@@ -1,7 +1,7 @@
 \chapter{Ví dụ thực tế và phân tích mở rộng}
 \label{chuong:mo-rong}
 
-Chương này áp dụng khung 13 nhóm rủi ro của bài báo vào hai dự án thực tế của ngành dầu khí Việt Nam: Nhà máy Nhiệt điện Thái Bình 2 và Liên hợp Lọc hóa dầu Nghi Sơn. Tiến độ của hai dự án được phân tích bằng MS Project. Phần cuối chương trình bày các phân tích mở rộng: kế hoạch ứng phó cho các rủi ro hàng đầu của bài báo, đánh giá phản biện bài báo và so sánh các công cụ phân tích.
+Chương này áp dụng khung 13 nhóm rủi ro của bài báo vào hai dự án thực tế của ngành dầu khí Việt Nam: Nhà máy Nhiệt điện Thái Bình 2 và Liên hợp Lọc hóa dầu Nghi Sơn. Tiến độ của hai dự án được phân tích bằng MS Project. Phần cuối chương trình bày các phân tích mở rộng: kế hoạch ứng phó cho các rủi ro hàng đầu của bài báo và đánh giá phản biện bài báo.
 
 \section{Ví dụ 1: Dự án Nhà máy Nhiệt điện Thái Bình 2}
 \label{sec:thai-binh-2}
@@ -307,30 +307,3 @@ Khi lập kế hoạch này, có ba điểm mà bản thân bài báo không ch�
   \item Khảo sát và phân tích riêng theo giai đoạn dự án (xây dựng, vận hành), vì như ví dụ Nghi Sơn cho thấy, cùng một nhóm rủi ro có thể quan trọng khác nhau ở từng giai đoạn.
   \item Bổ sung phân tích định lượng tác động lên tiến độ và chi phí, ví dụ mô phỏng Monte Carlo, để chuyển từ ``rủi ro nào quan trọng'' sang ``dự án cần dự phòng bao nhiêu''.
 \end{itemize}
-
-\section{So sánh các công cụ hỗ trợ quản lý rủi ro}
-\label{sec:cong-cu}
-
-Bài báo chỉ dùng hai phần mềm thương mại (SPSS và SmartPLS) và không so sánh với công cụ nào khác. Trong quá trình làm báo cáo, nhiều công cụ đã được dùng cho từng bước của quy trình. Bảng~\ref{tab:cong-cu} tổng hợp ưu điểm, hạn chế và vị trí của từng công cụ trong quy trình quản lý rủi ro của PMBOK~\cite{pmbok6}.
-
-{\small
-\begin{longtable}{@{}L{2.3cm}L{2.9cm}L{4.3cm}L{4.3cm}@{}}
-\caption{So sánh các công cụ dùng trong bài báo và trong báo cáo}
-\label{tab:cong-cu}\\
-\toprule
-\textbf{Công cụ} & \textbf{Quy trình PMBOK} & \textbf{Ưu điểm} & \textbf{Hạn chế} \\
-\midrule
-\endfirsthead
-\toprule
-\textbf{Công cụ} & \textbf{Quy trình PMBOK} & \textbf{Ưu điểm} & \textbf{Hạn chế} \\
-\midrule
-\endhead
-Excel & Nhận diện, phân tích định tính (sổ rủi ro, RII, PIM) & Phổ biến, công thức minh bạch, người đọc tự kiểm tra từng bước; có định dạng có điều kiện và biểu đồ & Không phù hợp cho PLS-SEM, bootstrap hay mô phỏng lớn; dễ sai khi bảng phức tạp \\
-SPSS (bài báo dùng) & Phân tích dữ liệu khảo sát (thống kê mô tả, Cronbach's $\alpha$) & Giao diện trực quan, chuẩn trong nghiên cứu khảo sát & Thương mại; bản gốc không có PLS-SEM \\
-SmartPLS (bài báo dùng) & Phân tích định lượng quan hệ rủi ro -- kết quả (PLS-SEM) & Vẽ mô hình kéo thả, có sẵn bootstrap, HTMT, PLSpredict & Thương mại; kết quả phụ thuộc thiết lập mặc định, khó tái lập nếu không công bố các thiết lập \\
-R (seminr) và Python & PLS-SEM, mô phỏng, kiểm tra số liệu & Miễn phí, mã nguồn mở, tái lập được hoàn toàn~\cite{hair2021workbook}; linh hoạt (dữ liệu mô phỏng, kiểm chứng với nghiệm giải tích) & Cần biết lập trình; thư viện có thể có sai lệch (như \texttt{plspm} 0.5.4 ở mục~\ref{sec:quy-trinh}) \\
-\bottomrule
-\end{longtable}
-}
-
-Các công cụ này \emph{bổ sung} cho nhau chứ không thay thế nhau. Excel với RII và ma trận PIM trả lời câu hỏi ``rủi ro nào quan trọng''. PLS-SEM, dù chạy bằng SmartPLS hay Python/R, trả lời ``nhóm rủi ro nào ảnh hưởng tới kết quả dự án''. Khác biệt lớn nhất giữa phần mềm thương mại mà bài báo dùng và công cụ mã nguồn mở là \emph{khả năng tái lập}: với Excel và Python, mọi bước tính trong Chương~\ref{chuong:tai-hien} đều kiểm tra lại được, còn với SmartPLS thì người đọc phải tin vào các thiết lập mà bài báo không công bố.
