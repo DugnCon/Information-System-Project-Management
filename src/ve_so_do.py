@@ -52,9 +52,9 @@ NHANH = [
         "AVE biến kết quả, GoF: lệch",
         "Mô phỏng + dữ liệu thật Aceh"]),
     ("Liên hệ thực tế", "#d0e0e3", [
-        "Dự án dầu khí Việt Nam",
-        "Dự án hệ thống thông tin",
-        "Monte Carlo tiến độ"]),
+        "Nhiệt điện Thái Bình 2",
+        "Lọc hóa dầu Nghi Sơn",
+        "Kế hoạch ứng phó (PMBOK)"]),
 ]
 
 
