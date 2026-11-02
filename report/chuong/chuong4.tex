@@ -1,7 +1,7 @@
 \chapter{Ví dụ thực tế và phân tích mở rộng}
 \label{chuong:mo-rong}
 
-Chương này áp dụng khung 13 nhóm rủi ro của bài báo vào hai dự án thực tế của ngành dầu khí Việt Nam: Nhà máy Nhiệt điện Thái Bình 2 và Liên hợp Lọc hóa dầu Nghi Sơn. Phần cuối chương trình bày các phân tích mở rộng: kế hoạch ứng phó cho các rủi ro hàng đầu của bài báo, đánh giá phản biện bài báo và so sánh các công cụ phân tích.
+Chương này áp dụng khung 13 nhóm rủi ro của bài báo vào hai dự án thực tế của ngành dầu khí Việt Nam: Nhà máy Nhiệt điện Thái Bình 2 và Liên hợp Lọc hóa dầu Nghi Sơn. Tiến độ của hai dự án được phân tích bằng MS Project. Phần cuối chương trình bày các phân tích mở rộng: kế hoạch ứng phó cho các rủi ro hàng đầu của bài báo, đánh giá phản biện bài báo và so sánh các công cụ phân tích.
 
 \section{Ví dụ 1: Dự án Nhà máy Nhiệt điện Thái Bình 2}
 \label{sec:thai-binh-2}
@@ -12,7 +12,7 @@ Nhà máy Nhiệt điện Thái Bình 2 (công suất $2 \times 600$~MW) do Tậ
 
 \begin{table}[H]
 \centering
-\caption{Các mốc chính của dự án Nhiệt điện Thái Bình 2 (tổng hợp từ~\cite{bdt2020tb2,moit2023tb2,investor2023tb2})}
+\caption{Các mốc chính của dự án Nhiệt điện Thái Bình 2 (tổng hợp từ~\cite{bdt2020tb2,moit2023tb2,investor2023tb2,moit2022btb2,inv2022tb2})}
 \label{tab:tb2}
 \begin{tabularx}{\textwidth}{@{}lX@{}}
 \toprule
@@ -22,7 +22,7 @@ Tổng mức đầu tư ban đầu (7/2010) & 31.505,4 tỷ đồng \\
 Tổng mức đầu tư sau 2 lần điều chỉnh (2011, 2016) & 41.799,1 tỷ đồng (tăng 32,7\%) \\
 Khởi công & Năm 2011 \\
 Thời gian thực hiện gói thầu EPC theo kế hoạch & 45 tháng \\
-Gián đoạn & Công trường gần như dừng, đến tháng 8/2018 mới hoạt động lại \\
+Gián đoạn & Gần như dừng thi công từ tháng 8/2018, đình trệ trong giai đoạn 2018--2021~\cite{moit2022btb2,inv2022tb2} \\
 Lãi vay phát sinh giai đoạn 2016--2019 & 81,867 triệu USD \\
 Khánh thành & 27/4/2023, chậm khoảng 7--8 năm so với kế hoạch \\
 \bottomrule
@@ -146,6 +146,88 @@ Bất khả kháng (FM) & Bên ngoài & Vận hành & Đại dịch COVID-19 \\
 \end{enumerate}
 
 So sánh hai ví dụ: cả Thái Bình 2 và Nghi Sơn đều là dự án lớn của ngành dầu khí Việt Nam bị chậm tiến độ nghiêm trọng, và trong cả hai trường hợp, nguyên nhân gốc ở giai đoạn xây dựng đều là rủi ro \emph{nội bộ}: năng lực nhà thầu, quản lý dự án và chủ đầu tư. Điều này củng cố nhận định ở Mục~\ref{sec:thai-binh-2} rằng kết luận ``rủi ro bên ngoài mạnh hơn'' của bài báo gắn với bối cảnh xung đột ở Yemen, còn khung 13 nhóm rủi ro thì có giá trị chung.
+
+\section{Phân tích tiến độ hai dự án bằng MS Project}
+\label{sec:ms-project}
+
+Một trong năm hậu quả mà bài báo dùng để đo ``thành công dự án'' là \emph{trễ tiến độ}~\cite{kassem2022}. Tuy nhiên, bài báo đo hậu quả này bằng cảm nhận của người trả lời trên thang Likert. Mục này dùng MS Project, công cụ lập và theo dõi tiến độ của môn học, để đo \emph{trực tiếp} độ trễ của hai dự án ở Mục~\ref{sec:thai-binh-2} và~\ref{sec:nghi-son} bằng số ngày, rồi gắn từng đoạn trễ với nhóm rủi ro của bài báo. Cách làm này là phương pháp so sánh kế hoạch với thực tế (as-planned vs as-built), một kỹ thuật cơ bản trong phân tích chậm trễ của dự án xây dựng~\cite{keane2015}.
+
+\subsection{Cách thực hiện}
+
+\begin{enumerate}
+  \item \textbf{Thu thập mốc tiến độ} từ các nguồn chính thống: kết luận thanh tra, Bộ Công Thương, báo chuyên ngành~\cite{pm2013ns,bz2013ns,bdt2017ns,ot2017ns,tcct2018ns,vnf2018ns,meed2018ns,vov2022ns,bdt2020tb2,dti2011tb2,tcct2022tb2,moit2022tb2,moit2022btb2,inv2022tb2,bdt2022tb2,moit2023tb2}. Chỉ dùng các mốc lớn có nguồn. Khi nguồn chỉ ghi tháng hoặc giai đoạn, ngày được ước lượng và ghi rõ trong ghi chú của công việc.
+  \item \textbf{Nhập vào MS Project} (file \path{nghi-son.xml} và \path{thai-binh-2.xml}) với ba lớp dữ liệu:
+  \begin{itemize}
+    \item \emph{Baseline}: kế hoạch gốc. Với Nghi Sơn là kế hoạch lúc ký hợp đồng EPC (1/2013): hoàn thành cơ khí cuối 2016, vận hành thương mại giữa 2017~\cite{pm2013ns,bz2013ns}. Với Thái Bình 2 là gói EPC 45 tháng tính từ lễ khởi công 3/2011~\cite{bdt2020tb2,dti2011tb2}.
+    \item \emph{Baseline1}: kế hoạch điều chỉnh. Với Nghi Sơn là kế hoạch của PVN đầu năm 2017~\cite{bdt2017ns}, với Thái Bình 2 là kế hoạch nước rút đầu năm 2022~\cite{tcct2022tb2}.
+    \item \emph{Ngày thực tế} (Actual Start, Actual Finish) của từng công việc.
+  \end{itemize}
+  \item \textbf{Thêm trường tùy biến}: \emph{Nhóm rủi ro (Kassem)} (Text1) ghi mã nhóm rủi ro trong 13 nhóm của bài báo gây ra hoặc liên quan tới đoạn trễ; \emph{Nguồn} (Text2) và \emph{Ghi chú} (Text3).
+  \item \textbf{Phân tích} bằng khung nhìn \emph{Tracking Gantt} (thanh baseline nằm dưới thanh thực tế) và bảng \emph{Variance} (cột Finish Variance). Độ chênh so với Baseline1 xem bằng cách thêm cột \emph{Baseline1 Finish}.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{tien_do_vi_du.png}
+\caption{Kế hoạch gốc, kế hoạch điều chỉnh và thực tế các mốc chính của hai dự án (vẽ từ cùng dữ liệu nhập vào MS Project)}
+\label{fig:tien-do-vi-du}
+\end{figure}
+
+\IfFileExists{hinh/chup/ms_nghi_son_tracking.png}{%
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{chup/ms_nghi_son_tracking.png}
+\caption{Khung nhìn Tracking Gantt của dự án Nghi Sơn trên MS Project}
+\label{fig:ms-nghi-son}
+\end{figure}}{}
+
+\IfFileExists{hinh/chup/ms_thai_binh_2_tracking.png}{%
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{chup/ms_thai_binh_2_tracking.png}
+\caption{Khung nhìn Tracking Gantt của dự án Thái Bình 2 trên MS Project}
+\label{fig:ms-thai-binh-2}
+\end{figure}}{}
+
+\IfFileExists{hinh/chup/ms_variance.png}{%
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{chup/ms_variance.png}
+\caption{Bảng Variance trên MS Project: chênh lệch giữa thực tế và kế hoạch}
+\label{fig:ms-variance}
+\end{figure}}{}
+
+\subsection{Kết quả}
+
+\begin{table}[H]
+\centering
+\caption{Độ trễ của các mốc chính so với kế hoạch gốc và kế hoạch điều chỉnh (ngày; số âm là sớm hơn kế hoạch)}
+\label{tab:tien-do}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+\textbf{Dự án} & \textbf{Mốc} & \textbf{Kế hoạch gốc} & \textbf{Điều chỉnh} & \textbf{Thực tế} & \textbf{Trễ so với gốc} & \textbf{Trễ so với điều chỉnh} \\
+\midrule
+Nghi Sơn & Hoàn thành cơ khí & 31/12/2016 & 31/03/2017 & 30/04/2017 & +120 & +30 \\
+ & Sản phẩm thương mại đầu tiên & -- & 30/09/2017 & 01/05/2018 & -- & +213 \\
+ & Vận hành thương mại & 30/06/2017 & 31/12/2017 & 14/11/2018 & +502 & +318 \\
+\addlinespace
+Thái Bình 2 & Hòa lưới tổ máy 1 & -- & 19/05/2022 & 12/05/2022 & -- & $-7$ \\
+ & Hoàn thành, khánh thành & 30/11/2014 & 31/12/2022 & 27/04/2023 & +3\,070 & +117 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Từ Bảng~\ref{tab:tien-do} và Hình~\ref{fig:tien-do-vi-du} có thể rút ra các nhận xét sau.
+
+\begin{enumerate}
+  \item \textbf{Nghi Sơn: độ trễ tích lũy dần qua giai đoạn chạy thử.} So với kế hoạch gốc, dự án trễ 4 tháng ở mốc hoàn thành cơ khí, nhưng tới mốc vận hành thương mại thì trễ 502 ngày (khoảng 16,5 tháng), khớp với con số khoảng 16 tháng mà MEED nêu~\cite{meed2018ns}. Như vậy phần lớn độ trễ phát sinh \emph{sau} khi xây xong, trong giai đoạn chạy thử và sửa lỗi mối hàn. Đây là rủi ro nhóm nhà thầu (CO) và quản lý dự án (MR), vì chất lượng thi công kém chỉ bộc lộ khi chạy thử.
+  \item \textbf{Nghi Sơn: điều chỉnh kế hoạch không giải quyết được nguyên nhân gốc.} Kế hoạch điều chỉnh đầu năm 2017 cũng bị vượt 318 ngày. Báo chí ghi nhận ngày vận hành bị lùi nhiều lần~\cite{vnf2018ns,meed2018ns}. Theo PMBOK~\cite{pmbok6}, đặt lại baseline mà không xử lý rủi ro gây trễ (ở đây là chất lượng mối hàn) thì baseline mới cũng sẽ vỡ.
+  \item \textbf{Thái Bình 2: trễ khoảng 8,4 năm, chủ yếu do rủi ro nội bộ và quản trị.} Năm 2018, tức gần 4 năm sau mốc hoàn thành theo kế hoạch gốc, dự án vẫn đang thi công. Sau đó dự án gần như dừng từ tháng 8/2018 và đình trệ tới khoảng 2021~\cite{moit2022btb2,inv2022tb2}. Nguyên nhân theo thanh tra là chỉ định thầu sai luật (TC), tổng thầu thiếu năng lực (CO) và quyết định của chủ đầu tư (CL)~\cite{bdt2020tb2}. Điều đáng chú ý là khi các vướng mắc được gỡ, kế hoạch nước rút năm 2022 gần như đạt: tổ máy 1 hòa lưới sớm 7 ngày, còn mốc hoàn thành chỉ chậm khoảng 4 tháng. Điều này cho thấy nút thắt của dự án nằm ở rủi ro nội bộ và quản trị, không phải ở kỹ thuật.
+  \item \textbf{Ý nghĩa với bài báo.} MS Project cho phép đo hậu quả ``trễ tiến độ'' bằng số ngày khách quan và gắn từng đoạn trễ với nhóm rủi ro cụ thể. Nếu khảo sát của bài báo có thêm biến kết quả khách quan như vậy (độ trễ thực tế của dự án mà người trả lời tham gia), thì hạn chế ``dữ liệu tự đánh giá'' nêu ở Mục~\ref{sec:phan-bien} sẽ giảm đáng kể.
+\end{enumerate}
+
+\textbf{Hạn chế.} Dữ liệu chỉ gồm các mốc lớn được công bố, không có tiến độ chi tiết từng hạng mục. Một số ngày phải ước lượng: tháng 7/2010 và mùa hè 2013 lấy ngày đầu tháng; ngày kết thúc giai đoạn đình trệ của Thái Bình 2 lấy cuối năm 2020. Các ước lượng này được ghi rõ trong trường \emph{Ghi chú} của file MS Project.
 
 \section{Từ kết quả phân tích đến kế hoạch ứng phó rủi ro}
 \label{sec:ung-pho}
