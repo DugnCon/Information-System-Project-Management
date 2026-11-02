@@ -1,14 +1,12 @@
 \chapter{Ví dụ thực tế và phân tích mở rộng}
 \label{chuong:mo-rong}
 
-Chương này áp dụng khung 13 nhóm rủi ro của bài báo vào hai dự án thực tế của ngành dầu khí Việt Nam: Nhà máy Nhiệt điện Thái Bình 2 và Liên hợp Lọc hóa dầu Nghi Sơn. Tiến độ của hai dự án được phân tích bằng MS Project. Phần cuối chương trình bày các phân tích mở rộng: kế hoạch ứng phó cho các rủi ro hàng đầu của bài báo và đánh giá phản biện bài báo.
+Chương này áp dụng khung 13 nhóm rủi ro của bài báo vào hai dự án dầu khí Việt Nam, đo độ trễ của chúng bằng MS Project, sau đó lập kế hoạch ứng phó cho các rủi ro hàng đầu của bài báo và đánh giá phản biện bài báo.
 
 \section{Ví dụ 1: Dự án Nhà máy Nhiệt điện Thái Bình 2}
 \label{sec:thai-binh-2}
 
-\subsection{Giới thiệu dự án}
-
-Nhà máy Nhiệt điện Thái Bình 2 (công suất $2 \times 600$~MW) do Tập đoàn Dầu khí Việt Nam (PVN) làm chủ đầu tư. Tổng công ty Cổ phần Xây lắp Dầu khí Việt Nam (PVC), một đơn vị thành viên của PVN, được chỉ định làm tổng thầu EPC (thiết kế, mua sắm, xây dựng). Đây là dự án xây dựng do một tập đoàn dầu khí quốc gia làm chủ đầu tư và đơn vị xây lắp dầu khí thi công, nên phù hợp để đối chiếu với đối tượng nghiên cứu của bài báo. Bảng~\ref{tab:tb2} tóm tắt các mốc chính.
+Nhà máy Nhiệt điện Thái Bình 2 ($2 \times 600$~MW) do PVN làm chủ đầu tư, Tổng công ty Cổ phần Xây lắp Dầu khí (PVC) làm tổng thầu EPC (Bảng~\ref{tab:tb2}).
 
 \begin{table}[H]
 \centering
@@ -18,37 +16,16 @@ Nhà máy Nhiệt điện Thái Bình 2 (công suất $2 \times 600$~MW) do Tậ
 \toprule
 \textbf{Nội dung} & \textbf{Thông tin} \\
 \midrule
-Tổng mức đầu tư ban đầu (7/2010) & 31.505,4 tỷ đồng \\
-Tổng mức đầu tư sau 2 lần điều chỉnh (2011, 2016) & 41.799,1 tỷ đồng (tăng 32,7\%) \\
-Khởi công & Năm 2011 \\
-Thời gian thực hiện gói thầu EPC theo kế hoạch & 45 tháng \\
-Gián đoạn & Gần như dừng thi công từ tháng 8/2018, đình trệ trong giai đoạn 2018--2021~\cite{moit2022btb2,inv2022tb2} \\
-Lãi vay phát sinh giai đoạn 2016--2019 & 81,867 triệu USD \\
-Khánh thành & 27/4/2023, chậm khoảng 7--8 năm so với kế hoạch \\
+Tổng mức đầu tư & 31.505,4 tỷ đồng (7/2010) $\to$ 41.799,1 tỷ đồng sau 2 lần điều chỉnh (2011, 2016), tăng 32,7\% \\
+Khởi công, gói EPC & Năm 2011; gói EPC 45 tháng \\
+Gián đoạn & Gần như dừng thi công từ 8/2018, đình trệ giai đoạn 2018--2021 \\
+Lãi vay 2016--2019 & 81,867 triệu USD \\
+Khánh thành & 27/4/2023, chậm khoảng 8 năm so với kế hoạch \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth]{bd_thai_binh_2.png}
-\caption{Tổng mức đầu tư và tiến độ dự án Nhiệt điện Thái Bình 2 (vẽ từ số liệu trong~\cite{bdt2020tb2,moit2023tb2}; mốc kết thúc kế hoạch ước tính bằng năm khởi công cộng 45 tháng của gói EPC)}
-\label{fig:thai-binh-2}
-\end{figure}
-
-\subsection{Nguyên nhân theo kết luận thanh tra}
-
-Theo kết luận của Thanh tra Chính phủ công bố năm 2020~\cite{bdt2020tb2}, các nguyên nhân chính gồm:
-\begin{itemize}
-  \item \textbf{Chỉ định thầu không đúng quy định.} PVN chỉ định PVC làm tổng thầu EPC khi chưa đủ điều kiện, trái với Luật Đấu thầu số 61/2005/QH11 và Nghị định 85/2009/NĐ-CP. Thời gian thực hiện gói thầu 45 tháng cũng vượt mức pháp luật cho phép đối với gói chỉ định thầu.
-  \item \textbf{Năng lực nhà thầu không đáp ứng.} Trước khi được chỉ định, PVC chỉ thực hiện xây dựng công trình dân dụng, hạ tầng thiết yếu và tuyến ống dẫn khí, chưa làm tổng thầu EPC các dự án lớn tương tự. Sau khi ký hợp đồng, PVC không thực hiện đúng cam kết. Thanh tra xác định đây là một trong những nguyên nhân làm dự án chậm tiến độ và tăng chi phí.
-  \item \textbf{Sai phạm trong điều chỉnh tổng mức đầu tư và giá hợp đồng EPC.} Thanh tra xác định trách nhiệm thuộc PVN, PVC và Bộ Công Thương.
-  \item \textbf{Hệ quả tài chính.} Riêng lãi vay phát sinh từ 2016 đến 2019 đã là 81,867 triệu USD.
-\end{itemize}
-
-\subsection{Đối chiếu với 13 nhóm rủi ro của bài báo}
-
-Bảng~\ref{tab:tb2-nhom} xếp các vấn đề của dự án vào 13 nhóm rủi ro trong mô hình của Kassem~\cite{kassem2022}.
+Theo kết luận của Thanh tra Chính phủ năm 2020~\cite{bdt2020tb2}: PVN chỉ định PVC làm tổng thầu EPC khi chưa đủ điều kiện, trái Luật Đấu thầu 61/2005/QH11, và thời gian gói thầu 45 tháng vượt mức cho phép với gói chỉ định thầu; PVC trước đó chỉ làm công trình dân dụng, hạ tầng và tuyến ống dẫn khí, chưa làm tổng thầu EPC dự án lớn tương tự, và không thực hiện đúng cam kết, là một trong những nguyên nhân làm dự án chậm và tăng chi phí; tổng mức đầu tư và giá hợp đồng EPC bị điều chỉnh sai. Trách nhiệm thuộc PVN, PVC và Bộ Công Thương. Bảng~\ref{tab:tb2-nhom} xếp các vấn đề này vào 13 nhóm của bài báo.
 
 \begin{table}[H]
 \centering
@@ -56,120 +33,77 @@ Bảng~\ref{tab:tb2-nhom} xếp các vấn đề của dự án vào 13 nhóm r�
 \label{tab:tb2-nhom}
 \begin{tabularx}{\textwidth}{@{}L{3.4cm}cX@{}}
 \toprule
-\textbf{Nhóm rủi ro} & \textbf{Loại} & \textbf{Biểu hiện ở dự án Thái Bình 2} \\
+\textbf{Nhóm rủi ro} & \textbf{Loại} & \textbf{Biểu hiện} \\
 \midrule
 Chủ đầu tư (CL) & Nội bộ & PVN chỉ định thầu khi nhà thầu chưa đủ điều kiện \\
-Nhà thầu (CO) & Nội bộ & PVC thiếu năng lực và kinh nghiệm tổng thầu EPC, không thực hiện đúng cam kết \\
-Đấu thầu và hợp đồng (TC) & Nội bộ & Chỉ định thầu sai luật; thời gian gói thầu vượt quy định; điều chỉnh giá hợp đồng sai \\
-Khả thi và thiết kế (FD) & Nội bộ & Tổng mức đầu tư phải điều chỉnh hai lần, tăng 32,7\% \\
-Quản lý dự án (MR) & Nội bộ & Tiến độ kéo dài, công trường có giai đoạn gần như dừng hẳn \\
-Kinh tế quốc gia (EC) & Bên ngoài & Chi phí lãi vay tăng mạnh khi dự án kéo dài \\
-Chính trị (PO) & Bên ngoài & Kết luận thanh tra chuyển Ủy ban Kiểm tra Trung ương, kiến nghị xử lý trách nhiệm tổ chức, cá nhân; dự án đình trệ giai đoạn 2018--2021 \\
+Nhà thầu (CO) & Nội bộ & PVC thiếu kinh nghiệm tổng thầu EPC, không thực hiện đúng cam kết \\
+Đấu thầu và hợp đồng (TC) & Nội bộ & Chỉ định thầu sai luật; điều chỉnh giá hợp đồng sai \\
+Khả thi và thiết kế (FD) & Nội bộ & Tổng mức đầu tư điều chỉnh hai lần, tăng 32,7\% \\
+Quản lý dự án (MR) & Nội bộ & Tiến độ kéo dài, công trường có giai đoạn gần như dừng \\
+Kinh tế (EC) & Bên ngoài & Lãi vay tăng mạnh khi dự án kéo dài \\
+Chính trị (PO) & Bên ngoài & Thanh tra, kiến nghị xử lý trách nhiệm; đình trệ 2018--2021 \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\subsection{Nhận xét}
-
-Trường hợp Thái Bình 2 cho thấy một bức tranh \emph{ngược} với kết luận của bài báo. Ở Yemen, rủi ro bên ngoài (chính trị, kinh tế, an ninh) chiếm ưu thế với $\beta = 0{,}673$ so với $0{,}200$ của rủi ro nội bộ~\cite{kassem2022}. Ở Thái Bình 2, gần như toàn bộ nguyên nhân gốc đều là rủi ro \textbf{nội bộ}: chủ đầu tư, nhà thầu, đấu thầu và hợp đồng. Rủi ro bên ngoài chỉ xuất hiện như \emph{hệ quả}, khi dự án kéo dài thì lãi vay tăng, rồi phát sinh thanh tra và xử lý trách nhiệm.
-
-Nhận xét này phù hợp với nghiên cứu của Thuyet và cộng sự~\cite{thuyet2007} về các dự án xây dựng dầu khí tại Việt Nam. Nghiên cứu đó xác định các rủi ro hàng đầu là thủ tục hành chính và phê duyệt kéo dài, thiết kế kém, năng lực đội ngũ dự án yếu, công tác đấu thầu chưa phù hợp và chủ đầu tư phê duyệt nội bộ chậm. Đó đều là rủi ro thuộc nhóm nội bộ hoặc gắn với cơ chế quản lý, không phải rủi ro an ninh hay chiến tranh.
-
-Từ đó có thể rút ra hai điểm:
-\begin{enumerate}
-  \item \textbf{Kết quả của bài báo phụ thuộc mạnh vào bối cảnh.} Mức độ ưu thế của rủi ro bên ngoài phản ánh tình trạng xung đột ở Yemen từ năm 2015, và không nên áp dụng nguyên vào môi trường chính trị ổn định như Việt Nam.
-  \item \textbf{Khung 13 nhóm rủi ro thì dùng lại được.} Mọi vấn đề của Thái Bình 2 đều xếp được vào các nhóm của bài báo. Bộ câu hỏi và mô hình có thể dùng để khảo sát lại trong bối cảnh Việt Nam, đúng với gợi ý ``nghiên cứu so sánh giữa các quốc gia'' ở mục 6.2 của bài báo.
-\end{enumerate}
+Bức tranh này \emph{ngược} với bài báo: ở Yemen rủi ro bên ngoài chiếm ưu thế ($\beta = 0{,}673$ so với 0,200), còn ở Thái Bình 2 gần như mọi nguyên nhân gốc là rủi ro \textbf{nội bộ}; rủi ro bên ngoài chỉ là hệ quả (lãi vay, thanh tra). Điều này phù hợp với nghiên cứu của Thuyet và cộng sự~\cite{thuyet2007} về dự án dầu khí Việt Nam, với các rủi ro hàng đầu là thủ tục phê duyệt kéo dài, thiết kế kém, năng lực đội ngũ yếu, đấu thầu chưa phù hợp và chủ đầu tư phê duyệt chậm. Kết quả của bài báo vì vậy phụ thuộc mạnh vào bối cảnh xung đột ở Yemen, còn khung 13 nhóm thì dùng lại được.
 
 \section{Ví dụ 2: Dự án Liên hợp Lọc hóa dầu Nghi Sơn}
 \label{sec:nghi-son}
 
-\subsection{Giới thiệu dự án}
-
-Liên hợp Lọc hóa dầu Nghi Sơn (Thanh Hóa) là dự án lọc dầu lớn nhất Việt Nam, công suất khoảng 200.000 thùng dầu thô mỗi ngày. Dự án do liên doanh Công ty TNHH Lọc hóa dầu Nghi Sơn (NSRP) làm chủ đầu tư, gồm Kuwait Petroleum International (35,1\%), Idemitsu Kosan (35,1\%), Tập đoàn Dầu khí Việt Nam -- PVN (25,1\%) và Mitsui Chemicals (4,7\%)~\cite{vnf2018ns}. Tổng thầu EPC là liên danh do JGC (Nhật Bản) đứng đầu, gồm Chiyoda, GS E\&C, SK E\&C và Technip~\cite{meed2018ns}. Khác với Thái Bình 2, đây đúng là một dự án \emph{xây dựng dầu khí}, cùng loại với đối tượng nghiên cứu của bài báo. Bảng~\ref{tab:ns} tóm tắt các thông tin chính.
+Lọc hóa dầu Nghi Sơn (Thanh Hóa), công suất khoảng 200.000 thùng/ngày, là dự án lọc dầu lớn nhất Việt Nam, do liên doanh NSRP làm chủ đầu tư: Kuwait Petroleum International và Idemitsu Kosan mỗi bên 35,1\%, PVN 25,1\%, Mitsui Chemicals 4,7\%~\cite{vnf2018ns}. Tổng thầu EPC là liên danh do JGC đứng đầu, gồm Chiyoda, GS E\&C, SK E\&C và Technip~\cite{meed2018ns}. Đây đúng là một dự án xây dựng dầu khí như đối tượng của bài báo (Bảng~\ref{tab:ns}).
 
 \begin{table}[H]
 \centering
 \caption{Thông tin chính của dự án Lọc hóa dầu Nghi Sơn (tổng hợp từ~\cite{vnf2018ns,meed2018ns,vne2018ns,vns2022ns})}
 \label{tab:ns}
-\begin{tabularx}{\textwidth}{@{}L{5.2cm}X@{}}
+\begin{tabularx}{\textwidth}{@{}L{4.6cm}X@{}}
 \toprule
 \textbf{Nội dung} & \textbf{Thông tin} \\
 \midrule
-Tổng vốn đầu tư & Khoảng 9--9,2 tỷ USD, khoảng 70\% chi phí xây dựng vay qua Ngân hàng Hợp tác Quốc tế Nhật Bản (JBIC) \\
-Tiến độ chạy thử (1/2018) & Tổng thể đạt 96,6\%, nhưng chạy thử các phân xưởng chỉ đạt 39\%, chậm 54\% so với kế hoạch \\
-Vận hành thương mại & Dự kiến cuối năm 2018, chậm khoảng 16 tháng so với kế hoạch ban đầu \\
-Sai phạm phát hiện qua kiểm toán (2018) & Ban Quản lý dự án phía PVN để ngoài sổ sách khoảng 22,1 tỷ đồng tiền lãi tiền gửi; hồ sơ được chuyển cơ quan điều tra \\
-Giai đoạn vận hành (đến 2022) & Lỗ lũy kế hơn 61.000 tỷ đồng sau khoảng ba năm; đầu năm 2022 phải giảm 20\% công suất vì thiếu tiền mặt \\
+Tổng vốn đầu tư & Khoảng 9--9,2 tỷ USD, khoảng 70\% chi phí xây dựng vay qua JBIC \\
+Chạy thử (1/2018) & Tổng thể 96,6\%, nhưng chạy thử phân xưởng chỉ 39\%, chậm 54\% so với kế hoạch \\
+Vận hành thương mại & Cuối năm 2018, chậm khoảng 16 tháng \\
+Kiểm toán (2018) & Ban Quản lý dự án phía PVN để ngoài sổ sách khoảng 22,1 tỷ đồng tiền lãi; chuyển cơ quan điều tra \\
+Vận hành (đến 2022) & Lỗ lũy kế hơn 61.000 tỷ đồng sau khoảng ba năm; năm 2022 giảm 20\% công suất vì thiếu tiền mặt \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\subsection{Nguyên nhân chậm tiến độ và khó khăn}
-
-Các nguồn tin cho thấy dự án gặp vấn đề ở hai giai đoạn khác nhau.
-
-\textbf{Giai đoạn xây dựng và chạy thử.} Nguyên nhân chính được nêu là lỗi kỹ thuật trong thi công: phải sửa chữa các lỗi phát sinh ở phân xưởng công nghệ và phụ trợ khi chạy thử, đặc biệt là lỗi \emph{chất lượng mối hàn}~\cite{vnf2018ns,meed2018ns}. MEED cho biết việc đưa nhà máy vào vận hành bị lùi khoảng 16 tháng vì các lỗi hàn và lỗi thi công khác~\cite{meed2018ns}. Cùng thời gian đó, Kiểm toán Nhà nước phát hiện sai phạm về quản lý tài chính tại Ban Quản lý dự án phía PVN~\cite{vne2018ns}. Việc nhà máy chậm vận hành còn kéo theo hệ quả: PVN chỉ đạt 92\% kế hoạch sản xuất xăng dầu năm và khó chủ động kế hoạch nhập khẩu~\cite{vnf2018ns}.
-
-\textbf{Giai đoạn vận hành.} Sau khi vận hành, dự án chịu tác động của biến động giá dầu và biên lợi nhuận lọc dầu, đại dịch COVID-19, nhu cầu xăng giảm, cùng các điều khoản của hợp đồng bao tiêu sản phẩm (PVN cam kết mua sản phẩm trong 15 năm theo giá tương đương nhập khẩu, kèm ưu đãi thuế nhập khẩu 3--7\%). Năm 2022, nhà máy thiếu tiền mặt, phải giảm 20\% công suất, góp phần gây thiếu hụt xăng dầu trong nước. Các bên phải góp vốn khẩn cấp và bàn phương án tái cơ cấu~\cite{vns2022ns}.
-
-\subsection{Đối chiếu với 13 nhóm rủi ro của bài báo}
-
-Bảng~\ref{tab:ns-nhom} xếp các vấn đề của dự án vào 13 nhóm rủi ro trong mô hình của Kassem~\cite{kassem2022}, có tách theo giai đoạn.
+\textbf{Giai đoạn xây dựng và chạy thử}: nguyên nhân chính là lỗi thi công, đặc biệt là chất lượng mối hàn, làm việc vận hành bị lùi khoảng 16 tháng~\cite{vnf2018ns,meed2018ns}. \textbf{Giai đoạn vận hành}: giá dầu và biên lợi nhuận biến động, COVID-19, nhu cầu xăng giảm, cùng hợp đồng bao tiêu (PVN mua sản phẩm 15 năm theo giá tương đương nhập khẩu, kèm ưu đãi thuế 3--7\%) dẫn tới thiếu tiền mặt và phải tái cơ cấu~\cite{vns2022ns}.
 
 \begin{table}[H]
 \centering
 \caption{Các vấn đề của dự án Nghi Sơn xếp theo nhóm rủi ro của bài báo}
 \label{tab:ns-nhom}
-\begin{tabularx}{\textwidth}{@{}L{3.4cm}cL{2.3cm}X@{}}
+\begin{tabularx}{\textwidth}{@{}L{3.4cm}cL{1.9cm}X@{}}
 \toprule
-\textbf{Nhóm rủi ro} & \textbf{Loại} & \textbf{Giai đoạn} & \textbf{Biểu hiện ở dự án Nghi Sơn} \\
+\textbf{Nhóm rủi ro} & \textbf{Loại} & \textbf{Giai đoạn} & \textbf{Biểu hiện} \\
 \midrule
-Nhà thầu (CO) & Nội bộ & Xây dựng & Lỗi mối hàn và lỗi thi công, phải sửa chữa khi chạy thử \\
-Quản lý dự án (MR) & Nội bộ & Xây dựng & Chạy thử chậm 54\% so với kế hoạch; sai phạm tài chính tại Ban Quản lý dự án \\
-Chủ đầu tư (CL) & Nội bộ & Cả hai & Liên doanh bốn bên, quản trị được yêu cầu cải thiện; các bên phải góp vốn khẩn cấp năm 2022 \\
-Đấu thầu và hợp đồng (TC) & Nội bộ & Vận hành & Hợp đồng bao tiêu 15 năm, cơ chế giá và ưu đãi thuế tạo gánh nặng cho phía Việt Nam \\
-Khả thi và thiết kế (FD) & Nội bộ & Vận hành & Giả định về nhu cầu, biên lợi nhuận không đúng: lỗ lũy kế hơn 61.000 tỷ đồng \\
-Nguồn lực và vật tư (RM) & Nội bộ & Vận hành & Thiếu tiền mặt, phải giảm 20\% công suất \\
-Kinh tế quốc gia (EC) & Bên ngoài & Vận hành & Biến động giá dầu, biên lợi nhuận lọc dầu, nhu cầu xăng giảm \\
+Nhà thầu (CO) & Nội bộ & Xây dựng & Lỗi mối hàn, lỗi thi công \\
+Quản lý dự án (MR) & Nội bộ & Xây dựng & Chạy thử chậm 54\%; sai phạm tài chính tại Ban QLDA \\
+Chủ đầu tư (CL) & Nội bộ & Cả hai & Hạn chế quản trị; góp vốn khẩn cấp năm 2022 \\
+Hợp đồng (TC) & Nội bộ & Vận hành & Bao tiêu 15 năm, cơ chế giá, ưu đãi thuế \\
+Khả thi (FD) & Nội bộ & Vận hành & Giả định nhu cầu, biên lợi nhuận không đúng \\
+Kinh tế (EC) & Bên ngoài & Vận hành & Giá dầu, biên lợi nhuận, nhu cầu xăng giảm \\
 Bất khả kháng (FM) & Bên ngoài & Vận hành & Đại dịch COVID-19 \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\subsection{Nhận xét}
-
-\begin{enumerate}
-  \item \textbf{Giai đoạn xây dựng: rủi ro nội bộ chiếm ưu thế}, giống Thái Bình 2 và khác Yemen. Nguyên nhân trực tiếp của 16 tháng chậm trễ là chất lượng thi công của nhà thầu (CO) và quản lý chạy thử (MR). Không có yếu tố chiến tranh hay an ninh nào. Ngay cả khi tổng thầu là các tập đoàn EPC quốc tế giàu kinh nghiệm, rủi ro nhóm nhà thầu vẫn xảy ra.
-  \item \textbf{Giai đoạn vận hành: rủi ro bên ngoài và rủi ro hợp đồng nổi lên.} Biến động giá dầu, COVID-19 (bên ngoài) cộng với điều khoản bao tiêu (hợp đồng) mới là nguyên nhân của khoản lỗ lớn. Bài báo của Kassem đo ảnh hưởng của rủi ro lên ``thành công dự án'' qua năm hậu quả (trễ, vượt chi phí, chất lượng, mục tiêu, dừng dự án), chủ yếu thuộc giai đoạn xây dựng. Trường hợp Nghi Sơn cho thấy nếu chỉ xét giai đoạn xây dựng thì sẽ bỏ sót phần lớn rủi ro tài chính của một dự án lọc dầu.
-  \item \textbf{Khung 13 nhóm vẫn dùng lại được}, nhưng nên bổ sung chiều \emph{giai đoạn dự án}. Cùng một nhóm, ví dụ đấu thầu và hợp đồng, có thể ít quan trọng khi thi công nhưng rất quan trọng khi vận hành. Đây là một hướng mở rộng cho mô hình của bài báo: khảo sát riêng theo từng giai đoạn, hoặc thêm biến kết quả cho giai đoạn vận hành.
-\end{enumerate}
-
-So sánh hai ví dụ: cả Thái Bình 2 và Nghi Sơn đều là dự án lớn của ngành dầu khí Việt Nam bị chậm tiến độ nghiêm trọng, và trong cả hai trường hợp, nguyên nhân gốc ở giai đoạn xây dựng đều là rủi ro \emph{nội bộ}: năng lực nhà thầu, quản lý dự án và chủ đầu tư. Điều này củng cố nhận định ở Mục~\ref{sec:thai-binh-2} rằng kết luận ``rủi ro bên ngoài mạnh hơn'' của bài báo gắn với bối cảnh xung đột ở Yemen, còn khung 13 nhóm rủi ro thì có giá trị chung.
+Ở \textbf{giai đoạn xây dựng}, rủi ro nội bộ (nhà thầu, quản lý dự án) chiếm ưu thế, giống Thái Bình 2 và khác Yemen, dù tổng thầu là các tập đoàn EPC quốc tế. Ở \textbf{giai đoạn vận hành}, rủi ro kinh tế và hợp đồng mới là nguyên nhân của khoản lỗ lớn. Bài báo đo năm hậu quả chủ yếu thuộc giai đoạn xây dựng, nên sẽ bỏ sót loại rủi ro này. Khung 13 nhóm vẫn dùng lại được, nhưng nên bổ sung chiều \emph{giai đoạn dự án}.
 
 \section{Phân tích tiến độ hai dự án bằng MS Project}
 \label{sec:ms-project}
 
-Một trong năm hậu quả mà bài báo dùng để đo ``thành công dự án'' là \emph{trễ tiến độ}~\cite{kassem2022}. Tuy nhiên, bài báo đo hậu quả này bằng cảm nhận của người trả lời trên thang Likert. Mục này dùng MS Project, công cụ lập và theo dõi tiến độ của môn học, để đo \emph{trực tiếp} độ trễ của hai dự án ở Mục~\ref{sec:thai-binh-2} và~\ref{sec:nghi-son} bằng số ngày, rồi gắn từng đoạn trễ với nhóm rủi ro của bài báo. Cách làm này là phương pháp so sánh kế hoạch với thực tế (as-planned vs as-built), một kỹ thuật cơ bản trong phân tích chậm trễ của dự án xây dựng~\cite{keane2015}.
+Bài báo đo hậu quả ``trễ tiến độ'' bằng cảm nhận trên thang Likert. Mục này dùng MS Project để đo \emph{trực tiếp} độ trễ của hai dự án bằng số ngày theo phương pháp so sánh kế hoạch với thực tế (as-planned vs as-built)~\cite{keane2015}, rồi gắn từng đoạn trễ với nhóm rủi ro của bài báo.
 
-\subsection{Cách thực hiện}
-
-\begin{enumerate}
-  \item \textbf{Thu thập mốc tiến độ} từ các nguồn chính thống: kết luận thanh tra, Bộ Công Thương, báo chuyên ngành~\cite{pm2013ns,bz2013ns,bdt2017ns,ot2017ns,tcct2018ns,vnf2018ns,meed2018ns,vov2022ns,bdt2020tb2,dti2011tb2,tcct2022tb2,moit2022tb2,moit2022btb2,inv2022tb2,bdt2022tb2,moit2023tb2}. Chỉ dùng các mốc lớn có nguồn. Khi nguồn chỉ ghi tháng hoặc giai đoạn, ngày được ước lượng và ghi rõ trong ghi chú của công việc.
-  \item \textbf{Nhập vào MS Project} (file \path{nghi-son.xml} và \path{thai-binh-2.xml}) với ba lớp dữ liệu:
-  \begin{itemize}
-    \item \emph{Baseline}: kế hoạch gốc. Với Nghi Sơn là kế hoạch lúc ký hợp đồng EPC (1/2013): hoàn thành cơ khí cuối 2016, vận hành thương mại giữa 2017~\cite{pm2013ns,bz2013ns}. Với Thái Bình 2 là gói EPC 45 tháng tính từ lễ khởi công 3/2011~\cite{bdt2020tb2,dti2011tb2}.
-    \item \emph{Baseline1}: kế hoạch điều chỉnh. Với Nghi Sơn là kế hoạch của PVN đầu năm 2017~\cite{bdt2017ns}, với Thái Bình 2 là kế hoạch nước rút đầu năm 2022~\cite{tcct2022tb2}.
-    \item \emph{Ngày thực tế} (Actual Start, Actual Finish) của từng công việc.
-  \end{itemize}
-  \item \textbf{Thêm trường tùy biến}: \emph{Nhóm rủi ro (Kassem)} (Text1) ghi mã nhóm rủi ro trong 13 nhóm của bài báo gây ra hoặc liên quan tới đoạn trễ; \emph{Nguồn} (Text2) và \emph{Ghi chú} (Text3).
-  \item \textbf{Phân tích} bằng khung nhìn \emph{Tracking Gantt} (thanh baseline nằm dưới thanh thực tế) và bảng \emph{Variance} (cột Finish Variance). Độ chênh so với Baseline1 xem bằng cách thêm cột \emph{Baseline1 Finish}.
-\end{enumerate}
+\textbf{Cách thực hiện.} Các mốc lớn được lấy từ nguồn chính thống~\cite{pm2013ns,bz2013ns,bdt2017ns,ot2017ns,tcct2018ns,meed2018ns,vov2022ns,dti2011tb2,tcct2022tb2,moit2022tb2,bdt2022tb2} và nhập vào MS Project (\path{nghi-son.xml}, \path{thai-binh-2.xml}) với ba lớp: \emph{Baseline} là kế hoạch gốc (Nghi Sơn: hoàn thành cơ khí cuối 2016, vận hành giữa 2017~\cite{pm2013ns,bz2013ns}; Thái Bình 2: gói EPC 45 tháng từ khởi công 3/2011); \emph{Baseline1} là kế hoạch điều chỉnh (Nghi Sơn 2/2017~\cite{bdt2017ns}, Thái Bình 2 2/2022~\cite{tcct2022tb2}); và ngày thực tế. Trường tùy biến Text1 ghi nhóm rủi ro của Kassem, Text2 ghi nguồn. Kết quả được xem bằng khung nhìn \emph{Tracking Gantt} và bảng \emph{Variance}.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{tien_do_vi_du.png}
-\caption{Kế hoạch gốc, kế hoạch điều chỉnh và thực tế các mốc chính của hai dự án (vẽ từ cùng dữ liệu nhập vào MS Project)}
+\includegraphics[width=0.95\textwidth]{tien_do_vi_du.png}
+\caption{Kế hoạch gốc, kế hoạch điều chỉnh và thực tế các mốc chính của hai dự án (cùng dữ liệu nhập vào MS Project)}
 \label{fig:tien-do-vi-du}
 \end{figure}
 
@@ -197,11 +131,9 @@ Một trong năm hậu quả mà bài báo dùng để đo ``thành công dự �
 \label{fig:ms-variance}
 \end{figure}}{}
 
-\subsection{Kết quả}
-
 \begin{table}[H]
 \centering
-\caption{Độ trễ của các mốc chính so với kế hoạch gốc và kế hoạch điều chỉnh (ngày; số âm là sớm hơn kế hoạch)}
+\caption{Độ trễ của các mốc chính (ngày; số âm là sớm hơn kế hoạch)}
 \label{tab:tien-do}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llccccc@{}}
@@ -218,21 +150,12 @@ Thái Bình 2 & Hòa lưới tổ máy 1 & -- & 19/05/2022 & 12/05/2022 & -- & $
 \end{tabular}}
 \end{table}
 
-Từ Bảng~\ref{tab:tien-do} và Hình~\ref{fig:tien-do-vi-du} có thể rút ra các nhận xét sau.
-
-\begin{enumerate}
-  \item \textbf{Nghi Sơn: độ trễ tích lũy dần qua giai đoạn chạy thử.} So với kế hoạch gốc, dự án trễ 4 tháng ở mốc hoàn thành cơ khí, nhưng tới mốc vận hành thương mại thì trễ 502 ngày (khoảng 16,5 tháng), khớp với con số khoảng 16 tháng mà MEED nêu~\cite{meed2018ns}. Như vậy phần lớn độ trễ phát sinh \emph{sau} khi xây xong, trong giai đoạn chạy thử và sửa lỗi mối hàn. Đây là rủi ro nhóm nhà thầu (CO) và quản lý dự án (MR), vì chất lượng thi công kém chỉ bộc lộ khi chạy thử.
-  \item \textbf{Nghi Sơn: điều chỉnh kế hoạch không giải quyết được nguyên nhân gốc.} Kế hoạch điều chỉnh đầu năm 2017 cũng bị vượt 318 ngày. Báo chí ghi nhận ngày vận hành bị lùi nhiều lần~\cite{vnf2018ns,meed2018ns}. Theo PMBOK~\cite{pmbok6}, đặt lại baseline mà không xử lý rủi ro gây trễ (ở đây là chất lượng mối hàn) thì baseline mới cũng sẽ vỡ.
-  \item \textbf{Thái Bình 2: trễ khoảng 8,4 năm, chủ yếu do rủi ro nội bộ và quản trị.} Năm 2018, tức gần 4 năm sau mốc hoàn thành theo kế hoạch gốc, dự án vẫn đang thi công. Sau đó dự án gần như dừng từ tháng 8/2018 và đình trệ tới khoảng 2021~\cite{moit2022btb2,inv2022tb2}. Nguyên nhân theo thanh tra là chỉ định thầu sai luật (TC), tổng thầu thiếu năng lực (CO) và quyết định của chủ đầu tư (CL)~\cite{bdt2020tb2}. Điều đáng chú ý là khi các vướng mắc được gỡ, kế hoạch nước rút năm 2022 gần như đạt: tổ máy 1 hòa lưới sớm 7 ngày, còn mốc hoàn thành chỉ chậm khoảng 4 tháng. Điều này cho thấy nút thắt của dự án nằm ở rủi ro nội bộ và quản trị, không phải ở kỹ thuật.
-  \item \textbf{Ý nghĩa với bài báo.} MS Project cho phép đo hậu quả ``trễ tiến độ'' bằng số ngày khách quan và gắn từng đoạn trễ với nhóm rủi ro cụ thể. Nếu khảo sát của bài báo có thêm biến kết quả khách quan như vậy (độ trễ thực tế của dự án mà người trả lời tham gia), thì hạn chế ``dữ liệu tự đánh giá'' nêu ở Mục~\ref{sec:phan-bien} sẽ giảm đáng kể.
-\end{enumerate}
-
-\textbf{Hạn chế.} Dữ liệu chỉ gồm các mốc lớn được công bố, không có tiến độ chi tiết từng hạng mục. Một số ngày phải ước lượng: tháng 7/2010 và mùa hè 2013 lấy ngày đầu tháng; ngày kết thúc giai đoạn đình trệ của Thái Bình 2 lấy cuối năm 2020. Các ước lượng này được ghi rõ trong trường \emph{Ghi chú} của file MS Project.
+\textbf{Nghi Sơn} trễ 4 tháng ở mốc hoàn thành cơ khí nhưng 502 ngày (khoảng 16,5 tháng, khớp với MEED~\cite{meed2018ns}) ở mốc vận hành thương mại, tức phần lớn độ trễ phát sinh khi chạy thử và sửa mối hàn (CO, MR). Kế hoạch điều chỉnh 2017 cũng vỡ 318 ngày: đặt lại baseline mà không xử lý nguyên nhân gốc thì baseline mới cũng vỡ. \textbf{Thái Bình 2} trễ khoảng 8,4 năm, do chỉ định thầu sai (TC), tổng thầu thiếu năng lực (CO) và quyết định của chủ đầu tư (CL)~\cite{bdt2020tb2}; khi vướng mắc được gỡ, kế hoạch 2022 gần như đạt (hòa lưới sớm 7 ngày, hoàn thành chậm khoảng 4 tháng), cho thấy nút thắt là quản trị chứ không phải kỹ thuật. Nếu khảo sát của bài báo có thêm biến kết quả khách quan như vậy, hạn chế ``dữ liệu tự đánh giá'' (Mục~\ref{sec:phan-bien}) sẽ giảm đáng kể. Dữ liệu chỉ gồm các mốc lớn được công bố; ngày nào phải ước lượng đều được ghi trong trường Ghi chú của file MS Project.
 
 \section{Từ kết quả phân tích đến kế hoạch ứng phó rủi ro}
 \label{sec:ung-pho}
 
-Bài báo dừng ở bước \emph{xếp hạng} và \emph{đo ảnh hưởng} của rủi ro. Phần khuyến nghị (mục 6 của bài báo) chỉ liệt kê việc nên làm cho từng bên, không gắn với rủi ro cụ thể. Theo quy trình PMBOK~\cite{pmbok6}, sau bước phân tích còn ba quy trình nữa: \emph{lập kế hoạch ứng phó}, \emph{thực hiện ứng phó} và \emph{giám sát rủi ro}. Mục này đặt mình vào vai người quản lý dự án và chuyển 10 rủi ro hàng đầu của bài báo thành một kế hoạch ứng phó (Bảng~\ref{tab:ung-pho}; bản đầy đủ có dấu hiệu cảnh báo và chỉ số theo dõi nằm trong sheet \emph{Kế hoạch ứng phó} của file \texttt{phan-tich-bai-bao.xlsx}).
+Bài báo dừng ở bước xếp hạng và đo ảnh hưởng; phần khuyến nghị (mục 6) chỉ liệt kê việc nên làm cho từng bên. Theo PMBOK~\cite{pmbok6}, bước tiếp theo là lập kế hoạch ứng phó. Bảng~\ref{tab:ung-pho} chuyển 10 rủi ro hàng đầu của bài báo thành kế hoạch ứng phó (bản đầy đủ có dấu hiệu cảnh báo, chỉ số theo dõi trong \texttt{phan-tich-bai-bao.xlsx}).
 
 {\small
 \begin{longtable}{@{}L{1.1cm}L{3.1cm}L{2.6cm}L{5.2cm}L{2.3cm}@{}}
@@ -246,64 +169,39 @@ Bài báo dừng ở bước \emph{xếp hạng} và \emph{đo ảnh hưởng} c
 \textbf{Mã} & \textbf{Rủi ro} & \textbf{Chiến lược} & \textbf{Hành động chính} & \textbf{Phụ trách} \\
 \midrule
 \endhead
-CL2 & Chính phủ bất ổn & Báo cáo lên trên, chấp nhận chủ động & Đưa lên cấp quản lý cao hơn; dự phòng thời gian cho các mốc cần nhà nước phê duyệt & Chủ đầu tư \\
-FD4 & Ước tính chi phí sai & Giảm thiểu & Ước tính ba điểm, mô phỏng Monte Carlo chi phí, thẩm tra dự toán độc lập; dự phòng chi phí theo P80 & Tư vấn, quản lý dự án \\
-FD5 & Ước tính tiến độ sai & Giảm thiểu & Lập tiến độ theo PERT, phân tích đường găng và Monte Carlo; dự phòng cho các việc găng & Quản lý dự án \\
-CL1 & Chậm ra quyết định & Giảm thiểu & Ma trận phân quyền (RACI), thời hạn phê duyệt ghi trong hợp đồng, họp ra quyết định định kỳ & Chủ đầu tư \\
-PO1 & Bất ổn chính trị & Chuyển giao, báo cáo lên trên & Bảo hiểm rủi ro chính trị, điều khoản ổn định pháp lý trong hợp đồng & Chủ đầu tư, chính phủ \\
-FM3 & Chiến tranh trong nước & Chuyển giao, chấp nhận chủ động & Điều khoản bất khả kháng, bảo hiểm, kế hoạch tạm dừng công trường và sơ tán & Chủ đầu tư, nhà thầu \\
-TC3 & Điều khoản hợp đồng không rõ & Né tránh & Dùng mẫu hợp đồng chuẩn (như FIDIC), rà soát pháp lý trước khi ký, quy định rõ cơ chế thay đổi & Chủ đầu tư, tư vấn \\
-RM1 & Thiếu lao động, năng suất thấp & Giảm thiểu & Lập kế hoạch nguồn lực sớm, đào tạo lao động địa phương, hợp đồng khung cung ứng nhân lực & Nhà thầu \\
-FD1 & Nghiên cứu khả thi không đúng & Né tránh & Thẩm tra độc lập; cổng phê duyệt giữa các giai đoạn trước khi thiết kế và đấu thầu & Chủ đầu tư \\
-EC1 & Khủng hoảng kinh tế, tài chính & Chuyển giao, giảm thiểu & Điều khoản điều chỉnh giá, phòng ngừa rủi ro tỷ giá, đa dạng nguồn vốn & Chủ đầu tư \\
+CL2 & Chính phủ bất ổn & Báo cáo lên trên, chấp nhận chủ động & Đưa lên cấp cao hơn; dự phòng thời gian cho các mốc cần nhà nước phê duyệt & Chủ đầu tư \\
+FD4 & Ước tính chi phí sai & Giảm thiểu & Ước tính ba điểm, thẩm tra dự toán độc lập; dự phòng chi phí & Tư vấn, quản lý dự án \\
+FD5 & Ước tính tiến độ sai & Giảm thiểu & Lập tiến độ theo PERT, phân tích đường găng; dự phòng cho việc găng & Quản lý dự án \\
+CL1 & Chậm ra quyết định & Giảm thiểu & Ma trận RACI, thời hạn phê duyệt trong hợp đồng & Chủ đầu tư \\
+PO1 & Bất ổn chính trị & Chuyển giao, báo cáo lên trên & Bảo hiểm rủi ro chính trị, điều khoản ổn định pháp lý & Chủ đầu tư, chính phủ \\
+FM3 & Chiến tranh trong nước & Chuyển giao, chấp nhận chủ động & Điều khoản bất khả kháng, bảo hiểm, kế hoạch tạm dừng và sơ tán & Chủ đầu tư, nhà thầu \\
+TC3 & Điều khoản hợp đồng không rõ & Né tránh & Mẫu hợp đồng chuẩn (FIDIC), rà soát pháp lý trước khi ký & Chủ đầu tư, tư vấn \\
+RM1 & Thiếu lao động, năng suất thấp & Giảm thiểu & Kế hoạch nguồn lực sớm, đào tạo lao động địa phương & Nhà thầu \\
+FD1 & Nghiên cứu khả thi không đúng & Né tránh & Thẩm tra độc lập; cổng phê duyệt trước thiết kế và đấu thầu & Chủ đầu tư \\
+EC1 & Khủng hoảng kinh tế, tài chính & Chuyển giao, giảm thiểu & Điều khoản điều chỉnh giá, phòng ngừa tỷ giá, đa dạng nguồn vốn & Chủ đầu tư \\
 \bottomrule
 \end{longtable}
 }
 
-Sổ đăng ký rủi ro đầy đủ trong file Excel theo cấu trúc mà Schwalbe~\cite{schwalbe2019} đề xuất: mã rủi ro, thứ hạng, tên, mô tả, nhóm, nguyên nhân gốc, dấu hiệu cảnh báo (trigger), phương án ứng phó, người phụ trách, xác suất, tác động và tình trạng. Schwalbe khuyên viết mô tả rủi ro theo mẫu ``Vì \textless nguyên nhân\textgreater, \textless sự kiện\textgreater{} có thể xảy ra, dẫn tới \textless hậu quả\textgreater''. Ví dụ với rủi ro FD4: \emph{Vì nghiên cứu khả thi làm vội và thiếu dữ liệu về giá vật tư, dự toán có thể thấp hơn thực tế, dẫn tới vượt chi phí và phải điều chỉnh tổng mức đầu tư}. Trường hợp Thái Bình 2, với tổng mức đầu tư tăng 32,7\%, chính là kịch bản này.
+Sổ đăng ký rủi ro trong file Excel theo cấu trúc của Schwalbe~\cite{schwalbe2019} (nguyên nhân gốc, dấu hiệu cảnh báo, phương án, người phụ trách\ldots) và mô tả rủi ro theo mẫu ``Vì \textless nguyên nhân\textgreater, \textless sự kiện\textgreater{} có thể xảy ra, dẫn tới \textless hậu quả\textgreater''; ví dụ FD4: \emph{vì nghiên cứu khả thi làm vội, dự toán có thể thấp hơn thực tế, dẫn tới vượt chi phí}, đúng kịch bản tăng 32,7\% của Thái Bình 2. Để giám sát, dùng kỹ thuật \textbf{theo dõi 10 rủi ro hàng đầu} hằng tháng và \textbf{danh sách theo dõi} cho rủi ro ưu tiên thấp; về tài chính, tách \textbf{dự phòng rủi ro} cho rủi ro đã nhận diện và \textbf{dự phòng quản lý} cho rủi ro chưa lường trước~\cite{schwalbe2019,pmbok6}.
 
-Lập kế hoạch xong mới là một nửa công việc. Để \emph{giám sát}, Schwalbe đề xuất kỹ thuật \textbf{theo dõi 10 rủi ro hàng đầu} (Top Ten Risk Item Tracking): định kỳ, ví dụ hằng tháng, họp với lãnh đạo để xem thứ hạng hiện tại và kỳ trước của từng rủi ro, số kỳ rủi ro đó nằm trong danh sách, và tiến độ xử lý. Các rủi ro ưu tiên thấp được đưa vào \textbf{danh sách theo dõi} (watch list) để không bị bỏ quên. Về tài chính, cần phân biệt \textbf{dự phòng rủi ro} (contingency reserve), dành cho các rủi ro đã nhận diện như 10 rủi ro trong Bảng~\ref{tab:ung-pho}, với \textbf{dự phòng quản lý} (management reserve), dành cho rủi ro chưa lường trước~\cite{schwalbe2019,pmbok6}. Quy mô dự phòng rủi ro có thể tính bằng các kỹ thuật phân tích định lượng trong Bảng~\ref{tab:ky-thuat}, như mô phỏng Monte Carlo.
-
-Khi lập kế hoạch này, có ba điểm mà bản thân bài báo không chỉ ra:
-\begin{enumerate}
-  \item \textbf{Ma trận PIM không giúp phân biệt mức ưu tiên trong nhóm 10 rủi ro này.} Quy đổi từ RII thì cả 10 rủi ro đều có điểm $P \times I$ từ 16 đến 20, cùng nằm trong vùng đỏ. Muốn xếp thứ tự ưu tiên thì phải dùng thêm RII (giá trị liên tục) và một tiêu chí thứ ba là \emph{khả năng kiểm soát}.
-  \item \textbf{Bốn trong mười rủi ro nằm ngoài tầm kiểm soát của các bên dự án}: chính phủ bất ổn, bất ổn chính trị, chiến tranh và khủng hoảng kinh tế. Với các rủi ro này, người quản lý dự án không thể giảm xác suất xảy ra. Các công cụ phù hợp là chuyển giao (bảo hiểm, điều khoản hợp đồng), báo cáo lên cấp trên và lập \emph{dự phòng}. PMBOK phân biệt \emph{dự phòng rủi ro} (contingency reserve) cho các rủi ro đã nhận diện với \emph{dự phòng quản lý} (management reserve) cho các rủi ro chưa lường trước~\cite{pmbok6}. Cần lưu ý thêm: rủi ro ``chính phủ bất ổn'' bị bài báo xếp vào nhóm chủ đầu tư (CL2), dù bản chất là rủi ro chính trị. Đây thêm một ví dụ về việc phân nhóm chưa chặt chẽ, như đã thấy ở phần giá trị phân biệt (mục~\ref{sec:kiem-tra}).
-  \item \textbf{Ba trong sáu rủi ro còn lại thuộc nhóm nghiên cứu khả thi và thiết kế}: ước tính chi phí sai, ước tính tiến độ sai và nghiên cứu khả thi không đúng. Đây chính là các quy trình \emph{lập kế hoạch} của quản lý dự án, nên ứng phó tốt nhất là dùng đúng các công cụ của môn học: ước tính ba điểm, phân tích đường găng, mô phỏng Monte Carlo và theo dõi bằng quản lý giá trị thu được (chỉ số CPI, SPI). Nói cách khác, dù mô hình của bài báo cho thấy rủi ro bên ngoài có ảnh hưởng tổng thể lớn hơn, thì phần mà người quản lý dự án \emph{có thể tác động} lại nằm chủ yếu ở các rủi ro nội bộ.
-\end{enumerate}
+Ba điểm bài báo không chỉ ra: (1) quy đổi từ RII thì cả 10 rủi ro đều có $P \times I$ từ 16 đến 20, cùng vùng đỏ, nên PIM không giúp xếp ưu tiên trong nhóm này; (2) bốn rủi ro (chính phủ bất ổn, bất ổn chính trị, chiến tranh, khủng hoảng kinh tế) nằm ngoài tầm kiểm soát của dự án, chỉ có thể chuyển giao, báo cáo lên trên và lập dự phòng; ``chính phủ bất ổn'' còn bị xếp vào nhóm chủ đầu tư (CL2) dù bản chất là rủi ro chính trị; (3) ba trong sáu rủi ro còn lại thuộc nhóm khả thi và thiết kế, tức là các quy trình lập kế hoạch của quản lý dự án. Như vậy, dù rủi ro bên ngoài có ảnh hưởng tổng thể lớn hơn, phần người quản lý dự án \emph{tác động được} lại nằm chủ yếu ở rủi ro nội bộ.
 
 \section{Đánh giá phản biện bài báo}
 \label{sec:phan-bien}
 
-\subsection{Điểm mạnh}
+\textbf{Điểm mạnh.} Bài báo kết hợp ba lớp phân tích (RII, PIM, PLS-SEM) cho kết quả định tính thống nhất; mẫu 314 người đúng đối tượng, phần lớn trên 10 năm kinh nghiệm; khung 13 nhóm rủi ro dùng lại được cho cả hai dự án Việt Nam; và phần tính toán cơ bản (RII, AVE, CR, $Q^2$, chỉ số bậc 2) tính lại được từ chính số liệu của bài (Chương~\ref{chuong:tai-hien}).
 
-\begin{itemize}
-  \item \textbf{Kết hợp nhiều lớp phân tích.} RII xếp hạng, PIM phân vùng và PLS-SEM đo ảnh hưởng. Mỗi lớp trả lời một câu hỏi khác nhau, và các lớp cho ra kết quả định tính thống nhất.
-  \item \textbf{Mẫu khảo sát đủ lớn và đúng đối tượng.} 314 người trả lời thuộc cả ba vai trò chủ đầu tư, nhà thầu và tư vấn; phần lớn có trên 10 năm kinh nghiệm.
-  \item \textbf{Khung 13 nhóm rủi ro có giá trị tham khảo.} Mọi vấn đề của hai dự án dầu khí Việt Nam ở Mục~\ref{sec:thai-binh-2} và~\ref{sec:nghi-son} đều xếp được vào các nhóm của khung này.
-  \item \textbf{Phần tính toán cơ bản chính xác.} RII, AVE, CR, $Q^2$ và các chỉ số bậc 2 đều tính lại được từ chính số liệu của bài (Chương~\ref{chuong:tai-hien}).
-\end{itemize}
-
-\subsection{Hạn chế}
-
+\textbf{Hạn chế.}
 \begin{enumerate}
-  \item \textbf{Không công bố dữ liệu.} Người đọc không kiểm chứng được kết quả. Ngay cả ma trận tương quan giữa các câu hỏi, đủ để tính lại HTMT, cũng không được công bố.
-  \item \textbf{Định nghĩa sai và thiếu thông tin về phương pháp.} Công thức RII định nghĩa sai $W$. Bài không nói cách quy đổi điểm sang các mức của ma trận PIM, không nói cách ước lượng mô hình bậc 2, và không nói AVE 0,566 trong công thức GoF lấy từ đâu.
-  \item \textbf{Giá trị phân biệt chưa được kiểm tra đúng.} Fornell--Larcker thực ra không đạt ở nhóm RM. Bài cũng không báo cáo HTMT, trong khi mô phỏng cho thấy nhiều khả năng có cặp vượt ngưỡng.
-  \item \textbf{Kết quả của 13 giả thuyết không tái hiện được.} Hệ số và giá trị $t$ của các nhóm bậc 1 không khớp với bất kỳ cách ước lượng chuẩn nào. Phần thảo luận còn mâu thuẫn với bảng kết quả: H5 được nói là ``không được ủng hộ'' nhưng bảng cho $p < 0{,}001$, và các giá trị $t$ trong văn bản khác với Bảng 11.
-  \item \textbf{Dùng GoF làm tiêu chí phù hợp}, trong khi chính tài liệu tác giả trích dẫn~\cite{henseler2013} đã chỉ ra GoF không có tác dụng đó.
-  \item \textbf{Lỗi trình bày và biên tập.} Hình 4 bị chồng chữ ở phần nhãn, và $Q^2$ của rủi ro nội bộ và bên ngoài bị ghi ngược ở phần Kết luận. Một tài liệu trích dẫn không liên quan tới nội dung, như tài liệu [45] về cảm biến đường sắt được dẫn cho một dự án lọc dầu.
-  \item \textbf{Một bộ dữ liệu, nhiều bài báo, số liệu không thống nhất.} Luận án tiến sĩ của tác giả hoàn thành năm 2020~\cite{kassem2020luanan} đã báo cáo cùng giá trị $R^2 = 0{,}720$ trên 314 phiếu hợp lệ, nhưng bài báo không nhắc tới luận án này. Cùng bộ câu hỏi (51 yếu tố, Cronbach's $\alpha$ bằng 0,974 và 0,81) còn được dùng trong một bài khác của nhóm tác giả, nhưng bài đó ghi 357 người trả lời~\cite{kassem2020rii} thay vì 314. Người đọc vì vậy không biết chắc cỡ mẫu thật là bao nhiêu.
-  \item \textbf{Phạm vi khái quát hẹp.} Dữ liệu chỉ từ Yemen trong giai đoạn xung đột. Kết luận ``rủi ro bên ngoài lấn át'' không áp dụng được cho bối cảnh ổn định, như hai ví dụ trong chương này cho thấy.
-  \item \textbf{Dữ liệu tự đánh giá.} Toàn bộ điểm số dựa trên cảm nhận của người trả lời, không đối chiếu với số liệu thực tế về chi phí hay tiến độ của các dự án.
+  \item \textbf{Không công bố dữ liệu}, kể cả ma trận tương quan giữa các câu hỏi.
+  \item \textbf{Thiếu thông tin về phương pháp:} định nghĩa sai $W$ trong RII; không nói cách quy đổi điểm sang mức PIM, cách ước lượng mô hình bậc 2, và AVE 0,566 trong GoF lấy từ đâu.
+  \item \textbf{Giá trị phân biệt:} Fornell--Larcker không đạt ở nhóm RM; không báo cáo HTMT.
+  \item \textbf{13 giả thuyết không tái hiện được}, và phần thảo luận mâu thuẫn với bảng kết quả: H5 được nói là ``không được ủng hộ'' nhưng bảng cho $p < 0{,}001$; giá trị $t$ trong văn bản khác Bảng 11.
+  \item \textbf{Dùng GoF} dù chính tài liệu tác giả trích~\cite{henseler2013} chỉ ra GoF không có tác dụng đó.
+  \item \textbf{Lỗi trình bày:} Hình 4 chồng chữ; $Q^2$ của hai khối bị ghi ngược ở phần Kết luận; tài liệu [45] về cảm biến đường sắt được dẫn cho một dự án lọc dầu.
+  \item \textbf{Số liệu không thống nhất giữa các công bố:} luận án năm 2020 của tác giả~\cite{kassem2020luanan} đã báo cáo cùng $R^2 = 0{,}720$ trên 314 phiếu nhưng bài báo không nhắc tới; một bài khác dùng cùng bộ câu hỏi lại ghi 357 người trả lời~\cite{kassem2020rii}.
+  \item \textbf{Phạm vi hẹp và dữ liệu tự đánh giá:} chỉ Yemen trong thời kỳ xung đột, điểm số dựa trên cảm nhận chứ không đối chiếu với tiến độ, chi phí thực tế.
 \end{enumerate}
 
-\subsection{Đề xuất cải thiện}
-
-\begin{itemize}
-  \item Công bố dữ liệu ẩn danh hoặc ít nhất là ma trận tương quan giữa các câu hỏi.
-  \item Báo cáo HTMT kèm khoảng tin cậy bootstrap. Gộp hoặc tách lại các nhóm chồng lấn (MR -- RM; EC -- PO -- SE).
-  \item Nói rõ cách ước lượng mô hình bậc 2 theo hướng dẫn của Sarstedt và cộng sự~\cite{sarstedt2019hoc}. Báo cáo riêng hệ số từ nhóm tới khái niệm bậc 2 và tổng hiệu ứng lên thành công dự án.
-  \item Thay GoF bằng đánh giá khả năng dự báo ngoài mẫu (PLSpredict~\cite{shmueli2019}). Dùng PLSc~\cite{dijkstra2015} để giảm sai lệch do sai số đo.
-  \item Khảo sát và phân tích riêng theo giai đoạn dự án (xây dựng, vận hành), vì như ví dụ Nghi Sơn cho thấy, cùng một nhóm rủi ro có thể quan trọng khác nhau ở từng giai đoạn.
-  \item Bổ sung phân tích định lượng tác động lên tiến độ và chi phí, ví dụ mô phỏng Monte Carlo, để chuyển từ ``rủi ro nào quan trọng'' sang ``dự án cần dự phòng bao nhiêu''.
-\end{itemize}
+\textbf{Đề xuất.} Công bố dữ liệu ẩn danh hoặc ma trận tương quan; báo cáo HTMT và gộp hoặc tách lại các nhóm chồng lấn (MR -- RM; EC -- PO -- SE); nói rõ cách ước lượng mô hình bậc 2~\cite{sarstedt2019hoc}; thay GoF bằng PLSpredict~\cite{shmueli2019} và dùng PLSc~\cite{dijkstra2015}; khảo sát riêng theo giai đoạn dự án; và bổ sung biến kết quả khách quan như độ trễ thực tế đo bằng MS Project.
