@@ -94,56 +94,60 @@ BEN_NGOAI = [("EC", "Kinh tế quốc gia"), ("PO", "Chính trị"), ("LP", "Ng�
              ("EN", "Môi trường và an toàn"), ("SE", "An ninh"), ("FM", "Bất khả kháng")]
 
 
+def so(x, k=3):
+    return f"{x:.{k}f}".replace(".", ",")
+
+
+def mui_ten(ax, x0, y0, x1, y1, mau="#555", lw=1.4, dau=True):
+    ax.annotate("", xy=(x1, y1), xytext=(x0, y0),
+                arrowprops=dict(arrowstyle="-|>" if dau else "-", color=mau, lw=lw, shrinkA=0, shrinkB=0))
+
+
 def ve_mo_hinh():
     beta = pd.read_csv(ROOT / "data" / "published" / "bang11_duong_dan.csv").set_index("tu").beta
 
-    fig, ax = plt.subplots(figsize=(15, 9))
-    ax.set_xlim(0, 15)
-    ax.set_ylim(0.8, 9.6)
+    fig, ax = plt.subplots(figsize=(11, 10))
+    ax.set_xlim(0, 11)
+    ax.set_ylim(0.2, 10.3)
     ax.axis("off")
 
-    x_nhom, w_nhom = 2.0, 3.7
-    noi_bo = (7.2, 7.2)
-    ben_ngoai = (7.2, 2.9)
-    ket_qua = (11.0, 5.05)
+    x_nhom, w_nhom, h_nhom = 1.85, 3.5, 0.5
+    noi_bo, ben_ngoai, ket_qua = (5.75, 7.35), (5.75, 2.8), (9.2, 5.6)
+    w2, h2 = 2.2, 1.35
 
     def cot_nhom(ds, y_tren, dich, mau):
         for k, (ma, ten) in enumerate(ds):
-            y = y_tren - k * 0.6
-            hop(ax, x_nhom, y, f"{ma} – {ten}   (β = {beta[ma]:.3f})", mau, w=w_nhom, h=0.46, co=9)
-            ax.annotate("", xy=(dich[0] - 1.2, dich[1]), xytext=(x_nhom + w_nhom / 2, y),
-                        arrowprops=dict(arrowstyle="-|>", color="#888", lw=0.7, shrinkA=0, shrinkB=2))
+            y = y_tren - k * 0.64
+            hop(ax, x_nhom, y, "", mau, w=w_nhom, h=h_nhom, co=11)
+            ax.text(x_nhom - w_nhom / 2 + 0.12, y, f"{ma} – {ten}", ha="left", va="center", fontsize=10.5, zorder=4)
+            ax.text(x_nhom + w_nhom / 2 - 0.1, y, f"β = {so(beta[ma])}", ha="right", va="center",
+                    fontsize=9.5, color="#444", zorder=4)
+            mui_ten(ax, x_nhom + w_nhom / 2, y, dich[0] - w2 / 2, dich[1], mau="#8a8a8a", lw=0.9)
 
-    cot_nhom(NOI_BO, 9.0, noi_bo, "#dbe9f6")
-    cot_nhom(BEN_NGOAI, 4.4, ben_ngoai, "#fde9d9")
-    ax.text(0.1, 9.45, "Rủi ro nội bộ – giả thuyết H1–H7", fontsize=9.5, weight="bold", color="#3d85c6")
-    ax.text(0.1, 4.85, "Rủi ro bên ngoài – giả thuyết H8–H13", fontsize=9.5, weight="bold", color="#e69138")
+    ax.text(0.1, 10.1, "Rủi ro nội bộ (H1–H7)", fontsize=12, weight="bold", color="#2e75b6")
+    cot_nhom(NOI_BO, 9.55, noi_bo, "#dbe9f6")
+    ax.text(0.1, 5.05, "Rủi ro bên ngoài (H8–H13)", fontsize=12, weight="bold", color="#c55a11")
+    cot_nhom(BEN_NGOAI, 4.5, ben_ngoai, "#fde9d9")
 
-    hop(ax, *noi_bo, "RỦI RO NỘI BỘ\n(khái niệm bậc 2)\nAVE 0.570 · CR 0.976", "#9fc5e8",
-        w=2.4, h=1.2, co=9.5, dam=True)
-    hop(ax, *ben_ngoai, "RỦI RO BÊN NGOÀI\n(khái niệm bậc 2)\nAVE 0.638 · CR 0.972", "#f9cb9c",
-        w=2.4, h=1.2, co=9.5, dam=True)
-    hop(ax, *ket_qua, "ẢNH HƯỞNG TỚI\nTHÀNH CÔNG DỰ ÁN\n\nR² = 0.720", "#b6d7a8",
-        w=2.6, h=1.6, co=10, dam=True)
+    hop(ax, *noi_bo, "RỦI RO NỘI BỘ\n(bậc 2)\nAVE 0,570 · CR 0,976", "#9fc5e8", w=w2, h=h2, co=11.5, dam=True)
+    hop(ax, *ben_ngoai, "RỦI RO BÊN NGOÀI\n(bậc 2)\nAVE 0,638 · CR 0,972", "#f9cb9c", w=w2, h=h2, co=11.5, dam=True)
+    hop(ax, *ket_qua, "ẢNH HƯỞNG TỚI\nTHÀNH CÔNG\nDỰ ÁN (EF)\n\nR² = 0,720", "#b6d7a8", w=2.6, h=2.1, co=12.5, dam=True)
 
-    for (x0, y0), nhan, lech in [(noi_bo, "β = 0.200   f² = 0.042", 0.45), (ben_ngoai, "β = 0.673   f² = 0.471", -0.45)]:
-        dich = (ket_qua[0] - 1.3, ket_qua[1] + lech)
-        ax.annotate("", xy=dich, xytext=(x0 + 1.2, y0),
-                    arrowprops=dict(arrowstyle="-|>", color="#333", lw=2))
-        ax.text((x0 + 1.2 + dich[0]) / 2, (y0 + dich[1]) / 2 + 0.35, nhan, ha="center", va="center",
-                fontsize=9.5, rotation=np.degrees(np.arctan2(dich[1] - y0, dich[0] - x0 - 1.2)) * 0.75,
-                bbox=dict(fc="white", ec="none", alpha=0.9, pad=1))
+    for (x0, y0), b, f2, lech in [(noi_bo, 0.200, 0.042, 0.55), (ben_ngoai, 0.673, 0.471, -0.55)]:
+        x1, y1 = ket_qua[0] - 1.3, ket_qua[1] + lech
+        mui_ten(ax, x0 + w2 / 2, y0, x1, y1, mau="#333", lw=2.6)
+        ax.text((x0 + w2 / 2 + x1) / 2, (y0 + y1) / 2, f"β = {so(b)}\nf² = {so(f2)}", ha="center", va="center",
+                fontsize=11.5, weight="bold", zorder=5,
+                bbox=dict(fc="white", ec="#333", lw=0.8, boxstyle="round,pad=0.3"))
 
-    hau_qua = ["EF1 Trễ tiến độ", "EF2 Vượt chi phí", "EF3 Chất lượng kém (*)", "EF4 Không đạt mục tiêu",
-               "EF5 Dự án bị dừng"]
-    for k, hq in enumerate(hau_qua):
-        y = 6.25 - k * 0.6
-        hop(ax, 13.75, y, hq, "#f3f9ef", w=2.4, h=0.42, co=8.5)
-        ax.annotate("", xy=(12.55, y), xytext=(ket_qua[0] + 1.3, ket_qua[1]),
-                    arrowprops=dict(arrowstyle="-|>", color="#888", lw=0.7, shrinkA=0, shrinkB=0))
-    ax.text(14.95, 3.2, "(*) tác giả nói đã loại khỏi mô hình", ha="right", fontsize=7.5, style="italic")
-    ax.text(14.95, 1.0, "Hệ số β, AVE, CR, R², f² lấy từ Bảng 8, 11, 12, 13 của Kassem (2022)",
-            ha="right", fontsize=7.5, color="#555")
+    do_bang = ("Đo bằng 5 hậu quả:\nEF1 Trễ tiến độ\nEF2 Vượt chi phí\nEF3 Chất lượng kém (*)\n"
+               "EF4 Không đạt mục tiêu\nEF5 Dự án bị dừng")
+    hop(ax, ket_qua[0], 2.55, do_bang, "#f3f9ef", w=2.6, h=2.05, co=10.5)
+    mui_ten(ax, ket_qua[0], ket_qua[1] - 1.05, ket_qua[0], 3.6, mau="#555", lw=1.4)
+
+    ax.text(10.95, 0.75, "(*) tác giả nói đã loại EF3", ha="right", fontsize=9.5, style="italic")
+    ax.text(10.95, 0.35, "β của từng nhóm: hệ số nhóm → EF (Bảng 11); AVE, CR, R², f²: Bảng 8, 12, 13",
+            ha="right", fontsize=9, color="#555")
 
     fig.tight_layout()
     fig.savefig(OUT / "mo_hinh_nghien_cuu.png", dpi=200, bbox_inches="tight")
@@ -151,41 +155,46 @@ def ve_mo_hinh():
 
 
 def ve_quy_trinh():
-    fig, ax = plt.subplots(figsize=(14, 7))
-    ax.set_xlim(0, 14)
-    ax.set_ylim(0, 7.4)
+    fig, ax = plt.subplots(figsize=(11, 10))
+    ax.set_xlim(0, 11)
+    ax.set_ylim(0, 10.2)
     ax.axis("off")
 
-    def mui_ten(x0, y0, x1, y1):
-        ax.annotate("", xy=(x1, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle="-|>", color="#555", lw=1.2))
-
-    hop(ax, 7.0, 6.75, "Bài báo Kassem (2022)\nkhông công bố dữ liệu gốc", "#3d5a80", w=3.6, h=0.8, co=10,
+    w, h = 3.3, 1.15
+    hop(ax, 5.5, 9.55, "Bài báo Kassem (2022)\nkhông công bố dữ liệu gốc", "#3d5a80", w=5.2, h=1.0, co=13,
         dam=True, chu_mau="white")
     cot = [
-        (2.4, "HƯỚNG 1\nKiểm tra số liệu đã công bố", "#cfe2f3",
-         ["Gõ lại 9 bảng thành CSV\n(Bảng 5–9 và 11–14)",
-          "Tính lại RII, mức PIM, AVE, CR,\n√AVE, Q², GoF, f², SE = β/t",
-          "Đối chiếu với số in trong bài\n(sai số làm tròn ± 0,0015)"]),
-        (7.0, "HƯỚNG 2\nPhân tích trên dữ liệu mô phỏng", "#fce5cd",
-         ["Sinh 314 phiếu theo tham số công bố\n(Bảng 7, 8, 9, 11)",
-          "Cronbach's α → RII → PIM →\nPLS-SEM bậc 2 (lặp chỉ báo)",
-          "Bootstrapping 5000 lần, blindfolding,\nHTMT, đổi seed và cỡ mẫu"]),
-        (11.6, "HƯỚNG 3\nÁp dụng trên dữ liệu thật công khai", "#d9d2e9",
-         ["Dữ liệu Aceh (Rauzana, 2021):\n68 nhà thầu, 60 yếu tố",
-          "Mô tả, Cronbach's α → RII →\nloại câu yếu theo Hair",
-          "PLS-SEM bậc 2, bootstrapping\n5000 lần, kiểm định H1–H10"]),
+        (1.8, "HƯỚNG 1\nSố liệu đã công bố", "#cfe2f3",
+         ["Gõ lại 9 bảng\n(Bảng 5–9, 11–14)",
+          "Tính lại RII, PIM, AVE,\nCR, Q², GoF, SE = β/t",
+          "Đối chiếu với\nsố in trong bài"]),
+        (5.5, "HƯỚNG 2\nDữ liệu mô phỏng", "#fce5cd",
+         ["Sinh 314 phiếu theo\ntham số bài báo công bố",
+          "α → RII → PIM →\nPLS-SEM bậc 2",
+          "Bootstrap 5000 lần, HTMT,\nđổi seed, đổi cỡ mẫu"]),
+        (9.2, "HƯỚNG 3\nDữ liệu thật Aceh", "#d9d2e9",
+         ["68 nhà thầu, 60 yếu tố\n(Rauzana, 2021)",
+          "Mô tả, α, RII,\nloại câu yếu (Hình 6)",
+          "PLS-SEM bậc 2, bootstrap\n5000 lần, kiểm định H1–H10"]),
     ]
+    y_bus_tren, y_bus_duoi = 8.55, 1.65
+    mui_ten(ax, 5.5, 9.05, 5.5, y_bus_tren, dau=False)
+    mui_ten(ax, cot[0][0], y_bus_tren, cot[-1][0], y_bus_tren, dau=False)
     for x, tieu_de, mau, buoc in cot:
-        hop(ax, x, 5.45, tieu_de, mau, w=4.1, h=0.8, co=10, dam=True)
-        mui_ten(7.0 + (x - 7.0) * 0.25, 6.35, x, 5.85)
+        mui_ten(ax, x, y_bus_tren, x, 8.1)
+        hop(ax, x, 7.5, tieu_de, mau, w=w, h=h, co=13, dam=True)
+        y_truoc = 7.5 - h / 2
         for k, chu in enumerate(buoc):
-            y = 4.3 - k * 1.15
-            hop(ax, x, y, chu, "white", w=4.1, h=0.8, co=9)
-            mui_ten(x, y + 0.75 if k else 5.05, x, y + 0.42)
-        mui_ten(x, 1.55, 7.0 + (x - 7.0) * 0.4, 0.95)
+            y = 5.95 - k * 1.55
+            mui_ten(ax, x, y_truoc, x, y + h / 2)
+            hop(ax, x, y, chu, "white", w=w, h=h, co=11.5)
+            y_truoc = y - h / 2
+        mui_ten(ax, x, y_truoc, x, y_bus_duoi, dau=False)
+    mui_ten(ax, cot[0][0], y_bus_duoi, cot[-1][0], y_bus_duoi, dau=False)
+    mui_ten(ax, 5.5, y_bus_duoi, 5.5, 1.1)
+    hop(ax, 5.5, 0.6, "So sánh với bài báo: chỗ khớp, chỗ lệch, nguyên nhân (Mục 3.6)", "#d9ead3",
+        w=8.6, h=0.9, co=13, dam=True)
 
-    hop(ax, 7.0, 0.55, "So sánh với bài báo: chỗ khớp, chỗ lệch, nguyên nhân\n→ Chương 3 và phần phản biện ở Chương 4",
-        "#d9ead3", w=5.8, h=0.8, co=10, dam=True)
     fig.tight_layout()
     fig.savefig(OUT / "quy_trinh_tai_hien.png", dpi=200, bbox_inches="tight")
     plt.close(fig)
