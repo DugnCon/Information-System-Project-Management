@@ -34,12 +34,12 @@ Phần cài đặt còn được kiểm chứng bằng hai cách nữa:
 
 \subsection{Nhập số liệu}
 
-Mười bảng của bài báo (Bảng 5 tới Bảng 14) được gõ lại thành file CSV. Nhiều bảng trong bản PDF bị lệch cột hoặc lệch hàng, nên phải căn chỉnh lại:
+Chín bảng số liệu của bài báo (Bảng 5--9 và 11--14) được gõ lại thành file CSV và đối chiếu từng con số với bản PDF:
 \begin{itemize}
-  \item Bảng 5: cột số câu hỏi và cột $\alpha$ bị đẩy xuống một dòng. Căn lại sao cho tổng số câu bằng 51.
-  \item Bảng 7: các cột RII tác động và RII xác suất không thẳng hàng với tên rủi ro. Căn lại theo thứ tự dòng, rồi kiểm tra bằng phép nhân ở mục~\ref{sec:kt-rii}.
-  \item Bảng 9: ma trận Fornell--Larcker bị in theo từng \emph{đường chéo}. Dòng đầu tiên là đường chéo chính ($\sqrt{AVE}$), dòng thứ hai là đường chéo kế tiếp, v.v. Ma trận được dựng lại thành dạng tam giác dưới $13 \times 13$. Kết quả hợp lý: đường chéo trùng với $\sqrt{AVE}$ tính từ Bảng 8, và ma trận đầy đủ là xác định dương (trị riêng nhỏ nhất bằng 0,092).
-  \item Bảng 11: tên các nhóm và các giá trị bị lệch hàng. Ghép lại theo thứ tự chữ cái tiếng Anh của Hình 8 trong bài báo.
+  \item Bảng 5: $\alpha$ của 13 nhóm, của toàn bộ 51 câu và của 5 câu biến kết quả (khảo sát thử).
+  \item Bảng 7: RII tác động, RII xác suất và RII tổng của 10 rủi ro hàng đầu. Tích hai RII được kiểm tra lại ở mục~\ref{sec:kt-rii}.
+  \item Bảng 9: ma trận Fornell--Larcker dạng tam giác dưới $13 \times 13$, đường chéo là $\sqrt{AVE}$. Kiểm tra cho thấy đường chéo trùng với $\sqrt{AVE}$ tính từ Bảng 8, và ma trận đầy đủ (đường chéo thay bằng 1) là xác định dương (trị riêng nhỏ nhất bằng 0,092), nên dùng được làm ma trận tương quan để sinh dữ liệu mô phỏng.
+  \item Bảng 11: 15 đường dẫn với hệ số, sai số chuẩn, giá trị $t$ và $p$.
 \end{itemize}
 
 Bảng~\ref{tab:tong-hop-kiem-tra} tóm tắt kết quả của chín phép kiểm tra. Các mục tiếp theo trình bày chi tiết. Ngoài script Python, cả chín phép kiểm tra cũng được làm lại bằng công thức Excel trong file \texttt{phan-tich-bai-bao.xlsx} (ví dụ $CR$ dùng \texttt{SUMIF}, tương quan giữa hai khối nhóm rủi ro dùng \texttt{SUMPRODUCT}, ô vi phạm Fornell--Larcker được tô đỏ bằng định dạng có điều kiện). Hai cách tính cho kết quả trùng nhau. Người đọc có thể mở file để xem từng bước tính mà không cần chạy mã nguồn.
@@ -122,7 +122,7 @@ RM1 & H  & H  & 0,678 & 0,757 & H & H & Có \\
 
 \textbf{Sai số chuẩn của hệ số đường dẫn.} Bảng 11 cho cả $\beta$ và $t$, nên suy ra được sai số chuẩn bootstrap $SE = \beta / t$. Hai đường dẫn bậc 2 (nội bộ và bên ngoài tới EF) có $SE \approx 0{,}064$, là mức hợp lý với cỡ mẫu 314. Nhưng 13 nhóm bậc 1 có $SE$ chỉ từ 0,003 đến 0,006, nhỏ hơn 10 đến 20 lần, dẫn tới các giá trị $t$ rất lớn (26 đến 44). Bài báo không giải thích 13 hệ số này được ước lượng ra sao.
 
-\textbf{$Q^2$.} Tính lại $Q^2 = 1 - SSE/SSO$ từ Bảng 14 khớp cả ba dòng. Bảng 14 không ghi rõ dòng nào ứng với biến nào, nhưng vì $SSO = n \times K$ (mục~\ref{sec:pls-sem}), lấy $SSO$ chia cho 314 sẽ ra số câu hỏi $K$ của biến: 1256/314 = 4 câu (biến EF sau khi bỏ EF3), 6280/314 = 20 câu (rủi ro bên ngoài), 9734/314 = 31 câu (rủi ro nội bộ). Như vậy $Q^2$ của rủi ro nội bộ là 0,527 và bên ngoài là 0,590. Mục 5.3 của bài báo ghi đúng, còn phần Kết luận ghi ngược.
+\textbf{$Q^2$.} Tính lại $Q^2 = 1 - SSE/SSO$ từ Bảng 14 khớp cả ba dòng. Bảng 14 ghi tên biến cho từng dòng. Có thể kiểm tra chéo tên này: vì $SSO = n \times K$ (mục~\ref{sec:pls-sem}), lấy $SSO$ chia cho 314 sẽ ra số câu hỏi $K$ của biến: 1256/314 = 4 câu (biến EF sau khi bỏ EF3), 6280/314 = 20 câu (rủi ro bên ngoài), 9734/314 = 31 câu (rủi ro nội bộ). Kết quả khớp với tên dòng trong bảng: $Q^2$ của rủi ro nội bộ là 0,527 và bên ngoài là 0,590. Mục 5.3 của bài báo ghi đúng, còn phần Kết luận lại gán 0,590 cho rủi ro nội bộ và 0,527 cho rủi ro bên ngoài, tức là ghi ngược.
 
 \textbf{GoF.} $\sqrt{0{,}720 \times 0{,}566} = 0{,}638$, khớp với số bài báo công bố. Tuy nhiên, bài báo không nói 0,566 là trung bình AVE của những biến nào. Thử sáu cách lấy trung bình (13 nhóm bậc 1; 13 nhóm và EF; hai nhóm bậc 2; hai nhóm bậc 2 và EF; v.v.) đều không ra 0,566. Theo cách phổ biến nhất (trung bình AVE của các nhóm bậc 1), GoF sẽ xấp xỉ 0,735.
 
@@ -265,17 +265,17 @@ Quy trình được làm đúng theo bốn bước phân tích của bài báo (
 
 Đứng đầu theo RII là chậm phê duyệt ngân sách (0,962), chủ đầu tư chậm thanh toán (0,938) và tổ chức quần chúng phản đối vì lợi ích nhóm (0,935) (Hình~\ref{fig:aceh-rii}). Tính trung bình theo nhóm thì nhóm Tài chính cao nhất (0,918), nhóm Giám đốc dự án thấp nhất (0,816). Vì $RII = \bar{x}/5$, thứ hạng theo RII trùng với thứ hạng theo điểm trung bình ở bước 1. Mọi RII đều rất cao (trên 0,8), vì người trả lời có xu hướng chấm mọi yếu tố đều ``ảnh hưởng cao''. Đây là hạn chế chung của RII: chỉ số này cho biết thứ hạng nhưng không cho biết khác biệt có thực sự đáng kể hay không.
 
-Bước 3 (ma trận xác suất -- tác động) \emph{không thực hiện được}, vì bảng hỏi của Rauzana không hỏi xác suất xảy ra. Đây cũng là lý do bài báo của Kassem thiết kế bảng hỏi chấm mỗi rủi ro hai lần.
+Bước 3 (ma trận xác suất -- tác động) \emph{không thực hiện được}, vì bảng hỏi của Rauzana không hỏi xác suất xảy ra. Bài báo của Kassem thì cho chấm mỗi rủi ro hai lần, một lần cho xác suất và một lần cho tác động.
 
 \subsection{Bước 4 -- Đánh giá mô hình đo lường}
 
-Ở lần ước lượng đầu tiên, 14/64 câu có loading dưới 0,708, trong đó có câu loading âm, và nhóm Tội phạm có $AVE = 0{,}33 < 0{,}5$. Bài báo của Kassem loại câu EF3 vì loading thấp, nhưng không nói rõ quy tắc. Báo cáo dùng quy tắc của Hair và cộng sự~\cite{hair2019report}, là tài liệu bài báo trích cho các tiêu chí ở Bảng 3:
+Ở lần ước lượng đầu tiên, 14/64 câu có loading dưới 0,708, trong đó có câu loading âm, và nhóm Tội phạm có $AVE = 0{,}33 < 0{,}5$. Bài báo của Kassem nêu quy tắc xử lý câu có loading thấp ở Hình 6 (dẫn theo Hulland) và áp dụng nó để loại câu EF3. Báo cáo áp dụng đúng quy tắc đó, theo cách diễn đạt cụ thể của Hair và cộng sự~\cite{hair2019report} (tài liệu [54] của bài báo):
 \begin{itemize}
   \item luôn loại câu có loading $< 0{,}4$;
   \item câu có loading từ 0,4 đến 0,708 chỉ bị loại khi nhóm của nó chưa đạt $AVE \geq 0{,}5$ hoặc $CR \geq 0{,}7$;
   \item mỗi lần loại một câu có loading thấp nhất, rồi ước lượng lại mô hình.
 \end{itemize}
-Quy tắc này giải thích được cách làm của bài báo: EF3 (0,591) bị loại, còn EF1 (0,595) được giữ vì nhóm EF đã đạt AVE. Kết quả là 5 câu bị loại (Bảng~\ref{tab:aceh-loai-cau}).
+Cách làm này phù hợp với việc bài báo loại EF3 (0,591) ``để tăng AVE'' nhưng giữ EF1 (0,595). Kết quả là 5 câu bị loại (Bảng~\ref{tab:aceh-loai-cau}).
 
 \begin{table}[H]
 \centering
@@ -469,6 +469,6 @@ Từ đó có thể rút ra bốn nhận định:
 \begin{itemize}
   \item \textbf{Kết luận định tính của bài báo đứng vững trong bối cảnh Yemen.} Ở đó, rủi ro bên ngoài (kinh tế, chính trị, an ninh) có ảnh hưởng lớn hơn rủi ro nội bộ tới thành công của dự án. Kết luận này thể hiện nhất quán ở ma trận tương quan, ở các hệ số bậc 2 và ở kết quả mô phỏng với cả 5 seed. Tuy nhiên, kết luận này không tự động đúng ở nơi khác: trên dữ liệu Aceh, hai khối mạnh ngang nhau.
   \item \textbf{Các kết luận chi tiết về từng nhóm rủi ro (H1--H13) cần thận trọng.} Cách tính các hệ số này không rõ ràng. Các giá trị $t$ rất lớn không tái hiện được. Nhiều nhóm lại chồng lấn nhau, như MR -- RM và EC -- PO -- SE. Vì vậy việc khẳng định ``cả 13 giả thuyết đều được ủng hộ mạnh'' là thiếu cơ sở. Với 314 phiếu, sai số chuẩn bootstrap hợp lý là khoảng 0,06, nên giá trị $t$ thực tế chỉ có thể ở mức vài đơn vị, như trên dữ liệu Aceh.
-  \item \textbf{Bước đánh giá mô hình đo lường quyết định kết quả.} Trên dữ liệu Aceh, việc loại hay giữ 5 câu có loading thấp làm rủi ro bên ngoài chuyển từ không có ý nghĩa thành có ý nghĩa. Bài báo cần nói rõ quy tắc loại câu, thay vì chỉ ghi ``mọi loading đều trên 0,7'' trong khi Bảng 8 có hai giá trị dưới 0,6.
+  \item \textbf{Bước đánh giá mô hình đo lường quyết định kết quả.} Trên dữ liệu Aceh, việc loại hay giữ 5 câu có loading thấp làm rủi ro bên ngoài chuyển từ không có ý nghĩa thành có ý nghĩa. Bài báo có nêu quy tắc loại câu ở Hình 6, nhưng phần thảo luận lại viết mọi loading đều từ 0,7 trở lên, trong khi Bảng 8 có hai giá trị dưới 0,6.
   \item \textbf{Bài học về phương pháp.} Một nghiên cứu PLS-SEM nên báo cáo HTMT, nói rõ cách ước lượng mô hình bậc cao, không dùng GoF làm tiêu chí phù hợp, và công bố dữ liệu hoặc ít nhất là ma trận tương quan giữa các câu hỏi để người khác kiểm chứng được~\cite{hair2019report,henseler2015,sarstedt2019hoc}.
 \end{itemize}
