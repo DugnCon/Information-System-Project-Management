@@ -26,12 +26,14 @@ Toàn bộ mã nguồn, số liệu và kết quả phân tích được lưu t�
 \path{src/kiem_chung_plspm.py} & Kiểm chứng phần cài đặt PLS-SEM với nghiệm giải tích và thư viện plspm \\
 \path{src/du_lieu_that_aceh.py} & Hướng 3: bốn bước của bài báo trên dữ liệu Aceh (Mục~\ref{sec:aceh}) \\
 \path{src/thuc_nghiem.py} & Thực nghiệm bổ sung: tính tay, đổi seed, đổi cỡ mẫu (Mục~\ref{sec:thuc-nghiem}) \\
+\path{src/tien_do_vi_du.py} & Tiến độ kế hoạch và thực tế của hai ví dụ, sinh file MS Project (Mục~\ref{sec:ms-project}) \\
 \path{src/excel_phan_tich.py, excel_aceh.py} & Sinh các file Excel tính bằng công thức \\
 \path{src/ve_so_do.py, ve_bieu_do.py} & Sơ đồ tư duy, sơ đồ mô hình, lưu đồ và các biểu đồ \\
 \path{results/} & Bảng, hình và báo cáo kết quả do các script sinh ra \\
 \path{quan-ly-du-an/phan-tich-bai-bao.xlsx} & Kiểm tra RII, AVE, CR, Fornell--Larcker, $Q^2$, GoF, $R^2$, $f^2$ bằng Excel \\
 \path{quan-ly-du-an/du-lieu-aceh.xlsx} & RII và Cronbach's $\alpha$ của dữ liệu Aceh \\
 \path{quan-ly-du-an/thuc-nghiem-tinh-tay.xlsx} & Tính tay RII và Cronbach's $\alpha$ từng bước \\
+\path{quan-ly-du-an/nghi-son.xml, thai-binh-2.xml} & Hai dự án ví dụ trên MS Project: baseline, baseline1, ngày thực tế, nhóm rủi ro \\
 \path{slides/} & Slide thuyết trình và script tạo slide \\
 \bottomrule
 \end{longtable}
@@ -48,6 +50,7 @@ python src/ve_so_do.py
 python src/ve_bieu_do.py
 python src/excel_phan_tich.py
 python src/excel_aceh.py
+python src/tien_do_vi_du.py
 \end{verbatim}
 Riêng phần kiểm chứng với thư viện plspm cần một môi trường Python riêng (pandas 1.5.3, plspm 0.5.4):
 \begin{verbatim}
