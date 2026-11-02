@@ -32,6 +32,7 @@ python src/vi_du_httt.py              # ví dụ dự án HTTT, Monte Carlo
 python src/quan_ly_du_an.py           # WBS, Gantt, sổ rủi ro của dự án làm báo cáo
 python src/ve_so_do.py                # sơ đồ tư duy, mô hình, lưu đồ
 python src/ve_bieu_do.py              # biểu đồ từ số liệu bài báo
+python src/ve_bieu_do_tai_hien.py      # biểu đồ cho chương tái hiện thực nghiệm
 python src/excel_phan_tich.py         # file Excel kiểm tra số liệu bằng công thức
 python src/excel_aceh.py              # file Excel RII, Cronbach cho dữ liệu Aceh
 python src/tien_do_vi_du.py           # file MS Project tiến độ hai ví dụ (Nghi Sơn, Thái Bình 2)

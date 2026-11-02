@@ -133,7 +133,7 @@ RM1 & H  & H  & 0,678 & 0,757 & H & H & Có \\
 
 \subsection{Mô hình đo lường}
 
-\textbf{AVE và CR.} Tính lại từ 56 loading ở Bảng 8 theo công thức~\eqref{eq:ave} và~\eqref{eq:cr} cho kết quả khớp hoàn toàn ở 13 nhóm rủi ro (Bảng~\ref{tab:ave-cr}). Riêng biến kết quả EF thì lệch: năm loading in trong bảng (0,595; 0,761; 0,741; 0,800; 0,591) cho $AVE = 0{,}494$, \emph{dưới} ngưỡng 0,5, trong khi bài báo in 0,549. Tác giả cho biết đã loại EF3; thử bỏ lần lượt từng câu thì AVE cao nhất là 0,531 (khi bỏ EF3), không trường hợp nào bằng 0,549.
+\textbf{AVE và CR.} Tính lại từ 56 loading ở Bảng 8 theo công thức~\eqref{eq:ave} và~\eqref{eq:cr} cho kết quả khớp hoàn toàn ở 13 nhóm rủi ro (Bảng~\ref{tab:ave-cr}, Hình~\ref{fig:th-ave-cr}). Riêng biến kết quả EF thì lệch: năm loading in trong bảng (0,595; 0,761; 0,741; 0,800; 0,591) cho $AVE = 0{,}494$, \emph{dưới} ngưỡng 0,5, trong khi bài báo in 0,549. Tác giả cho biết đã loại EF3; thử bỏ lần lượt từng câu thì AVE cao nhất là 0,531 (khi bỏ EF3), không trường hợp nào bằng 0,549.
 
 \begin{table}[H]
 \centering
@@ -161,6 +161,14 @@ FM & 3 & 0,763 & 0,763 & 0,906 & 0,906 \\
 \end{tabular}
 \end{table}
 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{th_ave_cr.png}
+\caption{AVE do bài báo in và AVE tính lại từ loading ở Bảng 8 (trái); AVE của biến kết quả EF khi bỏ lần lượt từng câu (phải)}
+\label{fig:th-ave-cr}
+\end{figure}
+
+
 \textbf{Fornell--Larcker.} Với ma trận Bảng 9 (Hình~\ref{fig:fornell-larcker}), đường chéo $\sqrt{AVE}$ trùng với giá trị tính từ Bảng 8, nhưng so với tương quan lớn nhất của từng nhóm thì:
 \begin{itemize}
   \item Nhóm \textbf{RM} (nguồn lực và vật tư) \textbf{không đạt}: tương quan với MR (quản lý dự án) là 0,845 $> \sqrt{AVE_{RM}} = 0{,}833$. Bài báo lại kết luận mọi nhóm đều đạt.
@@ -179,7 +187,7 @@ FM & 3 & 0,763 & 0,763 & 0,906 & 0,906 \\
 
 \subsection{Mô hình cấu trúc}
 
-\textbf{Sai số chuẩn của hệ số đường dẫn.} Bảng 11 cho cả $\beta$ và $t$, nên suy ra được sai số chuẩn bootstrap $SE = \beta/t$ (Bảng~\ref{tab:se-bang11}). Hai đường bậc 2 có $SE \approx 0{,}064$, hợp lý với 314 phiếu. Nhưng 13 nhóm bậc 1 có $SE$ chỉ 0,0031--0,0064, nhỏ hơn 10--20 lần, dẫn tới $t$ từ 26 đến 44. Thử giả thuyết ``hệ số nhóm = trọng số nhóm $\times$ hệ số bậc 2'' cũng không giải thích được: tỷ số $\beta_{nhom}/0{,}200$ của nhóm MR là 1,06 (lớn hơn 1, không thể là loading), còn tỷ số $\beta_{nhom}/0{,}673$ của các nhóm bên ngoài chỉ 0,23--0,35. Bài báo không cho biết 13 hệ số này được tính bằng cách nào.
+\textbf{Sai số chuẩn của hệ số đường dẫn.} Bảng 11 cho cả $\beta$ và $t$, nên suy ra được sai số chuẩn bootstrap $SE = \beta/t$ (Bảng~\ref{tab:se-bang11}, Hình~\ref{fig:th-sai-so-chuan}). Hai đường bậc 2 có $SE \approx 0{,}064$, hợp lý với 314 phiếu. Nhưng 13 nhóm bậc 1 có $SE$ chỉ 0,0031--0,0064, nhỏ hơn 10--20 lần, dẫn tới $t$ từ 26 đến 44. Thử giả thuyết ``hệ số nhóm = trọng số nhóm $\times$ hệ số bậc 2'' cũng không giải thích được: tỷ số $\beta_{nhom}/0{,}200$ của nhóm MR là 1,06 (lớn hơn 1, không thể là loading), còn tỷ số $\beta_{nhom}/0{,}673$ của các nhóm bên ngoài chỉ 0,23--0,35. Bài báo không cho biết 13 hệ số này được tính bằng cách nào.
 
 \begin{table}[H]
 \centering
@@ -201,6 +209,14 @@ MR $\to$ EF & 0,213 & 36,28 & 0,0059 & & & & & \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{th_sai_so_chuan.png}
+\caption{Sai số chuẩn suy ra từ Bảng 11 của bài báo: 13 đường bậc 1 so với hai đường bậc 2}
+\label{fig:th-sai-so-chuan}
+\end{figure}
+
 
 \textbf{$Q^2$.} $Q^2 = 1 - SSE/SSO$ tính lại khớp cả ba dòng của Bảng 14. Vì $SSO = n \times K$, chia $SSO$ cho 314 sẽ ra số câu của biến: 1256/314 = 4 (EF sau khi bỏ EF3), 6280/314 = 20 (rủi ro bên ngoài), 9734/314 = 31 (rủi ro nội bộ), khớp với tên dòng ghi trong bảng. Như vậy $Q^2$ của rủi ro nội bộ là 0,527, bên ngoài là 0,590. Mục 5.3 của bài báo ghi đúng, còn phần Kết luận lại gán ngược hai giá trị này.
 
@@ -233,7 +249,14 @@ Bộ dữ liệu 314 phiếu được sinh theo bốn bước:
 
 \subsection{Độ tin cậy và RII}
 
-$\alpha$ của 13 nhóm trên dữ liệu mô phỏng từ 0,848 đến 0,934, cùng mức với bài báo (0,771--0,944; bài báo tính trên khảo sát thử). Bảng~\ref{tab:mp-rii} cho thấy 9/10 rủi ro hàng đầu của bài báo vẫn nằm trong top 10 mô phỏng, năm rủi ro đầu giữ nguyên hoặc chỉ đổi chỗ cho nhau; RII mô phỏng thấp hơn 0,01--0,03 do làm tròn và cắt điểm ở hai đầu thang.
+$\alpha$ của 13 nhóm trên dữ liệu mô phỏng từ 0,848 đến 0,934, cùng mức với bài báo (0,771--0,944; bài báo tính trên khảo sát thử), như Hình~\ref{fig:th-cronbach}.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{th_cronbach.png}
+\caption{Cronbach's $\alpha$ theo nhóm: bài báo và dữ liệu mô phỏng}
+\label{fig:th-cronbach}
+\end{figure}
+ Bảng~\ref{tab:mp-rii} cho thấy 9/10 rủi ro hàng đầu của bài báo vẫn nằm trong top 10 mô phỏng, năm rủi ro đầu giữ nguyên hoặc chỉ đổi chỗ cho nhau; RII mô phỏng thấp hơn 0,01--0,03 do làm tròn và cắt điểm ở hai đầu thang.
 
 \begin{table}[H]
 \centering
@@ -257,6 +280,15 @@ EC1 & Khủng hoảng kinh tế, tài chính & 0,504 & 10 & 0,482 & 13 \\
 \bottomrule
 \end{tabular}}
 \end{table}
+Đặt 10 rủi ro hàng đầu của dữ liệu mô phỏng lên ma trận xác suất -- tác động (Hình~\ref{fig:mp-pim}) cho thấy cả 10 rủi ro chỉ rơi vào hai ô (Cao -- Cao và Cao -- Rất cao), minh họa hạn chế của PIM đã nêu ở Mục~\ref{sec:pim}: lưới 5 mức không đủ để phân biệt các rủi ro hàng đầu.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{mp_ma_tran_pim.png}
+\caption{Vị trí 10 rủi ro hàng đầu của dữ liệu mô phỏng trên ma trận xác suất -- tác động}
+\label{fig:mp-pim}
+\end{figure}
+
 
 \subsection{Mô hình đo lường}
 
@@ -298,6 +330,15 @@ EF & 4 & 0,701 & 0,777 & 0,858 & 0,603 & 0,549 & 0,826 \\
   \item \textbf{HTMT} (bài báo không báo cáo): trung bình 0,729; 3/91 cặp vượt 0,85 là \textbf{MR -- RM (0,872)}, PO -- EC (0,867), SE -- EC (0,859) (Hình~\ref{fig:htmt}). Cặp MR -- RM chính là cặp vi phạm Fornell--Larcker ở hướng 1: hai phép kiểm tra độc lập cùng chỉ ra một vấn đề.
 \end{itemize}
 
+Hình~\ref{fig:th-cross-loading} thể hiện toàn bộ bảng cross-loading: mỗi câu đều tải cao nhất lên đúng nhóm (ô viền đỏ nằm trên đường chéo khối), nhưng các ô ngoài khối của cụm EC, PO, SE, MR, RM khá đậm, tức các nhóm này có tương quan cao với nhau.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{th_cross_loading.png}
+\caption{Bảng cross-loading của 55 câu hỏi trên dữ liệu mô phỏng}
+\label{fig:th-cross-loading}
+\end{figure}
+
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.72\textwidth]{mp_htmt.png}
@@ -328,7 +369,15 @@ GoF & 0,638 & 0,663 & Gần \\
 \end{tabular}}
 \end{table}
 
-$Q^2$ và sai số chuẩn của hai đường bậc 2 gần như trùng với bài báo. $R^2$ thấp hơn và hai $\beta$ bị kéo lại gần nhau vì PLS-SEM ước lượng trên điểm tổ hợp có lẫn sai số đo, đúng hạn chế đã nêu ở Mục~\ref{sec:danh-gia-pp}~\cite{dijkstra2015}; kết luận định tính ``bên ngoài mạnh hơn nội bộ'' vẫn giữ.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{th_q2.png}
+\caption{Mức liên quan dự báo $Q^2$ trên ba nguồn dữ liệu: bài báo, dữ liệu mô phỏng và dữ liệu thật Aceh}
+\label{fig:th-q2}
+\end{figure}
+
+
+$Q^2$ (Hình~\ref{fig:th-q2}) và sai số chuẩn của hai đường bậc 2 gần như trùng với bài báo. $R^2$ thấp hơn và hai $\beta$ bị kéo lại gần nhau vì PLS-SEM ước lượng trên điểm tổ hợp có lẫn sai số đo, đúng hạn chế đã nêu ở Mục~\ref{sec:danh-gia-pp}~\cite{dijkstra2015}; kết luận định tính ``bên ngoài mạnh hơn nội bộ'' vẫn giữ.
 
 \textbf{13 giả thuyết H1--H13.} Trong mô hình bậc 2, mỗi nhóm chỉ tác động lên EF \emph{gián tiếp}, nên hệ số ứng với giả thuyết của nhóm là \emph{tổng hiệu ứng} = (hệ số nhóm $\to$ khối bậc 2) $\times$ (hệ số khối bậc 2 $\to$ EF). Bảng~\ref{tab:mp-gia-thuyet} và Hình~\ref{fig:so-sanh-he-so} cho thấy tổng hiệu ứng trên dữ liệu mô phỏng chỉ 0,033--0,117 với $t$ = 4,6--7,8 và sai số 0,007--0,015, trong khi bài báo in 0,097--0,236 với sai số 0,003--0,006 và $t$ = 26--44. Như vậy 13 hệ số của bài báo không phải là tổng hiệu ứng theo cách lặp chỉ báo. Thứ tự tương đối thì tương tự: EC, PO ở khối bên ngoài và MR, FD ở khối nội bộ có hệ số lớn nhất.
 
@@ -438,7 +487,21 @@ X9.6 & Công nhân đánh nhau & Tội phạm & 0,450 & Nhóm chưa đạt AVE \
 \end{tabularx}
 \end{table}
 
-Sau khi loại, mô hình đạt mọi tiêu chí bài báo dùng (Bảng~\ref{tab:aceh-nhom}): CR 0,875--0,975; AVE 0,643--0,928; 7 câu có loading 0,598--0,708 được giữ theo quy tắc; 59/59 câu có cross-loading cao nhất ở đúng nhóm (tiêu chí Bảng 10 của bài báo); không cặp nào vi phạm Fornell--Larcker (tiêu chí Bảng 9); HTMT lớn nhất chỉ 0,49, tức các nhóm phân biệt nhau tốt hơn nhiều so với bài báo. Nhóm Chính trị tăng từ $\alpha = 0{,}638$ lên 0,895 khi bỏ câu X8.1, tức câu này là nguyên nhân làm $\alpha$ thấp ở bước 1.
+Sau khi loại, mô hình đạt mọi tiêu chí bài báo dùng (Bảng~\ref{tab:aceh-nhom}): CR 0,875--0,975; AVE 0,643--0,928; 7 câu có loading 0,598--0,708 được giữ theo quy tắc; 59/59 câu có cross-loading cao nhất ở đúng nhóm (tiêu chí Bảng 10 của bài báo); không cặp nào vi phạm Fornell--Larcker (tiêu chí Bảng 9); HTMT lớn nhất chỉ 0,49, tức các nhóm phân biệt nhau tốt hơn nhiều so với bài báo. Nhóm Chính trị tăng từ $\alpha = 0{,}638$ lên 0,895 khi bỏ câu X8.1, tức câu này là nguyên nhân làm $\alpha$ thấp ở bước 1 (Hình~\ref{fig:th-aceh-do-tin-cay}). Ma trận HTMT ở Hình~\ref{fig:th-aceh-htmt} cho thấy mọi cặp nhóm đều dưới 0,5.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{th_aceh_do_tin_cay.png}
+\caption{Dữ liệu Aceh: Cronbach's $\alpha$ trước và sau khi loại câu (trái); CR và AVE sau khi loại câu (phải)}
+\label{fig:th-aceh-do-tin-cay}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.68\textwidth]{th_aceh_htmt.png}
+\caption{Ma trận HTMT giữa các nhóm trên dữ liệu Aceh}
+\label{fig:th-aceh-htmt}
+\end{figure}
+
 
 \subsection{Bước 4 -- Đánh giá mô hình cấu trúc}
 
@@ -468,6 +531,15 @@ H10 & Giám đốc dự án (nội bộ) & $-0{,}020$ & $-0{,}18$ & $-0{,}008$ &
 \bottomrule
 \end{tabular}}
 \end{table}
+Hình~\ref{fig:th-aceh-gia-thuyet} thể hiện tổng hiệu ứng của 10 nhóm kèm khoảng tin cậy bootstrap 95\%. Cần lưu ý: với H5 (Lao động), giá trị $p = 0{,}023$ tính theo phân phối chuẩn, nhưng khoảng tin cậy phân vị ($-0{,}007$ đến 0,322) vẫn chạm 0, nên kết luận chấp nhận H5 chưa thật chắc chắn; H1 cũng chỉ vừa đủ (cận dưới 0,001).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{th_aceh_gia_thuyet.png}
+\caption{Tổng hiệu ứng của 10 nhóm lên mức độ chậm trễ ở Aceh, kèm khoảng tin cậy bootstrap 95\%}
+\label{fig:th-aceh-gia-thuyet}
+\end{figure}
+
 
 Hai đường bậc 2 đều có ý nghĩa: rủi ro nội bộ $\to$ Y có $\beta = 0{,}432$ ($t = 2{,}50$; $p = 0{,}013$), bên ngoài $\to$ Y có $\beta = 0{,}448$ ($t = 3{,}06$; $p = 0{,}002$); $R^2(Y) = 0{,}432$; $f^2$ nội bộ 0,324 và bên ngoài 0,348 (mức trung bình, sát ngưỡng lớn 0,35 của Cohen~\cite{cohen1988}); $Q^2(Y) = 0{,}359 > 0$; $GoF = 0{,}570$. $R^2$ của hai khối bậc 2 gần bằng 1 (0,998 và 0,999) chỉ là hệ quả của cách lặp chỉ báo, không phải kết quả nghiên cứu, và bài báo cũng không báo cáo con số này.
 
@@ -544,7 +616,15 @@ Sinh lại 314 phiếu với 5 seed, giữ nguyên mọi tham số (Bảng~\ref{
 \end{tabular}
 \end{table}
 
-Kết luận ``bên ngoài mạnh hơn nội bộ'' giữ nguyên ở cả 5 lần và $R^2$ ổn định (0,569--0,604), nhưng $\beta$ nội bộ dao động 0,181--0,383, có thể gấp đôi chỉ do ngẫu nhiên. Lần nào cũng có ít nhất một cặp HTMT vượt 0,85, nên vấn đề giá trị phân biệt đến từ chính ma trận Bảng 9 của bài báo chứ không phải do ngẫu nhiên.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{th_seed.png}
+\caption{Hệ số bậc 2 (trái) và HTMT lớn nhất (phải) qua 5 lần sinh dữ liệu với seed khác nhau}
+\label{fig:th-seed}
+\end{figure}
+
+
+Kết luận ``bên ngoài mạnh hơn nội bộ'' giữ nguyên ở cả 5 lần (Hình~\ref{fig:th-seed}) và $R^2$ ổn định (0,569--0,604), nhưng $\beta$ nội bộ dao động 0,181--0,383, có thể gấp đôi chỉ do ngẫu nhiên. Lần nào cũng có ít nhất một cặp HTMT vượt 0,85, nên vấn đề giá trị phân biệt đến từ chính ma trận Bảng 9 của bài báo chứ không phải do ngẫu nhiên.
 
 \subsection{Cỡ mẫu và sai số chuẩn}
 
