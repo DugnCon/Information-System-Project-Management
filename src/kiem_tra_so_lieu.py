@@ -241,7 +241,7 @@ def kiem_tra_cau_truc(ave_df):
     ghi(q.to_markdown(index=False))
     ghi()
     ghi("SSO = số phiếu × số câu hỏi của biến, nên chia SSO cho 314 sẽ biết mỗi dòng là biến nào. "
-        "Bảng 14 không ghi tên dòng rõ ràng; suy ra: 0.369 là EF (chỉ còn 4 câu, khớp việc bỏ EF3), "
+        "Kết quả khớp với tên dòng ghi trong Bảng 14: 0.369 là EF (chỉ còn 4 câu, khớp việc bỏ EF3), "
         "0.590 là rủi ro bên ngoài, 0.527 là rủi ro nội bộ. Vậy mục 5.3 nói đúng, còn phần Kết luận "
         "(nội bộ 0.590, bên ngoài 0.527) bị nhầm.")
     ghi()

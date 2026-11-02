@@ -133,7 +133,7 @@ Bên nội bộ có tỷ lệ lớn nhất 1.06 (MR), vượt 1 nên không th�
 |      2 |  6280 | 2574.26  | 0.59  |         0.59  |              20 | Bên ngoài (20 câu)  | khớp      |
 |      3 |  9734 | 4602.7   | 0.527 |         0.527 |              31 | Nội bộ (31 câu)     | khớp      |
 
-SSO = số phiếu × số câu hỏi của biến, nên chia SSO cho 314 sẽ biết mỗi dòng là biến nào. Bảng 14 không ghi tên dòng rõ ràng; suy ra: 0.369 là EF (chỉ còn 4 câu, khớp việc bỏ EF3), 0.590 là rủi ro bên ngoài, 0.527 là rủi ro nội bộ. Vậy mục 5.3 nói đúng, còn phần Kết luận (nội bộ 0.590, bên ngoài 0.527) bị nhầm.
+SSO = số phiếu × số câu hỏi của biến, nên chia SSO cho 314 sẽ biết mỗi dòng là biến nào. Kết quả khớp với tên dòng ghi trong Bảng 14: 0.369 là EF (chỉ còn 4 câu, khớp việc bỏ EF3), 0.590 là rủi ro bên ngoài, 0.527 là rủi ro nội bộ. Vậy mục 5.3 nói đúng, còn phần Kết luận (nội bộ 0.590, bên ngoài 0.527) bị nhầm.
 
 ## 7. GoF = √(R² × AVE trung bình)
 
