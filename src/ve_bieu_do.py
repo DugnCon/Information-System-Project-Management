@@ -86,11 +86,12 @@ def ve_thai_binh_2():
     a1.set_ylabel("Tỷ đồng")
     a1.set_title("Tổng mức đầu tư")
 
-    bat_dau, ket_thuc_kh, ket_thuc_tt = 2011.0, 2011.0 + 45 / 12, 2023 + 4 / 12
+    bat_dau, ket_thuc_kh, ket_thuc_tt = 2011 + 2 / 12, 2011 + 2 / 12 + 45 / 12, 2023 + 4 / 12
     a2.barh(1, ket_thuc_kh - bat_dau, left=bat_dau, height=0.4, color="#9ecae1", label="Kế hoạch (gói EPC 45 tháng)")
     a2.barh(0, ket_thuc_tt - bat_dau, left=bat_dau, height=0.4, color="#2e75b6", label="Thực tế")
+    a2.barh(0, 2021.0 - (2018 + 7 / 12), left=2018 + 7 / 12, height=0.4, color="#9e9e9e", hatch="///", edgecolor="white")
+    a2.text(2018 + 7 / 12 + 0.15, 0.55, "từ 8/2018: gần như dừng\nthi công, đình trệ đến 2021", fontsize=8, ha="left")
     a2.axvline(2018 + 7 / 12, color="#555", ls=":", lw=1)
-    a2.text(2018 + 7 / 12 - 0.15, 1.45, "8/2018: công trường\nhoạt động lại", fontsize=8, ha="right")
     a2.axvspan(2016, 2020, ymin=0.02, ymax=0.08, color="#f4a582", alpha=0.6)
     a2.text(2018, -0.5, "Lãi vay phát sinh 2016–2019: 81,867 triệu USD", fontsize=8, ha="center", color="#c00000")
     a2.text(ket_thuc_kh + 0.1, 1, f"≈ {ket_thuc_kh:.0f}", va="center", fontsize=9)
