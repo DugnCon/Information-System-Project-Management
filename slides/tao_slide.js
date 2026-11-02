@@ -138,7 +138,7 @@ function anh(s, file, x, y, w, h) {
     { x: 0.85, y: 3.9, w: 5.4, h: 1.75, fontSize: 16, valign: "top", isTextBox: true });
   hop(s, 6.8, 3.75, 5.9, 2.0);
   s.addText([{ text: "Báo cáo làm thêm (xanh)", options: { bold: true, color: C.accent3, breakLine: true } },
-    { text: "Kế hoạch ứng phó cho 10 rủi ro hàng đầu (né tránh, chuyển giao, giảm thiểu, chấp nhận, báo cáo lên trên); chỉ số giám sát CPI, SPI; Monte Carlo để tính dự phòng", options: { color: C.text1 } }],
+    { text: "Kế hoạch ứng phó cho 10 rủi ro hàng đầu (né tránh, chuyển giao, giảm thiểu, chấp nhận, báo cáo lên trên); giám sát bằng theo dõi 10 rủi ro hàng đầu, chỉ số CPI, SPI", options: { color: C.text1 } }],
     { x: 7.05, y: 3.9, w: 5.4, h: 1.75, fontSize: 16, valign: "top", isTextBox: true });
 }
 
@@ -179,7 +179,7 @@ function anh(s, file, x, y, w, h) {
 
 // ===== 6. Quy trình tái hiện =====
 {
-  const s = slideMoi("Tái hiện thực nghiệm khi không có dữ liệu gốc", "Tác giả không công bố dữ liệu. Em tái hiện theo hai hướng: kiểm tra số liệu đã công bố bằng Python và Excel; và chạy lại toàn bộ quy trình trên dữ liệu mô phỏng theo cấu trúc bài báo, với thuật toán PLS-SEM tự cài đặt, đã kiểm chứng với nghiệm giải tích. Ngoài ra em chạy thêm trên một bộ dữ liệu thật công khai.");
+  const s = slideMoi("Tái hiện thực nghiệm khi không có dữ liệu gốc", "Tác giả không công bố dữ liệu. Em tái hiện theo ba hướng: kiểm tra số liệu đã công bố bằng Python và Excel; chạy lại toàn bộ quy trình trên dữ liệu mô phỏng theo cấu trúc bài báo, với thuật toán PLS-SEM tự cài đặt, đã kiểm chứng với nghiệm giải tích; và làm đúng bốn bước của bài báo trên một bộ dữ liệu thật công khai.");
   anh(s, HINH("quy_trinh_tai_hien.png"), 0.6, 1.3, 8.0, 4.4);
   hop(s, 8.9, 1.4, 3.85, 3.0);
   s.addText([{ text: "Công cụ", options: { bold: true, color: C.accent1, breakLine: true } },
@@ -238,23 +238,27 @@ function anh(s, file, x, y, w, h) {
     "Ngược với Yemen: kết quả của bài báo phụ thuộc mạnh vào bối cảnh; khung 13 nhóm thì dùng lại được"], 0.6, 5.95, 12.1, 1.2, 15);
 }
 
-// ===== 11. HTTT + Monte Carlo =====
+// ===== 11. Nghi Sơn =====
 {
-  const s = slideMoi("Ví dụ 2: Dự án HTTT – bài học Healthcare.gov và Monte Carlo", "Healthcare.gov năm 2013: chi phí hệ thống tăng từ 56 lên hơn 209 triệu USD theo báo cáo GAO, do yêu cầu thay đổi, giao việc khi chưa rõ yêu cầu, giám sát lỏng. Em dựng dự án cổng dịch vụ mẫu trên MS Project và Excel, rồi mô phỏng Monte Carlo 10.000 lần: kế hoạch 90 ngày gần như không đạt; cần khoảng 128 ngày để có 80% khả năng hoàn thành. Ba rủi ro cần ưu tiên đều là bài học từ Healthcare.gov.");
-  anh(s, KQ("mc_phan_phoi.png"), 0.5, 1.3, 7.3, 4.1);
-  soLon(s, 8.1, 1.4, 2.25, "×3,7", "chi phí FFM: 56 → 209 triệu USD", C.accent2);
-  soLon(s, 10.5, 1.4, 2.25, "0,1%", "xác suất xong đúng kế hoạch 90 ngày", C.accent2);
-  soLon(s, 8.1, 3.15, 2.25, "128", "ngày – P80 khi có rủi ro", C.accent1);
-  soLon(s, 10.5, 3.15, 2.25, "+38", "ngày dự phòng cần thiết", C.accent3);
-  gach(s, ["Ưu tiên: chủ đầu tư thay đổi yêu cầu, tích hợp hệ thống cũ, đội ngũ thiếu kinh nghiệm",
-    "Ma trận PIM chưa đủ: R4 ở vùng đỏ nhưng gần như không ảnh hưởng tiến độ (nằm ngoài đường găng)"], 0.6, 5.65, 12.1, 1.4, 15);
+  const s = slideMoi("Ví dụ 2: Liên hợp Lọc hóa dầu Nghi Sơn", "Dự án lọc dầu lớn nhất Việt Nam, khoảng 9,2 tỷ USD, liên doanh Kuwait, Idemitsu, PVN, Mitsui; tổng thầu EPC do JGC đứng đầu. Giai đoạn xây dựng: lỗi mối hàn và lỗi thi công làm chậm khoảng 16 tháng, chạy thử chậm 54% so với kế hoạch, kiểm toán phát hiện sai phạm tài chính ở Ban quản lý dự án. Giai đoạn vận hành: giá dầu, COVID-19, hợp đồng bao tiêu khiến lỗ hơn 61.000 tỷ đồng, năm 2022 phải giảm 20% công suất. Như Thái Bình 2, giai đoạn xây dựng chủ yếu là rủi ro nội bộ; nhưng giai đoạn vận hành thì rủi ro kinh tế và hợp đồng nổi lên. Khung của bài báo nên thêm chiều giai đoạn dự án.");
+  const hang = [["Nhóm rủi ro (Kassem)", "Giai đoạn", "Biểu hiện"],
+    ["Nhà thầu (CO)", "Xây dựng", "Lỗi mối hàn, lỗi thi công"],
+    ["Quản lý dự án (MR)", "Xây dựng", "Chạy thử chậm 54%; sai phạm tài chính"],
+    ["Hợp đồng (TC)", "Vận hành", "Bao tiêu 15 năm, cơ chế giá, ưu đãi thuế"],
+    ["Khả thi (FD)", "Vận hành", "Giả định nhu cầu, biên lợi nhuận sai"],
+    ["Kinh tế (EC), bất khả kháng (FM)", "Vận hành", "Giá dầu biến động, COVID-19"]];
+  s.addTable(hang.map((r, i) => r.map((t) => ({ text: t, options: i === 0 ? { bold: true, color: C.background1, fill: { color: HEX.dk2 } } : {} }))),
+    { x: 0.6, y: 1.45, w: 8.2, colW: [2.9, 1.5, 3.8], fontSize: 13, color: C.text1, border: { type: "solid", pt: 0.5, color: "CBD2D9" }, rowH: 0.62, valign: "middle" });
+  soLon(s, 9.15, 1.45, 3.55, "~16 tháng", "chậm vận hành do lỗi thi công", C.accent2);
+  soLon(s, 9.15, 3.2, 3.55, "61.000 tỷ", "đồng lỗ lũy kế sau ~3 năm vận hành", C.accent1);
+  s.addText("Xây dựng: rủi ro nội bộ (như Thái Bình 2) – Vận hành: rủi ro kinh tế, hợp đồng nổi lên", { x: 0.6, y: 5.6, w: 12.1, h: 0.8, fontSize: 17, bold: true, color: C.accent3, isTextBox: true });
 }
 
 // ===== 12. Kế hoạch ứng phó =====
 {
   const s = slideMoi("Từ phân tích đến hành động: kế hoạch ứng phó", "Cả 10 rủi ro hàng đầu đều ở vùng đỏ, nên cần thêm tiêu chí khả năng kiểm soát. Bốn rủi ro ngoài tầm kiểm soát chỉ có thể chuyển giao, báo cáo lên trên, lập dự phòng. Sáu rủi ro trong tầm kiểm soát, trong đó ba thuộc khả thi và thiết kế, chính là các quy trình lập kế hoạch của môn học.");
   const hang = [["Rủi ro", "Chiến lược", "Hành động chính"],
-    ["Ước tính chi phí sai", "Giảm thiểu", "Ước tính 3 điểm, Monte Carlo, dự phòng P80; theo dõi CPI"],
+    ["Ước tính chi phí sai", "Giảm thiểu", "Ước tính 3 điểm, thẩm tra dự toán độc lập; theo dõi CPI"],
     ["Chậm ra quyết định", "Giảm thiểu", "Ma trận RACI, thời hạn phê duyệt trong hợp đồng"],
     ["Hợp đồng không rõ", "Né tránh", "Mẫu hợp đồng chuẩn (FIDIC), rà soát pháp lý"],
     ["Bất ổn chính trị", "Chuyển giao", "Bảo hiểm rủi ro chính trị, điều khoản ổn định"],
@@ -266,22 +270,14 @@ function anh(s, file, x, y, w, h) {
   s.addText("PM tác động được chủ yếu ở rủi ro nội bộ – nhất là ước tính chi phí, tiến độ, khả thi", { x: 0.6, y: 5.6, w: 12.1, h: 0.8, fontSize: 17, bold: true, color: C.accent3, isTextBox: true });
 }
 
-// ===== 13. Công cụ và quản lý dự án báo cáo =====
+// ===== 13. Thực nghiệm cỡ mẫu =====
 {
-  const s = slideMoi("Công cụ đã dùng và quản lý chính quá trình làm báo cáo", "Mỗi công cụ trả lời một câu hỏi: Excel và PIM cho biết rủi ro nào quan trọng; PLS-SEM cho biết nhóm nào ảnh hưởng tới kết quả; MS Project và Monte Carlo cho biết cần dự phòng bao nhiêu. Em cũng dùng WBS, Gantt, sổ rủi ro để quản lý chính việc làm báo cáo; Gantt cho thấy trễ 22–25/10 và đã làm bù.");
-  anh(s, KQ("gantt_bao_cao.png"), 6.6, 1.3, 6.2, 4.3);
-  const cc = [["Excel", "RII, ma trận PIM, sổ rủi ro, kiểm tra công thức"],
-    ["Python / R", "PLS-SEM, bootstrap, HTMT, mô phỏng – mã nguồn mở"],
-    ["SPSS, SmartPLS", "Bài báo dùng – thương mại"],
-    ["MS Project", "WBS, đường găng, baseline"],
-    ["Monte Carlo", "P80, dự phòng tiến độ, độ nhạy"]];
-  cc.forEach(([t, nd], i) => {
-    const y = 1.45 + i * 1.0;
-    hop(s, 0.6, y, 5.7, 0.85);
-    s.addText(t, { x: 0.8, y: y + 0.08, w: 1.9, h: 0.7, fontSize: 15, bold: true, color: C.accent1, valign: "middle", isTextBox: true, margin: 0 });
-    s.addText(nd, { x: 2.75, y: y + 0.08, w: 3.4, h: 0.7, fontSize: 13, color: C.text1, valign: "middle", isTextBox: true, margin: 0 });
-  });
-  s.addText("Excel và Python cho kết quả trùng nhau ở cả 9 phép kiểm tra", { x: 6.6, y: 5.85, w: 6.2, h: 0.6, fontSize: 15, italic: true, color: C.text2, isTextBox: true });
+  const s = slideMoi("Thực nghiệm: giá trị t của bài báo có hợp lý không?", "Em sinh dữ liệu với cỡ mẫu từ 68 đến 3000 phiếu, mỗi cỡ chạy bootstrap 1000 lần. Sai số chuẩn giảm theo 1 chia căn n, đúng lý thuyết. Ở 314 phiếu sai số là 0,063, trùng với kết quả bootstrap 5000 lần. Muốn sai số chỉ 0,003 đến 0,006 như bài báo thì cần khoảng 34.500 đến 138.000 phiếu. Vì vậy t từ 26 đến 44 khó có thể đến từ 314 phiếu. Trên dữ liệu thật Aceh, t cũng chỉ khoảng 2 đến 3.");
+  anh(s, KQ("tn_co_mau.png"), 0.5, 1.3, 7.8, 4.4);
+  soLon(s, 8.7, 1.4, 4.0, "0,063", "sai số chuẩn ở n = 314 (bài báo: 0,003–0,006)", C.accent2);
+  soLon(s, 8.7, 3.15, 4.0, "~34.500", "phiếu cần có để sai số chỉ 0,006", C.accent1);
+  gach(s, ["Sai số chuẩn giảm theo 1/√n – đúng lý thuyết bootstrap",
+    "t = 26–44 cho cả 13 giả thuyết khó có thể đến từ 314 phiếu; dữ liệu thật Aceh chỉ cho t ≈ 2–3"], 0.6, 5.85, 12.1, 1.2, 15);
 }
 
 // ===== 14. Phản biện =====
@@ -314,8 +310,8 @@ function anh(s, file, x, y, w, h) {
   s.addText([
     { text: "Kết luận chính của bài báo đứng vững: ở Yemen, rủi ro bên ngoài lấn át rủi ro nội bộ", options: { bullet: true, breakLine: true } },
     { text: "Kết luận chi tiết cho từng nhóm cần thận trọng: thiếu minh bạch phương pháp, nhiều mâu thuẫn", options: { bullet: true, breakLine: true } },
-    { text: "Ở bối cảnh ổn định (Thái Bình 2, Healthcare.gov, Aceh), rủi ro nội bộ mới là nguyên nhân chính", options: { bullet: true, breakLine: true } },
-    { text: "Người quản lý dự án cần đi tiếp tới ứng phó và dự phòng – đúng phần bài báo còn thiếu", options: { bullet: true } }],
+    { text: "Ở bối cảnh ổn định (Thái Bình 2, Nghi Sơn), rủi ro nội bộ mới là nguyên nhân chính khi xây dựng; ở Aceh hai khối ngang nhau", options: { bullet: true, breakLine: true } },
+    { text: "Giá trị t = 26–44 không hợp lý với 314 phiếu; bài báo cần công bố dữ liệu để kiểm chứng", options: { bullet: true } }],
     { placeholder: "body", paraSpaceAfter: 18 });
   s.addNotes("Tóm lại bốn ý chính. Cảm ơn thầy cô và các bạn đã lắng nghe.");
   sv++;
