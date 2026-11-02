@@ -1,7 +1,7 @@
 \chapter{Ví dụ thực tế và phân tích mở rộng}
 \label{chuong:mo-rong}
 
-Chương này áp dụng khung phân tích của bài báo vào hai trường hợp thực tế. Trường hợp thứ nhất là một dự án xây dựng của ngành dầu khí Việt Nam. Trường hợp thứ hai là một dự án hệ thống thông tin, lĩnh vực của môn học. Phần cuối chương trình bày các phân tích mở rộng và đánh giá phản biện bài báo.
+Chương này áp dụng khung 13 nhóm rủi ro của bài báo vào hai dự án thực tế của ngành dầu khí Việt Nam: Nhà máy Nhiệt điện Thái Bình 2 và Liên hợp Lọc hóa dầu Nghi Sơn. Phần cuối chương trình bày các phân tích mở rộng: kế hoạch ứng phó cho các rủi ro hàng đầu của bài báo, đánh giá phản biện bài báo và so sánh các công cụ phân tích.
 
 \section{Ví dụ 1: Dự án Nhà máy Nhiệt điện Thái Bình 2}
 \label{sec:thai-binh-2}
@@ -81,137 +81,71 @@ Từ đó có thể rút ra hai điểm:
   \item \textbf{Khung 13 nhóm rủi ro thì dùng lại được.} Mọi vấn đề của Thái Bình 2 đều xếp được vào các nhóm của bài báo. Bộ câu hỏi và mô hình có thể dùng để khảo sát lại trong bối cảnh Việt Nam, đúng với gợi ý ``nghiên cứu so sánh giữa các quốc gia'' ở mục 6.2 của bài báo.
 \end{enumerate}
 
-\section{Ví dụ 2: Quản lý rủi ro trong một dự án hệ thống thông tin}
-\label{sec:vi-du-httt}
+\section{Ví dụ 2: Dự án Liên hợp Lọc hóa dầu Nghi Sơn}
+\label{sec:nghi-son}
 
-\subsection{Dự án Healthcare.gov}
+\subsection{Giới thiệu dự án}
 
-Healthcare.gov là cổng đăng ký bảo hiểm y tế trực tuyến của Chính phủ Hoa Kỳ, do Trung tâm Dịch vụ Medicare và Medicaid (CMS) quản lý. Cổng chính thức mở cho người dân đăng ký từ ngày 1/10/2013, nhưng rất nhiều người không truy cập hoặc không sử dụng được. Báo cáo GAO-14-694 của Văn phòng Kiểm toán Chính phủ Hoa Kỳ~\cite{gao2014} cho biết:
-\begin{itemize}
-  \item Cam kết chi cho hệ thống chợ bảo hiểm liên bang (FFM) tăng từ 56 triệu USD (9/2011) lên hơn 209 triệu USD (2/2014). Cam kết chi cho cổng trao đổi dữ liệu (data hub) tăng từ 30 triệu lên gần 85 triệu USD.
-  \item CMS giao việc cho nhà thầu khi chưa xác định được các yêu cầu quan trọng, như số bang tham gia và số người dùng dự kiến. Hợp đồng lại theo hình thức thanh toán theo chi phí thực tế.
-  \item CMS không lập chiến lược mua sắm để nhận diện và ứng phó rủi ro theo quy định, và lần đầu áp dụng cách phát triển tăng dần (incremental).
-  \item Yêu cầu thay đổi liên tục, gây chậm trễ và lãng phí công sức của nhà thầu. CMS không dùng các kế hoạch giám sát chất lượng sẵn có.
-  \item Đánh giá mức sẵn sàng được dời từ tháng 3 sang tháng 9/2013, chỉ vài tuần trước ngày vận hành. Theo GAO, CMS đã đưa hệ thống vào hoạt động khi chưa kiểm chứng được hệ thống có đáp ứng các yêu cầu về hiệu năng hay không.
-\end{itemize}
-
-Nếu xếp các vấn đề trên vào 13 nhóm của Kassem~\cite{kassem2022}, phần lớn rơi vào nhóm \emph{nội bộ}: chủ đầu tư (CL, thay đổi yêu cầu, quyết định chậm), nghiên cứu khả thi (FD, giao việc khi chưa biết quy mô), đấu thầu và hợp đồng (TC, loại hợp đồng không phù hợp) và quản lý dự án (MR, thiếu chiến lược rủi ro, giám sát lỏng lẻo). Như vậy, giống ví dụ Thái Bình 2, đây là một thất bại chủ yếu do rủi ro nội bộ.
-
-\subsection{Khung 13 nhóm của Kassem có đủ cho dự án hệ thống thông tin không?}
-
-Giáo trình quản lý dự án công nghệ thông tin của Schwalbe~\cite{schwalbe2019} nêu năm nguồn rủi ro thường gặp ở dự án CNTT. Sách cũng nhắc lại bốn yếu tố thành công hàng đầu theo nghiên cứu của Standish Group: sự bảo trợ của lãnh đạo, sự trưởng thành về cảm xúc của đội ngũ, sự tham gia của người dùng, và tối ưu hóa phạm vi. Bảng~\ref{tab:nguon-rui-ro-cntt} đối chiếu năm nguồn rủi ro này với 13 nhóm của Kassem.
+Liên hợp Lọc hóa dầu Nghi Sơn (Thanh Hóa) là dự án lọc dầu lớn nhất Việt Nam, công suất khoảng 200.000 thùng dầu thô mỗi ngày. Dự án do liên doanh Công ty TNHH Lọc hóa dầu Nghi Sơn (NSRP) làm chủ đầu tư, gồm Kuwait Petroleum International (35,1\%), Idemitsu Kosan (35,1\%), Tập đoàn Dầu khí Việt Nam -- PVN (25,1\%) và Mitsui Chemicals (4,7\%)~\cite{vnf2018ns}. Tổng thầu EPC là liên danh do JGC (Nhật Bản) đứng đầu, gồm Chiyoda, GS E\&C, SK E\&C và Technip~\cite{meed2018ns}. Khác với Thái Bình 2, đây đúng là một dự án \emph{xây dựng dầu khí}, cùng loại với đối tượng nghiên cứu của bài báo. Bảng~\ref{tab:ns} tóm tắt các thông tin chính.
 
 \begin{table}[H]
 \centering
-\caption{Đối chiếu nguồn rủi ro của dự án CNTT (Schwalbe) với 13 nhóm của Kassem}
-\label{tab:nguon-rui-ro-cntt}
-\begin{tabularx}{\textwidth}{@{}L{3cm}XL{3.2cm}@{}}
+\caption{Thông tin chính của dự án Lọc hóa dầu Nghi Sơn (tổng hợp từ~\cite{vnf2018ns,meed2018ns,vne2018ns,vns2022ns})}
+\label{tab:ns}
+\begin{tabularx}{\textwidth}{@{}L{5.2cm}X@{}}
 \toprule
-\textbf{Nguồn rủi ro CNTT} & \textbf{Câu hỏi điển hình~\cite{schwalbe2019}} & \textbf{Nhóm tương ứng của Kassem} \\
+\textbf{Nội dung} & \textbf{Thông tin} \\
 \midrule
-Thị trường & Người dùng có chấp nhận và sử dụng sản phẩm không? Đối thủ có làm nhanh hơn không? & Không có \\
-Tài chính & Tổ chức có đủ khả năng tài chính? Dự án có đạt NPV, ROI dự kiến? & EC, một phần CL \\
-Công nghệ & Dự án có khả thi về kỹ thuật? Công nghệ đã chín muồi hay còn quá mới? Có lỗi thời trước khi xong? & Không có (một phần FD) \\
-Con người & Đội ngũ có đủ kỹ năng, kinh nghiệm? Lãnh đạo có ủng hộ? & CO, CN, MR, RM \\
-Cấu trúc, quy trình & Dự án làm thay đổi quy trình nghiệp vụ tới đâu? Phải tích hợp với bao nhiêu hệ thống khác? & Một phần LP, MR \\
+Tổng vốn đầu tư & Khoảng 9--9,2 tỷ USD, khoảng 70\% chi phí xây dựng vay qua Ngân hàng Hợp tác Quốc tế Nhật Bản (JBIC) \\
+Tiến độ chạy thử (1/2018) & Tổng thể đạt 96,6\%, nhưng chạy thử các phân xưởng chỉ đạt 39\%, chậm 54\% so với kế hoạch \\
+Vận hành thương mại & Dự kiến cuối năm 2018, chậm khoảng 16 tháng so với kế hoạch ban đầu \\
+Sai phạm phát hiện qua kiểm toán (2018) & Ban Quản lý dự án phía PVN để ngoài sổ sách khoảng 22,1 tỷ đồng tiền lãi tiền gửi; hồ sơ được chuyển cơ quan điều tra \\
+Giai đoạn vận hành (đến 2022) & Lỗ lũy kế hơn 61.000 tỷ đồng sau khoảng ba năm; đầu năm 2022 phải giảm 20\% công suất vì thiếu tiền mua dầu thô \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Khung của Kassem thiếu hẳn hai nguồn rủi ro quan trọng với dự án hệ thống thông tin là \textbf{rủi ro công nghệ} và \textbf{rủi ro thị trường} (người dùng có chấp nhận hệ thống không). Đây đúng là hai vấn đề lớn của Healthcare.gov: hệ thống không đáp ứng được tải khi vận hành, và người dân không đăng ký được. Ngược lại, các nhóm an ninh, chiến tranh, bất khả kháng của Kassem ít liên quan tới phần lớn dự án CNTT. Vì vậy, muốn dùng khung này cho dự án hệ thống thông tin thì phải bổ sung hai nhóm trên. Sổ đăng ký rủi ro của dự án mẫu ở mục tiếp theo đã có rủi ro công nghệ (R3, R10, R11) và rủi ro người dùng (R9).
+\subsection{Nguyên nhân chậm tiến độ và khó khăn}
 
-\subsection{Áp dụng công cụ cho một dự án hệ thống thông tin mẫu}
+Các nguồn tin cho thấy dự án gặp vấn đề ở hai giai đoạn khác nhau.
 
-Để minh họa cách dùng các công cụ quản lý rủi ro của môn học, báo cáo xây dựng một dự án mẫu: \emph{cổng đăng ký dịch vụ trực tuyến} gồm 12 công việc, từ khảo sát yêu cầu tới triển khai chính thức. Thời lượng mỗi công việc được ước lượng ba điểm (lạc quan, khả dĩ nhất, bi quan). Dự án có 12 rủi ro được rút ra từ bài học Healthcare.gov và xếp theo 13 nhóm của bài báo. \textbf{Các thông số này là giả định để minh họa}, không phải số liệu của một dự án cụ thể. Các công cụ được dùng gồm:
-\begin{itemize}
-  \item \textbf{MS Project}: lập lịch trình với các quan hệ phụ thuộc, xác định đường găng (file \texttt{vi-du-httt.xml}).
-  \item \textbf{Excel}: tính thời lượng kỳ vọng theo PERT, $t_e = (O + 4M + P)/6$, và lập sổ đăng ký rủi ro có điểm $P \times I$ cùng vùng màu theo đúng quy ước ma trận PIM ở Chương~\ref{chuong:phuong-phap} (file \texttt{vi-du-httt.xlsx}).
-  \item \textbf{Mô phỏng Monte Carlo} bằng Python, tương tự chức năng của phần mềm RiskyProject được giới thiệu trong môn học.
-\end{itemize}
+\textbf{Giai đoạn xây dựng và chạy thử.} Nguyên nhân chính được nêu là lỗi kỹ thuật trong thi công: phải sửa chữa các lỗi phát sinh ở phân xưởng công nghệ và phụ trợ khi chạy thử, đặc biệt là lỗi \emph{chất lượng mối hàn}~\cite{vnf2018ns,meed2018ns}. MEED cho biết việc đưa nhà máy vào vận hành bị lùi khoảng 16 tháng vì các lỗi hàn và lỗi thi công khác~\cite{meed2018ns}. Cùng thời gian đó, Kiểm toán Nhà nước phát hiện sai phạm về quản lý tài chính tại Ban Quản lý dự án phía PVN~\cite{vne2018ns}. Việc nhà máy chậm vận hành còn kéo theo hệ quả: PVN chỉ đạt 92\% kế hoạch sản xuất xăng dầu năm và khó chủ động kế hoạch nhập khẩu~\cite{vnf2018ns}.
 
-Với thời lượng khả dĩ nhất, đường găng là T1 $\to$ T2 $\to$ T3 $\to$ T5 $\to$ T7 $\to$ T8 $\to$ T9 $\to$ T10 $\to$ T12, dài 90 ngày làm việc. Tổng kỳ vọng PERT trên đường găng là 94,8 ngày, với độ lệch chuẩn 4,0 ngày. Trong sổ đăng ký rủi ro, có 4 rủi ro thuộc vùng đỏ: chủ đầu tư thay đổi yêu cầu (R1), đội phát triển thiếu kinh nghiệm (R3), ước tính khối lượng front-end quá thấp (R4) và tích hợp hệ thống cũ khó hơn dự kiến (R11).
+\textbf{Giai đoạn vận hành.} Sau khi vận hành, dự án chịu tác động của biến động giá dầu và biên lợi nhuận lọc dầu, đại dịch COVID-19, nhu cầu xăng giảm, cùng các điều khoản của hợp đồng bao tiêu sản phẩm (PVN cam kết mua sản phẩm trong 15 năm theo giá tương đương nhập khẩu, kèm ưu đãi thuế nhập khẩu 3--7\%). Năm 2022, nhà máy thiếu tiền mặt, phải giảm 20\% công suất, góp phần gây thiếu hụt xăng dầu trong nước. Các bên phải góp vốn khẩn cấp và bàn phương án tái cơ cấu~\cite{vns2022ns}.
 
-\section{Mô phỏng Monte Carlo tác động của rủi ro lên tiến độ}
-\label{sec:monte-carlo}
+\subsection{Đối chiếu với 13 nhóm rủi ro của bài báo}
 
-Ma trận PIM xếp hạng rủi ro nhưng không trả lời được câu hỏi mà chủ đầu tư quan tâm nhất: \emph{với các rủi ro này, khả năng dự án xong đúng hạn là bao nhiêu?} Mô phỏng Monte Carlo trả lời câu hỏi đó. Đây là kỹ thuật phân tích định lượng trong Bảng~\ref{tab:ky-thuat}. Theo Schwalbe~\cite{schwalbe2019}, Monte Carlo mô phỏng kết quả của mô hình (ở đây là sơ đồ mạng công việc) nhiều lần để có phân phối thống kê. Nhờ đó, nó cho biết xác suất hoàn thành trước một ngày cụ thể, thay vì chỉ cho một con số như PERT. Đầu vào là ước lượng lạc quan, khả dĩ nhất và bi quan của từng công việc, giống như PERT. Mô phỏng gồm 10.000 lần chạy, mỗi lần:
+Bảng~\ref{tab:ns-nhom} xếp các vấn đề của dự án vào 13 nhóm rủi ro trong mô hình của Kassem~\cite{kassem2022}, có tách theo giai đoạn.
+
+\begin{table}[H]
+\centering
+\caption{Các vấn đề của dự án Nghi Sơn xếp theo nhóm rủi ro của bài báo}
+\label{tab:ns-nhom}
+\begin{tabularx}{\textwidth}{@{}L{3.4cm}cL{2.3cm}X@{}}
+\toprule
+\textbf{Nhóm rủi ro} & \textbf{Loại} & \textbf{Giai đoạn} & \textbf{Biểu hiện ở dự án Nghi Sơn} \\
+\midrule
+Nhà thầu (CO) & Nội bộ & Xây dựng & Lỗi mối hàn và lỗi thi công, phải sửa chữa khi chạy thử \\
+Quản lý dự án (MR) & Nội bộ & Xây dựng & Chạy thử chậm 54\% so với kế hoạch; sai phạm tài chính tại Ban Quản lý dự án \\
+Chủ đầu tư (CL) & Nội bộ & Cả hai & Liên doanh bốn bên, quản trị được yêu cầu cải thiện; các bên phải góp vốn khẩn cấp năm 2022 \\
+Đấu thầu và hợp đồng (TC) & Nội bộ & Vận hành & Hợp đồng bao tiêu 15 năm, cơ chế giá và ưu đãi thuế tạo gánh nặng cho phía Việt Nam \\
+Khả thi và thiết kế (FD) & Nội bộ & Vận hành & Giả định về nhu cầu, biên lợi nhuận không đúng: lỗ lũy kế hơn 61.000 tỷ đồng \\
+Nguồn lực và vật tư (RM) & Nội bộ & Vận hành & Thiếu tiền mua dầu thô, phải giảm 20\% công suất \\
+Kinh tế quốc gia (EC) & Bên ngoài & Vận hành & Biến động giá dầu, biên lợi nhuận lọc dầu, nhu cầu xăng giảm \\
+Bất khả kháng (FM) & Bên ngoài & Vận hành & Đại dịch COVID-19 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Nhận xét}
+
 \begin{enumerate}
-  \item Rút thời lượng của từng công việc từ phân phối tam giác $(O, M, P)$.
-  \item Với mỗi rủi ro, rút ngẫu nhiên xem rủi ro có xảy ra hay không theo xác suất của nó. Nếu xảy ra, cộng thêm vào công việc bị ảnh hưởng một số ngày trễ lấy ngẫu nhiên đều trong khoảng [tối thiểu; tối đa].
-  \item Tính lại đường găng và thời gian hoàn thành dự án.
+  \item \textbf{Giai đoạn xây dựng: rủi ro nội bộ chiếm ưu thế}, giống Thái Bình 2 và khác Yemen. Nguyên nhân trực tiếp của 16 tháng chậm trễ là chất lượng thi công của nhà thầu (CO) và quản lý chạy thử (MR). Không có yếu tố chiến tranh hay an ninh nào. Ngay cả khi tổng thầu là các tập đoàn EPC quốc tế giàu kinh nghiệm, rủi ro nhóm nhà thầu vẫn xảy ra.
+  \item \textbf{Giai đoạn vận hành: rủi ro bên ngoài và rủi ro hợp đồng nổi lên.} Biến động giá dầu, COVID-19 (bên ngoài) cộng với điều khoản bao tiêu (hợp đồng) mới là nguyên nhân của khoản lỗ lớn. Bài báo của Kassem đo ảnh hưởng của rủi ro lên ``thành công dự án'' qua năm hậu quả (trễ, vượt chi phí, chất lượng, mục tiêu, dừng dự án), chủ yếu thuộc giai đoạn xây dựng. Trường hợp Nghi Sơn cho thấy nếu chỉ xét giai đoạn xây dựng thì sẽ bỏ sót phần lớn rủi ro tài chính của một dự án lọc dầu.
+  \item \textbf{Khung 13 nhóm vẫn dùng lại được}, nhưng nên bổ sung chiều \emph{giai đoạn dự án}. Cùng một nhóm, ví dụ đấu thầu và hợp đồng, có thể ít quan trọng khi thi công nhưng rất quan trọng khi vận hành. Đây là một hướng mở rộng cho mô hình của bài báo: khảo sát riêng theo từng giai đoạn, hoặc thêm biến kết quả cho giai đoạn vận hành.
 \end{enumerate}
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.95\textwidth]{mc_phan_phoi.png}
-\caption{Phân phối thời gian hoàn thành dự án mẫu qua 10.000 lần mô phỏng}
-\label{fig:mc-phan-phoi}
-\end{figure}
-
-\begin{table}[H]
-\centering
-\caption{Kết quả mô phỏng Monte Carlo (đơn vị: ngày làm việc)}
-\label{tab:mc}
-\begin{tabular}{@{}lcc@{}}
-\toprule
-\textbf{Chỉ số} & \textbf{Không tính rủi ro} & \textbf{Có rủi ro} \\
-\midrule
-Trung bình & 99,6 & 118,9 \\
-P50 & 99,5 & 118,2 \\
-P80 & 103,9 & 128,2 \\
-P90 & 106,2 & 134,1 \\
-Xác suất hoàn thành trong 95 ngày & 18,7\% & 0,7\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Kết quả (Hình~\ref{fig:mc-phan-phoi}, Bảng~\ref{tab:mc}) cho thấy:
-\begin{itemize}
-  \item \textbf{Kế hoạch 90 ngày gần như không thể đạt được.} Ngay cả khi không có rủi ro nào xảy ra, thời gian trung bình đã là 99,6 ngày. Lý do là phân phối thời lượng lệch về phía bi quan: trung bình của phân phối tam giác, $(O + M + P)/3$, cao hơn giá trị khả dĩ $M$. Khi tính thêm rủi ro, xác suất kịp hạn 95 ngày chỉ còn 0,7\%.
-  \item \textbf{Dự phòng thời gian.} Để có 80\% khả năng hoàn thành, dự án cần khoảng 128 ngày, tức phải dự phòng thêm khoảng 38 ngày so với kế hoạch 90 ngày. Đây chính là cơ sở định lượng để lập \emph{dự phòng tiến độ} (schedule reserve) trong PMBOK~\cite{pmbok6}.
-  \item \textbf{Chỉ số tới hạn.} Các công việc T4 (thiết kế giao diện) và T6 (front-end) chỉ nằm trên đường găng ở khoảng 1\% số lần mô phỏng, vì nhánh này có thời gian dự trữ lớn.
-\end{itemize}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.95\textwidth]{mc_do_nhay.png}
-\caption{Biểu đồ độ nhạy: đóng góp kỳ vọng của từng rủi ro vào thời gian dự án}
-\label{fig:mc-do-nhay}
-\end{figure}
-
-Biểu đồ độ nhạy (Hình~\ref{fig:mc-do-nhay}) xếp các rủi ro theo \emph{đóng góp kỳ vọng}, tức xác suất nhân với số ngày dự án bị kéo dài khi rủi ro xảy ra. Ba rủi ro cần ưu tiên ứng phó là R1 (chủ đầu tư thay đổi yêu cầu), R11 (tích hợp hệ thống cũ) và R3 (đội phát triển thiếu kinh nghiệm). Cả ba đều là bài học trực tiếp từ Healthcare.gov.
-
-So sánh với ma trận PIM có một kết quả đáng chú ý. Rủi ro R4 nằm ở \emph{vùng đỏ} của ma trận, nhưng trong mô phỏng gần như không ảnh hưởng tới tiến độ (đóng góp kỳ vọng 0,1 ngày), vì nó tác động lên nhánh front-end có thời gian dự trữ. Ngược lại, R2 (chậm phê duyệt UAT) chỉ ở vùng vàng nhưng xếp thứ tư về độ nhạy, vì nó nằm trên đường găng. Ma trận PIM chỉ xét từng rủi ro riêng lẻ. Muốn biết rủi ro thực sự ảnh hưởng tới dự án ra sao, cần ghép rủi ro vào lịch trình, và đó là giá trị mà phân tích định lượng bổ sung cho phân tích định tính.
-
-\textbf{Thử kịch bản trễ.} Để thấy rõ vai trò của đường găng, lần lượt cho từng công việc trễ 5 ngày (theo thời lượng khả dĩ) và tính lại ngày kết thúc (Hình~\ref{fig:tn-tre-viec}). Chín công việc trên đường găng làm dự án lùi đúng 5 ngày. Ba công việc còn lại (T4, T6, T11) không làm dự án lùi ngày nào, vì chúng có thời gian dự trữ 15--16 ngày. Hai kịch bản T5 trễ và T6 trễ được xuất thành hai file MS Project riêng (\texttt{vi-du-httt-T5-tre.xml} và \texttt{vi-du-httt-T6-tre.xml}): T5 trễ đẩy ngày kết thúc từ 90 lên 95 ngày, còn T6 trễ vẫn giữ 90 ngày.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.85\textwidth]{tn_tre_viec.png}
-\caption{Số ngày dự án bị lùi khi từng công việc trễ 5 ngày}
-\label{fig:tn-tre-viec}
-\end{figure}
-
-\textbf{Thử kịch bản ứng phó.} Giả sử áp dụng biện pháp giảm thiểu làm xác suất của một rủi ro giảm xuống 0,15, rồi chạy lại mô phỏng với cùng chuỗi số ngẫu nhiên để so sánh công bằng (Bảng~\ref{tab:tn-ung-pho}).
-
-\begin{table}[H]
-\centering
-\caption{Hiệu quả của các kịch bản giảm thiểu rủi ro (10.000 lần mô phỏng, đơn vị: ngày)}
-\label{tab:tn-ung-pho}
-\begin{tabular}{@{}lcccc@{}}
-\toprule
-\textbf{Kịch bản} & \textbf{Trung bình} & \textbf{P80} & \textbf{P80 giảm} & \textbf{Kịp hạn 95 ngày} \\
-\midrule
-Hiện trạng & 118,9 & 128,2 & -- & 0,7\% \\
-Giảm R1 (0,40 → 0,15) & 116,3 & 125,2 & 3,0 & 1,0\% \\
-Giảm R11 (0,40 → 0,15) & 116,9 & 126,1 & 2,1 & 1,0\% \\
-Giảm R4 (0,35 → 0,15) & 118,8 & 128,2 & 0,0 & 0,7\% \\
-Giảm cả R1 và R11 & 114,3 & 122,9 & 5,3 & 1,6\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Giảm R1 rút P80 được 3 ngày, giảm cả R1 và R11 rút được 5,3 ngày. Ngược lại, giảm R4 (rủi ro ở vùng đỏ của PIM) không thay đổi gì, đúng như dự đoán từ biểu đồ độ nhạy. Kết quả này cho người quản lý một tiêu chí rõ ràng để chọn biện pháp: chỉ nên chi cho biện pháp giảm thiểu nếu chi phí của nó nhỏ hơn giá trị của số ngày tiết kiệm được. Đồng thời, ngay cả khi giảm cả hai rủi ro lớn nhất, xác suất kịp hạn 95 ngày vẫn dưới 2\%. Như vậy vấn đề gốc của dự án mẫu là kế hoạch 90 ngày quá lạc quan, và cần đàm phán lại hạn chót chứ không chỉ ứng phó từng rủi ro.
+So sánh hai ví dụ: cả Thái Bình 2 và Nghi Sơn đều là dự án lớn của ngành dầu khí Việt Nam bị chậm tiến độ nghiêm trọng, và trong cả hai trường hợp, nguyên nhân gốc ở giai đoạn xây dựng đều là rủi ro \emph{nội bộ}: năng lực nhà thầu, quản lý dự án và chủ đầu tư. Điều này củng cố nhận định ở Mục~\ref{sec:thai-binh-2} rằng kết luận ``rủi ro bên ngoài mạnh hơn'' của bài báo gắn với bối cảnh xung đột ở Yemen, còn khung 13 nhóm rủi ro thì có giá trị chung.
 
 \section{Từ kết quả phân tích đến kế hoạch ứng phó rủi ro}
 \label{sec:ung-pho}
@@ -246,13 +180,13 @@ EC1 & Khủng hoảng kinh tế, tài chính & Chuyển giao, giảm thiểu & �
 
 Sổ đăng ký rủi ro đầy đủ trong file Excel theo cấu trúc mà Schwalbe~\cite{schwalbe2019} đề xuất: mã rủi ro, thứ hạng, tên, mô tả, nhóm, nguyên nhân gốc, dấu hiệu cảnh báo (trigger), phương án ứng phó, người phụ trách, xác suất, tác động và tình trạng. Schwalbe khuyên viết mô tả rủi ro theo mẫu ``Vì \textless nguyên nhân\textgreater, \textless sự kiện\textgreater{} có thể xảy ra, dẫn tới \textless hậu quả\textgreater''. Ví dụ với rủi ro FD4: \emph{Vì nghiên cứu khả thi làm vội và thiếu dữ liệu về giá vật tư, dự toán có thể thấp hơn thực tế, dẫn tới vượt chi phí và phải điều chỉnh tổng mức đầu tư}. Trường hợp Thái Bình 2, với tổng mức đầu tư tăng 32,7\%, chính là kịch bản này.
 
-Lập kế hoạch xong mới là một nửa công việc. Để \emph{giám sát}, Schwalbe đề xuất kỹ thuật \textbf{theo dõi 10 rủi ro hàng đầu} (Top Ten Risk Item Tracking): định kỳ, ví dụ hằng tháng, họp với lãnh đạo để xem thứ hạng hiện tại và kỳ trước của từng rủi ro, số kỳ rủi ro đó nằm trong danh sách, và tiến độ xử lý. Các rủi ro ưu tiên thấp được đưa vào \textbf{danh sách theo dõi} (watch list) để không bị bỏ quên. Về tài chính, cần phân biệt \textbf{dự phòng rủi ro} (contingency reserve), dành cho các rủi ro đã nhận diện như 10 rủi ro trong Bảng~\ref{tab:ung-pho}, với \textbf{dự phòng quản lý} (management reserve), dành cho rủi ro chưa lường trước~\cite{schwalbe2019,pmbok6}. Quy mô dự phòng rủi ro có thể tính bằng Monte Carlo như ở mục~\ref{sec:monte-carlo}.
+Lập kế hoạch xong mới là một nửa công việc. Để \emph{giám sát}, Schwalbe đề xuất kỹ thuật \textbf{theo dõi 10 rủi ro hàng đầu} (Top Ten Risk Item Tracking): định kỳ, ví dụ hằng tháng, họp với lãnh đạo để xem thứ hạng hiện tại và kỳ trước của từng rủi ro, số kỳ rủi ro đó nằm trong danh sách, và tiến độ xử lý. Các rủi ro ưu tiên thấp được đưa vào \textbf{danh sách theo dõi} (watch list) để không bị bỏ quên. Về tài chính, cần phân biệt \textbf{dự phòng rủi ro} (contingency reserve), dành cho các rủi ro đã nhận diện như 10 rủi ro trong Bảng~\ref{tab:ung-pho}, với \textbf{dự phòng quản lý} (management reserve), dành cho rủi ro chưa lường trước~\cite{schwalbe2019,pmbok6}. Quy mô dự phòng rủi ro có thể tính bằng các kỹ thuật phân tích định lượng trong Bảng~\ref{tab:ky-thuat}, như mô phỏng Monte Carlo.
 
 Khi lập kế hoạch này, có ba điểm mà bản thân bài báo không chỉ ra:
 \begin{enumerate}
   \item \textbf{Ma trận PIM không giúp phân biệt mức ưu tiên trong nhóm 10 rủi ro này.} Quy đổi từ RII thì cả 10 rủi ro đều có điểm $P \times I$ từ 16 đến 20, cùng nằm trong vùng đỏ. Muốn xếp thứ tự ưu tiên thì phải dùng thêm RII (giá trị liên tục) và một tiêu chí thứ ba là \emph{khả năng kiểm soát}.
   \item \textbf{Bốn trong mười rủi ro nằm ngoài tầm kiểm soát của các bên dự án}: chính phủ bất ổn, bất ổn chính trị, chiến tranh và khủng hoảng kinh tế. Với các rủi ro này, người quản lý dự án không thể giảm xác suất xảy ra. Các công cụ phù hợp là chuyển giao (bảo hiểm, điều khoản hợp đồng), báo cáo lên cấp trên và lập \emph{dự phòng}. PMBOK phân biệt \emph{dự phòng rủi ro} (contingency reserve) cho các rủi ro đã nhận diện với \emph{dự phòng quản lý} (management reserve) cho các rủi ro chưa lường trước~\cite{pmbok6}. Cần lưu ý thêm: rủi ro ``chính phủ bất ổn'' bị bài báo xếp vào nhóm chủ đầu tư (CL2), dù bản chất là rủi ro chính trị. Đây thêm một ví dụ về việc phân nhóm chưa chặt chẽ, như đã thấy ở phần giá trị phân biệt (mục~\ref{sec:kiem-tra}).
-  \item \textbf{Ba trong sáu rủi ro còn lại thuộc nhóm nghiên cứu khả thi và thiết kế}: ước tính chi phí sai, ước tính tiến độ sai và nghiên cứu khả thi không đúng. Đây chính là các quy trình \emph{lập kế hoạch} của quản lý dự án, nên ứng phó tốt nhất là dùng đúng các công cụ của môn học: ước tính ba điểm, phân tích đường găng, mô phỏng Monte Carlo (mục~\ref{sec:monte-carlo}) và theo dõi bằng quản lý giá trị thu được (chỉ số CPI, SPI). Nói cách khác, dù mô hình của bài báo cho thấy rủi ro bên ngoài có ảnh hưởng tổng thể lớn hơn, thì phần mà người quản lý dự án \emph{có thể tác động} lại nằm chủ yếu ở các rủi ro nội bộ.
+  \item \textbf{Ba trong sáu rủi ro còn lại thuộc nhóm nghiên cứu khả thi và thiết kế}: ước tính chi phí sai, ước tính tiến độ sai và nghiên cứu khả thi không đúng. Đây chính là các quy trình \emph{lập kế hoạch} của quản lý dự án, nên ứng phó tốt nhất là dùng đúng các công cụ của môn học: ước tính ba điểm, phân tích đường găng, mô phỏng Monte Carlo và theo dõi bằng quản lý giá trị thu được (chỉ số CPI, SPI). Nói cách khác, dù mô hình của bài báo cho thấy rủi ro bên ngoài có ảnh hưởng tổng thể lớn hơn, thì phần mà người quản lý dự án \emph{có thể tác động} lại nằm chủ yếu ở các rủi ro nội bộ.
 \end{enumerate}
 
 \section{Đánh giá phản biện bài báo}
@@ -263,7 +197,7 @@ Khi lập kế hoạch này, có ba điểm mà bản thân bài báo không ch�
 \begin{itemize}
   \item \textbf{Kết hợp nhiều lớp phân tích.} RII xếp hạng, PIM phân vùng và PLS-SEM đo ảnh hưởng. Mỗi lớp trả lời một câu hỏi khác nhau, và các lớp cho ra kết quả định tính thống nhất.
   \item \textbf{Mẫu khảo sát đủ lớn và đúng đối tượng.} 314 người trả lời thuộc cả ba vai trò chủ đầu tư, nhà thầu và tư vấn; phần lớn có trên 10 năm kinh nghiệm.
-  \item \textbf{Khung 13 nhóm rủi ro có giá trị tham khảo.} Khung này dùng lại được cho cả dự án xây dựng ở Việt Nam (ví dụ 1) và dự án hệ thống thông tin (ví dụ 2).
+  \item \textbf{Khung 13 nhóm rủi ro có giá trị tham khảo.} Mọi vấn đề của hai dự án dầu khí Việt Nam ở Mục~\ref{sec:thai-binh-2} và~\ref{sec:nghi-son} đều xếp được vào các nhóm của khung này.
   \item \textbf{Phần tính toán cơ bản chính xác.} RII, AVE, CR, $Q^2$ và các chỉ số bậc 2 đều tính lại được từ chính số liệu của bài (Chương~\ref{chuong:tai-hien}).
 \end{itemize}
 
@@ -288,7 +222,8 @@ Khi lập kế hoạch này, có ba điểm mà bản thân bài báo không ch�
   \item Báo cáo HTMT kèm khoảng tin cậy bootstrap. Gộp hoặc tách lại các nhóm chồng lấn (MR -- RM; EC -- PO -- SE).
   \item Nói rõ cách ước lượng mô hình bậc 2 theo hướng dẫn của Sarstedt và cộng sự~\cite{sarstedt2019hoc}. Báo cáo riêng hệ số từ nhóm tới khái niệm bậc 2 và tổng hiệu ứng lên thành công dự án.
   \item Thay GoF bằng đánh giá khả năng dự báo ngoài mẫu (PLSpredict~\cite{shmueli2019}). Dùng PLSc~\cite{dijkstra2015} để giảm sai lệch do sai số đo.
-  \item Bổ sung phân tích định lượng tác động lên tiến độ và chi phí, như mô phỏng Monte Carlo ở mục~\ref{sec:monte-carlo}, để chuyển từ ``rủi ro nào quan trọng'' sang ``dự án cần dự phòng bao nhiêu''.
+  \item Khảo sát và phân tích riêng theo giai đoạn dự án (xây dựng, vận hành), vì như ví dụ Nghi Sơn cho thấy, cùng một nhóm rủi ro có thể quan trọng khác nhau ở từng giai đoạn.
+  \item Bổ sung phân tích định lượng tác động lên tiến độ và chi phí, ví dụ mô phỏng Monte Carlo, để chuyển từ ``rủi ro nào quan trọng'' sang ``dự án cần dự phòng bao nhiêu''.
 \end{itemize}
 
 \section{So sánh các công cụ hỗ trợ quản lý rủi ro}
@@ -312,30 +247,8 @@ Excel & Nhận diện, phân tích định tính (sổ rủi ro, RII, PIM) & Ph�
 SPSS (bài báo dùng) & Phân tích dữ liệu khảo sát (thống kê mô tả, Cronbach's $\alpha$) & Giao diện trực quan, chuẩn trong nghiên cứu khảo sát & Thương mại; bản gốc không có PLS-SEM \\
 SmartPLS (bài báo dùng) & Phân tích định lượng quan hệ rủi ro -- kết quả (PLS-SEM) & Vẽ mô hình kéo thả, có sẵn bootstrap, HTMT, PLSpredict & Thương mại; kết quả phụ thuộc thiết lập mặc định, khó tái lập nếu không công bố các thiết lập \\
 R (seminr) và Python & PLS-SEM, mô phỏng, kiểm tra số liệu & Miễn phí, mã nguồn mở, tái lập được hoàn toàn~\cite{hair2021workbook}; linh hoạt (dữ liệu mô phỏng, kiểm chứng với nghiệm giải tích) & Cần biết lập trình; thư viện có thể có sai lệch (như \texttt{plspm} 0.5.4 ở mục~\ref{sec:quy-trinh}) \\
-MS Project & Lập kế hoạch, giám sát (WBS, lịch trình, đường găng, baseline) & Chuẩn công nghiệp; tự tính đường găng; theo dõi kế hoạch so với thực tế & Không có phân tích rủi ro định lượng sẵn; phải thêm công cụ bổ trợ \\
-RiskyProject / Monte Carlo & Phân tích định lượng (rủi ro tiến độ, chi phí) & Gắn rủi ro vào lịch trình, cho phân phối thời gian hoàn thành, P80, độ nhạy & Kết quả phụ thuộc vào ước lượng xác suất và tác động đầu vào; RiskyProject là phần mềm thương mại \\
 \bottomrule
 \end{longtable}
 }
 
-Các công cụ này \emph{bổ sung} cho nhau chứ không thay thế nhau. Excel và ma trận PIM trả lời câu hỏi ``rủi ro nào quan trọng''. PLS-SEM trả lời ``nhóm rủi ro nào ảnh hưởng tới kết quả dự án''. MS Project kết hợp với Monte Carlo trả lời ``dự án cần dự phòng bao nhiêu và rủi ro nào làm chậm dự án nhất''. Bài báo chỉ dừng ở hai câu hỏi đầu, trong khi câu hỏi thứ ba mới là câu hỏi người quản lý dự án cần trả lời khi lập kế hoạch.
-
-\section{Áp dụng công cụ quản lý dự án cho chính quá trình làm báo cáo}
-\label{sec:quan-ly-bao-cao}
-
-Bản thân việc làm báo cáo này cũng là một dự án nhỏ: có phạm vi, thời hạn (04/11/2026) và rủi ro. Báo cáo áp dụng chính các công cụ của môn học để quản lý quá trình thực hiện:
-\begin{itemize}
-  \item \textbf{WBS} gồm 7 nhóm và 46 công việc (khoảng 155 giờ công), mỗi công việc gắn với một sản phẩm cụ thể và một mục trong barem chấm điểm. 12 công việc là việc phát sinh, không có trong kế hoạch ban đầu (ví dụ kiểm chứng PLS-SEM với thư viện plspm, phân tích dữ liệu thật Aceh), được ghi riêng để thấy phạm vi đã mở rộng bao nhiêu so với baseline.
-  \item \textbf{Biểu đồ Gantt} so sánh kế hoạch ban đầu (baseline) với thực tế, lấy theo lịch sử commit trên GitHub (Hình~\ref{fig:gantt-bao-cao}).
-  \item \textbf{Sổ đăng ký rủi ro} gồm 11 rủi ro, chấm điểm $P \times I$ theo cùng quy ước với ma trận PIM. Ví dụ: không có dữ liệu gốc (R1, vùng đỏ, ứng phó bằng hai hướng tái hiện ở Chương~\ref{chuong:tai-hien}), chậm tiến độ (R3, vùng đỏ, ứng phó bằng làm bù và ưu tiên các mục có trong barem).
-  \item \textbf{Kế hoạch trên MS Project} có baseline, phần trăm hoàn thành và ngày trạng thái.
-\end{itemize}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth]{gantt_bao_cao.png}
-\caption{Kế hoạch và thực tế thực hiện báo cáo (tại ngày 02/11/2026; (*) là việc phát sinh)}
-\label{fig:gantt-bao-cao}
-\end{figure}
-
-Biểu đồ Gantt cho thấy giai đoạn 22--25/10 bị trễ so với kế hoạch. Phần việc đó được làm bù trong ngày 26/10, đồng thời nhiều việc dự kiến cho giai đoạn 27/10--01/11 cũng hoàn thành sớm. Ngày 27/10 và 30/10 dùng để bổ sung các việc phát sinh, ngày 01/11 hoàn thiện định dạng và xuất PDF. Các thực nghiệm bổ sung (nhóm 6) dự kiến cho ngày 02--03/11 cũng được làm sớm trong ngày 01/11. Độ trễ ban đầu đúng là rủi ro R3 đã nhận diện trong sổ đăng ký. Việc theo dõi bằng baseline giúp phát hiện sớm độ trễ và điều chỉnh kế hoạch kịp thời, thay vì chỉ phát hiện ra khi đã sát hạn nộp.
+Các công cụ này \emph{bổ sung} cho nhau chứ không thay thế nhau. Excel với RII và ma trận PIM trả lời câu hỏi ``rủi ro nào quan trọng''. PLS-SEM, dù chạy bằng SmartPLS hay Python/R, trả lời ``nhóm rủi ro nào ảnh hưởng tới kết quả dự án''. Khác biệt lớn nhất giữa phần mềm thương mại mà bài báo dùng và công cụ mã nguồn mở là \emph{khả năng tái lập}: với Excel và Python, mọi bước tính trong Chương~\ref{chuong:tai-hien} đều kiểm tra lại được, còn với SmartPLS thì người đọc phải tin vào các thiết lập mà bài báo không công bố.
