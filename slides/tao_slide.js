@@ -167,7 +167,7 @@ function anh(s, file, x, y, w, h) {
 // ===== 5. PLS-SEM =====
 {
   const s = slideMoi("Mô hình PLS-SEM hai bậc của bài báo", "Biến tiềm ẩn như rủi ro chủ đầu tư không đo trực tiếp được, chỉ đo qua câu hỏi. PLS-SEM ước lượng đồng thời mô hình đo lường và mô hình cấu trúc. Mô hình của bài có hai bậc: 13 nhóm gom thành nội bộ và bên ngoài, cùng tác động lên ảnh hưởng tới thành công dự án. Bài chọn PLS-SEM vì dữ liệu Likert không chuẩn và mô hình phức tạp.");
-  anh(s, HINH("mo_hinh_nghien_cuu.png"), 0.5, 1.3, 8.4, 5.8);
+  anh(s, HINH("mo_hinh_nghien_cuu.png"), 0.4, 1.2, 8.6, 6.0);
   gach(s, [
     "Mô hình đo lường: câu hỏi ↔ nhóm (loading, AVE, CR)",
     "Mô hình cấu trúc: nhóm → kết quả (β, R², f², Q²)",
@@ -180,14 +180,14 @@ function anh(s, file, x, y, w, h) {
 // ===== 6. Quy trình tái hiện =====
 {
   const s = slideMoi("Tái hiện thực nghiệm khi không có dữ liệu gốc", "Tác giả không công bố dữ liệu. Em tái hiện theo ba hướng: kiểm tra số liệu đã công bố bằng Python và Excel; chạy lại toàn bộ quy trình trên dữ liệu mô phỏng theo cấu trúc bài báo, với thuật toán PLS-SEM tự cài đặt, đã kiểm chứng với nghiệm giải tích; và làm đúng bốn bước của bài báo trên một bộ dữ liệu thật công khai.");
-  anh(s, HINH("quy_trinh_tai_hien.png"), 0.6, 1.3, 8.0, 4.4);
-  hop(s, 8.9, 1.4, 3.85, 3.0);
+  anh(s, HINH("quy_trinh_tai_hien.png"), 0.4, 1.2, 7.6, 5.95);
+  hop(s, 8.6, 1.4, 4.15, 3.0);
   s.addText([{ text: "Công cụ", options: { bold: true, color: C.accent1, breakLine: true } },
     { text: "Python (tự cài đặt PLS-SEM, bootstrap, HTMT)", options: { bullet: true, breakLine: true } },
     { text: "Excel (kiểm tra bằng công thức)", options: { bullet: true, breakLine: true } },
     { text: "Kiểm chứng: trùng nghiệm giải tích tới 3×10⁻¹¹", options: { bullet: true } }],
-    { x: 9.1, y: 1.55, w: 3.5, h: 2.75, fontSize: 15, valign: "top", color: C.text1, paraSpaceAfter: 6, isTextBox: true });
-  s.addText("Ba hướng trả lời ba câu hỏi: số liệu có nhất quán? quy trình cho ra gì? trên dữ liệu thật thì sao?", { x: 0.6, y: 6.0, w: 12.1, h: 0.7, fontSize: 16, bold: true, color: C.accent3, isTextBox: true });
+    { x: 8.8, y: 1.55, w: 3.8, h: 2.75, fontSize: 15, valign: "top", color: C.text1, paraSpaceAfter: 6, isTextBox: true });
+  s.addText("Ba hướng trả lời ba câu hỏi: số liệu có nhất quán? quy trình cho ra gì? trên dữ liệu thật thì sao?", { x: 8.6, y: 4.7, w: 4.15, h: 1.6, fontSize: 16, bold: true, color: C.accent3, isTextBox: true });
 }
 
 // ===== 7. Kiểm tra số liệu =====
