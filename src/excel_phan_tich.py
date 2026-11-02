@@ -210,7 +210,7 @@ def sheet_ave_cr(wb):
 
 def sheet_fornell_larcker(wb):
     ws = wb.create_sheet("Fornell-Larcker")
-    dau_trang(ws, "TIÊU CHÍ FORNELL–LARCKER (Bảng 9, dựng lại từ các đường chéo trong PDF)",
+    dau_trang(ws, "TIÊU CHÍ FORNELL–LARCKER (Bảng 9 của bài báo)",
               "Tam giác dưới: số liệu bài báo. Tam giác trên: công thức đối xứng. Ô đỏ: tương quan lớn hơn √AVE của "
               "một trong hai nhóm (vi phạm).")
     fl = pd.read_csv(PUB / "bang9_fornell_larcker.csv", index_col=0)

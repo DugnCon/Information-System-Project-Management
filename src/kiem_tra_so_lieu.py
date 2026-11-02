@@ -176,7 +176,7 @@ def kiem_tra_fornell_larcker():
     tri = M[np.tril_indices(len(ten), -1)]
     ghi("## 4. Fornell–Larcker (Bảng 9)")
     ghi()
-    ghi("Bản PDF in Bảng 9 theo từng đường chéo; ma trận đã được dựng lại trong data/published/bang9_fornell_larcker.csv.")
+    ghi("Ma trận Bảng 9 (tam giác dưới) được gõ lại trong data/published/bang9_fornell_larcker.csv.")
     ghi()
     ghi(df.to_markdown(index=False))
     ghi()

@@ -157,8 +157,8 @@ def main():
     bo.to_csv(TAB / "aceh_loai_cau.csv", index=False)
     tc["nhom"] = [NHOM.get(g, "Y (chậm trễ)") for g in tc.index]
     tc.round(3).to_csv(TAB / "aceh_do_tin_cay.csv")
-    ghi(f"Ban đầu {duoi}/{len(kq0.loading)} câu có loading < 0,708. Loại câu theo quy tắc của Hair và cộng sự "
-        "(tài liệu bài báo trích cho Bảng 3), giống cách bài báo loại EF3: luôn loại câu có loading < 0,4; "
+    ghi(f"Ban đầu {duoi}/{len(kq0.loading)} câu có loading < 0,708. Loại câu theo quy tắc ở Hình 6 của bài báo "
+        "(Hair và cộng sự diễn đạt cụ thể), giống cách bài báo loại EF3: luôn loại câu có loading < 0,4; "
         "câu có loading 0,4–0,708 chỉ loại khi nhóm của nó chưa đạt AVE ≥ 0,5 hoặc CR ≥ 0,7. "
         "Mỗi lần loại một câu thấp nhất rồi ước lượng lại.", "",
         f"Đã loại {len(bo)} câu:", "", bo.to_markdown(index=False) if len(bo) else "(không có)", "",

@@ -163,7 +163,7 @@ def ve_quy_trinh():
         dam=True, chu_mau="white")
     cot = [
         (2.4, "HƯỚNG 1\nKiểm tra số liệu đã công bố", "#cfe2f3",
-         ["Gõ lại 9 bảng thành CSV\n(dựng lại Bảng 9 từ các đường chéo)",
+         ["Gõ lại 9 bảng thành CSV\n(Bảng 5–9 và 11–14)",
           "Tính lại RII, mức PIM, AVE, CR,\n√AVE, Q², GoF, f², SE = β/t",
           "Đối chiếu với số in trong bài\n(sai số làm tròn ± 0,0015)"]),
         (7.0, "HƯỚNG 2\nPhân tích trên dữ liệu mô phỏng", "#fce5cd",
