@@ -65,7 +65,7 @@ Không thực hiện được: bảng hỏi của Rauzana chỉ hỏi mức ản
 
 ### 4.1. Mô hình đo lường
 
-Ban đầu 14/64 câu có loading < 0,708. Loại câu theo quy tắc của Hair và cộng sự (tài liệu bài báo trích cho Bảng 3), giống cách bài báo loại EF3: luôn loại câu có loading < 0,4; câu có loading 0,4–0,708 chỉ loại khi nhóm của nó chưa đạt AVE ≥ 0,5 hoặc CR ≥ 0,7. Mỗi lần loại một câu thấp nhất rồi ước lượng lại.
+Ban đầu 14/64 câu có loading < 0,708. Loại câu theo quy tắc ở Hình 6 của bài báo (Hair và cộng sự diễn đạt cụ thể), giống cách bài báo loại EF3: luôn loại câu có loading < 0,4; câu có loading 0,4–0,708 chỉ loại khi nhóm của nó chưa đạt AVE ≥ 0,5 hoặc CR ≥ 0,7. Mỗi lần loại một câu thấp nhất rồi ước lượng lại.
 
 Đã loại 5 câu:
 

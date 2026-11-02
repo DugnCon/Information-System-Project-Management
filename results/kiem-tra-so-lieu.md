@@ -70,7 +70,7 @@ Không phương án nào cho ra đúng AVE 0.549, kể cả khi bỏ EF3 như t�
 
 ## 4. Fornell–Larcker (Bảng 9)
 
-Bản PDF in Bảng 9 theo từng đường chéo; ma trận đã được dựng lại trong data/published/bang9_fornell_larcker.csv.
+Ma trận Bảng 9 (tam giác dưới) được gõ lại trong data/published/bang9_fornell_larcker.csv.
 
 | nhom   |   can_ave_bang9 |   can_ave_tu_bang8 |   tuong_quan_max | voi_nhom   |   khoang_cach | dat       |
 |:-------|----------------:|-------------------:|-----------------:|:-----------|--------------:|:----------|
@@ -101,9 +101,9 @@ Tương quan giữa biến tiềm ẩn đã cao như vậy thì HTMT (tính từ
 | tu   | den   |   beta |      t | p      |   do_lech_chuan_suy_ra |
 |:-----|:------|-------:|-------:|:-------|-----------------------:|
 | CL   | EF    |  0.169 | 26.25  | <0.001 |                 0.0064 |
-| CN   | EF    |  0.097 | 30.864 | <0.001 |                 0.0031 |
-| CO   | EF    |  0.114 | 32.193 | <0.001 |                 0.0035 |
-| EC   | EF    |  0.231 | 44.082 | <0.001 |                 0.0052 |
+| CN   | EF    |  0.097 | 30.864 | 0.001  |                 0.0031 |
+| CO   | EF    |  0.114 | 32.193 | 0.001  |                 0.0035 |
+| EC   | EF    |  0.231 | 44.082 | 0.001  |                 0.0052 |
 | EN   | EF    |  0.154 | 29.027 | <0.001 |                 0.0053 |
 | EXT  | EF    |  0.673 | 10.495 | <0.001 |                 0.0641 |
 | FD   | EF    |  0.197 | 35.234 | <0.001 |                 0.0056 |
