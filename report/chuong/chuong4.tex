@@ -112,7 +112,7 @@ Bài báo đo hậu quả ``trễ tiến độ'' bằng cảm nhận trên thang
   \item \textbf{Chi phí} của Thái Bình 2: \emph{Baseline Cost} là tổng mức đầu tư ban đầu 31.505,4 tỷ đồng, \emph{Cost} là tổng mức sau hai lần điều chỉnh 41.799,1 tỷ đồng, nên cột \emph{Cost Variance} cho đúng mức tăng 10.293,7 tỷ đồng (32,7\%).
   \item \textbf{Năm trường tùy biến}: Text1 \emph{Nhóm rủi ro (Kassem, báo cáo xếp)}, Text2 \emph{Nguồn}, Text3 \emph{Ghi chú} (ghi rõ ngày nào là ước lượng), Text4 \emph{Giai đoạn}, Text5 \emph{Đơn vị thực hiện}.
 \end{itemize}
-Kết quả được xem bằng khung nhìn \emph{Tracking Gantt}, bảng \emph{Variance} và bảng \emph{Cost}.
+Kết quả được xem bằng khung nhìn \emph{Tracking Gantt}, bảng \emph{Variance} và bảng \emph{Cost} (Hình~\ref{fig:ms-nghi-son}--\ref{fig:ms-variance}).
 
 \begin{figure}[H]
 \centering
@@ -125,7 +125,7 @@ Kết quả được xem bằng khung nhìn \emph{Tracking Gantt}, bảng \emph{
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{chup/ms_nghi_son_tracking.png}
-\caption{Khung nhìn Tracking Gantt của dự án Nghi Sơn trên MS Project}
+\caption{Tracking Gantt của dự án Nghi Sơn trên MS Project (thanh xám: Baseline; thanh xanh: thực tế; mở từ \texttt{nghi-son.xml})}
 \label{fig:ms-nghi-son}
 \end{figure}}{}
 
@@ -133,15 +133,23 @@ Kết quả được xem bằng khung nhìn \emph{Tracking Gantt}, bảng \emph{
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{chup/ms_thai_binh_2_tracking.png}
-\caption{Khung nhìn Tracking Gantt của dự án Thái Bình 2 trên MS Project}
+\caption{Tracking Gantt của dự án Thái Bình 2 trên MS Project (thanh xám: Baseline; thanh xanh: thực tế; mở từ \texttt{thai-binh-2.xml})}
 \label{fig:ms-thai-binh-2}
+\end{figure}}{}
+
+\IfFileExists{hinh/chup/ms_nghi_son_variance.png}{%
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{chup/ms_nghi_son_variance.png}
+\caption{Bảng Variance của dự án Nghi Sơn: cột Chênh lệch là Finish Variance so với Baseline (+120 ngày ở mốc hoàn thành cơ khí, +502 ngày ở mốc vận hành thương mại)}
+\label{fig:ms-ns-variance}
 \end{figure}}{}
 
 \IfFileExists{hinh/chup/ms_variance.png}{%
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{chup/ms_variance.png}
-\caption{Bảng Variance trên MS Project: chênh lệch giữa thực tế và kế hoạch}
+\caption{Bảng Variance của dự án Thái Bình 2: Finish Variance +3\,070 ngày ở mốc khánh thành so với Baseline ước tính}
 \label{fig:ms-variance}
 \end{figure}}{}
 
