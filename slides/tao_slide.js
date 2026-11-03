@@ -101,7 +101,7 @@ function anh(s, file, x, y, w, h) {
 {
   const s = pres.addSlide({ masterName: "TOI" });
   s.addText("Quản lý rủi ro dự án xây dựng dầu khí bằng mô hình PLS-SEM", { placeholder: "title" });
-  s.addText("Báo cáo giữa kỳ – Quản lý dự án hệ thống thông tin\nBài báo: Kassem, M.A. (2022). Gases, 2(2), 33–60", { placeholder: "body" });
+  s.addText("Báo cáo giữa kỳ – Quản lý dự án hệ thống thông tin\nBài báo: Kassem, M.A. (2022). Gases, 2(2), 33–60\nSinh viên: Đàm Đại Dũng – MSV 23020518\nGiảng viên: Nguyễn Thị Hậu", { placeholder: "body" });
   s.addNotes("Giới thiệu bản thân và đề tài. Bài báo của Kassem năm 2022 về đánh giá quản lý rủi ro trong dự án xây dựng dầu khí ở Yemen bằng mô hình PLS-SEM.");
 }
 
