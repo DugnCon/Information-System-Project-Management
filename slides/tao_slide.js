@@ -232,9 +232,9 @@ function anh(s, file, x, y, w, h) {
 
 // ===== 10. Hai ví dụ thực tế =====
 {
-  const s = slideMoi("Hai ví dụ thực tế: dự án dầu khí Việt Nam", "Ví dụ 1, Nhiệt điện Thái Bình 2 của PVN: tổng mức đầu tư tăng 32,7%, khánh thành 4/2023, chậm khoảng 8 năm; thanh tra kết luận chỉ định thầu sai luật, tổng thầu PVC thiếu năng lực. Ví dụ 2, Lọc hóa dầu Nghi Sơn, khoảng 9,2 tỷ USD: lỗi mối hàn làm chậm khoảng 16 tháng; khi vận hành thì giá dầu, COVID và hợp đồng bao tiêu gây lỗ hơn 61.000 tỷ đồng. Xếp vào 13 nhóm của Kassem: giai đoạn xây dựng của cả hai đều do rủi ro nội bộ, ngược với Yemen; giai đoạn vận hành thì rủi ro kinh tế và hợp đồng nổi lên.");
+  const s = slideMoi("Hai ví dụ thực tế: dự án dầu khí Việt Nam", "Ví dụ 1, Nhiệt điện Thái Bình 2 của PVN: tổng mức đầu tư tăng 32,7%, khánh thành 4/2023, muộn khoảng 8 năm so với gói EPC 45 tháng; thanh tra kết luận chỉ định thầu sai luật, tổng thầu PVC thiếu năng lực. Ví dụ 2, Lọc hóa dầu Nghi Sơn, khoảng 9,2 tỷ USD: lỗi mối hàn làm chậm khoảng 16 tháng; khi vận hành thì giá dầu, COVID và hợp đồng bao tiêu gây lỗ hơn 61.000 tỷ đồng. Xếp vào 13 nhóm của Kassem: giai đoạn xây dựng của cả hai đều do rủi ro nội bộ, ngược với Yemen; giai đoạn vận hành thì rủi ro kinh tế và hợp đồng nổi lên.");
   const hang = [["Nhóm rủi ro (Kassem)", "Thái Bình 2", "Nghi Sơn"],
-    ["Chủ đầu tư (CL)", "Chỉ định thầu khi chưa đủ điều kiện", "Liên doanh 4 bên, góp vốn khẩn cấp 2022"],
+    ["Chủ đầu tư (CL)", "Chỉ định thầu khi chưa đủ điều kiện", "PVN thanh toán sớm, đàm phán tái cơ cấu 2022"],
     ["Nhà thầu (CO)", "PVC thiếu năng lực EPC", "Lỗi mối hàn, lỗi thi công"],
     ["Hợp đồng (TC)", "Chỉ định thầu sai luật", "Bao tiêu 15 năm, cơ chế giá"],
     ["Quản lý dự án (MR)", "Gần như dừng thi công từ 8/2018", "Chạy thử chậm 54%"],
@@ -246,11 +246,11 @@ function anh(s, file, x, y, w, h) {
 
 // ===== 11. Tiến độ trên MS Project =====
 {
-  const s = slideMoi("Đo độ trễ của hai dự án bằng MS Project", "Bài báo đo trễ tiến độ bằng cảm nhận trên thang Likert. Em nhập các mốc lớn có nguồn chính thống vào MS Project với hai baseline: kế hoạch gốc và kế hoạch điều chỉnh, cùng ngày thực tế, và một trường ghi nhóm rủi ro của Kassem. Tracking Gantt cho thấy Nghi Sơn trễ 502 ngày ở mốc vận hành thương mại, phần lớn phát sinh khi chạy thử; kế hoạch điều chỉnh 2017 cũng vỡ 318 ngày. Thái Bình 2 trễ khoảng 8,4 năm, nhưng khi gỡ vướng thì kế hoạch 2022 gần như đạt, cho thấy nút thắt là rủi ro nội bộ và quản trị.");
+  const s = slideMoi("Đo độ trễ của hai dự án bằng MS Project", "Bài báo đo trễ tiến độ bằng cảm nhận trên thang Likert. Em nhập các mốc lớn có nguồn chính thống vào MS Project với hai baseline: kế hoạch gốc và kế hoạch điều chỉnh, cùng ngày thực tế, và một trường ghi nhóm rủi ro của Kassem. Tracking Gantt cho thấy Nghi Sơn trễ 502 ngày ở mốc vận hành thương mại, phần lớn phát sinh khi chạy thử; kế hoạch điều chỉnh 2017 cũng vỡ 318 ngày. Thái Bình 2 khánh thành muộn khoảng 8,4 năm so với mốc ước tính của gói EPC; kế hoạch 2022 chỉ đạt mốc hòa lưới tổ máy 1, còn vận hành thương mại đến 8/2023 vẫn là mục tiêu.");
   const anhMs = path.join(ROOT, "report", "hinh", "chup", "ms_nghi_son_tracking.png");
   anh(s, fs.existsSync(anhMs) ? anhMs : KQ("tien_do_vi_du.png"), 0.5, 1.3, 7.8, 5.5);
   soLon(s, 8.7, 1.4, 4.0, "+502 ngày", "Nghi Sơn: vận hành thương mại so với kế hoạch gốc", C.accent2);
-  soLon(s, 8.7, 3.15, 4.0, "~8,4 năm", "Thái Bình 2: hoàn thành so với gói EPC 45 tháng", C.accent1);
+  soLon(s, 8.7, 3.15, 4.0, "~8,4 năm", "Thái Bình 2: khánh thành so với gói EPC 45 tháng (ước tính)", C.accent1);
   s.addText("Baseline = kế hoạch gốc; Baseline1 = kế hoạch điều chỉnh; trường Text1 = nhóm rủi ro của Kassem", { x: 8.7, y: 4.95, w: 4.0, h: 1.2, fontSize: 13, italic: true, color: C.text2, isTextBox: true });
 }
 
