@@ -52,10 +52,10 @@ NGHI_SON = {
              bl={1: (D("2017-04-01"), D("2017-09-30"))}, nhom="CO, MR", sau=["2.2"],
              nguon="VietnamFinance 22/01/2018; MEED 09/08/2018", giai_doan="Chạy thử", don_vi="Liên danh JGC; NSRP",
              ghi_chu="Đến 1/2018 tổng thể đạt 96,6% nhưng chạy thử chỉ 39%, chậm 54%; ngày kết thúc suy ra từ mốc chạy thử chính thức"),
-        viec("3.2", "Idemitsu hoàn tất chuyển giao công nghệ", D("2018-02-24"), sau=["3.1"], nhom="",
+        viec("3.2", "Idemitsu hoàn tất chuyển giao công nghệ", D("2018-02-24"), sau=["1.1"], nhom="",
              nguon="VietnamFinance 26/02/2018", giai_doan="Chạy thử", don_vi="Idemitsu Kosan"),
         viec("3.3", "Chạy thử chính thức toàn nhà máy", D("2018-02-28"), D("2018-04-30"),
-             bl={2: (D("2018-02-28"), D("2018-05-02"))}, nhom="CO, MR", sau=["3.2"],
+             bl={2: (D("2018-02-28"), D("2018-05-02"))}, nhom="CO, MR", sau=["3.1", "3.2"],
              nguon="VietnamFinance 26/02/2018; Tạp chí Công Thương 01/05/2018", giai_doan="Chạy thử",
              don_vi="NSRP; Liên danh JGC", ghi_chu="Ngày bắt đầu là ngày dự kiến trong nguồn"),
         viec("3.4", "Xuất lô sản phẩm thương mại đầu tiên (xăng RON 92)", D("2018-05-01"),
@@ -229,7 +229,7 @@ def ghi_mspdi(du_an):
         f"<StartDate>{xml_ngay(bat_dau)}</StartDate>{tien_te}<CalendarUID>1</CalendarUID>"
         "<MinutesPerDay>480</MinutesPerDay><MinutesPerWeek>3360</MinutesPerWeek><DaysPerMonth>30</DaysPerMonth>"
         f"<ExtendedAttributes>{thuoc_tinh}</ExtendedAttributes>"
-        "<Calendars><Calendar><UID>1</UID><Name>Lich 7 ngay</Name><IsBaseCalendar>1</IsBaseCalendar>"
+        "<Calendars><Calendar><UID>1</UID><Name>Standard</Name><IsBaseCalendar>1</IsBaseCalendar>"
         f"<WeekDays>{ngay_lam}</WeekDays></Calendar></Calendars>"
         f"<Tasks>{''.join(tasks)}</Tasks></Project>")
     (OUT / du_an["file"]).write_text(xml, encoding="utf-8")
