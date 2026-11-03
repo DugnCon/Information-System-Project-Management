@@ -106,12 +106,19 @@ Bất khả kháng (FM) & Bên ngoài & Vận hành & Đại dịch COVID-19 \\
 
 Bài báo đo hậu quả ``trễ tiến độ'' bằng cảm nhận trên thang Likert. Mục này dùng MS Project để đo \emph{trực tiếp} độ trễ của hai dự án bằng số ngày theo phương pháp so sánh kế hoạch với thực tế (as-planned vs as-built)~\cite{keane2015}, rồi gắn từng đoạn trễ với nhóm rủi ro của bài báo.
 
-\textbf{Cách thực hiện.} Các mốc lớn được lấy từ nguồn chính thống~\cite{pm2013ns,bz2013ns,bdt2017ns,ot2017ns,tcct2018ns,meed2018ns,vov2022ns,dti2011tb2,tcct2022tb2,moit2022tb2,bdt2022tb2} và nhập vào MS Project (\path{nghi-son.xml}, \path{thai-binh-2.xml}) với ba lớp: \emph{Baseline} là kế hoạch gốc (Nghi Sơn: hoàn thành cơ khí cuối 2016, vận hành giữa 2017~\cite{pm2013ns,bz2013ns}; Thái Bình 2: gói EPC 45 tháng từ khởi công 3/2011); \emph{Baseline1} là kế hoạch điều chỉnh (Nghi Sơn 2/2017~\cite{bdt2017ns}, Thái Bình 2 2/2022~\cite{tcct2022tb2}); và ngày thực tế. Trường tùy biến Text1 ghi nhóm rủi ro của Kassem, Text2 ghi nguồn. Kết quả được xem bằng khung nhìn \emph{Tracking Gantt} và bảng \emph{Variance}.
+\textbf{Cách thực hiện.} Các mốc được lấy từ nguồn chính thống~\cite{pm2013ns,bz2013ns,bdt2017ns,ot2017ns,vnf2018ns,vnf2018bns,tcct2018ns,meed2018ns,moit2018ns,vne2018ns,vov2022ns,vns2022ns,bdt2020tb2,dti2011tb2,tcct2022tb2,moit2022tb2,moit2022btb2,inv2022tb2,bdt2022tb2,moit2023tb2,tt2023tb2} và nhập vào MS Project (\path{nghi-son.xml}: 15 công việc và mốc trong 5 nhóm; \path{thai-binh-2.xml}: 18 công việc và mốc trong 5 nhóm). Mỗi file gồm:
+\begin{itemize}
+  \item \textbf{Nhiều baseline} để thấy kế hoạch bị dời bao nhiêu lần. Nghi Sơn có 4 baseline: \emph{Baseline} là kế hoạch lúc ký EPC 1/2013 (hoàn thành cơ khí cuối 2016, vận hành giữa 2017~\cite{pm2013ns,bz2013ns}); \emph{Baseline1} là kế hoạch PVN 2/2017~\cite{bdt2017ns}; \emph{Baseline2} là kế hoạch 2/2018 (chạy thử chính thức 28/2, sản phẩm đầu tiên 2/5~\cite{vnf2018bns}); \emph{Baseline3} là kế hoạch 8/2018 (vận hành thương mại giữa tháng 11~\cite{meed2018ns}). Thái Bình 2 có 2 baseline: gói EPC 45 tháng từ khởi công 3/2011 và kế hoạch nước rút 2/2022~\cite{tcct2022tb2}.
+  \item \textbf{Ngày thực tế} (Actual Start, Actual Finish), \textbf{liên kết công việc} (Finish-to-Start) theo trình tự thực hiện, và nhóm \emph{Sự kiện rủi ro} ghi các sự kiện đáng chú ý như báo cáo chạy thử chậm 54\%, kiểm toán chuyển hồ sơ sai phạm, dự án giảm 20\% công suất (Nghi Sơn), hay dừng thi công và công bố kết luận thanh tra (Thái Bình 2).
+  \item \textbf{Chi phí} của Thái Bình 2: \emph{Baseline Cost} là tổng mức đầu tư ban đầu 31.505,4 tỷ đồng, \emph{Cost} là tổng mức sau hai lần điều chỉnh 41.799,1 tỷ đồng, nên cột \emph{Cost Variance} cho đúng mức tăng 10.293,7 tỷ đồng (32,7\%).
+  \item \textbf{Năm trường tùy biến}: Text1 \emph{Nhóm rủi ro (Kassem)}, Text2 \emph{Nguồn}, Text3 \emph{Ghi chú} (ghi rõ ngày nào là ước lượng), Text4 \emph{Giai đoạn}, Text5 \emph{Đơn vị thực hiện}.
+\end{itemize}
+Kết quả được xem bằng khung nhìn \emph{Tracking Gantt}, bảng \emph{Variance} và bảng \emph{Cost}.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\textwidth]{tien_do_vi_du.png}
-\caption{Kế hoạch gốc, kế hoạch điều chỉnh và thực tế các mốc chính của hai dự án (cùng dữ liệu nhập vào MS Project)}
+\caption{Các baseline và thực tế của hai dự án (cùng dữ liệu nhập vào MS Project)}
 \label{fig:tien-do-vi-du}
 \end{figure}
 
@@ -141,24 +148,24 @@ Bài báo đo hậu quả ``trễ tiến độ'' bằng cảm nhận trên thang
 
 \begin{table}[H]
 \centering
-\caption{Độ trễ của các mốc chính (ngày; số âm là sớm hơn kế hoạch)}
+\caption{Độ trễ của các mốc chính so với từng baseline (ngày; số âm là sớm hơn kế hoạch)}
 \label{tab:tien-do}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llccccc@{}}
 \toprule
-\textbf{Dự án} & \textbf{Mốc} & \textbf{Kế hoạch gốc} & \textbf{Điều chỉnh} & \textbf{Thực tế} & \textbf{Trễ so với gốc} & \textbf{Trễ so với điều chỉnh} \\
+\textbf{Dự án} & \textbf{Mốc} & \textbf{Thực tế} & \textbf{Baseline} & \textbf{Baseline1} & \textbf{Baseline2} & \textbf{Baseline3} \\
 \midrule
-Nghi Sơn & Hoàn thành cơ khí & 31/12/2016 & 31/03/2017 & 30/04/2017 & +120 & +30 \\
- & Sản phẩm thương mại đầu tiên & -- & 30/09/2017 & 01/05/2018 & -- & +213 \\
- & Vận hành thương mại & 30/06/2017 & 31/12/2017 & 14/11/2018 & +502 & +318 \\
+Nghi Sơn & Hoàn thành cơ khí & 30/04/2017 & +120 & +30 & -- & -- \\
+ & Sản phẩm thương mại đầu tiên & 01/05/2018 & -- & +213 & $-1$ & -- \\
+ & Vận hành thương mại & 14/11/2018 & +502 & +318 & -- & $-1$ \\
 \addlinespace
-Thái Bình 2 & Hòa lưới tổ máy 1 & -- & 19/05/2022 & 12/05/2022 & -- & $-7$ \\
- & Hoàn thành, khánh thành & 30/11/2014 & 31/12/2022 & 27/04/2023 & +3\,070 & +117 \\
+Thái Bình 2 & Hòa lưới tổ máy 1 & 12/05/2022 & -- & $-7$ & & \\
+ & Hoàn thành, khánh thành & 27/04/2023 & +3\,070 & +117 & & \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-\textbf{Nghi Sơn} trễ 4 tháng ở mốc hoàn thành cơ khí nhưng 502 ngày (khoảng 16,5 tháng, khớp với MEED~\cite{meed2018ns}) ở mốc vận hành thương mại, tức phần lớn độ trễ phát sinh khi chạy thử và sửa mối hàn (CO, MR). Kế hoạch điều chỉnh 2017 cũng vỡ 318 ngày: đặt lại baseline mà không xử lý nguyên nhân gốc thì baseline mới cũng vỡ. \textbf{Thái Bình 2} trễ khoảng 8,4 năm, do chỉ định thầu sai (TC), tổng thầu thiếu năng lực (CO) và quyết định của chủ đầu tư (CL)~\cite{bdt2020tb2}; khi vướng mắc được gỡ, kế hoạch 2022 gần như đạt (hòa lưới sớm 7 ngày, hoàn thành chậm khoảng 4 tháng), cho thấy nút thắt là quản trị chứ không phải kỹ thuật. Nếu khảo sát của bài báo có thêm biến kết quả khách quan như vậy, hạn chế ``dữ liệu tự đánh giá'' (Mục~\ref{sec:phan-bien}) sẽ giảm đáng kể. Dữ liệu chỉ gồm các mốc lớn được công bố; ngày nào phải ước lượng đều được ghi trong trường Ghi chú của file MS Project.
+\textbf{Nghi Sơn} trễ 4 tháng ở mốc hoàn thành cơ khí nhưng 502 ngày (khoảng 16,5 tháng, khớp với MEED~\cite{meed2018ns}) ở mốc vận hành thương mại, tức phần lớn độ trễ phát sinh khi chạy thử và sửa mối hàn (CO, MR). Kế hoạch bị đặt lại ba lần: kế hoạch 2/2017 vẫn vỡ 318 ngày, chỉ đến kế hoạch 2/2018 và 8/2018, khi lỗi mối hàn đã được nhận diện và xử lý, các mốc mới đạt đúng hạn (sớm 1 ngày). Đây là ví dụ điển hình của việc đặt lại baseline mà chưa xử lý nguyên nhân gốc thì baseline mới cũng vỡ. \textbf{Thái Bình 2} trễ khoảng 8,4 năm, do chỉ định thầu sai (TC), tổng thầu thiếu năng lực (CO) và quyết định của chủ đầu tư (CL)~\cite{bdt2020tb2}; khi vướng mắc được gỡ, kế hoạch 2022 gần như đạt (hòa lưới sớm 7 ngày, hoàn thành chậm khoảng 4 tháng), cho thấy nút thắt là quản trị chứ không phải kỹ thuật. Nếu khảo sát của bài báo có thêm biến kết quả khách quan như vậy, hạn chế ``dữ liệu tự đánh giá'' (Mục~\ref{sec:phan-bien}) sẽ giảm đáng kể. Dữ liệu chỉ gồm các mốc lớn được công bố; ngày nào phải ước lượng đều được ghi trong trường Ghi chú của file MS Project.
 
 \section{Từ kết quả phân tích đến kế hoạch ứng phó rủi ro}
 \label{sec:ung-pho}
