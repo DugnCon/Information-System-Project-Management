@@ -1,335 +1,399 @@
-// Tạo slide thuyết trình báo cáo giữa kỳ (15 slide nội dung + bìa + hỏi đáp).
-// Chạy:  NODE_PATH=<thư mục có pptxgenjs> node slides/tao_slide.js
-// Số liệu dữ liệu Aceh đọc từ results/tables/aceh_*.csv và results/aceh.md.
+// Tạo slide thuyết trình báo cáo giữa kỳ (bìa + 15 slide nội dung + cảm ơn).
+// Chạy:  python slides/ve_trang_tri.py  rồi  NODE_PATH=<thư mục có pptxgenjs> node slides/tao_slide.js
 const path = require("path");
 const fs = require("fs");
 const pptxgen = require("pptxgenjs");
 
 const ROOT = path.resolve(__dirname, "..");
+const SH = (f) => path.join(ROOT, "slides", "hinh", f);
 const HINH = (f) => path.join(ROOT, "report", "hinh", f);
 const KQ = (f) => path.join(ROOT, "results", "figures", f);
 
-// ---------- số liệu Aceh ----------
 function docCsv(f) {
   const [dau, ...dong] = fs.readFileSync(path.join(ROOT, "results", "tables", f), "utf8").trim().split(/\r?\n/);
   const cot = dau.split(",");
   return dong.map((d) => Object.fromEntries(d.split(",").map((v, i) => [cot[i], v])));
 }
+const so = (x, k = 2) => Number(x).toFixed(k).replace(".", ",");
 const aceh = (() => {
   const bac2 = docCsv("aceh_he_so_bac2.csv");
   const gt = docCsv("aceh_gia_thuyet.csv");
-  const rii = docCsv("aceh_rii.csv").slice(0, 3);
   const md = fs.readFileSync(path.join(ROOT, "results", "aceh.md"), "utf8");
   const r2 = md.match(/cấu trúc bậc 2[\s\S]*?R²\(Y\) = ([0-9.]+)/)[1];
   return {
     bINT: +bac2[0].beta, bEXT: +bac2[1].beta, tINT: +bac2[0].t, tEXT: +bac2[1].t, r2: +r2,
-    yNghia: gt.filter((r) => r.ket_luan === "Chấp nhận").map((r) => r.nhom), soGt: gt.length, rii,
+    chapNhan: gt.filter((r) => r.ket_luan === "Chấp nhận").map((r) => `${r.gia_thuyet} ${r.nhom.toLowerCase()}`), soGt: gt.length,
+    rii: docCsv("aceh_rii.csv").slice(0, 3),
   };
 })();
-const so = (x, k = 2) => Number(x).toFixed(k).replace(".", ",");
 
-// ---------- chủ đề ----------
-const THEME = {
-  name: "Rui ro dau khi",
-  headFontFace: "Cambria",
-  bodyFontFace: "Calibri",
-  colors: {
-    dk1: "1F2933", lt1: "FFFFFF", dk2: "3E4C59", lt2: "EEF1F4",
-    accent1: "C9761E", accent2: "B03A2E", accent3: "2E7D6B", accent4: "52606D",
-    accent5: "E8B04B", accent6: "7B8794", hlink: "C9761E", folHlink: "7B8794",
-  },
-};
-const HEX = THEME.colors;
+const FONT = "Cambria";
+const DEN = "111111";
+const XAM = "555555";
+const XANH = "12357A";
+const W = 13.333;
 
 const pres = new pptxgen();
-pres.layout = "LAYOUT_WIDE"; // 13,33" × 7,5"
-pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
+pres.layout = "LAYOUT_WIDE";
+pres.theme = { headFontFace: FONT, bodyFontFace: FONT };
 pres.title = "Quản lý rủi ro dự án xây dựng dầu khí bằng PLS-SEM";
-const C = pres.SchemeColor;
-
-pres.defineSlideMaster({
-  title: "TOI", background: { color: HEX.dk1 },
-  objects: [{ placeholder: { options: { name: "title", type: "title", x: 0.8, y: 2.3, w: 11.7, h: 1.6,
-    fontSize: 40, bold: true, color: C.background1, valign: "bottom", align: "left" }, text: "" } },
-  { placeholder: { options: { name: "body", type: "body", x: 0.8, y: 4.1, w: 11.7, h: 1.6,
-    fontSize: 18, color: C.background2, valign: "top" }, text: "" } }],
-});
-pres.defineSlideMaster({
-  title: "TOI_NOI_DUNG", background: { color: HEX.dk1 },
-  objects: [{ placeholder: { options: { name: "title", type: "title", x: 0.8, y: 0.6, w: 11.7, h: 1.1,
-    fontSize: 36, bold: true, color: C.background1, valign: "middle", align: "left" }, text: "" } },
-  { placeholder: { options: { name: "body", type: "body", x: 0.8, y: 2.0, w: 11.7, h: 4.6,
-    fontSize: 20, color: C.background1, valign: "top" }, text: "" } }],
-});
-pres.defineSlideMaster({
-  title: "NOI_DUNG", background: { color: HEX.lt1 },
-  objects: [{ placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.35, w: 12.1, h: 0.9,
-    fontSize: 30, bold: true, color: C.text1, valign: "middle" }, text: "" } }],
-  slideNumber: { x: 12.4, y: 7.0, w: 0.6, h: 0.3, fontSize: 10, color: "7B8794" },
-});
 
 let sv = 0;
 function slideMoi(tieuDe, ghiChu) {
-  const s = pres.addSlide({ masterName: "NOI_DUNG" });
-  s.addText(tieuDe, { placeholder: "title" });
+  const s = pres.addSlide();
+  s.background = { color: "FFFFFF" };
+  s.addImage({ path: SH("goc_tren.png"), x: W - 3.0, y: 0, w: 3.0, h: 1.65 });
+  s.addText("Đàm Đại Dũng – Kassem (2022)", { x: 0.35, y: 0.12, w: 5, h: 0.3, fontSize: 10, color: XAM, fontFace: FONT, margin: 0 });
+  s.addText(tieuDe.toUpperCase(), { x: 0.45, y: 0.42, w: 9.8, h: 0.75, fontSize: 25, bold: true, color: DEN, fontFace: FONT, valign: "middle", margin: 0 });
+  s.addShape(pres.shapes.LINE, { x: 0.45, y: 1.2, w: 2.2, h: 0, line: { color: XANH, width: 2.25 } });
+  s.addText("Quản lý rủi ro dự án xây dựng dầu khí", { x: W - 4.6, y: 7.1, w: 3.6, h: 0.28, fontSize: 9, color: XAM, fontFace: FONT, align: "right", margin: 0 });
+  s.addText(String(++sv), { x: W - 0.9, y: 7.1, w: 0.5, h: 0.28, fontSize: 9, color: XAM, fontFace: FONT, align: "right", margin: 0 });
   if (ghiChu) s.addNotes(ghiChu);
-  sv++;
   return s;
 }
-function hop(s, x, y, w, h, mau = C.background2) {
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, fill: { color: mau }, line: { type: "none" }, rectRadius: 0.08 });
+
+// Mỗi dòng: "# Tiêu đề nhỏ" | "Nhãn: nội dung" | "- dòng con" | "~ dòng thường không gạch đầu".
+function doan(s, dong, x, y, w, h, co = 13) {
+  const run = [];
+  dong.forEach((d, i) => {
+    const cuoi = i === dong.length - 1;
+    let cap = 0, dau = true, chu = d, tieu = false;
+    if (d.startsWith("# ")) { tieu = true; dau = false; chu = d.slice(2); }
+    else if (d.startsWith("- ")) { cap = 1; chu = d.slice(2); }
+    else if (d.startsWith("~ ")) { dau = false; chu = d.slice(2); }
+    const p = { bullet: dau ? (cap ? { code: "25E6", indent: 14 } : { indent: 14 }) : false, indentLevel: cap,
+      paraSpaceBefore: tieu && i > 0 ? 7 : 2, color: tieu ? XANH : DEN, fontSize: tieu ? co + 1 : cap ? co - 1 : co };
+    const hai = chu.indexOf(": ");
+    if (tieu) run.push({ text: chu, options: { ...p, bold: true, breakLine: !cuoi } });
+    else if (hai > 0 && hai < 48) {
+      run.push({ text: chu.slice(0, hai + 1) + " ", options: { ...p, bold: true } });
+      run.push({ text: chu.slice(hai + 2), options: { bold: false, color: DEN, fontSize: p.fontSize, breakLine: !cuoi } });
+    } else run.push({ text: chu, options: { ...p, breakLine: !cuoi } });
+  });
+  s.addText(run, { x, y, w, h, fontFace: FONT, valign: "top", margin: 0.02, lineSpacingMultiple: 1.05 });
 }
-function soLon(s, x, y, w, gia, nhan, mau = C.accent1) {
-  hop(s, x, y, w, 1.55);
-  s.addText(gia, { x: x + 0.15, y: y + 0.12, w: w - 0.3, h: 0.8, fontSize: 36, bold: true, color: mau, isTextBox: true, margin: 0, fontFace: THEME.headFontFace });
-  s.addText(nhan, { x: x + 0.15, y: y + 0.92, w: w - 0.3, h: 0.55, fontSize: 13, color: C.text2, isTextBox: true, margin: 0 });
-}
-function gach(s, dong, x, y, w, h, co = 16) {
-  s.addText(dong.map((t, i) => ({ text: t, options: { bullet: true, breakLine: i < dong.length - 1 } })),
-    { x, y, w, h, fontSize: co, color: C.text1, paraSpaceAfter: 8, valign: "top", isTextBox: true });
-}
-// Đặt ảnh vừa khung (x, y, w, h), giữ đúng tỉ lệ, căn giữa. Kích thước ảnh đọc từ phần đầu file PNG.
-function anh(s, file, x, y, w, h) {
+
+function anh(s, file, x, y, w, h, chuThich) {
   const b = fs.readFileSync(file);
   const rong = b.readUInt32BE(16), cao = b.readUInt32BE(20);
-  const tl = Math.min(w / rong, h / cao);
+  const hAnh = chuThich ? h - 0.32 : h;
+  const tl = Math.min(w / rong, hAnh / cao);
   const ww = rong * tl, hh = cao * tl;
-  s.addImage({ path: file, x: x + (w - ww) / 2, y: y + (h - hh) / 2, w: ww, h: hh });
+  const x0 = x + (w - ww) / 2;
+  s.addImage({ path: file, x: x0, y, w: ww, h: hh });
+  if (chuThich) s.addText(chuThich, { x, y: y + hh + 0.04, w, h: 0.28, fontSize: 10, italic: true, color: XAM, fontFace: FONT, align: "center", margin: 0 });
 }
 
-// ===== 0. Bìa =====
-{
-  const s = pres.addSlide({ masterName: "TOI" });
-  s.addText("Quản lý rủi ro dự án xây dựng dầu khí bằng mô hình PLS-SEM", { placeholder: "title" });
-  s.addText("Báo cáo giữa kỳ – Quản lý dự án hệ thống thông tin\nBài báo: Kassem, M.A. (2022). Gases, 2(2), 33–60\nSinh viên: Đàm Đại Dũng – MSV 23020518\nGiảng viên: Nguyễn Thị Hậu", { placeholder: "body" });
-  s.addNotes("Giới thiệu bản thân và đề tài. Bài báo của Kassem năm 2022 về đánh giá quản lý rủi ro trong dự án xây dựng dầu khí ở Yemen bằng mô hình PLS-SEM.");
+function bang(s, hang, x, y, w, colW, co = 11, rowH = 0.3) {
+  s.addTable(hang.map((r, i) => r.map((t) => ({ text: t, options: i === 0 ? { bold: true, fill: { color: "E8EEF7" } } : {} }))),
+    { x, y, w, colW, fontSize: co, fontFace: FONT, color: DEN, border: { type: "solid", pt: 0.6, color: "9AA5B1" }, rowH, valign: "middle", margin: 0.05 });
 }
 
-// ===== 1. Vấn đề và bài báo =====
-{
-  const s = slideMoi("Bài báo nghiên cứu vấn đề gì", "Dự án dầu khí hay trễ tiến độ và vượt chi phí. Bài báo khảo sát 314 người ở Yemen về 51 yếu tố rủi ro chia 13 nhóm, rồi dùng RII, ma trận xác suất – tác động và PLS-SEM để tìm nhóm rủi ro ảnh hưởng mạnh nhất. Kết quả chính: rủi ro bên ngoài (chính trị, kinh tế, an ninh) ảnh hưởng mạnh hơn rủi ro nội bộ.");
-  soLon(s, 0.6, 1.5, 2.85, "314", "người trả lời: chủ đầu tư, nhà thầu, tư vấn");
-  soLon(s, 3.65, 1.5, 2.85, "51", "yếu tố rủi ro, chia 13 nhóm");
-  soLon(s, 6.7, 1.5, 2.85, "0,72", "R²: mô hình giải thích 72% ảnh hưởng tới thành công");
-  soLon(s, 9.75, 1.5, 2.95, "0,673", "β rủi ro bên ngoài, so với 0,200 của nội bộ", C.accent2);
-  gach(s, [
-    "Bối cảnh: dự án xây dựng dầu khí ở Yemen – thường trễ tiến độ, vượt chi phí, chất lượng kém",
-    "Câu hỏi: nhóm rủi ro nào ảnh hưởng mạnh nhất tới thành công của dự án?",
-    "Phương pháp: khảo sát Likert 1–5 → Cronbach's α → RII → ma trận PIM → PLS-SEM (SmartPLS 3)",
-    "Kết luận của tác giả: rủi ro bên ngoài (chính trị, kinh tế, an ninh) lấn át rủi ro nội bộ",
-  ], 0.6, 3.4, 12.1, 3.3);
+function khung(s, x, y, w, h) {
+  s.addShape(pres.shapes.RECTANGLE, { x, y, w, h, fill: { color: "FFFFFF" }, line: { color: "9AA5B1", width: 0.75 } });
 }
 
-// ===== 2. Quản lý rủi ro theo PMBOK =====
+// ===== Bìa =====
 {
-  const s = slideMoi("Quy trình quản lý rủi ro theo PMBOK và phạm vi bài báo", "PMBOK 6 có 7 quy trình quản lý rủi ro. Bài báo chỉ làm bước nhận diện và hai bước phân tích. Báo cáo của em làm thêm phần lập kế hoạch ứng phó và minh họa giám sát, để chuyển kết quả nghiên cứu thành hành động của người quản lý dự án.");
-  const buoc = ["Lập kế hoạch\nquản lý rủi ro", "Nhận diện\nrủi ro", "Phân tích\nđịnh tính", "Phân tích\nđịnh lượng", "Lập kế hoạch\nứng phó", "Thực hiện\nứng phó", "Giám sát\nrủi ro"];
-  const loai = ["", "bb", "bb", "bb", "bc", "", "bc"];
-  buoc.forEach((t, i) => {
-    const x = 0.6 + i * 1.75;
-    const mau = loai[i] === "bb" ? C.accent1 : loai[i] === "bc" ? C.accent3 : C.background2;
-    s.addShape(pres.shapes.OVAL, { x: x + 0.45, y: 1.6, w: 0.7, h: 0.7, fill: { color: mau }, line: { type: "none" } });
-    s.addText(String(i + 1), { x: x + 0.45, y: 1.6, w: 0.7, h: 0.7, fontSize: 20, bold: true, align: "center", valign: "middle", color: loai[i] ? C.background1 : C.text2, isTextBox: true, margin: 0 });
-    s.addText(t, { x, y: 2.45, w: 1.6, h: 0.9, fontSize: 13, align: "center", color: C.text1, isTextBox: true, margin: 0 });
-  });
-  hop(s, 0.6, 3.75, 5.9, 2.0);
-  s.addText([{ text: "Bài báo làm (cam)", options: { bold: true, color: C.accent1, breakLine: true } },
-    { text: "Nhận diện 51 yếu tố; RII và ma trận PIM (định tính); PLS-SEM đo ảnh hưởng của nhóm rủi ro (định lượng)", options: { color: C.text1 } }],
-    { x: 0.85, y: 3.9, w: 5.4, h: 1.75, fontSize: 16, valign: "top", isTextBox: true });
-  hop(s, 6.8, 3.75, 5.9, 2.0);
-  s.addText([{ text: "Báo cáo làm thêm (xanh)", options: { bold: true, color: C.accent3, breakLine: true } },
-    { text: "Kế hoạch ứng phó cho 10 rủi ro hàng đầu (né tránh, chuyển giao, giảm thiểu, chấp nhận, báo cáo lên trên); giám sát bằng theo dõi 10 rủi ro hàng đầu, chỉ số CPI, SPI", options: { color: C.text1 } }],
-    { x: 7.05, y: 3.9, w: 5.4, h: 1.75, fontSize: 16, valign: "top", isTextBox: true });
+  const s = pres.addSlide();
+  s.background = { color: "FFFFFF" };
+  s.addImage({ path: SH("goc_tren_lon.png"), x: W - 5.2, y: 0, w: 5.2, h: 3.12 });
+  s.addImage({ path: SH("goc_duoi_lon.png"), x: 0, y: 7.5 - 2.6, w: 4.33, h: 2.6 });
+  s.addText("Đàm Đại Dũng – Kassem (2022)", { x: 0.35, y: 0.15, w: 5, h: 0.3, fontSize: 10, color: XAM, fontFace: FONT, margin: 0 });
+  s.addText("QUẢN LÝ DỰ ÁN HỆ THỐNG THÔNG TIN – BÁO CÁO GIỮA KỲ", { x: 0.8, y: 1.0, w: 8.6, h: 0.45, fontSize: 17, color: XANH, bold: true, fontFace: FONT, align: "center", margin: 0 });
+  s.addText("QUẢN LÝ RỦI RO TRONG DỰ ÁN\nXÂY DỰNG DẦU KHÍ BẰNG\nMÔ HÌNH PLS-SEM", { x: 0.8, y: 1.6, w: 8.6, h: 2.3, fontSize: 36, bold: true, color: DEN, fontFace: FONT, align: "center", valign: "middle", margin: 0 });
+  s.addText("Bài báo: Kassem, M.A. (2022). Risk Management Assessment in Oil and Gas Construction Projects Using Structural Equation Modeling (PLS-SEM). Gases, 2(2), 33–60",
+    { x: 1.3, y: 4.0, w: 7.6, h: 0.75, fontSize: 13, italic: true, color: DEN, fontFace: FONT, align: "center", margin: 0 });
+  s.addText("Sinh viên: Đàm Đại Dũng – 23020518\nGiảng viên: Nguyễn Thị Hậu", { x: 1.3, y: 4.95, w: 7.6, h: 0.8, fontSize: 18, color: DEN, fontFace: FONT, align: "center", margin: 0 });
+  s.addNotes("Giới thiệu bản thân và đề tài: bài báo của Kassem năm 2022 về đánh giá quản lý rủi ro trong dự án xây dựng dầu khí ở Yemen bằng mô hình PLS-SEM.");
 }
 
-// ===== 3. Sơ đồ tư duy =====
+// ===== 1. Tổng quan bài báo =====
 {
-  const s = slideMoi("Toàn cảnh chủ đề", "Sơ đồ tư duy tóm tắt cả báo cáo: bốn nhánh bên phải là phần hiểu bài báo, ba nhánh bên trái là phần em làm thêm: tái hiện, phản biện và liên hệ thực tế.");
-  anh(s, HINH("so_do_tu_duy.png"), 0.6, 1.35, 12.1, 5.9);
+  const s = slideMoi("Tổng quan bài báo", "Bài báo khảo sát 314 người làm dự án dầu khí ở Yemen về 51 yếu tố rủi ro chia 13 nhóm. Ba lớp phân tích: RII, ma trận xác suất – tác động, PLS-SEM. Kết luận chính: rủi ro bên ngoài ảnh hưởng mạnh hơn rủi ro nội bộ.");
+  doan(s, [
+    "Vấn đề nghiên cứu: dự án xây dựng dầu khí ở Yemen thường trễ tiến độ, vượt chi phí, chất lượng kém; câu hỏi đặt ra là nhóm rủi ro nào ảnh hưởng mạnh nhất tới thành công của dự án.",
+    "Tác giả: Mukhtar A. Kassem; tạp chí Gases (MDPI), tập 2, số 2, tr. 33–60, năm 2022.",
+    "Dữ liệu: phát 360 phiếu, thu 323, giữ 314 phiếu hợp lệ của chủ đầu tư, nhà thầu, tư vấn; 61 yếu tố ban đầu rút còn 51 sau khảo sát thử và tham vấn 4 chuyên gia.",
+    "Thang đo: mỗi yếu tố chấm hai lần trên thang Likert 1–5 (xác suất và tác động); phần cuối đo 5 hậu quả EF1–EF5.",
+    "Phương pháp: Cronbach's α → RII → ma trận xác suất – tác động (PIM) → PLS-SEM hai bậc (SmartPLS 3, bootstrap 5000 lần).",
+    "Kết quả nổi bật: rủi ro bên ngoài β = 0,673 lớn hơn nhiều rủi ro nội bộ β = 0,200; mô hình giải thích R² = 0,720; rủi ro đứng đầu theo RII là chính phủ bất ổn (0,578).",
+    "Đóng góp: khung 13 nhóm rủi ro (7 nội bộ, 6 bên ngoài) và khuyến nghị cho chủ đầu tư, nhà thầu, tư vấn.",
+  ], 0.45, 1.45, 7.3, 5.5, 14);
+  anh(s, SH("bb_hinh1_phan_loai.png"), 8.0, 1.75, 4.95, 4.9, "Hình 1 bài báo: quy trình tổng quan 186 tài liệu");
+}
+
+// ===== 2. Khái niệm và quy trình =====
+{
+  const s = slideMoi("Khái niệm rủi ro và quy trình quản lý rủi ro", "Rủi ro theo PMBOK và ISO 31000 có hai chiều xác suất và tác động. PMBOK 6 có bảy quy trình; bài báo nằm trong bước nhận diện và hai bước phân tích, báo cáo làm thêm bước ứng phó và giám sát.");
+  doan(s, [
+    "Dự án (PMBOK): nỗ lực tạm thời nhằm tạo ra sản phẩm, dịch vụ hoặc kết quả duy nhất; tính mới là nguồn gốc của rủi ro.",
+    "Rủi ro (PMBOK): sự kiện hoặc điều kiện không chắc chắn, nếu xảy ra sẽ tác động tích cực hoặc tiêu cực tới mục tiêu dự án; ISO 31000: ảnh hưởng của sự không chắc chắn lên mục tiêu.",
+    "Hai chiều đo: xác suất và tác động, cũng là hai trục của ma trận PIM và hai thành phần của RII.",
+    "Thành công dự án: bài báo đo ngược qua 5 hậu quả xấu: trễ tiến độ, vượt chi phí, chất lượng kém, không đạt mục tiêu, dự án bị dừng.",
+    "Đặc thù dầu khí: vốn lớn, nhiều bên (nhà nước, tổng thầu EPC, nhà cung cấp quốc tế), công nghệ phức tạp, gắn với chính trị và giá dầu.",
+    "Bối cảnh bài báo: Yemen, nội chiến từ 2015 làm dừng phần lớn dự án dầu khí; cần nhớ khi đọc kết luận “rủi ro bên ngoài lấn át”.",
+    "Chiến lược ứng phó mối đe dọa: báo cáo lên trên, né tránh, chuyển giao, giảm thiểu, chấp nhận.",
+  ], 0.45, 1.45, 6.6, 5.6, 13);
+  bang(s, [["TT", "Quy trình (PMBOK 6)", "Phạm vi"],
+    ["1", "Lập kế hoạch quản lý rủi ro", "–"],
+    ["2", "Nhận diện rủi ro", "Bài báo: 51 yếu tố"],
+    ["3", "Phân tích định tính", "Bài báo: RII, PIM"],
+    ["4", "Phân tích định lượng", "Bài báo: PLS-SEM"],
+    ["5", "Lập kế hoạch ứng phó", "Báo cáo làm thêm"],
+    ["6", "Thực hiện ứng phó", "–"],
+    ["7", "Giám sát rủi ro", "Báo cáo: MS Project"]], 7.35, 1.9, 5.55, [0.5, 2.75, 2.3], 13, 0.55);
+  s.addText("Bảy quy trình quản lý rủi ro (PMBOK 6) và phần việc của bài báo, của báo cáo", { x: 7.35, y: 6.45, w: 5.55, h: 0.3, fontSize: 10, italic: true, color: XAM, fontFace: FONT, align: "center", margin: 0 });
+}
+
+// ===== 3. 13 nhóm rủi ro và bảng hỏi =====
+{
+  const s = slideMoi("Thành phần: 13 nhóm rủi ro và thiết kế bảng hỏi", "51 yếu tố chia 13 nhóm: 7 nhóm nội bộ thuộc các bên tham gia dự án, 6 nhóm bên ngoài. Bảng hỏi xây dựng qua các bước: xác định dữ liệu, chọn cách khảo sát, thang đo, bản nháp, khảo sát thử, chuyên gia thẩm định.");
+  bang(s, [["Rủi ro nội bộ (7 nhóm)", "Rủi ro bên ngoài (6 nhóm)"],
+    ["CL – Chủ đầu tư", "EC – Kinh tế"],
+    ["CO – Nhà thầu", "PO – Chính trị"],
+    ["CN – Tư vấn", "LP – Người dân địa phương"],
+    ["FD – Khả thi và thiết kế", "EN – Môi trường và an toàn"],
+    ["TC – Đấu thầu và hợp đồng", "SE – An ninh"],
+    ["RM – Nguồn lực và vật tư", "FM – Bất khả kháng"],
+    ["MR – Quản lý dự án", ""]], 0.45, 1.5, 6.6, [3.3, 3.3], 12, 0.33);
+  doan(s, [
+    "Biến kết quả EF: ảnh hưởng tới thành công dự án, đo bằng EF1 trễ tiến độ, EF2 vượt chi phí, EF3 chất lượng kém, EF4 không đạt mục tiêu, EF5 dự án bị dừng.",
+    "Độ tin cậy thang đo: Cronbach's α = K/(K−1)·(1 − Σσᵢ²/σ_T²), ngưỡng ≥ 0,7; cả 13 nhóm đạt (0,771–0,944).",
+    "Người trả lời: phần lớn 30–50 tuổi, trên 10 năm kinh nghiệm; bài báo không nêu kinh nghiệm của 45 người (14,3%).",
+    "Ví dụ câu hỏi: CL1 chậm ra quyết định, CL2 chính phủ bất ổn, FD4 ước tính chi phí sai, TC3 điều khoản hợp đồng không rõ, FM3 chiến tranh trong nước.",
+  ], 0.45, 4.35, 6.6, 2.7, 13);
+  anh(s, SH("bb_hinh2_bang_hoi.png"), 7.4, 1.5, 5.5, 5.5, "Hình 2 bài báo: các bước thiết kế bảng hỏi");
 }
 
 // ===== 4. RII và PIM =====
 {
-  const s = slideMoi("Xếp hạng rủi ro: RII và ma trận xác suất – tác động", "RII bằng tổng điểm chia cho 5 nhân số người, nhân phần tác động với phần xác suất. Ví dụ chậm ra quyết định: 0,675 nhân 0,821 bằng 0,554, đúng số trong bài. Ma trận PIM chia vùng đỏ, vàng, xanh để chọn cách ứng phó. Lưu ý: cả 10 rủi ro hàng đầu đều rơi vào vùng đỏ nên ma trận không giúp xếp ưu tiên trong nhóm này.");
-  hop(s, 0.6, 1.5, 5.6, 1.75);
-  s.addText([{ text: "RII = ΣW / (A × N)", options: { bold: true, fontSize: 24, color: C.accent1, breakLine: true } },
-    { text: "RII tổng = RII tác động × RII xác suất", options: { fontSize: 16, breakLine: true } },
-    { text: "Ví dụ CL1 – chậm ra quyết định: 0,675 × 0,821 = 0,554", options: { fontSize: 14, color: C.text2 } }],
-    { x: 0.85, y: 1.65, w: 5.2, h: 1.8, valign: "top", isTextBox: true, color: C.text1 });
-  gach(s, [
-    "Top 3 RII: chính phủ bất ổn (0,578), ước tính chi phí sai (0,568), ước tính tiến độ sai (0,556)",
-    "Tính lại 10/10 RII tổng khớp với bài báo",
-    "Nhưng mức PIM ở Bảng 6 chỉ khớp 3/6 với RII ở Bảng 7",
-  ], 0.6, 3.55, 5.6, 3.0, 16);
-  anh(s, KQ("ma_tran_pim_top10.png"), 6.6, 1.35, 6.1, 5.6);
+  const s = slideMoi("Cách hoạt động (1): RII và ma trận xác suất – tác động", "RII bằng tổng điểm chia cho 5 nhân số người, rồi nhân RII tác động với RII xác suất. Ví dụ chậm ra quyết định: 0,675 nhân 0,821 bằng 0,554. PIM đặt rủi ro vào lưới 5×5. Hai cách xếp hạng không trùng nhau.");
+  doan(s, [
+    "# Chỉ số tầm quan trọng tương đối (RII)",
+    "Công thức: RII = ΣW / (A × N), với W là điểm từng người chấm, A = 5, N = 314; RII tổng = RII_P × RII_I.",
+    "Ví dụ CL1 chậm ra quyết định: 0,675 × 0,821 = 0,554 (hạng 4).",
+    "Top 3: chính phủ bất ổn 0,578; ước tính chi phí sai 0,568; ước tính tiến độ sai 0,556.",
+    "Kiểm tra lại: 10/10 RII tổng tính lại khớp với Bảng 7 của bài báo.",
+    "# Ma trận xác suất – tác động (PIM)",
+    "Cách tính: S = P × I với P, I từ 1 đến 5; vùng đỏ (S ≥ 15) né tránh, giảm thiểu; vàng (8–14) kiểm soát; xanh (< 8) theo dõi.",
+    "Nhận xét: mỗi trục chỉ 5 mức nên nhiều rủi ro trùng ô; năm rủi ro hạng 6–10 cùng ở ô (Cao, Cao).",
+    "Không nhất quán: “chính phủ bất ổn” đứng đầu RII nhưng không có trong top 10 PIM; mức PIM ở Bảng 6 chỉ khớp 3/6 với RII ở Bảng 7.",
+  ], 0.45, 1.45, 6.5, 5.6, 13);
+  anh(s, SH("bb_hinh3_ma_tran.png"), 7.2, 1.45, 5.75, 2.35, "Hình 3 bài báo: ma trận rủi ro 5 vùng");
+  anh(s, KQ("ma_tran_pim_top10.png"), 8.2, 3.95, 3.75, 3.1, "10 rủi ro hàng đầu trên PIM (vẽ lại từ Bảng 6)");
 }
 
-// ===== 5. PLS-SEM =====
+// ===== 5. PLS-SEM khái niệm =====
 {
-  const s = slideMoi("Mô hình PLS-SEM hai bậc của bài báo", "Biến tiềm ẩn như rủi ro chủ đầu tư không đo trực tiếp được, chỉ đo qua câu hỏi. PLS-SEM ước lượng đồng thời mô hình đo lường và mô hình cấu trúc. Mô hình của bài có hai bậc: 13 nhóm gom thành nội bộ và bên ngoài, cùng tác động lên ảnh hưởng tới thành công dự án. Bài chọn PLS-SEM vì dữ liệu Likert không chuẩn và mô hình phức tạp.");
-  anh(s, HINH("mo_hinh_nghien_cuu.png"), 0.4, 1.2, 8.6, 6.0);
-  gach(s, [
-    "Mô hình đo lường: câu hỏi ↔ nhóm (loading, AVE, CR)",
-    "Mô hình cấu trúc: nhóm → kết quả (β, R², f², Q²)",
-    "Bootstrapping 5000 lần để có t, p",
-    "Chọn PLS-SEM vì dữ liệu không chuẩn, mô hình nhiều biến",
-    "Lưu ý: biến kết quả đo hậu quả xấu → β dương = dự án kém thành công hơn",
-  ], 9.1, 1.5, 3.7, 5.4, 14);
+  const s = slideMoi("Mô hình PLS-SEM hai bậc của bài báo", "Biến tiềm ẩn như rủi ro chủ đầu tư chỉ đo được qua câu hỏi. PLS-SEM ước lượng đồng thời mô hình đo lường và mô hình cấu trúc. Mô hình có hai bậc: 13 nhóm gom thành nội bộ và bên ngoài, cùng tác động lên ảnh hưởng tới thành công dự án.");
+  doan(s, [
+    "Biến tiềm ẩn: khái niệm không đo trực tiếp được (ví dụ rủi ro chủ đầu tư), đo qua các biến quan sát là câu hỏi CL1–CL6.",
+    "Mô hình đo lường: quan hệ câu hỏi – nhóm (loading, AVE, CR).",
+    "Mô hình cấu trúc: quan hệ giữa các nhóm, tức các giả thuyết (β, R², f², Q²).",
+    "CB-SEM và PLS-SEM: CB-SEM để kiểm định lý thuyết, cần phân phối chuẩn; PLS-SEM để giải thích phương sai, không cần phân phối chuẩn, chạy tốt mô hình nhiều biến, nhiều bậc.",
+    "Lý do chọn: dữ liệu Likert không chuẩn, mô hình phức tạp (51 câu, 13 nhóm, 2 bậc), mục tiêu là tìm yếu tố ảnh hưởng lớn nhất.",
+    "Bậc 1: 51 câu hỏi đo 13 nhóm rủi ro.",
+    "Bậc 2: 7 nhóm gom thành rủi ro nội bộ, 6 nhóm thành rủi ro bên ngoài; hai khối cùng tác động lên EF.",
+    "Giả thuyết: H1–H13 “nhóm X ảnh hưởng tới thành công dự án”; β dương nghĩa là rủi ro càng lớn thì dự án càng kém thành công.",
+  ], 0.45, 1.45, 6.3, 5.6, 13);
+  anh(s, SH("bb_hinh4_mo_hinh.png"), 6.95, 1.45, 6.0, 5.6, "Hình 4 bài báo: mô hình nghiên cứu (nguyên nhân – kết quả)");
 }
 
-// ===== 6. Quy trình tái hiện =====
+// ===== 6. Thuật toán và tiêu chí =====
 {
-  const s = slideMoi("Tái hiện thực nghiệm khi không có dữ liệu gốc", "Tác giả không công bố dữ liệu. Em tái hiện theo ba hướng: kiểm tra số liệu đã công bố bằng Python và Excel; chạy lại toàn bộ quy trình trên dữ liệu mô phỏng theo cấu trúc bài báo, với thuật toán PLS-SEM tự cài đặt, đã kiểm chứng với nghiệm giải tích; và làm đúng bốn bước của bài báo trên một bộ dữ liệu thật công khai.");
-  anh(s, HINH("quy_trinh_tai_hien.png"), 0.4, 1.2, 7.6, 5.95);
-  hop(s, 8.6, 1.4, 4.15, 3.0);
-  s.addText([{ text: "Công cụ", options: { bold: true, color: C.accent1, breakLine: true } },
-    { text: "Python (tự cài đặt PLS-SEM, bootstrap, HTMT)", options: { bullet: true, breakLine: true } },
-    { text: "Excel (kiểm tra bằng công thức)", options: { bullet: true, breakLine: true } },
-    { text: "Kiểm chứng: trùng nghiệm giải tích tới 3×10⁻¹¹", options: { bullet: true } }],
-    { x: 8.8, y: 1.55, w: 3.8, h: 2.75, fontSize: 15, valign: "top", color: C.text1, paraSpaceAfter: 6, isTextBox: true });
-  s.addText("Ba hướng trả lời ba câu hỏi: số liệu có nhất quán? quy trình cho ra gì? trên dữ liệu thật thì sao?", { x: 8.6, y: 4.7, w: 4.15, h: 1.6, fontSize: 16, bold: true, color: C.accent3, isTextBox: true });
+  const s = slideMoi("Cách hoạt động (2): thuật toán và tiêu chí đánh giá", "Thuật toán lặp tìm trọng số, sau đó bootstrap để có sai số chuẩn và t. Mô hình đo lường xét loading, CR, AVE, giá trị phân biệt; mô hình cấu trúc xét R², f², Q². Hình 6 của bài báo là quy tắc loại câu hỏi có loading thấp.");
+  doan(s, [
+    "# Thuật toán PLS (Mode A, lược đồ đường dẫn)",
+    "~ (1) Khởi tạo trọng số bằng 1 → (2) xấp xỉ ngoài Yⱼ = Σ wₖⱼ·xₖⱼ → (3) xấp xỉ trong Zⱼ = Σ eⱼᵢ·Yᵢ → (4) cập nhật wₖⱼ = cov(xₖⱼ, Zⱼ) → (5) lặp tới khi thay đổi < 10⁻⁷; β là hệ số hồi quy OLS giữa các biến tiềm ẩn.",
+    "Bootstrap: rút 5000 mẫu có hoàn lại, t = β / SE(β); giả thuyết được ủng hộ khi |t| > 1,96.",
+    "# Mô hình đo lường",
+    "Ngưỡng: loading ≥ 0,708; 0,70 ≤ CR ≤ 0,95; AVE ≥ 0,5.",
+    "Giá trị phân biệt: Fornell–Larcker (√AVE lớn hơn mọi tương quan); HTMT < 0,85 (Henseler, 2015).",
+    "# Mô hình cấu trúc",
+    "R²: 0,75 / 0,50 / 0,25 là mạnh / trung bình / yếu; f² = (R²_có − R²_bỏ)/(1 − R²_có): 0,02 / 0,15 / 0,35.",
+    "Q²: Q² = 1 − SSE/SSO bằng blindfolding, cần Q² > 0.",
+    "GoF: = √(AVE trung bình × R² trung bình), bài báo dùng ngưỡng 0,36, nhưng không còn được khuyến nghị.",
+  ], 0.45, 1.45, 7.0, 5.6, 13);
+  anh(s, SH("bb_hinh6_loading.png"), 7.7, 1.6, 5.25, 3.0, "Hình 6 bài báo: quy tắc giữ hoặc loại câu hỏi");
+  anh(s, SH("bb_hinh5_ave.png"), 8.45, 4.75, 3.75, 2.3, "Hình 5 bài báo: AVE và loading");
 }
 
-// ===== 7. Kiểm tra số liệu =====
+// ===== 7. Kết quả bài báo =====
 {
-  const s = slideMoi("Kiểm tra số liệu: phần lớn khớp, nhưng có chỗ không đạt", "Em tính lại 9 phép kiểm tra từ chính các bảng của bài. RII, AVE, CR, Q² khớp. Nhưng Fornell–Larcker không đạt ở nhóm nguồn lực vật tư RM: tương quan với quản lý dự án 0,845 lớn hơn căn AVE 0,833, trong khi bài báo nói đạt. AVE của biến kết quả tính ra 0,494 dưới ngưỡng, bài in 0,549. Không tính lại được AVE 0,566 dùng trong GoF.");
-  anh(s, KQ("bd_fornell_larcker.png"), 0.5, 1.3, 6.4, 5.8);
-  const dong = [["Khớp", "RII 10/10 · AVE, CR 13/13 · Q² 3/3 · R², f² nhất quán", C.accent3],
-    ["Không đạt", "Fornell–Larcker ở RM: 0,845 > √AVE 0,833", C.accent2],
-    ["Lệch", "AVE biến kết quả: 0,494 (bài in 0,549)", C.accent2],
-    ["Nghi vấn", "13 hệ số: SE chỉ 0,003–0,006, t = 26–44", C.accent1]];
-  dong.forEach(([nhan, nd, mau], i) => {
-    const y = 1.5 + i * 1.35;
-    hop(s, 7.2, y, 5.5, 1.15);
-    s.addText(nhan, { x: 7.4, y: y + 0.1, w: 5.1, h: 0.4, fontSize: 16, bold: true, color: mau, isTextBox: true, margin: 0 });
-    s.addText(nd, { x: 7.4, y: y + 0.5, w: 5.1, h: 0.55, fontSize: 14, color: C.text1, isTextBox: true, margin: 0 });
+  const s = slideMoi("Kết quả của bài báo", "Mô hình đo lường đạt các ngưỡng. Hệ số khối bên ngoài 0,673, khối nội bộ 0,200, R² 0,72. f² của khối bên ngoài 0,471 là lớn, khối nội bộ 0,042 là nhỏ. Cả 13 giả thuyết được chấp nhận với t từ 26 đến 44.");
+  doan(s, [
+    "# Mô hình đo lường",
+    "Độ tin cậy: cả 13 nhóm đạt α, CR, AVE theo bài báo; Q² (Bảng 14): 0,369; 0,590; 0,527, đều > 0.",
+    "# Mô hình cấu trúc (Bảng 11–13)",
+    "Rủi ro bên ngoài → EF: β = 0,673; t = 10,495; f² = 0,471 (lớn).",
+    "Rủi ro nội bộ → EF: β = 0,200; t = 3,121; f² = 0,042 (nhỏ).",
+    "Độ giải thích: R² = 0,720; GoF = 0,638.",
+    "Nhóm mạnh nhất: chính trị PO 0,236; kinh tế EC 0,231; quản lý dự án MR 0,213; khả thi và thiết kế FD 0,197.",
+    "Nhóm yếu nhất: tư vấn CN 0,097; nhà thầu CO 0,114; đấu thầu và hợp đồng TC 0,143.",
+    "13 giả thuyết: đều được chấp nhận, t từ 26,25 đến 44,08 (p < 0,001).",
+    "# Kết luận của tác giả",
+    "~ Ở Yemen, rủi ro bên ngoài (chính trị, kinh tế, an ninh) lấn át rủi ro nội bộ; khuyến nghị chủ đầu tư lập kế hoạch quản lý rủi ro, theo dõi rủi ro suốt vòng đời dự án, ra quyết định nhanh hơn, không chậm thanh toán, hạn chế thay đổi giữa chừng.",
+  ], 0.45, 1.45, 6.4, 5.6, 13);
+  anh(s, SH("bb_hinh8_he_so.png"), 7.05, 1.45, 5.9, 3.4, "Hình 8 bài báo: hệ số đường dẫn của các nhóm");
+  anh(s, SH("bb_hinh7_duong_dan.png"), 8.55, 4.95, 2.9, 2.1, "Hình 7 bài báo: phân tích đường dẫn");
+}
+
+// ===== 8. Ứng dụng, ưu nhược, xu hướng =====
+{
+  const s = slideMoi("Ứng dụng, ưu điểm, hạn chế và xu hướng", "PLS-SEM dùng nhiều trong marketing, hệ thống thông tin và quản lý xây dựng. Ưu điểm: không cần phân phối chuẩn, mô hình nhiều bậc. Hạn chế: thiên lệch loading và hệ số, không có chỉ số phù hợp toàn cục. Xu hướng: PLSpredict, HTMT, công cụ mã nguồn mở.");
+  const o = [
+    [0.45, 1.5, "Ứng dụng", ["Marketing, hệ thống thông tin (mô hình chấp nhận công nghệ), quản trị chiến lược.", "Quản lý xây dựng: mô hình hóa nguyên nhân chậm tiến độ, vượt chi phí, rủi ro dự án (như bài báo).", "Kết hợp với RII, PIM: RII, PIM trả lời “rủi ro nào quan trọng”; PLS-SEM trả lời “nhóm nào ảnh hưởng tới kết quả và mạnh đến đâu”."]],
+    [6.75, 1.5, "Ưu điểm", ["Không cần dữ liệu phân phối chuẩn, hợp với thang Likert.", "Chạy được mô hình nhiều biến, nhiều bậc (51 câu, 13 nhóm, 2 bậc).", "Cho điểm số của từng biến tiềm ẩn, dùng tiếp được để dự báo.", "Có sẵn phần mềm: SmartPLS, seminr (R)."]],
+    [0.45, 4.3, "Hạn chế", ["Loading thường bị ước lượng cao, hệ số đường dẫn bị ước lượng thấp (PLSc khắc phục).", "Không có chỉ số phù hợp toàn cục được thừa nhận; GoF không phân biệt mô hình đúng, sai.", "Người trả lời chấm theo cảm nhận chung thì các nhóm tương quan cao, giá trị phân biệt kém.", "Dữ liệu cắt ngang không đủ khẳng định nhân quả."]],
+    [6.75, 4.3, "Xu hướng", ["Đánh giá dự báo ngoài mẫu bằng PLSpredict (Shmueli, 2019).", "Dùng HTMT thay Fornell–Larcker (Henseler, 2015).", "Chuẩn hóa cách ước lượng mô hình bậc cao (lặp chỉ báo, hai giai đoạn).", "Công cụ mã nguồn mở để kết quả tái hiện được."]],
+  ];
+  o.forEach(([x, y, t, ds]) => {
+    khung(s, x, y, 6.1, 2.65);
+    doan(s, ["# " + t, ...ds], x + 0.15, y + 0.1, 5.8, 2.45, 14);
   });
 }
 
-// ===== 8. Mô phỏng =====
+// ===== 9. Tái hiện: quy trình và kiểm tra số liệu =====
 {
-  const s = slideMoi("Chạy lại trên dữ liệu mô phỏng 314 phiếu", "Dữ liệu sinh theo đúng tham số bài báo công bố. Q² và sai số chuẩn của hai đường bậc 2 trùng gần như tuyệt đối với bài: 0,064. Bên ngoài vẫn mạnh hơn nội bộ. Nhưng 13 hệ số của các nhóm, tính theo cách chuẩn, chỉ 0,03 đến 0,12 với t từ 4,6 đến 7,8; bài in t từ 26 đến 44. HTMT vượt 0,85 ở 3 cặp, trong đó có cặp quản lý dự án – nguồn lực.");
-  anh(s, KQ("mp_so_sanh_he_so.png"), 0.5, 1.3, 7.6, 4.3);
-  soLon(s, 8.4, 1.4, 2.1, "0,064", "SE bậc 2: trùng bài báo", C.accent3);
-  soLon(s, 10.65, 1.4, 2.1, "0,87", "HTMT quản lý DA – nguồn lực", C.accent2);
-  soLon(s, 8.4, 3.15, 2.1, "4,6–7,8", "t của 13 nhóm\n(bài báo: 26–44)", C.accent2);
-  soLon(s, 10.65, 3.15, 2.1, "0,58", "R² (bài 0,72): suy giảm do sai số đo", C.accent1);
-  gach(s, ["Kết luận định tính đứng vững: rủi ro bên ngoài mạnh hơn nội bộ",
-    "Kết luận chi tiết H1–H13 không tái hiện được"], 0.6, 5.85, 12.1, 1.2, 16);
+  const s = slideMoi("Tái hiện (1): quy trình và kiểm tra số liệu", "Tác giả không công bố dữ liệu nên tái hiện theo ba hướng. Hướng 1 tính lại từ các bảng đã in: RII, AVE, CR, Q² khớp; Fornell–Larcker không đạt ở nhóm RM; AVE biến kết quả lệch; sai số chuẩn rất nhỏ.");
+  doan(s, [
+    "Vấn đề: bài báo không công bố dữ liệu gốc, nên không chạy lại trực tiếp được.",
+    "Ba hướng: (1) kiểm tra số liệu đã in trong 9 bảng; (2) chạy lại toàn bộ quy trình trên 314 phiếu mô phỏng theo tham số bài báo; (3) làm đúng 4 bước của bài báo trên dữ liệu thật công khai (Aceh).",
+    "Công cụ: Python tự cài đặt PLS-SEM, bootstrap, HTMT, blindfolding; Excel kiểm tra bằng công thức; chương trình trùng nghiệm giải tích tới 3×10⁻¹¹.",
+    "# Kết quả hướng 1",
+    "Khớp: RII 10/10; AVE, CR 13/13; Q² 3/3; R², f² nhất quán với ma trận tương quan.",
+    "Không đạt: Fornell–Larcker ở nhóm RM: tương quan với MR 0,845 > √AVE 0,833, trong khi bài báo nói đạt.",
+    "Lệch: AVE biến kết quả tính từ loading là 0,494 (< 0,5), bài in 0,549; không tính lại được AVE 0,566 dùng trong GoF.",
+    "Nghi vấn: SE của 13 hệ số nhóm suy ra từ β/t chỉ 0,003–0,006, rất nhỏ so với 314 phiếu.",
+  ], 0.45, 1.45, 6.6, 5.6, 13);
+  anh(s, HINH("quy_trinh_tai_hien.png"), 7.3, 1.45, 5.65, 5.6, "Quy trình tái hiện ba hướng");
 }
 
-// ===== 9. Dữ liệu thật Aceh =====
+// ===== 10. Tái hiện: mô phỏng và cỡ mẫu =====
 {
-  const s = slideMoi("Áp dụng quy trình trên dữ liệu thật công khai", `Bộ dữ liệu của Rauzana trên Mendeley Data, giấy phép CC BY, 68 nhà thầu ở Aceh chấm 60 nguyên nhân chậm trễ. Bài gốc chỉ làm thống kê mô tả; em làm đúng bốn bước như Kassem: thống kê mô tả và Cronbach, RII, (ma trận PIM không làm được vì không hỏi xác suất), PLS-SEM. Đọc dữ liệu khớp bài gốc. Theo quy tắc của Hair, em loại 5 câu có loading thấp, sau đó mô hình đo lường đạt CR, AVE, cross-loading, Fornell–Larcker. R² chỉ ${so(aceh.r2)}, β nội bộ ${so(aceh.bINT)}, bên ngoài ${so(aceh.bEXT)}: hai khối mạnh ngang nhau, khác hẳn Yemen. t chỉ khoảng 2–3, không phải 26–44.`);
-  anh(s, KQ("aceh_rii_top10.png"), 0.5, 1.3, 6.9, 4.2);
-  soLon(s, 7.7, 1.4, 2.4, "68 × 60", "nhà thầu × yếu tố (Rauzana, 2021)");
-  soLon(s, 10.3, 1.4, 2.4, so(aceh.r2), "R² (Kassem: 0,72)", C.accent2);
-  soLon(s, 7.7, 3.15, 2.4, so(aceh.bINT), "β nội bộ", C.accent3);
-  soLon(s, 10.3, 3.15, 2.4, so(aceh.bEXT), "β bên ngoài", C.accent1);
-  gach(s, [`Top RII: ${aceh.rii.map((r) => r.yeu_to.toLowerCase()).join("; ")}`,
-    `Giả thuyết được chấp nhận (p < 0,05): ${aceh.yNghia.length}/${aceh.soGt} – ${aceh.yNghia.join(", ") || "không có"}`], 0.6, 5.75, 12.1, 1.3, 15);
+  const s = slideMoi("Tái hiện (2): dữ liệu mô phỏng và cỡ mẫu", "Q² và sai số chuẩn hai đường bậc 2 trùng bài báo. Hệ số 13 nhóm chỉ 0,03 đến 0,12, t từ 4,6 đến 7,8, không như bài báo. Thực nghiệm cỡ mẫu: SE giảm theo 1 chia căn n; muốn SE 0,003–0,006 cần khoảng 34.500 đến 138.000 phiếu.");
+  doan(s, [
+    "# Hướng 2: 314 phiếu mô phỏng",
+    "Cách làm: sinh dữ liệu theo đúng loading, tương quan và cấu trúc bài báo công bố; chạy α → RII → PIM → PLS-SEM bậc 2, bootstrap 5000 lần.",
+    "Trùng bài báo: SE của hai đường bậc 2 ≈ 0,064; Q² gần như trùng; rủi ro bên ngoài vẫn mạnh hơn nội bộ.",
+    "Không tái hiện được: hệ số 13 nhóm chỉ 0,03–0,12, t = 4,6–7,8 (bài báo 26–44); R² ≈ 0,58 (bài 0,72).",
+    "HTMT: vượt 0,85 ở 3 cặp nhóm, có cặp quản lý dự án – nguồn lực (0,87).",
+    "# Thực nghiệm cỡ mẫu (68 → 3000 phiếu)",
+    "Kết quả: SE giảm theo 1/√n, đúng lý thuyết; ở n = 314 SE = 0,063, trùng bootstrap 5000 lần.",
+    "Hệ quả: muốn SE chỉ 0,003–0,006 như bài báo cần khoảng 34.500–138.000 phiếu; t = 26–44 khó có thể đến từ 314 phiếu.",
+  ], 0.45, 1.45, 6.4, 5.6, 13);
+  anh(s, KQ("mp_so_sanh_he_so.png"), 7.05, 1.45, 5.9, 2.85, "Hệ số 13 nhóm: bài báo và mô phỏng");
+  anh(s, KQ("tn_co_mau.png"), 7.3, 4.4, 5.4, 2.65, "Sai số chuẩn theo cỡ mẫu");
 }
 
-// ===== 10. Hai ví dụ thực tế =====
+// ===== 11. Tái hiện: dữ liệu thật Aceh =====
 {
-  const s = slideMoi("Hai ví dụ thực tế: dự án dầu khí Việt Nam", "Ví dụ 1, Nhiệt điện Thái Bình 2 của PVN: tổng mức đầu tư tăng 32,7%, khánh thành 4/2023, muộn khoảng 8 năm so với gói EPC 45 tháng; thanh tra kết luận chỉ định thầu sai luật, tổng thầu PVC thiếu năng lực. Ví dụ 2, Lọc hóa dầu Nghi Sơn, khoảng 9,2 tỷ USD: lỗi mối hàn làm chậm khoảng 16 tháng; khi vận hành thì giá dầu, COVID và hợp đồng bao tiêu gây lỗ hơn 61.000 tỷ đồng. Xếp vào 13 nhóm của Kassem: giai đoạn xây dựng của cả hai đều do rủi ro nội bộ, ngược với Yemen; giai đoạn vận hành thì rủi ro kinh tế và hợp đồng nổi lên.");
-  const hang = [["Nhóm rủi ro (Kassem)", "Thái Bình 2", "Nghi Sơn"],
-    ["Chủ đầu tư (CL)", "Chỉ định thầu khi chưa đủ điều kiện", "PVN thanh toán sớm, đàm phán tái cơ cấu 2022"],
-    ["Nhà thầu (CO)", "PVC thiếu năng lực EPC", "Lỗi mối hàn, lỗi thi công"],
-    ["Hợp đồng (TC)", "Chỉ định thầu sai luật", "Bao tiêu 15 năm, cơ chế giá"],
-    ["Quản lý dự án (MR)", "Gần như dừng thi công từ 8/2018", "Chạy thử chậm 54%"],
-    ["Kinh tế (EC)", "Lãi vay 81,9 triệu USD (2016–2019)", "Giá dầu, nhu cầu xăng giảm"]];
-  s.addTable(hang.map((r, i) => r.map((t) => ({ text: t, options: i === 0 ? { bold: true, color: C.background1, fill: { color: HEX.dk2 } } : {} }))),
-    { x: 0.6, y: 1.4, w: 12.1, colW: [2.9, 4.6, 4.6], fontSize: 14, color: C.text1, border: { type: "solid", pt: 0.5, color: "CBD2D9" }, rowH: 0.62, valign: "middle" });
-  s.addText("Giai đoạn xây dựng: rủi ro nội bộ là nguyên nhân chính (ngược với Yemen) – khung 13 nhóm dùng lại được", { x: 0.6, y: 5.6, w: 12.1, h: 0.8, fontSize: 17, bold: true, color: C.accent3, isTextBox: true });
+  const s = slideMoi("Tái hiện (3): áp dụng trên dữ liệu thật Aceh", `Dữ liệu Rauzana trên Mendeley Data, 68 nhà thầu ở Aceh chấm 60 nguyên nhân chậm trễ. Làm đúng bốn bước như Kassem. R² ${so(aceh.r2)}, β nội bộ ${so(aceh.bINT)}, bên ngoài ${so(aceh.bEXT)}: hai khối mạnh ngang nhau, khác Yemen. t chỉ khoảng 2–3.`);
+  doan(s, [
+    "Dữ liệu: Rauzana (2021), Mendeley Data, giấy phép CC BY: 68 nhà thầu ở Aceh (Indonesia) chấm 60 nguyên nhân chậm tiến độ, chia 10 nhóm X1–X10.",
+    "Bước 1 – mô tả, α: đọc dữ liệu khớp bài gốc; loại 5 câu loading thấp theo quy tắc Hình 6 của bài báo; sau đó CR, AVE, cross-loading, Fornell–Larcker đều đạt.",
+    `Bước 2 – RII: top 3 là ${aceh.rii.map((r) => `${r.yeu_to.toLowerCase()} (${so(r.rii, 3)})`).join("; ")}.`,
+    "Bước 3 – PIM: không làm được vì bảng hỏi không hỏi xác suất (ghi rõ trong báo cáo).",
+    `Bước 4 – PLS-SEM bậc 2: β nội bộ = ${so(aceh.bINT, 3)} (t = ${so(aceh.tINT)}), β bên ngoài = ${so(aceh.bEXT, 3)} (t = ${so(aceh.tEXT)}), R² = ${so(aceh.r2)}.`,
+    `Giả thuyết: chấp nhận ${aceh.chapNhan.length}/${aceh.soGt} (p < 0,05): ${aceh.chapNhan.join(", ")}.`,
+    "So với Kassem: hai khối mạnh ngang nhau, không phải bên ngoài áp đảo; t chỉ khoảng 2–3, không phải 26–44; khối bên ngoài chủ yếu do thủ tục nhà nước chứ không phải xung đột.",
+  ], 0.45, 1.45, 6.6, 5.6, 13);
+  anh(s, KQ("aceh_rii_top10.png"), 7.3, 1.45, 5.65, 2.85, "10 nguyên nhân có RII cao nhất (Aceh)");
+  anh(s, KQ("th_aceh_gia_thuyet.png"), 7.3, 4.4, 5.65, 2.65, "Hệ số và khoảng tin cậy 95% của H1–H10");
 }
 
-// ===== 11. Tiến độ trên MS Project =====
+// ===== 12. Hai ví dụ thực tế =====
 {
-  const s = slideMoi("Đo độ trễ của hai dự án bằng MS Project", "Bài báo đo trễ tiến độ bằng cảm nhận trên thang Likert. Em nhập các mốc lớn có nguồn chính thống vào MS Project với hai baseline: kế hoạch gốc và kế hoạch điều chỉnh, cùng ngày thực tế, và một trường ghi nhóm rủi ro của Kassem. Tracking Gantt cho thấy Nghi Sơn trễ 502 ngày ở mốc vận hành thương mại, phần lớn phát sinh khi chạy thử; kế hoạch điều chỉnh 2017 cũng vỡ 318 ngày. Thái Bình 2 khánh thành muộn khoảng 8,4 năm so với mốc ước tính của gói EPC; kế hoạch 2022 chỉ đạt mốc hòa lưới tổ máy 1, còn vận hành thương mại đến 8/2023 vẫn là mục tiêu.");
-  const anhMs = path.join(ROOT, "report", "hinh", "chup", "ms_nghi_son_tracking.png");
-  anh(s, fs.existsSync(anhMs) ? anhMs : KQ("tien_do_vi_du.png"), 0.5, 1.3, 7.8, 5.5);
-  soLon(s, 8.7, 1.4, 4.0, "+502 ngày", "Nghi Sơn: vận hành thương mại so với kế hoạch gốc", C.accent2);
-  soLon(s, 8.7, 3.15, 4.0, "~8,4 năm", "Thái Bình 2: khánh thành so với gói EPC 45 tháng (ước tính)", C.accent1);
-  s.addText("Baseline = kế hoạch gốc; Baseline1 = kế hoạch điều chỉnh; trường Text1 = nhóm rủi ro của Kassem", { x: 8.7, y: 4.95, w: 4.0, h: 1.2, fontSize: 13, italic: true, color: C.text2, isTextBox: true });
+  const s = slideMoi("Hai ví dụ thực tế: Thái Bình 2 và Nghi Sơn", "Thái Bình 2: tổng mức đầu tư tăng 32,7%, thanh tra kết luận chỉ định thầu sai luật, tổng thầu thiếu năng lực. Nghi Sơn: lỗi mối hàn làm chậm khoảng 16 tháng; khi vận hành gặp giá dầu, COVID, hợp đồng bao tiêu. Giai đoạn xây dựng cả hai đều do rủi ro nội bộ, ngược với Yemen.");
+  doan(s, [
+    "# Ví dụ 1: Nhiệt điện Thái Bình 2 (PVN)",
+    "Chi phí: tổng mức đầu tư 31.505,4 tỷ đồng (2010) → 41.799,1 tỷ đồng sau 2 lần điều chỉnh, tăng 32,7%; lãi vay 81,867 triệu USD giai đoạn 2016–2019.",
+    "Tiến độ: gói EPC 45 tháng từ 2011; gần như dừng thi công từ 8/2018; khánh thành 27/4/2023.",
+    "Thanh tra Chính phủ (2020): chỉ định PVC làm tổng thầu khi chưa đủ điều kiện, trái Luật Đấu thầu; PVC chưa làm tổng thầu EPC dự án tương tự.",
+    "# Ví dụ 2: Lọc hóa dầu Nghi Sơn",
+    "Quy mô: khoảng 9–9,2 tỷ USD, 200.000 thùng/ngày; tổng thầu EPC do JGC đứng đầu.",
+    "Xây dựng: lỗi mối hàn và lỗi thi công; chạy thử chậm 54% (1/2018); vận hành thương mại chậm khoảng 16 tháng.",
+    "Vận hành: giá dầu, COVID-19, hợp đồng bao tiêu 15 năm; lỗ lũy kế hơn 61.000 tỷ đồng; năm 2022 giảm 20% công suất.",
+    "# Đối chiếu với bài báo",
+    "~ Giai đoạn xây dựng của cả hai do rủi ro nội bộ (CL, CO, TC, MR), ngược với Yemen; giai đoạn vận hành rủi ro kinh tế, hợp đồng mới nổi lên (việc xếp nhóm là diễn giải của báo cáo).",
+  ], 0.45, 1.45, 7.0, 5.6, 12.5);
+  anh(s, KQ("bd_thai_binh_2.png"), 7.65, 1.5, 5.3, 2.3, "Tổng mức đầu tư và tiến độ Thái Bình 2");
+  bang(s, [["Nhóm", "Thái Bình 2", "Nghi Sơn"],
+    ["CL", "Chỉ định thầu khi chưa đủ điều kiện", "PVN thanh toán sớm, đàm phán tái cơ cấu"],
+    ["CO", "PVC thiếu năng lực tổng thầu EPC", "Lỗi mối hàn, lỗi thi công"],
+    ["TC", "Chỉ định thầu sai luật", "Bao tiêu 15 năm, cơ chế giá"],
+    ["MR", "Gần như dừng thi công từ 8/2018", "Chạy thử chậm 54%"],
+    ["EC", "Lãi vay 81,867 triệu USD", "Giá dầu, nhu cầu xăng giảm"]], 7.65, 4.1, 5.3, [0.6, 2.35, 2.35], 10.5, 0.42);
 }
 
-// ===== 12. Kế hoạch ứng phó =====
+// ===== 13. MS Project =====
 {
-  const s = slideMoi("Từ phân tích đến hành động: kế hoạch ứng phó", "Cả 10 rủi ro hàng đầu đều ở vùng đỏ, nên cần thêm tiêu chí khả năng kiểm soát. Bốn rủi ro ngoài tầm kiểm soát chỉ có thể chuyển giao, báo cáo lên trên, lập dự phòng. Sáu rủi ro trong tầm kiểm soát, trong đó ba thuộc khả thi và thiết kế, chính là các quy trình lập kế hoạch của môn học.");
-  const hang = [["Rủi ro", "Chiến lược", "Hành động chính"],
-    ["Ước tính chi phí sai", "Giảm thiểu", "Ước tính 3 điểm, thẩm tra dự toán độc lập; theo dõi CPI"],
-    ["Chậm ra quyết định", "Giảm thiểu", "Ma trận RACI, thời hạn phê duyệt trong hợp đồng"],
-    ["Hợp đồng không rõ", "Né tránh", "Mẫu hợp đồng chuẩn (FIDIC), rà soát pháp lý"],
-    ["Bất ổn chính trị", "Chuyển giao", "Bảo hiểm rủi ro chính trị, điều khoản ổn định"],
-    ["Chiến tranh", "Chuyển giao + chấp nhận", "Điều khoản bất khả kháng, kế hoạch tạm dừng"]];
-  s.addTable(hang.map((r, i) => r.map((t) => ({ text: t, options: i === 0 ? { bold: true, color: C.background1, fill: { color: HEX.dk2 } } : {} }))),
-    { x: 0.6, y: 1.45, w: 8.2, colW: [2.2, 2.0, 4.0], fontSize: 13, color: C.text1, border: { type: "solid", pt: 0.5, color: "CBD2D9" }, rowH: 0.62, valign: "middle" });
-  soLon(s, 9.15, 1.45, 3.55, "10/10", "rủi ro hàng đầu nằm ở vùng đỏ", C.accent2);
-  soLon(s, 9.15, 3.2, 3.55, "4/10", "ngoài tầm kiểm soát của dự án", C.accent1);
-  s.addText("PM tác động được chủ yếu ở rủi ro nội bộ – nhất là ước tính chi phí, tiến độ, khả thi", { x: 0.6, y: 5.6, w: 12.1, h: 0.8, fontSize: 17, bold: true, color: C.accent3, isTextBox: true });
+  const s = slideMoi("Phân tích tiến độ hai dự án bằng MS Project", "Bài báo đo trễ tiến độ bằng cảm nhận. Em nhập các mốc có nguồn vào MS Project với nhiều baseline và ngày thực tế. Nghi Sơn trễ 502 ngày ở mốc vận hành thương mại; Thái Bình 2 khánh thành muộn khoảng 8,4 năm so với mốc ước tính của gói EPC.");
+  doan(s, [
+    "Mục đích: bài báo đo “trễ tiến độ” bằng cảm nhận Likert; ở đây đo trực tiếp bằng số ngày theo cách so sánh kế hoạch với thực tế (as-planned vs as-built).",
+    "Cách làm: nhập các mốc có nguồn chính thống vào MS Project (file XML); Nghi Sơn 4 baseline (1/2013, 2/2017, 2/2018, 8/2018), Thái Bình 2 hai baseline; có ngày thực tế, liên kết FS, chi phí, trường Text1 ghi nhóm rủi ro.",
+    "Công thức: Độ trễ = Ngày thực tế − Ngày baseline (cột Finish Variance, lịch 7 ngày).",
+    "Nghi Sơn: hoàn thành cơ khí 30/4/2017 − 31/12/2016 = +120 ngày; vận hành thương mại 14/11/2018 − 30/6/2017 = +502 ngày (≈ 16,5 tháng); kế hoạch 2/2017 vẫn vỡ 318 ngày.",
+    "Thái Bình 2: khánh thành 27/4/2023 − 30/11/2014 (ước tính: khởi công + 45 tháng) = +3070 ngày ≈ 8,4 năm; Cost Variance 10.293,7 tỷ đồng (32,7%).",
+    "Nhận xét: kế hoạch chỉ đúng khi lập sát mốc; độ trễ đo khách quan bổ sung được cho dữ liệu tự đánh giá của bài báo.",
+  ], 0.45, 1.45, 5.55, 5.6, 12.5);
+  anh(s, path.join(ROOT, "report", "hinh", "chup", "ms_nghi_son_variance.png"), 6.2, 1.45, 6.75, 2.6, "Bảng Variance của Nghi Sơn trên MS Project");
+  anh(s, path.join(ROOT, "report", "hinh", "chup", "ms_thai_binh_2_tracking.png"), 6.2, 4.2, 6.75, 2.85, "Tracking Gantt của Thái Bình 2 trên MS Project");
 }
 
-// ===== 13. Thực nghiệm cỡ mẫu =====
+// ===== 14. Kế hoạch ứng phó =====
 {
-  const s = slideMoi("Thực nghiệm: giá trị t của bài báo có hợp lý không?", "Em sinh dữ liệu với cỡ mẫu từ 68 đến 3000 phiếu, mỗi cỡ chạy bootstrap 1000 lần. Sai số chuẩn giảm theo 1 chia căn n, đúng lý thuyết. Ở 314 phiếu sai số là 0,063, trùng với kết quả bootstrap 5000 lần. Muốn sai số chỉ 0,003 đến 0,006 như bài báo thì cần khoảng 34.500 đến 138.000 phiếu. Vì vậy t từ 26 đến 44 khó có thể đến từ 314 phiếu. Trên dữ liệu thật Aceh, t cũng chỉ khoảng 2 đến 3.");
-  anh(s, KQ("tn_co_mau.png"), 0.5, 1.3, 7.8, 4.4);
-  soLon(s, 8.7, 1.4, 4.0, "0,063", "sai số chuẩn ở n = 314 (bài báo: 0,003–0,006)", C.accent2);
-  soLon(s, 8.7, 3.15, 4.0, "~34.500", "phiếu cần có để sai số chỉ 0,006", C.accent1);
-  gach(s, ["Sai số chuẩn giảm theo 1/√n – đúng lý thuyết bootstrap",
-    "t = 26–44 cho cả 13 giả thuyết khó có thể đến từ 314 phiếu; dữ liệu thật Aceh chỉ cho t ≈ 2–3"], 0.6, 5.85, 12.1, 1.2, 15);
+  const s = slideMoi("Phân tích mở rộng: kế hoạch ứng phó rủi ro", "Bài báo dừng ở xếp hạng. Theo PMBOK, bước tiếp theo là lập kế hoạch ứng phó. Cả 10 rủi ro đều ở vùng đỏ nên cần thêm tiêu chí khả năng kiểm soát: 4 rủi ro ngoài tầm kiểm soát chỉ có thể chuyển giao, báo cáo lên trên.");
+  bang(s, [["Mã", "Rủi ro", "Chiến lược", "Hành động chính"],
+    ["CL2", "Chính phủ bất ổn", "Báo cáo lên trên, chấp nhận", "Dự phòng thời gian cho các mốc cần nhà nước phê duyệt"],
+    ["FD4", "Ước tính chi phí sai", "Giảm thiểu", "Ước tính ba điểm, thẩm tra dự toán độc lập"],
+    ["FD5", "Ước tính tiến độ sai", "Giảm thiểu", "PERT, phân tích đường găng, dự phòng việc găng"],
+    ["CL1", "Chậm ra quyết định", "Giảm thiểu", "Ma trận RACI, thời hạn phê duyệt trong hợp đồng"],
+    ["PO1", "Bất ổn chính trị", "Chuyển giao", "Bảo hiểm rủi ro chính trị, điều khoản ổn định"],
+    ["FM3", "Chiến tranh trong nước", "Chuyển giao, chấp nhận", "Bất khả kháng, kế hoạch tạm dừng và sơ tán"],
+    ["TC3", "Hợp đồng không rõ", "Né tránh", "Mẫu hợp đồng chuẩn (FIDIC), rà soát pháp lý"],
+    ["RM1", "Thiếu lao động", "Giảm thiểu", "Kế hoạch nguồn lực sớm, đào tạo lao động"],
+    ["FD1", "Khả thi không đúng", "Né tránh", "Thẩm tra độc lập, cổng phê duyệt"],
+    ["EC1", "Khủng hoảng kinh tế", "Chuyển giao, giảm thiểu", "Điều chỉnh giá, phòng ngừa tỷ giá"]], 0.45, 1.45, 7.9, [0.65, 2.0, 2.0, 3.25], 10.5, 0.4);
+  doan(s, [
+    "Cơ sở: PMBOK có 5 chiến lược cho mối đe dọa; bài báo chỉ đưa khuyến nghị chung cho từng bên.",
+    "Nhận xét 1: quy đổi từ RII thì cả 10 rủi ro có P × I từ 16 đến 20, cùng vùng đỏ, nên PIM không giúp xếp ưu tiên.",
+    "Nhận xét 2: 4/10 rủi ro (CL2, PO1, FM3, EC1) nằm ngoài tầm kiểm soát của dự án.",
+    "Nhận xét 3: 6 rủi ro còn lại người quản lý dự án tác động được, trong đó 3 rủi ro khả thi và thiết kế (FD1, FD4, FD5) chính là các quy trình lập kế hoạch của môn học.",
+    "Sổ đăng ký rủi ro: đầy đủ nguyên nhân, dấu hiệu cảnh báo, chỉ số theo dõi trong file Excel.",
+  ], 8.6, 1.75, 4.3, 3.4, 12);
+  anh(s, KQ("rii_top10.png"), 8.75, 5.05, 4.05, 2.0, "RII của 10 rủi ro hàng đầu (Bảng 7)");
 }
 
-// ===== 14. Phản biện =====
+// ===== 15. Phản biện và kết luận =====
 {
-  const s = slideMoi("Đánh giá phản biện bài báo", "Điểm mạnh: kết hợp nhiều lớp phân tích, mẫu đủ lớn, khung 13 nhóm dùng lại được, phần tính toán cơ bản đúng. Hạn chế: không công bố dữ liệu, giá trị phân biệt không đạt, 13 giả thuyết không tái hiện được, dùng GoF, nhiều lỗi trình bày, cùng một dữ liệu đăng nhiều bài với cỡ mẫu không thống nhất, và chỉ áp dụng cho bối cảnh xung đột.");
-  hop(s, 0.6, 1.45, 5.9, 4.3, "E3F1EC");
-  s.addText([{ text: "Điểm mạnh", options: { bold: true, fontSize: 20, color: C.accent3, breakLine: true } },
-    { text: "Kết hợp RII, PIM và PLS-SEM", options: { bullet: true, breakLine: true } },
-    { text: "Mẫu 314 người, đúng đối tượng", options: { bullet: true, breakLine: true } },
-    { text: "Khung 13 nhóm rủi ro dùng lại được", options: { bullet: true, breakLine: true } },
-    { text: "Tính toán cơ bản đúng, mô hình bậc 2 nhất quán", options: { bullet: true } }],
-    { x: 0.85, y: 1.65, w: 5.4, h: 3.9, fontSize: 17, valign: "top", color: C.text1, paraSpaceAfter: 8, isTextBox: true });
-  hop(s, 6.8, 1.45, 5.9, 4.3, "F6E3E0");
-  s.addText([{ text: "Hạn chế", options: { bold: true, fontSize: 20, color: C.accent2, breakLine: true } },
-    { text: "Không công bố dữ liệu", options: { bullet: true, breakLine: true } },
-    { text: "Fornell–Larcker không đạt, không báo cáo HTMT", options: { bullet: true, breakLine: true } },
-    { text: "13 giả thuyết: t = 26–44 không tái hiện được", options: { bullet: true, breakLine: true } },
-    { text: "Dùng GoF; nhiều lỗi trình bày, mâu thuẫn (H5, Q²)", options: { bullet: true, breakLine: true } },
-    { text: "Cỡ mẫu không thống nhất giữa các bài (314 và 357)", options: { bullet: true, breakLine: true } },
-    { text: "Chỉ đúng cho bối cảnh xung đột ở Yemen", options: { bullet: true } }],
-    { x: 7.05, y: 1.65, w: 5.4, h: 3.9, fontSize: 17, valign: "top", color: C.text1, paraSpaceAfter: 8, isTextBox: true });
-  s.addText("Dùng được kết luận tổng quát; kết luận cho từng nhóm rủi ro cần kiểm chứng lại trên dữ liệu khác",
-    { x: 0.6, y: 6.0, w: 12.1, h: 0.7, fontSize: 17, bold: true, color: C.accent1, isTextBox: true });
+  const s = slideMoi("Đánh giá phản biện và kết luận", "Điểm mạnh: kết hợp ba lớp phân tích, mẫu đủ lớn, khung 13 nhóm dùng lại được, tính toán cơ bản đúng. Hạn chế: không công bố dữ liệu, giá trị phân biệt không đạt, 13 giả thuyết không tái hiện được. Kết luận tổng quát dùng được; kết luận từng nhóm cần kiểm chứng.");
+  khung(s, 0.45, 1.45, 4.1, 3.55);
+  doan(s, ["# Điểm mạnh", "Kết hợp RII, PIM và PLS-SEM trên cùng dữ liệu.", "314 phiếu, đúng đối tượng chủ đầu tư, nhà thầu, tư vấn.", "Khung 13 nhóm rủi ro dùng lại được (Aceh, Việt Nam).", "RII, AVE, CR, Q² tính lại khớp."], 0.6, 1.55, 3.85, 3.4, 13.5);
+  khung(s, 4.7, 1.45, 4.1, 3.55);
+  doan(s, ["# Hạn chế", "Không công bố dữ liệu, không báo cáo HTMT.", "Fornell–Larcker không đạt ở RM; AVE biến kết quả lệch.", "13 giả thuyết t = 26–44 không tái hiện được.", "Dùng GoF; mâu thuẫn trình bày (H5, Q²).", "Cỡ mẫu không thống nhất giữa các bài (314 và 357); chỉ đúng bối cảnh xung đột."], 4.85, 1.55, 3.85, 3.4, 13.5);
+  doan(s, [
+    "# Kết luận",
+    "Kết luận chính đứng vững: ở Yemen rủi ro bên ngoài mạnh hơn nội bộ (mô phỏng cho cùng chiều).",
+    "Kết luận cho từng nhóm cần thận trọng: t quá lớn so với 314 phiếu.",
+    "Ở bối cảnh ổn định (Thái Bình 2, Nghi Sơn) rủi ro nội bộ là nguyên nhân chính khi xây dựng; ở Aceh hai khối ngang nhau.",
+    "Hướng tiếp: công bố dữ liệu, dùng HTMT, PLSpredict, thêm biến kết quả khách quan (độ trễ đo bằng MS Project), thêm chiều giai đoạn dự án.",
+  ], 0.45, 5.15, 8.35, 1.95, 12.5);
+  anh(s, KQ("bd_fornell_larcker.png"), 9.05, 1.45, 3.9, 3.45, "Fornell–Larcker tính lại từ Bảng 8–9");
+  anh(s, KQ("th_sai_so_chuan.png"), 9.05, 5.05, 3.9, 2.0, "SE suy ra từ Bảng 11");
 }
 
-// ===== 15. Kết luận =====
+// ===== Cảm ơn =====
 {
-  const s = pres.addSlide({ masterName: "TOI_NOI_DUNG" });
-  s.addText("Kết luận", { placeholder: "title" });
-  s.addText([
-    { text: "Kết luận chính của bài báo đứng vững: ở Yemen, rủi ro bên ngoài lấn át rủi ro nội bộ", options: { bullet: true, breakLine: true } },
-    { text: "Kết luận chi tiết cho từng nhóm cần thận trọng: thiếu minh bạch phương pháp, nhiều mâu thuẫn", options: { bullet: true, breakLine: true } },
-    { text: "Ở bối cảnh ổn định (Thái Bình 2, Nghi Sơn), rủi ro nội bộ mới là nguyên nhân chính khi xây dựng; ở Aceh hai khối ngang nhau", options: { bullet: true, breakLine: true } },
-    { text: "Giá trị t = 26–44 không hợp lý với 314 phiếu; bài báo cần công bố dữ liệu để kiểm chứng", options: { bullet: true } }],
-    { placeholder: "body", paraSpaceAfter: 18 });
-  s.addNotes("Tóm lại bốn ý chính. Cảm ơn thầy cô và các bạn đã lắng nghe.");
-  sv++;
-}
-
-// ===== Hỏi đáp =====
-{
-  const s = pres.addSlide({ masterName: "TOI" });
-  s.addText("Cảm ơn thầy cô và các bạn", { placeholder: "title" });
-  s.addText("Câu hỏi và thảo luận\nMã nguồn và dữ liệu: github.com/DugnCon/Information-System-Project-Management", { placeholder: "body" });
+  const s = pres.addSlide();
+  s.background = { color: "FFFFFF" };
+  s.addImage({ path: SH("goc_tren_lon.png"), x: W - 4.6, y: 0, w: 4.6, h: 2.76 });
+  s.addImage({ path: SH("goc_duoi_lon.png"), x: 0, y: 7.5 - 2.6, w: 4.33, h: 2.6 });
+  s.addText("Đàm Đại Dũng – Kassem (2022)", { x: 0.35, y: 0.15, w: 5, h: 0.3, fontSize: 10, color: XAM, fontFace: FONT, margin: 0 });
+  s.addText("CẢM ƠN THẦY CÔ VÀ CÁC BẠN\nĐÃ LẮNG NGHE!", { x: 1.5, y: 2.3, w: 10.3, h: 2.2, fontSize: 44, bold: true, color: DEN, fontFace: FONT, align: "center", valign: "middle", margin: 0 });
+  s.addText("Mã nguồn và dữ liệu: github.com/DugnCon/Information-System-Project-Management", { x: 1.5, y: 4.7, w: 10.3, h: 0.5, fontSize: 14, color: XAM, fontFace: FONT, align: "center", margin: 0 });
 }
 
 const OUT = path.join(ROOT, "slides", "thuyet-trinh.pptx");
-(async () => {
-  await pres.writeFile({ fileName: OUT });
-  if (process.env.APPLY_THEME) {                 // đường dẫn tới apply_theme.js để ghi màu chủ đề vào file
-    const { applyTheme } = require(process.env.APPLY_THEME);
-    await applyTheme(OUT, THEME);
-  }
-  console.log("Đã tạo", OUT, "–", sv, "slide nội dung (không tính bìa, hỏi đáp)");
-})();
+pres.writeFile({ fileName: OUT }).then(() => console.log("Đã tạo", OUT, "–", sv, "slide nội dung (không tính bìa, cảm ơn)"));
