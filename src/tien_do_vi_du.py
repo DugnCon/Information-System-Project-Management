@@ -119,9 +119,9 @@ THAI_BINH_2 = {
         viec("2.3", "Phát sinh lãi vay 81,867 triệu USD", D("2016-01-01"), D("2019-12-31"), nhom="EC",
              nguon="Báo Đấu thầu 07/08/2020", giai_doan="Xây dựng", don_vi="PVN", ghi_chu="Nguồn ghi giai đoạn 2016–2019"),
         nhom("3", "Đình trệ và gỡ vướng"),
-        viec("3.1", "Gần như dừng thi công, dự án đình trệ", D("2018-08-01"), D("2020-12-31"), nhom="CL, CO, PO, EC",
+        viec("3.1", "Gần như dừng thi công, dự án đình trệ", D("2018-08-01"), D("2020-12-31"), nhom="CL, CO, TC",
              sau=["2.2"], nguon="Bộ Công Thương 09/05/2022; The Investor 08/05/2022", giai_doan="Xây dựng",
-             don_vi="PVN; PVC", ghi_chu="Nguồn: dừng từ 8/2018, đình trệ trong giai đoạn 2018–2021; ngày kết thúc là ước lượng"),
+             don_vi="PVN; PVC", ghi_chu="Nguồn: dừng từ 8/2018, đình trệ trong giai đoạn 2018–2021, chủ yếu do các sai phạm đã bị phát hiện (The Investor); ngày kết thúc là ước lượng"),
         viec("3.2", "Công bố kết luận thanh tra về sai phạm đấu thầu", D("2020-08-07"), nhom="TC, PO",
              nguon="Báo Đấu thầu 07/08/2020", giai_doan="Xây dựng", don_vi="Thanh tra Chính phủ",
              ghi_chu="Trách nhiệm thuộc PVN, PVC, Bộ Công Thương; chuyển Ủy ban Kiểm tra Trung ương"),
@@ -156,7 +156,7 @@ THAI_BINH_2 = {
     ],
 }
 
-TRUONG = [(188743731, "Text1", "Nhóm rủi ro (Kassem)", "nhom"), (188743734, "Text2", "Nguồn", "nguon"),
+TRUONG = [(188743731, "Text1", "Nhóm rủi ro (Kassem, báo cáo xếp)", "nhom"), (188743734, "Text2", "Nguồn", "nguon"),
           (188743737, "Text3", "Ghi chú", "ghi_chu"), (188743740, "Text4", "Giai đoạn", "giai_doan"),
           (188743743, "Text5", "Đơn vị thực hiện", "don_vi")]
 
