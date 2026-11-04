@@ -398,10 +398,10 @@ function khung(s, x, y, w, h) {
   const s = pres.addSlide();
   s.background = { color: "FFFFFF" };
   cotTrai(s);
-  s.addText("Em xin cảm ơn cô\nvà các bạn đã theo dõi", { x: 4.2, y: 2.3, w: 8.6, h: 1.4, fontSize: 36, bold: true, color: DEN, fontFace: FONT, valign: "top", margin: 0 });
-  s.addText("Câu hỏi và thảo luận", { x: 4.2, y: 3.8, w: 8.6, h: 0.5, fontSize: 20, color: XANH, fontFace: FONT, margin: 0 });
-  s.addShape(pres.shapes.LINE, { x: 4.2, y: 4.6, w: 8.4, h: 0, line: { color: "B8C2CC", width: 0.75 } });
-  s.addText("Mã nguồn, dữ liệu, file MS Project: github.com/DugnCon/Information-System-Project-Management", { x: 4.2, y: 4.8, w: 8.6, h: 0.5, fontSize: 14, color: XAM, fontFace: FONT, margin: 0 });
+  s.addText("Báo cáo giữa kỳ – Quản lý dự án hệ thống thông tin", { x: 4.2, y: 1.1, w: 8.6, h: 0.45, fontSize: 17, color: XANH, bold: true, fontFace: FONT, margin: 0 });
+  s.addText("Em xin cảm ơn cô\nvà các bạn đã theo dõi", { x: 4.2, y: 1.7, w: 8.6, h: 2.0, fontSize: 36, bold: true, color: DEN, fontFace: FONT, valign: "top", margin: 0 });
+  s.addShape(pres.shapes.LINE, { x: 4.2, y: 4.9, w: 8.4, h: 0, line: { color: "B8C2CC", width: 0.75 } });
+  s.addText("Câu hỏi và thảo luận", { x: 4.2, y: 5.1, w: 8.4, h: 0.9, fontSize: 20, color: XANH, fontFace: FONT, margin: 0 });
 }
 
 const OUT = path.join(ROOT, "slides", "thuyet-trinh.pptx");
