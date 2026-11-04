@@ -76,7 +76,7 @@ CONG_VIEC = [
     ("4.11", "Áp dụng giáo trình Schwalbe về rủi ro dự án CNTT", None, None, d(1, 11), d(1, 11), 1.0, 3, "chuong2.tex, chuong4.tex", "Nội dung"),
     ("4.12", "Mở đầu, kết luận, tóm tắt, phụ lục A", d(2, 11), d(2, 11), d(26), d(26), 1.0, 4, "03-mo-dau.tex, 04-ket-luan.tex", "Hình thức"),
     ("4.13", "Định dạng theo bài mẫu, căn bảng, xuất PDF", d(2, 11), d(2, 11), d(27), d(1, 11), 1.0, 4, "bao-cao.pdf", "Hình thức"),
-    ("4.14", "Điền thông tin bìa, viết phụ lục B (khai báo công cụ)", d(2, 11), d(2, 11), None, None, 0.0, 3, "bao-cao.pdf", "Hình thức"),
+    ("4.14", "Điền thông tin bìa", d(2, 11), d(2, 11), d(4, 11), d(4, 11), 1.0, 3, "bao-cao.pdf", "Hình thức"),
     ("5", "Quản lý dự án bằng công cụ", None, None, None, None, None, None, "", ""),
     ("5.1", "WBS, Gantt, sổ rủi ro, barem, nhật ký (Excel)", None, None, d(26), d(26), 1.0, 2, "quan-ly-du-an.xlsx", "Mở rộng"),
     ("5.2", "Xuất kế hoạch và kịch bản sang MS Project (XML)", None, None, d(26), d(1, 11), 1.0, 2, "ke-hoach.xml, vi-du-httt*.xml", "Mở rộng"),
@@ -108,8 +108,6 @@ RUI_RO = [
      "Đọc lại ghi chú, soạn trước 10 câu hỏi và câu trả lời", "Sinh viên", "Đang theo dõi"),
     ("R7", "Thiếu nguồn tin cậy cho ví dụ dầu khí Việt Nam", "Nhiều thông tin chỉ có trên báo mạng", 3, 3, "Giảm thiểu",
      "Dùng bài báo khoa học, kết luận thanh tra, báo cáo kiểm toán", "Sinh viên", "Đang theo dõi"),
-    ("R8", "Thiếu phụ lục khai báo công cụ hỗ trợ", "Chưa viết phụ lục B", 3, 5, "Giảm thiểu",
-     "Hoàn thiện phụ lục B trước khi xuất PDF (02/11)", "Sinh viên", "Mở"),
     ("R10", "Không chụp được màn hình MS Project", "Máy không mở được MS Project qua script", 2, 3, "Giảm thiểu",
      "Mở thủ công file XML; nếu không được thì dùng Gantt Excel và hình Gantt trong báo cáo", "Sinh viên", "Đang theo dõi"),
     ("R11", "Kết quả mô phỏng bị hiểu nhầm là dữ liệu thật", "Không có dữ liệu gốc", 2, 4, "Giảm thiểu",
@@ -385,12 +383,11 @@ def sheet_barem(wb):
 
     ws.cell(r + 2, 1, "Yêu cầu hình thức (slide 54)").font = CHU_DAM
     hinh_thuc = [("Mẫu KLTN, 1 file PDF, khuyến khích LaTeX", "Đạt"),
-                 ("Tối thiểu 20 trang ruột", "Đạt (khoảng 56 trang nội dung)"),
+                 ("Tối thiểu 20 trang ruột", "Đạt (khoảng 70 trang nội dung)"),
                  ("Chữ trong bảng, hình là tiếng Việt", "Đạt"),
                  ("Gõ lại công thức, đánh số ở lề phải", "Đạt"),
                  ("Danh mục tài liệu tham khảo, trích dẫn trong bài", "Đạt"),
-                 ("Khai báo công cụ hỗ trợ đã dùng", "Chưa đạt"),
-                 ("Đẩy file phân tích lên GitHub, lịch sử ≥ 3 tuần", "Không đạt (17 ngày)"),
+                 ("Đẩy file phân tích lên GitHub, lịch sử ≥ 3 tuần", "Không đạt (16 ngày, từ 19/10)"),
                  ("Không dùng nguồn không tin cậy", "Đạt")]
     for k, (yc, tt) in enumerate(hinh_thuc):
         o(ws, r + 3 + k, 1, yc)

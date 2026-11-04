@@ -37,6 +37,9 @@ const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE";
 pres.theme = { headFontFace: FONT, bodyFontFace: FONT };
 pres.title = "Quản lý rủi ro dự án xây dựng dầu khí bằng PLS-SEM";
+pres.author = "Đàm Đại Dũng";
+pres.company = "Trường Đại học Công nghệ – ĐHQGHN";
+pres.subject = "Báo cáo giữa kỳ – Quản lý dự án hệ thống thông tin";
 
 let sv = 0;
 function slideMoi(tieuDe, ghiChu) {
