@@ -49,7 +49,6 @@ function slideMoi(tieuDe, ghiChu) {
   s.addText(tieuDe, { x: 0.45, y: 0.3, w: 12.4, h: 0.8, fontSize: 27, bold: true, color: DEN, fontFace: FONT, valign: "middle", margin: 0 });
   s.addShape(pres.shapes.LINE, { x: 0.45, y: 1.17, w: W - 0.9, h: 0, line: { color: "B8C2CC", width: 0.75 } });
   s.addShape(pres.shapes.LINE, { x: 0.45, y: 7.13, w: W - 0.9, h: 0, line: { color: "B8C2CC", width: 0.75 } });
-  s.addText("Đàm Đại Dũng – 23020518  |  Kassem (2022), Gases 2(2): 33–60", { x: 0.45, y: 7.17, w: 8, h: 0.26, fontSize: 9, color: XAM, fontFace: FONT, margin: 0 });
   s.addText(`${++sv} / 15`, { x: W - 1.45, y: 7.17, w: 1.0, h: 0.26, fontSize: 9, color: XAM, fontFace: FONT, align: "right", margin: 0 });
   if (ghiChu) s.addNotes(ghiChu);
   return s;
@@ -111,8 +110,7 @@ function khung(s, x, y, w, h) {
   const s = pres.addSlide();
   s.background = { color: "FFFFFF" };
   cotTrai(s);
-  s.addText("Báo cáo giữa kỳ – Quản lý dự án hệ thống thông tin", { x: 4.2, y: 1.1, w: 8.6, h: 0.45, fontSize: 17, color: XANH, bold: true, fontFace: FONT, margin: 0 });
-  s.addText("Quản lý rủi ro trong dự án xây dựng dầu khí bằng mô hình PLS-SEM", { x: 4.2, y: 1.7, w: 8.6, h: 2.0, fontSize: 36, bold: true, color: DEN, fontFace: FONT, valign: "top", margin: 0 });
+  s.addText("Quản lý rủi ro trong dự án xây dựng dầu khí bằng mô hình PLS-SEM", { x: 4.2, y: 1.4, w: 8.6, h: 2.0, fontSize: 36, bold: true, color: DEN, fontFace: FONT, valign: "top", margin: 0 });
   s.addText("Bài báo: Kassem, M.A. (2022). Risk Management Assessment in Oil and Gas Construction Projects Using Structural Equation Modeling (PLS-SEM). Gases, 2(2), 33–60",
     { x: 4.2, y: 3.85, w: 8.4, h: 0.75, fontSize: 13, italic: true, color: DEN, fontFace: FONT, margin: 0 });
   s.addShape(pres.shapes.LINE, { x: 4.2, y: 4.9, w: 8.4, h: 0, line: { color: "B8C2CC", width: 0.75 } });
@@ -398,10 +396,7 @@ function khung(s, x, y, w, h) {
   const s = pres.addSlide();
   s.background = { color: "FFFFFF" };
   cotTrai(s);
-  s.addText("Báo cáo giữa kỳ – Quản lý dự án hệ thống thông tin", { x: 4.2, y: 1.1, w: 8.6, h: 0.45, fontSize: 17, color: XANH, bold: true, fontFace: FONT, margin: 0 });
-  s.addText("Em xin cảm ơn cô\nvà các bạn đã theo dõi", { x: 4.2, y: 1.7, w: 8.6, h: 2.0, fontSize: 36, bold: true, color: DEN, fontFace: FONT, valign: "top", margin: 0 });
-  s.addShape(pres.shapes.LINE, { x: 4.2, y: 4.9, w: 8.4, h: 0, line: { color: "B8C2CC", width: 0.75 } });
-  s.addText("Câu hỏi và thảo luận", { x: 4.2, y: 5.1, w: 8.4, h: 0.9, fontSize: 20, color: XANH, fontFace: FONT, margin: 0 });
+  s.addText("Em xin cảm ơn cô\nvà các bạn đã theo dõi", { x: 4.2, y: 2.75, w: 8.6, h: 2.0, fontSize: 40, bold: true, color: DEN, fontFace: FONT, valign: "middle", margin: 0 });
 }
 
 const OUT = path.join(ROOT, "slides", "thuyet-trinh.pptx");
