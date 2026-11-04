@@ -333,7 +333,7 @@ function khung(s, x, y, w, h) {
     ["CL", "Chỉ định thầu khi chưa đủ điều kiện", "PVN thanh toán sớm, đàm phán tái cơ cấu (vận hành)"],
     ["CO", "PVC thiếu năng lực tổng thầu EPC", "Lỗi mối hàn, lỗi thi công"],
     ["TC", "Chỉ định thầu sai luật", "Bao tiêu 15 năm, cơ chế giá (vận hành)"],
-    ["MR", "Tiến độ kéo dài nhiều năm", "Sai phạm tài chính tại Ban QLDA (vận hành)"],
+    ["MR", "Tiến độ kéo dài nhiều năm (hệ quả)", "Sai phạm tài chính tại Ban QLDA (vận hành)"],
     ["EC", "Lãi vay 81,867 triệu USD", "Giá dầu, nhu cầu xăng giảm"]], 7.65, 4.1, 5.2, [0.6, 2.3, 2.3], 10.5, 0.42);
 }
 
@@ -372,7 +372,7 @@ function khung(s, x, y, w, h) {
     "Nhận xét 2: 4/10 rủi ro (CL2, PO1, FM3, EC1) nằm ngoài tầm kiểm soát của dự án.",
     "Nhận xét 3: 6 rủi ro còn lại người quản lý dự án tác động được, trong đó 3 rủi ro khả thi và thiết kế (FD1, FD4, FD5) thuộc các quy trình lập kế hoạch của quản lý dự án.",
     "Sổ đăng ký rủi ro (file Excel): nguyên nhân, dấu hiệu cảnh báo, chỉ số theo dõi.",
-  ], 8.6, 1.5, 4.35, 5.55, 14);
+  ], 8.6, 1.5, 4.25, 5.55, 13.5);
 }
 
 // ===== 15. Phản biện và kết luận =====
