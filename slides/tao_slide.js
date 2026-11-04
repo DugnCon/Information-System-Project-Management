@@ -133,6 +133,12 @@ function khung(s, x, y, w, h) {
   anh(s, SH("bb_hinh1_phan_loai.png"), 7.95, 1.5, 5.0, 5.5, "Hình 1 bài báo: tổng quan tài liệu (còn 106 bài sau 3 vòng lọc)");
 }
 
+// ===== Sơ đồ tư duy =====
+{
+  const s = slideMoi("Sơ đồ tư duy toàn cảnh chủ đề", "Sơ đồ tóm tắt cả báo cáo: các nhánh về khái niệm, phương pháp và mô hình của bài báo, cùng các nhánh báo cáo làm thêm: tái hiện thực nghiệm, ví dụ thực tế, phản biện.");
+  anh(s, SH("so_do_tu_duy_cat.png"), 0.45, 1.3, 12.43, 5.75, "Sơ đồ tư duy về chủ đề quản lý rủi ro dự án xây dựng dầu khí bằng PLS-SEM");
+}
+
 // ===== 2. Khái niệm và quy trình =====
 {
   const s = slideMoi("Khái niệm rủi ro và quy trình quản lý rủi ro", "Rủi ro theo PMBOK và ISO 31000 có hai chiều xác suất và tác động. PMBOK 6 có bảy quy trình; bài báo nằm trong bước nhận diện và hai bước phân tích, báo cáo làm thêm bước ứng phó và giám sát.");
@@ -152,7 +158,7 @@ function khung(s, x, y, w, h) {
     ["4", "Phân tích định lượng", "Bài báo: PLS-SEM"],
     ["5", "Lập kế hoạch ứng phó", "Báo cáo làm thêm"],
     ["6", "Thực hiện ứng phó", "–"],
-    ["7", "Giám sát rủi ro", "Báo cáo: MS Project"]], 7.35, 1.9, 5.55, [0.5, 2.75, 2.3], 13, 0.55);
+    ["7", "Giám sát rủi ro", "Báo cáo: đo độ trễ bằng MS Project"]], 7.35, 1.9, 5.55, [0.5, 2.75, 2.3], 13, 0.55);
   s.addText("Bảy quy trình quản lý rủi ro (PMBOK 6) và phần việc của bài báo, của báo cáo", { x: 7.35, y: 6.45, w: 5.55, h: 0.3, fontSize: 10, italic: true, color: XAM, fontFace: FONT, align: "center", margin: 0 });
 }
 
@@ -262,42 +268,26 @@ function khung(s, x, y, w, h) {
   });
 }
 
-// ===== 9. Tái hiện: quy trình và kiểm tra số liệu =====
+// ===== 9. Tái hiện: số liệu công bố, mô phỏng, cỡ mẫu =====
 {
-  const s = slideMoi("Tái hiện (1): quy trình và kiểm tra số liệu", "Tác giả không công bố dữ liệu nên tái hiện theo ba hướng. Hướng 1 tính lại từ các bảng đã in: RII, AVE, CR, Q² khớp; Fornell–Larcker không đạt ở nhóm RM; AVE biến kết quả lệch; sai số chuẩn rất nhỏ.");
+  const s = slideMoi("Tái hiện (1): số liệu công bố, mô phỏng và cỡ mẫu", "Tác giả không công bố dữ liệu nên tái hiện theo ba hướng. Hướng 1 tính lại từ các bảng đã in: RII, AVE, CR, Q² khớp, nhưng Fornell–Larcker không đạt ở nhóm RM và AVE biến kết quả lệch. Hướng 2 chạy lại trên 314 phiếu mô phỏng: sai số chuẩn hai đường bậc 2 trùng bài báo, nhưng hệ số và t của 13 nhóm không tái hiện được. Muốn sai số 0,003–0,006 như bài báo cần khoảng 34.500 đến 138.000 phiếu.");
   doan(s, [
-    "Vấn đề: bài báo không công bố dữ liệu gốc, nên không chạy lại trực tiếp được.",
-    "Ba hướng: (1) kiểm tra số liệu đã in trong 9 bảng; (2) chạy lại toàn bộ quy trình trên 314 phiếu mô phỏng theo tham số bài báo; (3) làm đúng 4 bước của bài báo trên dữ liệu thật công khai (Aceh).",
-    "Công cụ: Python tự cài đặt PLS-SEM, bootstrap, HTMT, blindfolding; Excel kiểm tra bằng công thức; chương trình trùng nghiệm giải tích tới 3×10⁻¹¹.",
-    "# Kết quả hướng 1",
+    "Vấn đề: bài báo không công bố dữ liệu gốc. Ba hướng: (1) kiểm tra số liệu đã in; (2) chạy lại quy trình trên 314 phiếu mô phỏng; (3) làm 4 bước của bài báo trên dữ liệu thật Aceh.",
+    "# Hướng 1: số liệu đã công bố",
     "Khớp: RII 10/10; AVE, CR 13/13; Q² 3/3; R², f² nhất quán với ma trận tương quan.",
-    "Không đạt: Fornell–Larcker ở nhóm RM: tương quan với MR 0,845 > √AVE 0,833, trong khi bài báo vẫn kết luận đạt.",
-    "Lệch: AVE biến kết quả tính từ loading là 0,494 (< 0,5), bài in 0,549; không tính lại được AVE 0,566 dùng trong GoF.",
-    "Nghi vấn: SE của 13 hệ số nhóm suy ra từ β/t chỉ 0,003–0,006, rất nhỏ so với 314 phiếu.",
-  ], 0.45, 1.5, 6.6, 5.5, 14.5);
-  anh(s, HINH("quy_trinh_tai_hien.png"), 7.3, 1.5, 5.65, 5.55, "Quy trình tái hiện ba hướng");
-}
-
-// ===== 10. Tái hiện: mô phỏng và cỡ mẫu =====
-{
-  const s = slideMoi("Tái hiện (2): dữ liệu mô phỏng và cỡ mẫu", "Q² và sai số chuẩn hai đường bậc 2 trùng bài báo. Hệ số 13 nhóm chỉ 0,03 đến 0,12, t từ 4,6 đến 7,8, không như bài báo. Thực nghiệm cỡ mẫu: SE giảm theo 1 chia căn n; muốn SE 0,003–0,006 cần khoảng 34.500 đến 138.000 phiếu.");
-  doan(s, [
+    "Không đạt: Fornell–Larcker ở nhóm RM (0,845 > √AVE 0,833); AVE biến kết quả 0,494 (bài in 0,549).",
     "# Hướng 2: 314 phiếu mô phỏng",
-    "Cách làm: sinh dữ liệu theo đúng loading, tương quan và cấu trúc bài báo công bố; chạy α → RII → PIM → PLS-SEM bậc 2, bootstrap 5000 lần.",
-    "Trùng bài báo: SE của hai đường bậc 2 ≈ 0,064; Q² gần như trùng; rủi ro bên ngoài vẫn mạnh hơn nội bộ.",
-    "Không tái hiện được: hệ số 13 nhóm chỉ 0,03–0,12, t = 4,6–7,8 (bài báo 26–44); R² ≈ 0,58 (bài 0,72).",
-    "HTMT: vượt 0,85 ở 3 cặp nhóm, có cặp quản lý dự án – nguồn lực (0,87).",
-    "# Thực nghiệm cỡ mẫu (68 → 3000 phiếu)",
-    "Kết quả: SE giảm theo 1/√n, đúng lý thuyết; ở n = 314 SE = 0,063, trùng bootstrap 5000 lần.",
-    "Hệ quả: muốn SE chỉ 0,003–0,006 như bài báo cần khoảng 34.500–138.000 phiếu; t = 26–44 khó có thể đến từ 314 phiếu.",
-  ], 0.45, 1.5, 6.4, 5.5, 14.5);
-  anh(s, KQ("mp_so_sanh_he_so.png"), 7.05, 1.5, 5.9, 2.8, "Hệ số 13 nhóm: bài báo và mô phỏng");
-  anh(s, KQ("tn_co_mau.png"), 7.05, 4.4, 5.9, 2.65, "Sai số chuẩn theo cỡ mẫu");
+    "Trùng bài báo: SE của hai đường bậc 2 ≈ 0,064; Q² gần như trùng.",
+    "Không tái hiện được: hệ số 13 nhóm chỉ 0,03–0,12, t = 4,6–7,8 (bài báo 26–44); HTMT vượt 0,85 ở 3 cặp.",
+    "Cỡ mẫu: SE giảm theo 1/√n, ở n = 314 SE = 0,063; muốn SE 0,003–0,006 như bài báo cần khoảng 34.500–138.000 phiếu.",
+  ], 0.45, 1.5, 6.6, 5.5, 14);
+  anh(s, HINH("quy_trinh_tai_hien.png"), 7.3, 1.5, 5.65, 3.0, "Quy trình tái hiện ba hướng");
+  anh(s, KQ("tn_co_mau.png"), 7.3, 4.55, 5.65, 2.5, "Sai số chuẩn theo cỡ mẫu");
 }
 
-// ===== 11. Tái hiện: dữ liệu thật Aceh =====
+// ===== 10. Tái hiện: dữ liệu thật Aceh =====
 {
-  const s = slideMoi("Tái hiện (3): áp dụng trên dữ liệu thật Aceh", `Dữ liệu Rauzana trên Mendeley Data, 68 nhà thầu ở Aceh chấm 60 nguyên nhân chậm trễ. Làm đúng bốn bước như Kassem. R² ${so(aceh.r2)}, β nội bộ ${so(aceh.bINT)}, bên ngoài ${so(aceh.bEXT)}: hai khối mạnh ngang nhau, khác Yemen. t chỉ khoảng 2–3.`);
+  const s = slideMoi("Tái hiện (2): áp dụng trên dữ liệu thật Aceh", `Dữ liệu Rauzana trên Mendeley Data, 68 nhà thầu ở Aceh chấm 60 nguyên nhân chậm trễ. Làm đúng bốn bước như Kassem. R² ${so(aceh.r2)}, β nội bộ ${so(aceh.bINT)}, bên ngoài ${so(aceh.bEXT)}: hai khối mạnh ngang nhau, khác Yemen. t chỉ khoảng 2–3.`);
   doan(s, [
     "Dữ liệu: Rauzana (2021), Mendeley Data, giấy phép CC BY: 68 nhà thầu ở Aceh (Indonesia) chấm 60 nguyên nhân chậm tiến độ, chia 10 nhóm X1–X10.",
     "Bước 1 – mô tả, α: đọc dữ liệu khớp bài gốc (α từ 0,638 đến 0,944).",
