@@ -93,8 +93,12 @@ function bang(s, hang, x, y, w, colW, co = 11, rowH = 0.3) {
 }
 
 function cotTrai(s) {
-  s.addShape(pres.shapes.RECTANGLE, { x: 0, y: 0, w: 3.4, h: 7.5, fill: { color: XANH }, line: { type: "none" } });
-  s.addShape(pres.shapes.RECTANGLE, { x: 3.4, y: 0, w: 0.1, h: 7.5, fill: { color: "7FA6D9" }, line: { type: "none" } });
+  const cot = (rong, gay, day, mau) => s.addShape(pres.shapes.CUSTOM_GEOMETRY, {
+    x: 0, y: 0, w: rong, h: 7.5, fill: { color: mau }, line: { type: "none" },
+    points: [{ x: 0, y: 0 }, { x: rong, y: 0 }, { x: rong, y: gay }, { x: day, y: 7.5 }, { x: 0, y: 7.5 }, { close: true }],
+  });
+  cot(3.52, 5.05, 1.6, "7FA6D9");
+  cot(3.4, 4.95, 1.42, XANH);
   s.addText("ĐẠI HỌC QUỐC GIA HÀ NỘI\nTRƯỜNG ĐẠI HỌC CÔNG NGHỆ", { x: 0.35, y: 0.6, w: 2.8, h: 1.0, fontSize: 13, bold: true, color: "FFFFFF", fontFace: FONT, margin: 0, lineSpacingMultiple: 1.2 });
   s.addShape(pres.shapes.OVAL, { x: 0.65, y: 2.55, w: 2.1, h: 2.1, fill: { color: "FFFFFF" }, line: { type: "none" } });
   s.addImage({ path: SH("logo.png"), x: 0.75, y: 2.65, w: 1.9, h: 1.9 });
