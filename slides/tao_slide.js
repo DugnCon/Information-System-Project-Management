@@ -1,5 +1,5 @@
 // Tạo slide thuyết trình báo cáo giữa kỳ (bìa + 15 slide nội dung + cảm ơn).
-// Chạy:  python slides/ve_trang_tri.py  rồi  NODE_PATH=<thư mục có pptxgenjs> node slides/tao_slide.js
+// Chạy:  NODE_PATH=<thư mục có pptxgenjs> node slides/tao_slide.js
 const path = require("path");
 const fs = require("fs");
 const pptxgen = require("pptxgenjs");
@@ -42,12 +42,12 @@ let sv = 0;
 function slideMoi(tieuDe, ghiChu) {
   const s = pres.addSlide();
   s.background = { color: "FFFFFF" };
-  s.addImage({ path: SH("goc_tren.png"), x: W - 2.5, y: 0, w: 2.5, h: 1.375 });
-  s.addText("Đàm Đại Dũng – Kassem (2022)", { x: 0.35, y: 0.12, w: 5, h: 0.3, fontSize: 10, color: XAM, fontFace: FONT, margin: 0 });
-  s.addText(tieuDe.toUpperCase(), { x: 0.45, y: 0.42, w: 9.8, h: 0.75, fontSize: 25, bold: true, color: DEN, fontFace: FONT, valign: "middle", margin: 0 });
-  s.addShape(pres.shapes.LINE, { x: 0.45, y: 1.2, w: 2.2, h: 0, line: { color: XANH, width: 2.25 } });
-  s.addText("Quản lý rủi ro dự án xây dựng dầu khí", { x: W - 4.6, y: 7.1, w: 3.6, h: 0.28, fontSize: 9, color: XAM, fontFace: FONT, align: "right", margin: 0 });
-  s.addText(String(++sv), { x: W - 0.9, y: 7.1, w: 0.5, h: 0.28, fontSize: 9, color: XAM, fontFace: FONT, align: "right", margin: 0 });
+  s.addShape(pres.shapes.RECTANGLE, { x: 0, y: 0, w: W, h: 0.12, fill: { color: XANH }, line: { type: "none" } });
+  s.addText(tieuDe, { x: 0.45, y: 0.3, w: 12.4, h: 0.8, fontSize: 27, bold: true, color: DEN, fontFace: FONT, valign: "middle", margin: 0 });
+  s.addShape(pres.shapes.LINE, { x: 0.45, y: 1.17, w: W - 0.9, h: 0, line: { color: "B8C2CC", width: 0.75 } });
+  s.addShape(pres.shapes.LINE, { x: 0.45, y: 7.13, w: W - 0.9, h: 0, line: { color: "B8C2CC", width: 0.75 } });
+  s.addText("Đàm Đại Dũng – 23020518  |  Kassem (2022), Gases 2(2): 33–60", { x: 0.45, y: 7.17, w: 8, h: 0.26, fontSize: 9, color: XAM, fontFace: FONT, margin: 0 });
+  s.addText(`${++sv} / 15`, { x: W - 1.45, y: 7.17, w: 1.0, h: 0.26, fontSize: 9, color: XAM, fontFace: FONT, align: "right", margin: 0 });
   if (ghiChu) s.addNotes(ghiChu);
   return s;
 }
@@ -90,6 +90,13 @@ function bang(s, hang, x, y, w, colW, co = 11, rowH = 0.3) {
     { x, y, w, colW, fontSize: co, fontFace: FONT, color: DEN, border: { type: "solid", pt: 0.6, color: "9AA5B1" }, rowH, valign: "middle", margin: 0.05 });
 }
 
+function cotTrai(s) {
+  s.addShape(pres.shapes.RECTANGLE, { x: 0, y: 0, w: 3.4, h: 7.5, fill: { color: XANH }, line: { type: "none" } });
+  s.addShape(pres.shapes.RECTANGLE, { x: 3.4, y: 0, w: 0.1, h: 7.5, fill: { color: "7FA6D9" }, line: { type: "none" } });
+  s.addText("ĐẠI HỌC QUỐC GIA HÀ NỘI\nTRƯỜNG ĐẠI HỌC CÔNG NGHỆ", { x: 0.35, y: 0.6, w: 2.8, h: 1.0, fontSize: 13, bold: true, color: "FFFFFF", fontFace: FONT, margin: 0, lineSpacingMultiple: 1.2 });
+  s.addText("Hà Nội, 11/2026", { x: 0.35, y: 6.6, w: 2.8, h: 0.4, fontSize: 13, color: "FFFFFF", fontFace: FONT, margin: 0 });
+}
+
 function khung(s, x, y, w, h) {
   s.addShape(pres.shapes.RECTANGLE, { x, y, w, h, fill: { color: "FFFFFF" }, line: { color: "9AA5B1", width: 0.75 } });
 }
@@ -98,14 +105,13 @@ function khung(s, x, y, w, h) {
 {
   const s = pres.addSlide();
   s.background = { color: "FFFFFF" };
-  s.addImage({ path: SH("goc_tren_lon.png"), x: W - 5.2, y: 0, w: 5.2, h: 3.12 });
-  s.addImage({ path: SH("goc_duoi_lon.png"), x: 0, y: 7.5 - 2.6, w: 4.33, h: 2.6 });
-  s.addText("Đàm Đại Dũng – Kassem (2022)", { x: 0.35, y: 0.15, w: 5, h: 0.3, fontSize: 10, color: XAM, fontFace: FONT, margin: 0 });
-  s.addText("QUẢN LÝ DỰ ÁN HỆ THỐNG THÔNG TIN – BÁO CÁO GIỮA KỲ", { x: 0.8, y: 1.0, w: 8.6, h: 0.45, fontSize: 17, color: XANH, bold: true, fontFace: FONT, align: "center", margin: 0 });
-  s.addText("QUẢN LÝ RỦI RO TRONG DỰ ÁN\nXÂY DỰNG DẦU KHÍ BẰNG\nMÔ HÌNH PLS-SEM", { x: 0.8, y: 1.6, w: 8.6, h: 2.3, fontSize: 36, bold: true, color: DEN, fontFace: FONT, align: "center", valign: "middle", margin: 0 });
+  cotTrai(s);
+  s.addText("Báo cáo giữa kỳ – Quản lý dự án hệ thống thông tin", { x: 4.2, y: 1.1, w: 8.6, h: 0.45, fontSize: 17, color: XANH, bold: true, fontFace: FONT, margin: 0 });
+  s.addText("Quản lý rủi ro trong dự án xây dựng dầu khí bằng mô hình PLS-SEM", { x: 4.2, y: 1.7, w: 8.6, h: 2.0, fontSize: 36, bold: true, color: DEN, fontFace: FONT, valign: "top", margin: 0 });
   s.addText("Bài báo: Kassem, M.A. (2022). Risk Management Assessment in Oil and Gas Construction Projects Using Structural Equation Modeling (PLS-SEM). Gases, 2(2), 33–60",
-    { x: 1.3, y: 4.0, w: 7.6, h: 0.75, fontSize: 13, italic: true, color: DEN, fontFace: FONT, align: "center", margin: 0 });
-  s.addText("Sinh viên: Đàm Đại Dũng – 23020518\nGiảng viên: Nguyễn Thị Hậu", { x: 1.3, y: 4.95, w: 7.6, h: 0.8, fontSize: 18, color: DEN, fontFace: FONT, align: "center", margin: 0 });
+    { x: 4.2, y: 3.85, w: 8.4, h: 0.75, fontSize: 13, italic: true, color: DEN, fontFace: FONT, margin: 0 });
+  s.addShape(pres.shapes.LINE, { x: 4.2, y: 4.9, w: 8.4, h: 0, line: { color: "B8C2CC", width: 0.75 } });
+  s.addText("Sinh viên: Đàm Đại Dũng – 23020518\nGiảng viên: Nguyễn Thị Hậu", { x: 4.2, y: 5.1, w: 8.4, h: 0.9, fontSize: 18, color: DEN, fontFace: FONT, margin: 0, lineSpacingMultiple: 1.2 });
   s.addNotes("Giới thiệu bản thân và đề tài: bài báo của Kassem năm 2022 về đánh giá quản lý rủi ro trong dự án xây dựng dầu khí ở Yemen bằng mô hình PLS-SEM.");
 }
 
@@ -387,11 +393,11 @@ function khung(s, x, y, w, h) {
 {
   const s = pres.addSlide();
   s.background = { color: "FFFFFF" };
-  s.addImage({ path: SH("goc_tren_lon.png"), x: W - 4.6, y: 0, w: 4.6, h: 2.76 });
-  s.addImage({ path: SH("goc_duoi_lon.png"), x: 0, y: 7.5 - 2.6, w: 4.33, h: 2.6 });
-  s.addText("Đàm Đại Dũng – Kassem (2022)", { x: 0.35, y: 0.15, w: 5, h: 0.3, fontSize: 10, color: XAM, fontFace: FONT, margin: 0 });
-  s.addText("CẢM ƠN THẦY CÔ VÀ CÁC BẠN\nĐÃ LẮNG NGHE!", { x: 1.5, y: 2.3, w: 10.3, h: 2.2, fontSize: 44, bold: true, color: DEN, fontFace: FONT, align: "center", valign: "middle", margin: 0 });
-  s.addText("Mã nguồn và dữ liệu: github.com/DugnCon/Information-System-Project-Management", { x: 1.5, y: 4.7, w: 10.3, h: 0.5, fontSize: 14, color: XAM, fontFace: FONT, align: "center", margin: 0 });
+  cotTrai(s);
+  s.addText("Em xin cảm ơn cô\nvà các bạn đã theo dõi", { x: 4.2, y: 2.3, w: 8.6, h: 1.4, fontSize: 36, bold: true, color: DEN, fontFace: FONT, valign: "top", margin: 0 });
+  s.addText("Câu hỏi và thảo luận", { x: 4.2, y: 3.8, w: 8.6, h: 0.5, fontSize: 20, color: XANH, fontFace: FONT, margin: 0 });
+  s.addShape(pres.shapes.LINE, { x: 4.2, y: 4.6, w: 8.4, h: 0, line: { color: "B8C2CC", width: 0.75 } });
+  s.addText("Mã nguồn, dữ liệu, file MS Project: github.com/DugnCon/Information-System-Project-Management", { x: 4.2, y: 4.8, w: 8.6, h: 0.5, fontSize: 14, color: XAM, fontFace: FONT, margin: 0 });
 }
 
 const OUT = path.join(ROOT, "slides", "thuyet-trinh.pptx");
