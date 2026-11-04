@@ -38,7 +38,7 @@
 \setcounter{biburlnumpenalty}{9000}
 \setcounter{biburllcpenalty}{7000}
 \setcounter{biburlucpenalty}{8000}
-\AtBeginBibliography{\sloppy\emergencystretch=3em}
+\AtBeginBibliography{\small\sloppy\emergencystretch=3em}
 \DefineBibliographyStrings{vietnamese}{%
   and = {và}, andothers = {và cộng sự}, andmore = {và cộng sự},
   in = {Trong}, page = {tr\adddot}, pages = {tr\adddot},
@@ -76,13 +76,16 @@
 \pagenumbering{arabic}
 \input{chuong/01-tom-tat}
 
+\begingroup
+\setstretch{1.0}
 \tableofcontents
 \clearpage
 \input{chuong/02-thuat-ngu}
-\listoffigures
+\vspace{1.5em}
+{\let\clearpage\relax\listoffigures}
+{\let\clearpage\relax\listoftables}
 \clearpage
-\listoftables
-\clearpage
+\endgroup
 
 \input{chuong/03-mo-dau}
 \input{chuong/chuong1}
@@ -94,7 +97,10 @@
 \clearpage
 \phantomsection
 \addcontentsline{toc}{chapter}{TÀI LIỆU THAM KHẢO}
+\begingroup
+\setstretch{1.0}
 \printbibliography[title={Tài liệu tham khảo}]
+\endgroup
 
 \appendix
 \input{chuong/05-phu-luc}

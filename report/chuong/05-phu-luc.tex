@@ -1,60 +1,28 @@
 \chapter{Mã nguồn và dữ liệu}
 
-Toàn bộ mã nguồn, số liệu và kết quả phân tích được lưu tại kho GitHub:
-\begin{center}
-\url{https://github.com/DugnCon/Information-System-Project-Management}
-\end{center}
+Toàn bộ mã nguồn, số liệu và kết quả phân tích được lưu tại \url{https://github.com/DugnCon/Information-System-Project-Management} (Bảng~\ref{tab:kho-ma}).
 
-\begin{longtable}{@{}L{6.2cm}L{8.6cm}@{}}
-\caption{Các thành phần chính trong kho mã nguồn}\\
+\begin{table}[H]
+\centering
+\caption{Các thành phần chính trong kho mã nguồn}
+\label{tab:kho-ma}
+\small
+\begin{tabularx}{\textwidth}{@{}L{5.6cm}X@{}}
 \toprule
 \textbf{Đường dẫn} & \textbf{Nội dung} \\
 \midrule
-\endfirsthead
-\caption[]{Các thành phần chính trong kho mã nguồn (tiếp)}\\
-\toprule
-\textbf{Đường dẫn} & \textbf{Nội dung} \\
-\midrule
-\endhead
-\path{data/published/} & Số liệu gõ lại từ 9 bảng của bài báo (Bảng 5--9, 11--14) \\
-\path{data/simulated/} & Dữ liệu khảo sát mô phỏng 314 phiếu (tác động, xác suất) \\
-\path{data/external/aceh/} & Dữ liệu thật công khai của Rauzana (2021), 68 nhà thầu, giấy phép CC BY 4.0 \\
-\path{src/kiem_tra_so_lieu.py} & Hướng 1: kiểm tra số liệu đã công bố (Mục~\ref{sec:kiem-tra}) \\
-\path{src/mo_phong.py} & Sinh dữ liệu mô phỏng \\
-\path{src/pls_sem.py} & Cài đặt PLS-SEM, bootstrapping, blindfolding, HTMT, cross-loading \\
-\path{src/phan_tich_mo_phong.py} & Hướng 2: phân tích trên dữ liệu mô phỏng (Mục~\ref{sec:mo-phong}) \\
-\path{src/kiem_chung_plspm.py} & Kiểm chứng phần cài đặt PLS-SEM với nghiệm giải tích và thư viện plspm \\
-\path{src/du_lieu_that_aceh.py} & Hướng 3: bốn bước của bài báo trên dữ liệu Aceh (Mục~\ref{sec:aceh}) \\
-\path{src/thuc_nghiem.py} & Thực nghiệm bổ sung: tính tay, đổi seed, đổi cỡ mẫu (Mục~\ref{sec:thuc-nghiem}) \\
-\path{src/tien_do_vi_du.py} & Tiến độ kế hoạch và thực tế của hai ví dụ, sinh file MS Project (Mục~\ref{sec:ms-project}) \\
-\path{src/excel_phan_tich.py, excel_aceh.py} & Sinh các file Excel tính bằng công thức \\
-\path{src/ve_so_do.py, ve_bieu_do.py, ve_bieu_do_tai_hien.py} & Sơ đồ tư duy, sơ đồ mô hình, lưu đồ và các biểu đồ \\
-\path{results/} & Bảng, hình và báo cáo kết quả do các script sinh ra \\
-\path{quan-ly-du-an/phan-tich-bai-bao.xlsx} & Kiểm tra RII, AVE, CR, Fornell--Larcker, $Q^2$, GoF, $R^2$, $f^2$ bằng Excel \\
-\path{quan-ly-du-an/du-lieu-aceh.xlsx} & RII và Cronbach's $\alpha$ của dữ liệu Aceh \\
-\path{quan-ly-du-an/thuc-nghiem-tinh-tay.xlsx} & Tính tay RII và Cronbach's $\alpha$ từng bước \\
-\path{quan-ly-du-an/nghi-son.xml, thai-binh-2.xml} & Hai dự án ví dụ trên MS Project: baseline, baseline1, ngày thực tế, nhóm rủi ro \\
-\path{slides/} & Slide thuyết trình và script tạo slide \\
+\path{data/published/}, \path{data/simulated/}, \path{data/external/aceh/} & Số liệu gõ lại từ 9 bảng của bài báo; dữ liệu mô phỏng 314 phiếu; dữ liệu Rauzana (2021), CC BY 4.0 \\
+\path{src/kiem_tra_so_lieu.py} & Hướng 1: kiểm tra số liệu đã công bố \\
+\path{src/mo_phong.py}, \path{src/phan_tich_mo_phong.py} & Hướng 2: sinh và phân tích dữ liệu mô phỏng \\
+\path{src/pls_sem.py}, \path{src/kiem_chung_plspm.py} & Cài đặt PLS-SEM, bootstrapping, blindfolding, HTMT; kiểm chứng với nghiệm giải tích và plspm \\
+\path{src/du_lieu_that_aceh.py} & Hướng 3: bốn bước của bài báo trên dữ liệu Aceh \\
+\path{src/thuc_nghiem.py} & Tính tay, đổi seed, đổi cỡ mẫu \\
+\path{src/tien_do_vi_du.py} & Tiến độ hai ví dụ, sinh file MS Project \\
+\path{quan-ly-du-an/*.xlsx} & Kiểm tra số liệu, RII, Cronbach's $\alpha$ bằng công thức Excel \\
+\path{quan-ly-du-an/nghi-son.xml}, \path{thai-binh-2.xml} & Hai dự án ví dụ trên MS Project \\
+\path{results/}, \path{slides/} & Bảng, hình kết quả; slide thuyết trình \\
 \bottomrule
-\end{longtable}
+\end{tabularx}
+\end{table}
 
-Chạy lại toàn bộ phân tích:
-\begin{verbatim}
-pip install -r requirements.txt
-python src/kiem_tra_so_lieu.py
-python src/mo_phong.py
-python src/phan_tich_mo_phong.py 5000
-python src/du_lieu_that_aceh.py 5000
-python src/thuc_nghiem.py 1000
-python src/ve_so_do.py
-python src/ve_bieu_do.py
-python src/ve_bieu_do_tai_hien.py
-python src/excel_phan_tich.py
-python src/excel_aceh.py
-python src/tien_do_vi_du.py
-\end{verbatim}
-Riêng phần kiểm chứng với thư viện plspm cần một môi trường Python riêng (pandas 1.5.3, plspm 0.5.4):
-\begin{verbatim}
-pip install -r requirements-kiem-chung.txt
-python src/kiem_chung_plspm.py
-\end{verbatim}
+Cách chạy lại và thứ tự các script được ghi trong \path{README.md}.
