@@ -114,6 +114,18 @@ Bài báo đo hậu quả ``trễ tiến độ'' bằng cảm nhận trên thang
 \end{itemize}
 Kết quả được xem bằng khung nhìn \emph{Tracking Gantt}, bảng \emph{Variance} và bảng \emph{Cost} (Hình~\ref{fig:ms-nghi-son}--\ref{fig:ms-variance}).
 
+Độ trễ của một mốc là cột \emph{Finish Variance} của MS Project; vì file dùng lịch 7 ngày nên kết quả tính bằng ngày theo lịch:
+\begin{equation}
+\Delta T = T_{thuc\,te} - T_{baseline}
+\label{eq:do-tre}
+\end{equation}
+với $\Delta T > 0$ là trễ, $\Delta T < 0$ là sớm hơn kế hoạch. Mức vượt chi phí là cột \emph{Cost Variance}:
+\begin{equation}
+CV = C_{thuc\,te} - C_{baseline}, \qquad CV\% = \frac{CV}{C_{baseline}} \times 100\%
+\label{eq:vuot-chi-phi}
+\end{equation}
+Ví dụ, mốc vận hành thương mại của Nghi Sơn có $\Delta T$ = 14/11/2018 $-$ 30/06/2017 = 502 ngày; Thái Bình 2 có $CV$ = 41.799,1 $-$ 31.505,4 = 10.293,7 tỷ đồng, tức $CV\% = 32{,}7\%$.
+
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\textwidth]{tien_do_vi_du.png}
