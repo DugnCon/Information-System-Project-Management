@@ -117,7 +117,7 @@ function khung(s, x, y, w, h) {
     "Dữ liệu: phát 360 phiếu, thu 323, giữ 314 phiếu hợp lệ của chủ đầu tư, nhà thầu, tư vấn; 61 yếu tố ban đầu rút còn 51 sau khảo sát thử và tham vấn 4 chuyên gia.",
     "Thang đo: mỗi yếu tố chấm hai lần trên thang Likert 1–5 (xác suất và tác động); phần cuối đo 5 hậu quả EF1–EF5.",
     "Phương pháp: Cronbach's α → RII → ma trận xác suất – tác động (PIM) → PLS-SEM hai bậc (SmartPLS 3, bootstrap 5000 lần).",
-    "Kết quả nổi bật: rủi ro bên ngoài β = 0,673 lớn hơn nhiều rủi ro nội bộ β = 0,200; mô hình giải thích R² = 0,720; rủi ro đứng đầu theo RII là chính phủ bất ổn (0,578).",
+    "Kết quả chính: rủi ro bên ngoài β = 0,673 lớn hơn nhiều rủi ro nội bộ β = 0,200; mô hình giải thích R² = 0,720; rủi ro đứng đầu theo RII là chính phủ bất ổn (0,578).",
     "Đóng góp: khung 13 nhóm rủi ro (7 nội bộ, 6 bên ngoài) và khuyến nghị cho chủ đầu tư, nhà thầu, tư vấn.",
   ], 0.45, 1.45, 7.3, 5.5, 14);
   anh(s, SH("bb_hinh1_phan_loai.png"), 8.0, 1.75, 4.95, 4.9, "Hình 1 bài báo: quy trình tổng quan 186 tài liệu");
@@ -132,7 +132,7 @@ function khung(s, x, y, w, h) {
     "Hai chiều đo: xác suất và tác động, cũng là hai trục của ma trận PIM và hai thành phần của RII.",
     "Thành công dự án: bài báo đo ngược qua 5 hậu quả xấu: trễ tiến độ, vượt chi phí, chất lượng kém, không đạt mục tiêu, dự án bị dừng.",
     "Đặc thù dầu khí: vốn lớn, nhiều bên (nhà nước, tổng thầu EPC, nhà cung cấp quốc tế), công nghệ phức tạp, gắn với chính trị và giá dầu.",
-    "Bối cảnh bài báo: Yemen, nội chiến từ 2015 làm dừng phần lớn dự án dầu khí; cần nhớ khi đọc kết luận “rủi ro bên ngoài lấn át”.",
+    "Bối cảnh bài báo: Yemen, nội chiến từ 2015 làm dừng phần lớn dự án dầu khí; cần nhớ khi đọc kết luận “rủi ro bên ngoài mạnh hơn nội bộ”.",
     "Chiến lược ứng phó mối đe dọa: báo cáo lên trên, né tránh, chuyển giao, giảm thiểu, chấp nhận.",
   ], 0.45, 1.45, 6.6, 5.6, 13);
   bang(s, [["TT", "Quy trình (PMBOK 6)", "Phạm vi"],
@@ -233,7 +233,7 @@ function khung(s, x, y, w, h) {
     "Nhóm yếu nhất: tư vấn CN 0,097; nhà thầu CO 0,114; đấu thầu và hợp đồng TC 0,143.",
     "13 giả thuyết: đều được chấp nhận, t từ 26,25 đến 44,08 (p < 0,001).",
     "# Kết luận của tác giả",
-    "~ Ở Yemen, rủi ro bên ngoài (chính trị, kinh tế, an ninh) lấn át rủi ro nội bộ; khuyến nghị chủ đầu tư lập kế hoạch quản lý rủi ro, theo dõi rủi ro suốt vòng đời dự án, ra quyết định nhanh hơn, không chậm thanh toán, hạn chế thay đổi giữa chừng.",
+    "~ Ở Yemen, rủi ro bên ngoài (chính trị, kinh tế, an ninh) mạnh hơn rủi ro nội bộ; khuyến nghị chủ đầu tư lập kế hoạch quản lý rủi ro, theo dõi rủi ro suốt vòng đời dự án, ra quyết định nhanh hơn, không chậm thanh toán, hạn chế thay đổi giữa chừng.",
   ], 0.45, 1.45, 6.4, 5.6, 13);
   anh(s, SH("bb_hinh8_he_so.png"), 7.05, 1.45, 5.9, 3.4, "Hình 8 bài báo: hệ số đường dẫn của các nhóm");
   anh(s, SH("bb_hinh7_duong_dan.png"), 8.55, 4.95, 2.9, 2.1, "Hình 7 bài báo: phân tích đường dẫn");
@@ -297,7 +297,7 @@ function khung(s, x, y, w, h) {
     "Bước 3 – PIM: không làm được vì bảng hỏi không hỏi xác suất (ghi rõ trong báo cáo).",
     `Bước 4 – PLS-SEM bậc 2: β nội bộ = ${so(aceh.bINT, 3)} (t = ${so(aceh.tINT)}), β bên ngoài = ${so(aceh.bEXT, 3)} (t = ${so(aceh.tEXT)}), R² = ${so(aceh.r2)}.`,
     `Giả thuyết: chấp nhận ${aceh.chapNhan.length}/${aceh.soGt} (p < 0,05): ${aceh.chapNhan.join(", ")}.`,
-    "So với Kassem: hai khối mạnh ngang nhau, không phải bên ngoài áp đảo; t chỉ khoảng 2–3, không phải 26–44; khối bên ngoài chủ yếu do thủ tục nhà nước chứ không phải xung đột.",
+    "So với Kassem: hai khối mạnh ngang nhau, không phải bên ngoài mạnh hơn hẳn; t chỉ khoảng 2–3, không phải 26–44; khối bên ngoài chủ yếu do thủ tục nhà nước chứ không phải xung đột.",
   ], 0.45, 1.45, 6.6, 5.6, 13);
   anh(s, KQ("aceh_rii_top10.png"), 7.3, 1.45, 5.65, 2.85, "10 nguyên nhân có RII cao nhất (Aceh)");
   anh(s, KQ("th_aceh_gia_thuyet.png"), 7.3, 4.4, 5.65, 2.65, "Hệ số và khoảng tin cậy 95% của H1–H10");
@@ -375,7 +375,7 @@ function khung(s, x, y, w, h) {
   doan(s, ["# Hạn chế", "Không công bố dữ liệu, không báo cáo HTMT.", "Fornell–Larcker không đạt ở RM; AVE biến kết quả lệch.", "13 giả thuyết t = 26–44 không tái hiện được.", "Dùng GoF; mâu thuẫn trình bày (H5, Q²).", "Cỡ mẫu không thống nhất giữa các bài (314 và 357); chỉ đúng bối cảnh xung đột."], 4.85, 1.55, 3.85, 3.4, 13.5);
   doan(s, [
     "# Kết luận",
-    "Kết luận chính đứng vững: ở Yemen rủi ro bên ngoài mạnh hơn nội bộ (mô phỏng cho cùng chiều).",
+    "Kết luận chính vẫn đúng: ở Yemen rủi ro bên ngoài mạnh hơn nội bộ (mô phỏng cho cùng chiều).",
     "Kết luận cho từng nhóm cần thận trọng: t quá lớn so với 314 phiếu.",
     "Ở bối cảnh ổn định (Thái Bình 2, Nghi Sơn) rủi ro nội bộ là nguyên nhân chính khi xây dựng; ở Aceh hai khối ngang nhau.",
     "Hướng tiếp: công bố dữ liệu, dùng HTMT, PLSpredict, thêm biến kết quả khách quan (độ trễ đo bằng MS Project), thêm chiều giai đoạn dự án.",
