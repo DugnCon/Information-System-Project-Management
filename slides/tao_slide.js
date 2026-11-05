@@ -135,8 +135,33 @@ function khung(s, x, y, w, h) {
 
 // ===== Sơ đồ tư duy =====
 {
-  const s = slideMoi("Sơ đồ tư duy toàn cảnh chủ đề", "Sơ đồ tóm tắt cả báo cáo: các nhánh về khái niệm, phương pháp và mô hình của bài báo, cùng các nhánh báo cáo làm thêm: tái hiện thực nghiệm, ví dụ thực tế, phản biện.");
-  anh(s, SH("so_do_tu_duy_cat.png"), 0.45, 1.3, 12.43, 5.75, "Sơ đồ tư duy về chủ đề quản lý rủi ro dự án xây dựng dầu khí bằng PLS-SEM");
+  const s = slideMoi("Tóm tắt toàn cảnh chủ đề", "Bên trái là phần hiểu bài báo: khái niệm, khung quản lý rủi ro, phương pháp, mô hình. Bên phải là kết quả của bài báo và phần báo cáo làm thêm: tái hiện, phản biện, liên hệ thực tế.");
+  doan(s, [
+    "# Khái niệm nền tảng",
+    "Dự án: nỗ lực tạm thời, tạo kết quả duy nhất.",
+    "Rủi ro: hai chiều xác suất và tác động.",
+    "Thành công dự án: thời gian, chi phí, chất lượng.",
+    "# Khung quản lý rủi ro",
+    "Tiêu chuẩn: PMBOK 6 (7 quy trình), PMBOK 7 (miền Uncertainty), ISO 31000:2018.",
+    "# Phương pháp của bài báo",
+    "Dữ liệu: khảo sát 314 phiếu, thang Likert 1–5.",
+    "Công cụ: Cronbach's α, RII, ma trận xác suất – tác động, PLS-SEM (SmartPLS 3).",
+    "# Mô hình nghiên cứu",
+    "51 yếu tố, 13 nhóm: 7 nội bộ, 6 bên ngoài.",
+    "5 hậu quả: trễ tiến độ, vượt chi phí, chất lượng kém, không đạt mục tiêu, dự án bị dừng.",
+  ], 0.45, 1.5, 6.1, 5.5, 16);
+  doan(s, [
+    "# Kết quả chính",
+    "Hệ số: rủi ro bên ngoài β = 0,673 lớn hơn nội bộ β = 0,200; R² = 0,72; GoF = 0,638.",
+    "Rủi ro đứng đầu: chính phủ bất ổn, ước tính chi phí sai.",
+    "# Tái hiện và phản biện",
+    "Khớp: tính lại RII, AVE, CR, Q².",
+    "Không đạt: Fornell–Larcker ở nhóm RM; AVE biến kết quả, GoF lệch.",
+    "Chạy lại: trên dữ liệu mô phỏng và dữ liệu thật Aceh.",
+    "# Liên hệ thực tế",
+    "Hai dự án: Nhiệt điện Thái Bình 2, Lọc hóa dầu Nghi Sơn; đo độ trễ bằng MS Project.",
+    "Ứng phó: kế hoạch cho 10 rủi ro hàng đầu theo PMBOK.",
+  ], 6.85, 1.5, 6.05, 5.5, 16);
 }
 
 // ===== 2. Khái niệm và quy trình =====
