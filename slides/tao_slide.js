@@ -134,7 +134,7 @@ function khung(s, x, y, w, h) {
     "Kết quả chính: rủi ro bên ngoài β = 0,673 lớn hơn nhiều rủi ro nội bộ β = 0,200; mô hình giải thích R² = 0,720; rủi ro đứng đầu theo RII là chính phủ bất ổn (0,578).",
     "Đóng góp: khung 13 nhóm rủi ro (7 nội bộ, 6 bên ngoài) và khuyến nghị cho chủ đầu tư, nhà thầu, tư vấn.",
   ], 0.45, 1.5, 7.3, 5.5, 15.5);
-  anh(s, SH("bb_hinh1_phan_loai.png"), 7.95, 1.5, 5.0, 5.5, "Hình 1 bài báo: tổng quan tài liệu (còn 106 bài sau 3 vòng lọc)");
+  anh(s, SH("bb_hinh1_vi.png"), 7.95, 1.5, 5.0, 5.5, "Hình 1 bài báo (vẽ lại): tổng quan tài liệu, còn 106 bài sau 3 vòng lọc");
 }
 
 // ===== Sơ đồ tư duy =====
@@ -183,7 +183,7 @@ function khung(s, x, y, w, h) {
     "Người trả lời: phần lớn 30–50 tuổi, trên 10 năm kinh nghiệm; bài báo không nêu kinh nghiệm của 45 người (14,3%).",
     "Ví dụ câu hỏi: CL1 chậm ra quyết định, CL2 chính phủ bất ổn, FD4 ước tính chi phí sai, TC3 điều khoản hợp đồng không rõ, FM3 chiến tranh trong nước.",
   ], 0.45, 4.55, 6.6, 2.5, 13.5);
-  anh(s, SH("bb_hinh2_bang_hoi.png"), 7.4, 1.5, 5.5, 5.5, "Hình 2 bài báo: các bước thiết kế bảng hỏi");
+  anh(s, SH("bb_hinh2_vi.png"), 7.4, 1.5, 5.5, 5.5, "Hình 2 bài báo (vẽ lại): các bước thiết kế bảng hỏi");
 }
 
 // ===== 4. RII và PIM =====
