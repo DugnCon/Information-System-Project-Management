@@ -93,12 +93,8 @@ function bang(s, hang, x, y, w, colW, co = 11, rowH = 0.3) {
 }
 
 function cotTrai(s) {
-  const cot = (rong, gay, day, mau) => s.addShape(pres.shapes.CUSTOM_GEOMETRY, {
-    x: 0, y: 0, w: rong, h: 7.5, fill: { color: mau }, line: { type: "none" },
-    points: [{ x: 0, y: 0 }, { x: rong, y: 0 }, { x: rong, y: gay }, { x: day, y: 7.5 }, { x: 0, y: 7.5 }, { close: true }],
-  });
-  cot(3.52, 5.05, 1.6, "7FA6D9");
-  cot(3.4, 4.95, 1.42, XANH);
+  s.addShape(pres.shapes.RECTANGLE, { x: 0, y: 0, w: 3.4, h: 7.5, fill: { color: XANH }, line: { type: "none" } });
+  s.addShape(pres.shapes.RECTANGLE, { x: 3.4, y: 0, w: 0.1, h: 7.5, fill: { color: "7FA6D9" }, line: { type: "none" } });
   s.addText("ĐẠI HỌC QUỐC GIA HÀ NỘI\nTRƯỜNG ĐẠI HỌC CÔNG NGHỆ", { x: 0.35, y: 0.6, w: 2.8, h: 1.0, fontSize: 13, bold: true, color: "FFFFFF", fontFace: FONT, margin: 0, lineSpacingMultiple: 1.2 });
   s.addShape(pres.shapes.OVAL, { x: 0.65, y: 2.55, w: 2.1, h: 2.1, fill: { color: "FFFFFF" }, line: { type: "none" } });
   s.addImage({ path: SH("logo.png"), x: 0.75, y: 2.65, w: 1.9, h: 1.9 });
@@ -254,7 +250,7 @@ function khung(s, x, y, w, h) {
     "# Kết luận của tác giả",
     "~ Ở Yemen, rủi ro bên ngoài (chính trị, kinh tế, an ninh) mạnh hơn rủi ro nội bộ; khuyến nghị chủ đầu tư lập kế hoạch quản lý rủi ro, theo dõi rủi ro suốt vòng đời dự án, ra quyết định nhanh hơn, không chậm thanh toán, hạn chế thay đổi giữa chừng.",
   ], 0.45, 1.5, 6.4, 5.5, 14);
-  anh(s, SH("bb_hinh8_he_so.png"), 7.05, 1.5, 5.9, 5.5, "Hình 8 bài báo: hệ số đường dẫn của các nhóm");
+  anh(s, SH("bb_hinh8_vi.png"), 7.05, 1.5, 5.9, 5.5, "Hình 8 bài báo (vẽ lại): hệ số đường dẫn của các nhóm");
 }
 
 // ===== 8. Ứng dụng, ưu nhược, xu hướng =====

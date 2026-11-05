@@ -148,7 +148,51 @@ def ve_hinh2():
     plt.close(fig)
 
 
+# Hình 8: cùng thứ tự cột như bài báo
+HINH8 = [
+    ("Chủ đầu tư (CL)", 0.169),
+    ("Tư vấn (CN)", 0.097),
+    ("Nhà thầu (CO)", 0.114),
+    ("Kinh tế (EC)", 0.231),
+    ("Môi trường, an toàn (EN)", 0.154),
+    ("KHỐI BÊN NGOÀI → EF", 0.673),
+    ("Khả thi, thiết kế (FD)", 0.197),
+    ("Bất khả kháng (FM)", 0.152),
+    ("KHỐI NỘI BỘ → EF", 0.200),
+    ("Người dân địa phương (LP)", 0.152),
+    ("Chính trị (PO)", 0.236),
+    ("Quản lý dự án (MR)", 0.213),
+    ("Nguồn lực, vật tư (RM)", 0.186),
+    ("An ninh (SE)", 0.180),
+    ("Đấu thầu, hợp đồng (TC)", 0.143),
+]
+
+
+def ve_hinh8():
+    fig, ax = plt.subplots(figsize=(7.2, 5.6))
+    ten_cot = [t for t, _ in HINH8]
+    gia_tri = [v for _, v in HINH8]
+    x = range(len(HINH8))
+    ax.bar(x, gia_tri, width=0.55, color="#4472c4", zorder=2)
+    for i, v in enumerate(gia_tri):
+        ax.text(i, v + 0.012, f"{v:.3f}".replace(".", ","), ha="center", va="bottom", fontsize=8)
+    ax.set_title("Hệ số đường dẫn\n(nhóm → khối bậc 2; khối → hiệu quả dự án EF)", fontsize=11)
+    ax.set_ylim(0, 0.8)
+    ax.set_yticks([i / 10 for i in range(9)])
+    ax.set_yticklabels([f"{i / 10:.1f}".replace(".", ",") for i in range(9)], fontsize=8.5)
+    ax.set_xticks(list(x))
+    ax.set_xticklabels(ten_cot, rotation=45, ha="right", rotation_mode="anchor", fontsize=8.5)
+    ax.grid(axis="y", color="#e3e3e3", zorder=0)
+    for c in ("top", "right", "left"):
+        ax.spines[c].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    fig.tight_layout()
+    fig.savefig(OUT / "bb_hinh8_vi.png", dpi=200, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     ve_hinh1()
     ve_hinh2()
+    ve_hinh8()
     print("ok")
