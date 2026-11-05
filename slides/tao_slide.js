@@ -196,7 +196,7 @@ function khung(s, x, y, w, h) {
     "Nhận xét: mỗi trục chỉ 5 mức nên nhiều rủi ro trùng ô; năm rủi ro hạng 6–10 cùng ở ô (Cao, Cao).",
     "Không nhất quán: “chính phủ bất ổn” đứng đầu RII nhưng không có trong top 10 PIM; mức PIM ở Bảng 6 chỉ khớp 3/6 với RII ở Bảng 7.",
   ], 0.45, 1.5, 6.5, 5.5, 14.5);
-  anh(s, SH("bb_hinh3_ma_tran.png"), 7.2, 1.5, 5.75, 2.45, "Hình 3 bài báo: ma trận rủi ro");
+  anh(s, SH("bb_hinh3_vi.png"), 7.2, 1.5, 5.75, 2.45, "Hình 3 bài báo (vẽ lại): ma trận rủi ro");
   anh(s, KQ("ma_tran_pim_top10.png"), 7.2, 4.1, 5.75, 2.95, "10 rủi ro hàng đầu trên PIM (vẽ lại từ Bảng 6)");
 }
 
@@ -213,7 +213,7 @@ function khung(s, x, y, w, h) {
     "Bậc 2: 7 nhóm gom thành rủi ro nội bộ, 6 nhóm thành rủi ro bên ngoài; hai khối cùng tác động lên EF.",
     "Giả thuyết: H1–H13 “nhóm X ảnh hưởng tới thành công dự án”; β dương nghĩa là rủi ro càng lớn thì dự án càng kém thành công.",
   ], 0.45, 1.5, 6.3, 5.5, 14.5);
-  anh(s, SH("bb_hinh4_mo_hinh.png"), 6.95, 1.5, 6.0, 5.55, "Hình 4 bài báo: mô hình nghiên cứu (nguyên nhân – kết quả)");
+  anh(s, SH("bb_hinh4_vi.png"), 6.95, 1.5, 6.0, 5.55, "Hình 4 bài báo (vẽ lại): mô hình nghiên cứu (nguyên nhân – kết quả)");
 }
 
 // ===== 6. Thuật toán và tiêu chí =====
@@ -231,7 +231,7 @@ function khung(s, x, y, w, h) {
     "Q²: Q² = 1 − SSE/SSO bằng blindfolding, cần Q² > 0.",
     "GoF: = √(AVE trung bình × R² trung bình), bài báo dùng ngưỡng 0,36, nhưng không còn được khuyến nghị.",
   ], 0.45, 1.5, 7.0, 5.5, 14);
-  anh(s, SH("bb_hinh6_loading.png"), 7.65, 1.5, 5.3, 5.5, "Hình 6 bài báo: quy tắc giữ hoặc loại câu hỏi");
+  anh(s, SH("bb_hinh6_vi.png"), 7.65, 1.5, 5.3, 5.5, "Hình 6 bài báo (vẽ lại): quy tắc giữ hoặc loại câu hỏi");
 }
 
 // ===== 7. Kết quả bài báo =====

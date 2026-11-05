@@ -191,8 +191,162 @@ def ve_hinh8():
     plt.close(fig)
 
 
+def o_chu(ax, x, y, w, h, chu, nen, co=9, dam=False):
+    ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle="round,pad=0.01,rounding_size=0.08",
+                                fc=nen, ec="#8fa3cf", lw=0.8, zorder=2))
+    ax.text(x, y, chu, ha="center", va="center", fontsize=co, weight="bold" if dam else "normal",
+            zorder=3, linespacing=1.2)
+
+
+def ve_hinh6():
+    fig, ax = plt.subplots(figsize=(6.6, 3.5))
+    ax.set_xlim(0, 13)
+    ax.set_ylim(0, 6.9)
+    ax.axis("off")
+    d1, d2, d3 = "#aebde3", "#c7d2ee", "#dfe5f5"
+    o_chu(ax, 6.5, 6.4, 12.9, 0.7, "Kiểm tra mức phù hợp của hệ số tải ngoài (outer loading)", d1, 10, True)
+    o_chu(ax, 1.25, 5.25, 2.4, 1.3, "Hệ số tải\n< 0,40", d2, 9.5)
+    o_chu(ax, 6.5, 5.25, 7.8, 1.3, "Hệ số tải > 0,40\nnhưng < 0,70", d2, 9.5)
+    o_chu(ax, 11.75, 5.25, 2.4, 1.3, "Hệ số tải\n> 0,70", d2, 9.5)
+    o_chu(ax, 1.25, 3.85, 2.4, 1.3, "Loại\ncâu hỏi", d2, 9.5)
+    o_chu(ax, 6.5, 3.85, 7.8, 1.3, "Phân tích ảnh hưởng của việc loại câu hỏi\ntới AVE và độ tin cậy tổng hợp (CR)", d2, 9.5)
+    o_chu(ax, 11.75, 3.85, 2.4, 1.3, "Giữ\ncâu hỏi", d2, 9.5)
+    o_chu(ax, 4.55, 2.45, 3.85, 1.3, "Loại câu hỏi làm\nchỉ số vượt ngưỡng", d3, 9.5)
+    o_chu(ax, 8.45, 2.45, 3.85, 1.3, "Loại câu hỏi không làm\nchỉ số vượt ngưỡng", d3, 9.5)
+    o_chu(ax, 4.55, 1.0, 2.9, 1.2, "Loại\ncâu hỏi", d3, 9.5)
+    o_chu(ax, 8.45, 1.0, 2.9, 1.2, "Giữ\ncâu hỏi", d3, 9.5)
+    fig.tight_layout()
+    fig.savefig(OUT / "bb_hinh6_vi.png", dpi=200, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+
+def ve_hinh3():
+    xanh_nhat, xanh, vang, do, do_sam = "#92d050", "#00b050", "#ffff00", "#ff0000", "#a5192a"
+    mau = {  # hàng: xác suất 5 → 1; cột: tác động 1 → 5
+        5: [xanh, vang, do, do_sam, do_sam],
+        4: [xanh, vang, do, do, do_sam],
+        3: [xanh, xanh, vang, do, do],
+        2: [xanh_nhat, xanh, vang, vang, do],
+        1: [xanh_nhat, xanh_nhat, xanh, vang, do],
+    }
+    viet = ["RT", "T", "TB", "C", "RC"]
+    ten = ["Rất thấp", "Thấp", "Trung bình", "Cao", "Rất cao"]
+    fig, ax = plt.subplots(figsize=(7.6, 3.3))
+    ax.set_xlim(-3.3, 5.05)
+    ax.set_ylim(-1.75, 5.75)
+    ax.axis("off")
+    ax.text(2.5, 5.4, "Ma trận rủi ro", ha="center", va="center", fontsize=10.5, weight="bold")
+    for p in range(1, 6):
+        y = p - 1
+        ax.text(-0.15, y + 0.5, f"{p} – {ten[p - 1]}", ha="right", va="center", fontsize=9, weight="bold")
+        for i in range(5):
+            m = mau[p][i]
+            ax.add_patch(plt.Rectangle((i, y), 1, 1, fc=m, ec="black", lw=0.8))
+            ax.text(i + 0.5, y + 0.5, f"{viet[i]}, {viet[p - 1]}", ha="center", va="center", fontsize=9,
+                    weight="bold", color="white" if m in (do, do_sam) else "black")
+    for i in range(5):
+        ax.text(i + 0.5, -0.3, f"{i + 1}\n{ten[i]}", ha="center", va="top", fontsize=9, weight="bold")
+    ax.text(2.5, -1.45, "Mức tác động", ha="center", va="center", fontsize=9.5, weight="bold")
+    ax.text(-2.55, 2.5, "Mức\nxác suất", ha="center", va="center", fontsize=9.5, weight="bold")
+    ax.text(-3.25, -1.45, "Ô ghi (tác động, xác suất)\nRT rất thấp · T thấp · TB trung bình\nC cao · RC rất cao",
+            ha="left", va="center", fontsize=7, color="#444")
+    fig.tight_layout()
+    fig.savefig(OUT / "bb_hinh3_vi.png", dpi=200, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+
+def ve_hinh4():
+    fig, ax = plt.subplots(figsize=(7.8, 6.6))
+    ax.set_xlim(0, 13)
+    ax.set_ylim(-0.1, 11.1)
+    ax.axis("off")
+    r = 0.5
+
+    def tron(x, y, nhan, duoi=True, dam=False):
+        ax.add_patch(plt.Circle((x, y), r, fc="white", ec="black", lw=1.2, zorder=3))
+        if nhan:
+            ax.text(x, y - r - 0.12 if duoi else y + r + 0.12, nhan, ha="center", va="top" if duoi else "bottom",
+                    fontsize=7.5, weight="bold", zorder=4, linespacing=1.1)
+
+    def o(x, y, chu, w=0.95, h=0.42, co=7):
+        ax.add_patch(plt.Rectangle((x - w / 2, y - h / 2), w, h, fc="white", ec="black", lw=0.8, zorder=3))
+        ax.text(x, y, chu, ha="center", va="center", fontsize=co, zorder=4)
+
+    def mui(x0, y0, x1, y1, lw=0.8):
+        ax.annotate("", xy=(x1, y1), xytext=(x0, y0), zorder=2,
+                    arrowprops=dict(arrowstyle="-|>", color="black", lw=lw, shrinkA=0, shrinkB=0, mutation_scale=7))
+
+    def toi_tron(x0, y0, x1, y1, lw=0.8):
+        dx, dy = x1 - x0, y1 - y0
+        L = (dx * dx + dy * dy) ** 0.5
+        mui(x0 + dx / L * r, y0 + dy / L * r, x1 - dx / L * r, y1 - dy / L * r, lw)
+
+    ef, ext, inn = (6.5, 8.6), (4.75, 5.6), (8.25, 5.6)
+    tron(*ef, "Ảnh hưởng của rủi ro\ntới thành công dự án")
+    tron(*ext, "Rủi ro\nbên ngoài")
+    tron(*inn, "Rủi ro\nnội bộ")
+    for c in (ext, inn):
+        ax.text(c[0], c[1], "[+]", ha="center", va="center", fontsize=6.5, color="#7030a0", zorder=4)
+        toi_tron(c[0], c[1], ef[0], ef[1], lw=1.0)
+
+    kq = [(1.95, "Vượt chi phí", 1.7), (4.35, "Không đạt mục tiêu", 2.3), (6.6, "Chất lượng", 1.4),
+          (8.75, "Dừng dự án", 1.5), (10.95, "Trễ tiến độ", 1.5)]
+    for x, chu, w in kq:
+        o(x, 10.55, chu, w=w, h=0.48, co=7.5)
+        dx, dy = x - ef[0], 10.31 - ef[1]
+        L = (dx * dx + dy * dy) ** 0.5
+        mui(ef[0] + dx / L * r, ef[1] + dy / L * r, x, 10.31)
+
+    def nhom(x, y, ma, ten):
+        tron(x, y, None)
+        ax.text(x, y, ma, ha="center", va="center", fontsize=8, weight="bold", zorder=4)
+        ax.text(x, y - r - 0.08, ten, ha="center", va="top", fontsize=7, zorder=4)
+
+    ngoai = [("EC", "Kinh tế quốc gia", 4, 9.3), ("PO", "Chính trị", 4, 7.55), ("LP", "Người dân địa phương", 3, 5.95),
+             ("EN", "Môi trường, an toàn", 3, 4.4), ("SE", "An ninh", 3, 2.85), ("FM", "Bất khả kháng", 3, 1.3)]
+    for ma, ten, n, y in ngoai:
+        x = 2.45
+        nhom(x, y, ma, ten)
+        toi_tron(x, y, *ext)
+        for k in range(n):
+            yb = y + (n - 1) / 2 * 0.4 - k * 0.4
+            o(0.6, yb, f"{ma}{k + 1}", w=0.8, h=0.34)
+            mui(x - r, y, 1.0, yb)
+
+    noi = [("CL", "Chủ đầu tư", 6, 9.0), ("CO", "Nhà thầu", 3, 7.1), ("CN", "Tư vấn", 3, 5.55),
+           ("FD", "Khả thi, thiết kế", 5, 3.85), ("TC", "Đấu thầu, hợp đồng", 4, 2.0)]
+    for ma, ten, n, y in noi:
+        x = 10.55
+        nhom(x, y, ma, ten)
+        toi_tron(x, y, *inn)
+        for k in range(n):
+            yb = y + (n - 1) / 2 * 0.42 - k * 0.42
+            o(12.4, yb, f"{ma}{k + 1}", w=0.8, h=0.34)
+            mui(x + r, y, 12.0, yb)
+
+    duoi = [("MR", "Quản lý\ndự án", 4.8, 3.0, -1), ("RM", "Nguồn lực,\nvật tư", 8.05, 7.5, 1)]
+    for ma, ten, x, xs, phia in duoi:
+        y = 2.0
+        tron(x, y, None)
+        ax.text(x, y, ma, ha="center", va="center", fontsize=8, weight="bold", zorder=4)
+        ax.text(x + phia * (r + 0.1), y + 0.2, ten, ha="left" if phia > 0 else "right", va="center",
+                fontsize=7, zorder=4)
+        toi_tron(x, y, *inn)
+        for k in range(5):
+            xb = xs + k * 0.9
+            o(xb, 0.2, f"{ma}{k + 1}", w=0.8, h=0.36)
+            mui(x, y - r, xb, 0.38)
+
+    fig.tight_layout()
+    fig.savefig(OUT / "bb_hinh4_vi.png", dpi=200, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     ve_hinh1()
     ve_hinh2()
+    ve_hinh3()
+    ve_hinh4()
+    ve_hinh6()
     ve_hinh8()
     print("ok")
