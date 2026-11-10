@@ -260,13 +260,14 @@ def ve_hinh4():
     ax.set_xlim(0, 13)
     ax.set_ylim(-0.1, 11.1)
     ax.axis("off")
+    ax.set_aspect("equal")
     r = 0.5
 
     def tron(x, y, nhan, duoi=True, dam=False):
         ax.add_patch(plt.Circle((x, y), r, fc="white", ec="black", lw=1.2, zorder=3))
         if nhan:
             ax.text(x, y - r - 0.12 if duoi else y + r + 0.12, nhan, ha="center", va="top" if duoi else "bottom",
-                    fontsize=7.5, weight="bold", zorder=4, linespacing=1.1)
+                    fontsize=7.5, weight="bold", zorder=4, linespacing=1.1, bbox=dict(fc="white", ec="none", pad=0.5))
 
     def o(x, y, chu, w=0.95, h=0.42, co=7):
         ax.add_patch(plt.Rectangle((x - w / 2, y - h / 2), w, h, fc="white", ec="black", lw=0.8, zorder=3))
@@ -300,7 +301,7 @@ def ve_hinh4():
     def nhom(x, y, ma, ten):
         tron(x, y, None)
         ax.text(x, y, ma, ha="center", va="center", fontsize=8, weight="bold", zorder=4)
-        ax.text(x, y - r - 0.08, ten, ha="center", va="top", fontsize=7, zorder=4)
+        ax.text(x, y - r - 0.08, ten, ha="center", va="top", fontsize=7, zorder=4, bbox=dict(fc="white", ec="none", pad=0.5))
 
     ngoai = [("EC", "Kinh tế quốc gia", 4, 9.3), ("PO", "Chính trị", 4, 7.55), ("LP", "Người dân địa phương", 3, 5.95),
              ("EN", "Môi trường, an toàn", 3, 4.4), ("SE", "An ninh", 3, 2.85), ("FM", "Bất khả kháng", 3, 1.3)]
@@ -354,13 +355,14 @@ def ve_hinh5():
     ax.set_xlim(0, 13)
     ax.set_ylim(-0.35, 11.3)
     ax.axis("off")
+    ax.set_aspect("equal")
     r = 0.52
 
     def tron(x, y, tren, duoi_chu=None, co=7.5):
         ax.add_patch(plt.Circle((x, y), r, fc="white", ec="black", lw=1.2, zorder=3))
         ax.text(x, y, tren, ha="center", va="center", fontsize=co, weight="bold", zorder=4, linespacing=1.15)
         if duoi_chu:
-            ax.text(x, y - r - 0.08, duoi_chu, ha="center", va="top", fontsize=7, zorder=4, linespacing=1.1)
+            ax.text(x, y - r - 0.08, duoi_chu, ha="center", va="top", fontsize=7, zorder=4, linespacing=1.1, bbox=dict(fc="white", ec="none", pad=0.5))
 
     def o(x, y, chu, w, h, co=6.5):
         ax.add_patch(plt.Rectangle((x - w / 2, y - h / 2), w, h, fc="white", ec="black", lw=0.7, zorder=3))

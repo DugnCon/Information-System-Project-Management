@@ -40,6 +40,9 @@ pres.title = "Quản lý rủi ro dự án xây dựng dầu khí bằng PLS-SEM
 pres.author = "Đàm Đại Dũng";
 pres.company = "Trường Đại học Công nghệ – ĐHQGHN";
 pres.subject = "Báo cáo giữa kỳ – Quản lý dự án hệ thống thông tin";
+const HV = require("./hinh_ve.js")(pres, FONT);
+const mpTong = Object.fromEntries(docCsv("mp_tong_hieu_ung.csv").map((r) => [r.tu, r]));
+const mpKhoi = Object.fromEntries(docCsv("mp_he_so_duong_dan.csv").filter((r) => r.den === "INT" || r.den === "EXT").map((r) => [r.tu, +r.t]));
 
 let sv = 0;
 function slideMoi(tieuDe, ghiChu) {
@@ -135,7 +138,7 @@ function kyhieu(s, dong, x, y, w, h, co = 11) {
     "Phương pháp: RII, ma trận xác suất – tác động (PIM), PLS-SEM hai bậc.",
     "Kết quả: rủi ro bên ngoài (β = 0,673) mạnh hơn rủi ro nội bộ (β = 0,200); mô hình giải thích 72% (R² = 0,720).",
   ], 0.45, 1.6, 6.9, 5.4, 17);
-  anh(s, SH("bb_hinh1_vi.png"), 7.75, 1.5, 5.15, 5.5, "Hình 1 bài báo: tổng quan tài liệu, còn 106 bài sau 3 vòng lọc");
+  HV.hinh1(s, 7.75, 1.6, 5.15, 5.4, "Hình 1 bài báo: tổng quan tài liệu qua 4 giai đoạn");
 }
 
 // ===== 2. Bối cảnh và vấn đề =====
@@ -212,7 +215,7 @@ function kyhieu(s, dong, x, y, w, h, co = 11) {
     "Thành công đo bằng hậu quả: trễ tiến độ, vượt chi phí, chất lượng kém, không đạt mục tiêu, dừng dự án.",
     "Kiểm chứng hai lớp: thống kê (α, AVE, R², Q², GoF) và ý kiến chuyên gia.",
   ], 0.45, 1.6, 6.0, 5.4, 16);
-  anh(s, SH("quy_trinh_bai_bao.png"), 6.75, 1.6, 6.15, 4.6, "Quy trình nghiên cứu của bài báo (tóm tắt từ Mục 3)");
+  HV.quyTrinh(s, 6.75, 1.55, 6.15, 5.4, "Quy trình nghiên cứu của bài báo (tóm tắt từ Mục 3)");
 }
 
 // ===== 6. Thành phần =====
@@ -242,7 +245,7 @@ function kyhieu(s, dong, x, y, w, h, co = 11) {
     "Mẫu: phát 360 phiếu ở các công ty dầu khí tại Yemen, thu về 323, dùng được 314.",
     "Người trả lời: phần lớn 30–50 tuổi, trên 10 năm kinh nghiệm.",
   ], 0.45, 1.6, 6.6, 5.4, 17);
-  anh(s, SH("bb_hinh2_vi.png"), 7.35, 1.5, 5.55, 5.5, "Hình 2 bài báo: các bước thiết kế bảng hỏi");
+  HV.hinh2(s, 7.35, 1.45, 5.55, 5.6, "Hình 2 bài báo: các bước thiết kế bảng hỏi");
 }
 
 // ===== 8. RII =====
@@ -272,7 +275,7 @@ function kyhieu(s, dong, x, y, w, h, co = 11) {
     "Kết quả (Bảng 6): hạng 1–5 ở vùng đỏ đậm (ước tính chi phí, tiến độ sai, bất ổn chính trị, khả thi sai, chậm ra quyết định); hạng 6–10 ở vùng đỏ.",
     "Ý nghĩa: rủi ro xác suất và tác động cao xử lý trước, rủi ro thấp để sau trong kế hoạch ứng phó.",
   ], 0.45, 1.5, 6.3, 5.55, 15);
-  anh(s, SH("bb_hinh3_vi.png"), 7.0, 1.45, 5.9, 2.75, "Hình 3 bài báo: ma trận rủi ro");
+  HV.hinh3(s, 7.0, 1.45, 5.9, 2.75, "Hình 3 bài báo: ma trận rủi ro (ô ghi: tác động, xác suất)");
   anh(s, SH("bb_bang6.png"), 7.0, 4.35, 5.9, 2.7, "Bảng 6 bài báo: PIM của 10 rủi ro hàng đầu");
 }
 
@@ -302,7 +305,7 @@ function kyhieu(s, dong, x, y, w, h, co = 11) {
     "# Đánh giá mô hình cấu trúc",
     "~ Hệ số đường dẫn β, R², f², Q² (khả năng dự báo), GoF.",
   ], 0.45, 1.5, 6.8, 5.55, 15);
-  anh(s, SH("bb_hinh6_vi.png"), 7.55, 1.5, 5.35, 5.5, "Hình 6 bài báo: quy tắc giữ hoặc loại câu hỏi theo loading");
+  HV.hinh6(s, 7.55, 1.5, 5.35, 5.5, "Hình 6 bài báo: quy tắc giữ hoặc loại câu hỏi theo loading");
 }
 
 // ===== 12. Kết quả đo lường =====
@@ -328,7 +331,7 @@ function kyhieu(s, dong, x, y, w, h, co = 11) {
     "Nhóm mạnh nhất: chính trị 0,236; kinh tế 0,231; quản lý dự án 0,213; khả thi – thiết kế 0,197.",
     "Bảng 11: cả 13 nhóm có p < 0,01.",
   ], 0.45, 1.6, 6.3, 5.4, 16);
-  anh(s, SH("bb_hinh8_vi.png"), 7.0, 1.5, 5.9, 5.5, "Hình 8 bài báo: hệ số đường dẫn");
+  HV.hinh8(s, 7.0, 1.5, 5.9, 5.5, "Hình 8 bài báo: hệ số đường dẫn (xếp theo độ lớn)");
 }
 
 // ===== 14. Thảo luận =====
@@ -415,8 +418,10 @@ function kyhieu(s, dong, x, y, w, h, co = 11) {
     "Khớp: hệ số nhóm → khối bậc 2 và t (25–44) cùng độ lớn với Bảng 11; sai số hai đường khối → thành công ≈ 0,064.",
     "Phát hiện: Bảng 11 ghi “nhóm → thành công dự án” nhưng số liệu là hệ số nhóm → khối. Tổng hiệu ứng thật chỉ 0,03–0,12 (t = 4,6–7,8).",
   ], 0.45, 1.5, 6.5, 5.55, 14);
-  anh(s, HINH("quy_trinh_tai_hien.png"), 7.2, 1.45, 5.7, 2.55, "Quy trình tái hiện ba hướng");
-  anh(s, SH("so_sanh_t.png"), 7.2, 4.1, 5.7, 2.95, "Giá trị t của 13 nhóm: bài báo và mô phỏng 314 phiếu");
+  HV.taiHien(s, 7.2, 1.45, 5.7, 2.6, "Quy trình tái hiện ba hướng");
+  HV.soSanhT(s, 7.2, 4.15, 5.7, 2.9, "Giá trị t của 13 nhóm: bài báo và mô phỏng 314 phiếu",
+    Object.fromEntries(Object.entries(mpTong).map(([k, r]) => [k, +r.t_bai_bao])), mpKhoi,
+    Object.fromEntries(Object.entries(mpTong).map(([k, r]) => [k, +r.t])));
 }
 
 // ===== 19. Tái hiện (2): Aceh =====
@@ -475,7 +480,7 @@ function kyhieu(s, dong, x, y, w, h, co = 11) {
 // ===== 22. Mô hình đề xuất và kết luận =====
 {
   const s = slideMoi("Mô hình đề xuất và kết luận", "Mô hình đề xuất giữ hai khối rủi ro và biến kết quả cảm nhận của tác giả, thêm biến kết quả đo thực bằng MS Project, chiều giai đoạn dự án, cách báo cáo đầy đủ hơn và dữ liệu nhiều bối cảnh. Kết luận: kết luận chính của tác giả dùng được, nhưng mức ảnh hưởng từng nhóm nhỏ hơn và kết quả phụ thuộc bối cảnh.");
-  anh(s, SH("mo_hinh_de_xuat.png"), 0.45, 1.45, 7.0, 5.6, "Mô hình đề xuất phát triển từ mô hình của Kassem");
+  HV.deXuat(s, 0.45, 1.45, 7.0, 5.6, "Mô hình đề xuất phát triển từ mô hình của Kassem");
   khung(s, 7.75, 1.45, 5.15, 5.6);
   doan(s, [
     "# Kết luận",
