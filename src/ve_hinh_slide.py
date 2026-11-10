@@ -86,7 +86,38 @@ def so_sanh_t():
     plt.close(fig)
 
 
+def mo_hinh_de_xuat():
+    """Mô hình đề xuất phát triển từ mô hình của Kassem (xanh: giữ nguyên, cam: phần thêm)."""
+    giu, them = "#dae3f3", "#fbe5d6"
+    fig, ax = plt.subplots(figsize=(7.4, 5.4))
+    ax.set_xlim(0, 12)
+    ax.set_ylim(0, 8.8)
+    ax.axis("off")
+    w, h = 3.4, 1.0
+    hop(ax, 2.0, 5.6, w, h, "Rủi ro nội bộ\n(7 nhóm, 31 câu)", giu)
+    hop(ax, 2.0, 3.2, w, h, "Rủi ro bên ngoài\n(6 nhóm, 20 câu)", giu)
+    hop(ax, 9.6, 5.6, 4.2, h, "Ảnh hưởng cảm nhận\n(5 hậu quả, như bài báo)", giu)
+    hop(ax, 9.6, 3.2, 4.2, h, "Kết quả đo thực: số ngày trễ,\n% vượt chi phí (MS Project)", them)
+    for y0 in (5.6, 3.2):
+        for y1 in (5.6, 3.2):
+            mui(ax, 2.0 + w / 2, y0, 9.6 - 2.1, y1)
+    hop(ax, 6.0, 7.75, 5.4, 0.9, "Giai đoạn dự án: xây dựng / vận hành\n(biến điều tiết)", them)
+    ax.annotate("", xy=(6.0, 4.45), xytext=(6.0, 7.3),
+                arrowprops=dict(arrowstyle="-|>", color="#c55a11", lw=1.2, ls="--", mutation_scale=10))
+    hop(ax, 6.0, 1.55, 11.4, 0.9, "Báo cáo đủ: tổng hiệu ứng từng nhóm, HTMT, PLSpredict; công bố dữ liệu",
+        them)
+    hop(ax, 6.0, 0.4, 11.4, 0.7, "Dữ liệu nhiều bối cảnh: Yemen, Aceh, dự án Việt Nam", them)
+    ax.add_patch(plt.Rectangle((0.3, 8.35), 0.35, 0.25, fc=giu, ec="#5b8fd1"))
+    ax.text(0.75, 8.47, "giữ từ bài báo", fontsize=8, va="center")
+    ax.add_patch(plt.Rectangle((2.6, 8.35), 0.35, 0.25, fc=them, ec="#5b8fd1"))
+    ax.text(3.05, 8.47, "báo cáo đề xuất thêm", fontsize=8, va="center")
+    fig.tight_layout()
+    fig.savefig(OUT / "mo_hinh_de_xuat.png", dpi=200, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     quy_trinh()
     so_sanh_t()
+    mo_hinh_de_xuat()
     print("ok")
