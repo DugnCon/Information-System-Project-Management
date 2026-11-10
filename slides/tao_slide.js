@@ -1,4 +1,4 @@
-// Tạo slide thuyết trình báo cáo giữa kỳ (bìa + 15 slide nội dung + cảm ơn).
+// Tạo slide thuyết trình báo cáo giữa kỳ (bìa + 22 slide nội dung + cảm ơn).
 // Chạy:  NODE_PATH=<thư mục có pptxgenjs> node slides/tao_slide.js
 const path = require("path");
 const fs = require("fs");
@@ -49,7 +49,7 @@ function slideMoi(tieuDe, ghiChu) {
   s.addText(tieuDe, { x: 0.45, y: 0.3, w: 12.4, h: 0.8, fontSize: 27, bold: true, color: DEN, fontFace: FONT, valign: "middle", margin: 0 });
   s.addShape(pres.shapes.LINE, { x: 0.45, y: 1.17, w: W - 0.9, h: 0, line: { color: "B8C2CC", width: 0.75 } });
   s.addShape(pres.shapes.LINE, { x: 0.45, y: 7.13, w: W - 0.9, h: 0, line: { color: "B8C2CC", width: 0.75 } });
-  s.addText(`${++sv} / 15`, { x: W - 1.45, y: 7.17, w: 1.0, h: 0.26, fontSize: 9, color: XAM, fontFace: FONT, align: "right", margin: 0 });
+  s.addText(`${++sv} / 22`, { x: W - 1.45, y: 7.17, w: 1.0, h: 0.26, fontSize: 9, color: XAM, fontFace: FONT, align: "right", margin: 0 });
   if (ghiChu) s.addNotes(ghiChu);
   return s;
 }
@@ -126,76 +126,98 @@ function kyhieu(s, dong, x, y, w, h, co = 11) {
 
 // ===== 1. Tổng quan bài báo =====
 {
-  const s = slideMoi("Tổng quan bài báo", "Bài báo khảo sát 314 người làm dự án dầu khí ở Yemen về 51 yếu tố rủi ro chia 13 nhóm. Ba lớp phân tích: RII, ma trận xác suất – tác động, PLS-SEM. Kết luận chính: rủi ro bên ngoài ảnh hưởng mạnh hơn rủi ro nội bộ.");
+  const s = slideMoi("Tổng quan bài báo", "Bài báo hỏi: rủi ro nào làm dự án xây dựng dầu khí ở Yemen kém thành công, và mạnh đến đâu. Tác giả khảo sát 314 người, phân tích bằng RII, ma trận xác suất – tác động và PLS-SEM. Kết quả: rủi ro bên ngoài mạnh hơn rủi ro nội bộ.");
   doan(s, [
-    "Vấn đề nghiên cứu: dự án xây dựng dầu khí ở Yemen thường trễ tiến độ, vượt chi phí, chất lượng kém; câu hỏi đặt ra là nhóm rủi ro nào ảnh hưởng mạnh nhất tới thành công của dự án.",
-    "Tác giả: Mukhtar A. Kassem; tạp chí Gases (MDPI), tập 2, số 2, tr. 33–60, năm 2022.",
-    "Dữ liệu: phát 360 phiếu, thu 323, giữ 314 phiếu hợp lệ của chủ đầu tư, nhà thầu, tư vấn; 61 yếu tố ban đầu rút còn 51 sau khảo sát thử và tham vấn 4 chuyên gia.",
-    "Thang đo: mỗi yếu tố chấm hai lần trên thang Likert 1–5 (xác suất và tác động); phần cuối đo 5 hậu quả EF1–EF5.",
-    "Phương pháp: Cronbach's α → RII → ma trận xác suất – tác động (PIM) → PLS-SEM hai bậc (SmartPLS 3).",
-    "Kết quả chính: rủi ro bên ngoài β = 0,673 lớn hơn nhiều rủi ro nội bộ β = 0,200; mô hình giải thích R² = 0,720; rủi ro đứng đầu theo RII là chính phủ bất ổn (0,578).",
-    "Đóng góp: khung 13 nhóm rủi ro (7 nội bộ, 6 bên ngoài) và khuyến nghị cho chủ đầu tư, nhà thầu, tư vấn.",
-  ], 0.45, 1.5, 7.3, 5.5, 15.5);
-  anh(s, SH("bb_hinh1_vi.png"), 7.95, 1.5, 5.0, 5.5, "Hình 1 bài báo (vẽ lại): tổng quan tài liệu, còn 106 bài sau 3 vòng lọc");
+    "Bài báo: Kassem, M.A. (2022), tạp chí Gases (MDPI), tập 2, số 2, tr. 33–60.",
+    "Đối tượng: dự án xây dựng dầu khí ở Yemen.",
+    "Câu hỏi: rủi ro nào làm dự án kém thành công, và mạnh đến mức nào?",
+    "Dữ liệu: 314 phiếu của chủ đầu tư, nhà thầu, tư vấn; 51 yếu tố rủi ro chia 13 nhóm.",
+    "Phương pháp: RII, ma trận xác suất – tác động (PIM), PLS-SEM hai bậc.",
+    "Kết quả: rủi ro bên ngoài (β = 0,673) mạnh hơn rủi ro nội bộ (β = 0,200); mô hình giải thích 72% (R² = 0,720).",
+  ], 0.45, 1.6, 6.9, 5.4, 17);
+  anh(s, SH("bb_hinh1_vi.png"), 7.75, 1.5, 5.15, 5.5, "Hình 1 bài báo: tổng quan tài liệu, còn 106 bài sau 3 vòng lọc");
 }
 
-// ===== Sơ đồ tư duy =====
+// ===== 2. Bối cảnh và vấn đề =====
 {
-  const s = slideMoi("Tóm tắt toàn cảnh chủ đề", "Bên trái là phần hiểu bài báo: khái niệm, khung quản lý rủi ro, phương pháp, mô hình. Bên phải là kết quả của bài báo và phần báo cáo làm thêm: tái hiện, phản biện, liên hệ thực tế.");
+  const s = slideMoi("Bối cảnh và vấn đề bài báo giải quyết", "Ở nước kém phát triển, dự án xây dựng vượt chi phí và thời gian có khi trên 100%. Dự án dầu khí vốn lớn, nhiều bên, công nghệ cao. Ở Yemen 47% dự án vượt tiến độ và chi phí. Khoảng trống: thiếu nghiên cứu quan hệ nhân – quả giữa rủi ro và kết quả dự án dầu khí ở Yemen.");
+  khung(s, 0.45, 1.45, 6.1, 4.0);
   doan(s, [
-    "# Khái niệm nền tảng",
-    "Dự án: nỗ lực tạm thời, tạo kết quả duy nhất.",
-    "Rủi ro: hai chiều xác suất và tác động.",
-    "Thành công dự án: thời gian, chi phí, chất lượng.",
-    "# Khung quản lý rủi ro",
-    "Tiêu chuẩn: PMBOK 6 (7 quy trình), PMBOK 7 (miền Uncertainty), ISO 31000:2018.",
-    "# Phương pháp của bài báo",
-    "Dữ liệu: khảo sát 314 phiếu, thang Likert 1–5.",
-    "Công cụ: Cronbach's α, RII, ma trận xác suất – tác động, PLS-SEM (SmartPLS 3).",
-    "# Mô hình nghiên cứu",
-    "51 yếu tố, 13 nhóm: 7 nội bộ, 6 bên ngoài.",
-    "5 hậu quả: trễ tiến độ, vượt chi phí, chất lượng kém, không đạt mục tiêu, dự án bị dừng.",
-  ], 0.45, 1.5, 6.1, 5.5, 16);
+    "# Bối cảnh",
+    "Nước kém phát triển: dự án xây dựng vượt chi phí và thời gian có khi trên 100%.",
+    "Dự án dầu khí: vốn lớn, nhiều bên tham gia, công nghệ cao, tác động xã hội và môi trường lớn.",
+    "Yemen: 47% dự án vượt cả tiến độ lẫn chi phí; xung đột từ 2015 làm dừng phần lớn dự án dầu khí.",
+    "Nguyên nhân chung: thiết kế phức tạp, nhiều bên, thiếu nguồn lực, môi trường, chính trị, kinh tế.",
+  ], 0.65, 1.6, 5.7, 5.3, 17.5);
+  khung(s, 6.8, 1.45, 6.1, 4.0);
   doan(s, [
-    "# Kết quả chính",
-    "Hệ số: rủi ro bên ngoài β = 0,673 lớn hơn nội bộ β = 0,200; R² = 0,72; GoF = 0,638.",
-    "Rủi ro đứng đầu: chính phủ bất ổn, ước tính chi phí sai.",
-    "# Tái hiện và phản biện",
-    "Khớp: tính lại RII, AVE, CR, Q².",
-    "Không đạt: Fornell–Larcker ở nhóm RM; AVE biến kết quả, GoF lệch.",
-    "Chạy lại: trên dữ liệu mô phỏng và dữ liệu thật Aceh.",
-    "# Liên hệ thực tế",
-    "Hai dự án: Nhiệt điện Thái Bình 2, Lọc hóa dầu Nghi Sơn; đo độ trễ bằng MS Project.",
-    "Ứng phó: kế hoạch cho 10 rủi ro hàng đầu theo PMBOK.",
-  ], 6.85, 1.5, 6.05, 5.5, 16);
+    "# Vấn đề (khoảng trống nghiên cứu)",
+    "Thiếu nghiên cứu về quan hệ nhân – quả giữa rủi ro và kết quả dự án dầu khí ở Yemen.",
+    "Nghiên cứu trước chủ yếu xếp hạng rủi ro (RII, chỉ số tần suất, mức độ) hoặc dùng CB-SEM.",
+    "Trong 106 bài tổng quan chỉ có 6 bài về xây dựng dầu khí.",
+    "# Cách bài báo giải quyết",
+    "Xây dựng mô hình định lượng nối rủi ro với thành công dự án, từ đó đưa ra khuyến nghị giảm rủi ro.",
+  ], 7.0, 1.6, 5.7, 5.3, 17.5);
 }
 
-// ===== 2. Khái niệm và quy trình =====
+// ===== 3. Mục tiêu và giả thuyết =====
 {
-  const s = slideMoi("Khái niệm rủi ro và quy trình quản lý rủi ro", "Rủi ro theo PMBOK và ISO 31000 có hai chiều xác suất và tác động. PMBOK 6 có bảy quy trình; bài báo nằm trong bước nhận diện và hai bước phân tích, báo cáo làm thêm bước ứng phó và giám sát.");
+  const s = slideMoi("Mục tiêu và giả thuyết nghiên cứu", "Mục tiêu chính là xây dựng mô hình giải thích quan hệ giữa nguyên nhân rủi ro và thành công dự án. Bốn mục tiêu cụ thể ứng với bốn nhóm phương pháp. Mười ba giả thuyết: mỗi nhóm rủi ro ảnh hưởng tới thành công dự án.");
   doan(s, [
-    "Dự án (PMBOK): nỗ lực tạm thời nhằm tạo ra sản phẩm, dịch vụ hoặc kết quả duy nhất; tính mới là nguồn gốc của rủi ro.",
-    "Rủi ro (PMBOK): sự kiện hoặc điều kiện không chắc chắn, nếu xảy ra sẽ tác động tích cực hoặc tiêu cực tới mục tiêu dự án; ISO 31000: ảnh hưởng của sự không chắc chắn lên mục tiêu.",
-    "Hai chiều đo: xác suất và tác động, cũng là hai trục của ma trận PIM và hai thành phần của RII.",
-    "Thành công dự án: bài báo đo ngược qua 5 hậu quả xấu: trễ tiến độ, vượt chi phí, chất lượng kém, không đạt mục tiêu, dự án bị dừng.",
-    "Đặc thù dầu khí: vốn lớn, nhiều bên (nhà nước, tổng thầu EPC (Engineering - Procurement - Construction), nhà cung cấp quốc tế), công nghệ phức tạp, gắn với chính trị và giá dầu.",
-    "Bối cảnh bài báo: Yemen, nội chiến từ 2015 làm dừng phần lớn dự án dầu khí; cần nhớ khi đọc kết luận “rủi ro bên ngoài mạnh hơn nội bộ”.",
-    "Chiến lược ứng phó mối đe dọa: báo cáo lên trên, né tránh, chuyển giao, giảm thiểu, chấp nhận.",
-  ], 0.45, 1.5, 6.6, 5.5, 15);
-  bang(s, [["TT", "Quy trình (PMBOK 6)", "Phạm vi"],
-    ["1", "Lập kế hoạch quản lý rủi ro", "–"],
-    ["2", "Nhận diện rủi ro", "Bài báo: 51 yếu tố"],
-    ["3", "Phân tích định tính", "Bài báo: RII, PIM"],
-    ["4", "Phân tích định lượng", "Bài báo: PLS-SEM"],
-    ["5", "Lập kế hoạch ứng phó", "Báo cáo làm thêm"],
-    ["6", "Thực hiện ứng phó", "–"],
-    ["7", "Giám sát rủi ro", "Báo cáo: đo độ trễ bằng MS Project"]], 7.35, 1.9, 5.55, [0.5, 2.75, 2.3], 13, 0.55);
-  s.addText("Bảy quy trình quản lý rủi ro (PMBOK 6) và phần việc của bài báo, của báo cáo", { x: 7.35, y: 6.45, w: 5.55, h: 0.3, fontSize: 10, italic: true, color: XAM, fontFace: FONT, align: "center", margin: 0 });
+    "# Mục tiêu chính",
+    "~ Xây dựng mô hình giải thích quan hệ giữa nguyên nhân rủi ro và thành công của dự án xây dựng dầu khí.",
+    "# Bốn mục tiêu cụ thể",
+    "Mục tiêu 1: xác định các rủi ro phổ biến nhất và tác động của chúng.",
+    "Mục tiêu 2: đưa ra khung rủi ro cho dự án xây dựng.",
+    "Mục tiêu 3: đánh giá, phân loại các rủi ro.",
+    "Mục tiêu 4: xây dựng mô hình nhân – quả giữa rủi ro và thành công dự án.",
+    "# 13 giả thuyết",
+    "~ H1–H13: mỗi nhóm rủi ro (chủ đầu tư, nhà thầu, tư vấn, …, bất khả kháng) ảnh hưởng tới thành công dự án.",
+  ], 0.45, 1.5, 6.6, 5.55, 16);
+  bang(s, [["Mục tiêu", "Phương pháp", "Công cụ"],
+    ["1", "Tổng quan tài liệu", "Bài báo, sách"],
+    ["2", "Tổng quan, khảo sát thử, ý kiến chuyên gia", "Bảng hỏi"],
+    ["3", "Thống kê và xếp hạng", "SPSS, RII, PIM"],
+    ["4", "Mô hình phương trình cấu trúc", "PLS-SEM"]], 7.4, 2.0, 5.5, [1.0, 2.8, 1.7], 14, 0.6);
+  s.addText("Bảng 4 bài báo: phương pháp và công cụ cho từng mục tiêu", { x: 7.4, y: 5.15, w: 5.5, h: 0.3, fontSize: 10, italic: true, color: XAM, fontFace: FONT, align: "center", margin: 0 });
 }
 
-// ===== 3. 13 nhóm rủi ro và bảng hỏi =====
+// ===== 4. Khái niệm =====
 {
-  const s = slideMoi("Thành phần: 13 nhóm rủi ro và thiết kế bảng hỏi", "51 yếu tố chia 13 nhóm: 7 nhóm nội bộ thuộc các bên tham gia dự án, 6 nhóm bên ngoài. Bảng hỏi xây dựng qua các bước: xác định dữ liệu, chọn cách khảo sát, thang đo, bản nháp, khảo sát thử, chuyên gia thẩm định.");
+  const s = slideMoi("Khái niệm rủi ro và quản lý rủi ro trong bài báo", "Bài báo coi rủi ro là thất bại, tổn thất hoặc kết quả bất ngờ. Quản lý rủi ro là né tránh, giảm, kiểm soát rủi ro. Điểm rủi ro bằng xác suất nhân tác động. Bảng 1 liệt kê 22 kỹ thuật; bài báo chọn RII, PIM và bổ sung PLS-SEM.");
+  doan(s, [
+    "Rủi ro: thất bại, tổn thất hoặc kết quả bất ngờ; trong xây dựng là mối đe dọa tiềm ẩn do ràng buộc về vốn và thời gian.",
+    "Quản lý rủi ro: né tránh, giảm hoặc kiểm soát rủi ro; giúp ưu tiên nguồn lực và ra quyết định tin cậy hơn.",
+    "Hai chiều đo: xác suất xảy ra và mức tác động; điểm rủi ro = xác suất × tác động.",
+    "Thành công dự án: đạt thời gian, chi phí, chất lượng; bài báo đo ngược qua 5 hậu quả xấu.",
+    "Hai loại rủi ro: nội bộ (từ các bên trong dự án) và bên ngoài (môi trường của quốc gia).",
+  ], 0.45, 1.6, 6.9, 5.4, 16);
+  khung(s, 7.65, 1.5, 5.25, 5.5);
+  doan(s, [
+    "# Kỹ thuật quản lý rủi ro (Bảng 1 bài báo)",
+    "~ 22 kỹ thuật: động não, phân tích thay đổi, checklist, phỏng vấn, Delphi, ý kiến chuyên gia, nguyên nhân – hậu quả, logic mờ, biểu đồ nhân tố sự kiện, EMV, FMEA, HAZOP, cây lỗi, rà soát mối nguy, Pareto, ma trận phân rã rủi ro, Monte Carlo, cấu trúc phân rã rủi ro, ma trận xác suất – tác động, RII, chỉ số rủi ro, SWOT.",
+    "# Bài báo chọn",
+    "~ RII và ma trận xác suất – tác động để xếp hạng; bổ sung PLS-SEM để đo quan hệ nhân – quả.",
+  ], 7.85, 1.65, 4.85, 5.25, 14);
+}
+
+// ===== 5. Đặc trưng =====
+{
+  const s = slideMoi("Đặc trưng của nghiên cứu", "Mỗi rủi ro được chấm hai chiều; ba bên cùng trả lời; ba lớp phân tích nối tiếp; mô hình hai bậc; thành công đo bằng hậu quả; kiểm chứng bằng thống kê và chuyên gia.");
+  doan(s, [
+    "Hai chiều cho mỗi rủi ro: chấm cả xác suất và tác động trên thang Likert 1–5.",
+    "Ba bên cùng trả lời: chủ đầu tư, nhà thầu, tư vấn.",
+    "Ba lớp phân tích nối tiếp: RII xếp hạng → PIM chia vùng → PLS-SEM đo quan hệ.",
+    "Mô hình hai bậc: 13 nhóm gom thành rủi ro nội bộ và rủi ro bên ngoài.",
+    "Thành công đo bằng hậu quả: trễ tiến độ, vượt chi phí, chất lượng kém, không đạt mục tiêu, dừng dự án.",
+    "Kiểm chứng hai lớp: thống kê (α, AVE, R², Q², GoF) và ý kiến chuyên gia.",
+  ], 0.45, 1.6, 6.0, 5.4, 16);
+  anh(s, SH("quy_trinh_bai_bao.png"), 6.75, 1.6, 6.15, 4.6, "Quy trình nghiên cứu của bài báo (tóm tắt từ Mục 3)");
+}
+
+// ===== 6. Thành phần =====
+{
+  const s = slideMoi("Thành phần: 13 nhóm rủi ro và 5 hậu quả", "51 yếu tố chia 13 nhóm: 7 nhóm nội bộ, 6 nhóm bên ngoài. Biến kết quả đo bằng 5 hậu quả. Bảng 5 cho số câu và Cronbach's alpha của từng nhóm.");
   bang(s, [["Rủi ro nội bộ (7 nhóm)", "Rủi ro bên ngoài (6 nhóm)"],
     ["CL – Chủ đầu tư", "EC – Kinh tế"],
     ["CO – Nhà thầu", "PO – Chính trị"],
@@ -203,233 +225,271 @@ function kyhieu(s, dong, x, y, w, h, co = 11) {
     ["FD – Khả thi và thiết kế", "EN – Môi trường và an toàn"],
     ["TC – Đấu thầu và hợp đồng", "SE – An ninh"],
     ["RM – Nguồn lực và vật tư", "FM – Bất khả kháng"],
-    ["MR – Quản lý dự án", ""]], 0.45, 1.5, 6.6, [3.3, 3.3], 13, 0.36);
+    ["MR – Quản lý dự án", ""]], 0.45, 1.5, 6.6, [3.3, 3.3], 14, 0.4);
   doan(s, [
-    "Biến kết quả EF: ảnh hưởng tới thành công dự án, đo bằng EF1 trễ tiến độ, EF2 vượt chi phí, EF3 chất lượng kém, EF4 không đạt mục tiêu, EF5 dự án bị dừng.",
-    "Độ tin cậy thang đo: Cronbach's α = K/(K−1)·(1 − Σσᵢ²/σ_T²), ngưỡng ≥ 0,7; theo Bảng 5 (khảo sát thử), cả 13 nhóm đạt (0,771–0,944).",
-    "- K: số câu hỏi trong nhóm; σᵢ²: độ phân tán điểm của câu thứ i; σ_T²: độ phân tán tổng điểm cả nhóm; α càng gần 1 thì các câu càng đo cùng một ý.",
-    "Người trả lời: phần lớn 30–50 tuổi, trên 10 năm kinh nghiệm; bài báo không nêu kinh nghiệm của 45 người (14,3%).",
-    "Ví dụ câu hỏi: CL1 chậm ra quyết định, CL2 chính phủ bất ổn, FD4 ước tính chi phí sai, TC3 điều khoản hợp đồng không rõ, FM3 chiến tranh trong nước.",
-  ], 0.45, 4.5, 6.6, 2.6, 12.5);
-  anh(s, SH("bb_hinh2_vi.png"), 7.4, 1.45, 5.5, 3.1, "Hình 2 bài báo: các bước thiết kế bảng hỏi");
-  anh(s, SH("bb_bang5.png"), 7.4, 4.6, 5.5, 2.5, "Bảng 5 bài báo: Cronbach's α của 13 nhóm (khảo sát thử)");
+    "Biến kết quả EF: EF1 trễ tiến độ, EF2 vượt chi phí, EF3 chất lượng kém, EF4 không đạt mục tiêu, EF5 dự án bị dừng.",
+    "Độ tin cậy: Cronbach's α của 13 nhóm từ 0,771 đến 0,944 (≥ 0,7 là đạt).",
+  ], 0.45, 4.95, 6.6, 2.1, 16);
+  anh(s, SH("bb_bang5.png"), 7.35, 1.5, 5.55, 5.5, "Bảng 5 bài báo: số câu hỏi và Cronbach's α của từng nhóm");
 }
 
-// ===== 4. RII và PIM =====
+// ===== 7. Bảng hỏi và khảo sát =====
 {
-  const s = slideMoi("Cách hoạt động (1): RII và ma trận xác suất – tác động", "RII bằng tổng điểm chia cho 5 nhân số người, rồi nhân RII tác động với RII xác suất. Ví dụ chậm ra quyết định: 0,675 nhân 0,821 bằng 0,554. PIM đặt rủi ro vào lưới 5×5. Hai cách xếp hạng không trùng nhau.");
+  const s = slideMoi("Bảng hỏi và khảo sát", "Phiếu có 8 phần. Khảo sát thử và 4 chuyên gia rút 61 yếu tố còn 51. Phát 360 phiếu, thu 323, dùng 314.");
   doan(s, [
-    "# Chỉ số tầm quan trọng tương đối (RII)",
-    "Công thức: RII = ΣW / (A × N); RII tổng = RII_P × RII_I.",
-    "- W: điểm 1–5 mỗi người chấm; ΣW: cộng điểm của cả 314 người; A = 5: điểm cao nhất; N = 314: số người; RII = điểm trung bình ÷ 5 (0,2–1); RII_P: RII xác suất; RII_I: RII tác động.",
-    "Ví dụ CL1 chậm ra quyết định: 0,675 × 0,821 = 0,554 (hạng 4).",
-    "Top 3: chính phủ bất ổn 0,578; ước tính chi phí sai 0,568; ước tính tiến độ sai 0,556.",
-    "Kiểm tra lại: 10/10 RII tổng tính lại khớp với Bảng 7 của bài báo.",
-    "# Ma trận xác suất – tác động (PIM)",
-    "Cách tính: S = P × I; bài báo không nêu ngưỡng, báo cáo đặt: đỏ (S ≥ 15) né tránh, giảm thiểu; vàng (8–14) kiểm soát; xanh (< 8) theo dõi.",
-    "- P: mức xác suất, I: mức tác động (1 rất thấp … 5 rất cao); S: điểm rủi ro, từ 1 đến 25.",
-    "Nhận xét: mỗi trục chỉ 5 mức nên nhiều rủi ro trùng ô; năm rủi ro hạng 6–10 cùng ở ô (Cao, Cao).",
-    "Không nhất quán: “chính phủ bất ổn” đứng đầu RII nhưng không có trong top 10 PIM; mức PIM ở Bảng 6 chỉ khớp 3/6 với RII ở Bảng 7.",
-  ], 0.45, 1.45, 6.6, 3.95, 12.5);
-  anh(s, SH("bb_hinh3_vi.png"), 0.45, 5.15, 6.6, 1.95, "Hình 3 bài báo: ma trận rủi ro");
-  anh(s, SH("bb_bang6.png"), 7.3, 1.45, 5.6, 1.95, "Bảng 6 bài báo: PIM của 10 rủi ro hàng đầu");
-  anh(s, KQ("ma_tran_pim_top10.png"), 7.3, 3.5, 5.6, 3.6, "10 rủi ro hàng đầu trên PIM");
+    "Cấu trúc phiếu: 8 phần gồm giới thiệu, thông tin người trả lời, câu hỏi chung, 4 phần chấm tác động và xác suất (nội bộ, bên ngoài), hậu quả tới thành công dự án.",
+    "Khảo sát thử và chuyên gia: 4 chuyên gia trên 20 năm kinh nghiệm gộp, bỏ bớt yếu tố: 61 → 51.",
+    "Mẫu: phát 360 phiếu ở các công ty dầu khí tại Yemen, thu về 323, dùng được 314.",
+    "Người trả lời: phần lớn 30–50 tuổi, trên 10 năm kinh nghiệm.",
+  ], 0.45, 1.6, 6.6, 5.4, 17);
+  anh(s, SH("bb_hinh2_vi.png"), 7.35, 1.5, 5.55, 5.5, "Hình 2 bài báo: các bước thiết kế bảng hỏi");
 }
 
-// ===== 5. PLS-SEM khái niệm =====
+// ===== 8. RII =====
 {
-  const s = slideMoi("Mô hình PLS-SEM hai bậc của bài báo", "Biến tiềm ẩn như rủi ro chủ đầu tư chỉ đo được qua câu hỏi. PLS-SEM ước lượng đồng thời mô hình đo lường và mô hình cấu trúc. Mô hình có hai bậc: 13 nhóm gom thành nội bộ và bên ngoài, cùng tác động lên ảnh hưởng tới thành công dự án.");
+  const s = slideMoi("Xếp hạng rủi ro bằng RII", "RII bằng tổng điểm chia cho 5 nhân số người; nhân RII xác suất với RII tác động. Đứng đầu là chính phủ bất ổn, ước tính chi phí sai, ước tính tiến độ sai, chậm ra quyết định.");
   doan(s, [
-    "SEM: Structural Equation Modeling, mô hình phương trình cấu trúc; đo nhiều quan hệ nhân – quả cùng lúc giữa các khái niệm.",
-    "CB-SEM: covariance-based, khớp ma trận hiệp phương sai; dùng để kiểm định lý thuyết, cần dữ liệu phân phối chuẩn và mẫu lớn.",
-    "PLS-SEM: Partial Least Squares, bình phương tối thiểu riêng phần; tối đa phần giải thích được của biến kết quả, không cần phân phối chuẩn, chạy được mô hình nhiều biến.",
-    "Biến tiềm ẩn: khái niệm không đo trực tiếp được (ví dụ rủi ro chủ đầu tư), đo qua các biến quan sát là câu hỏi CL1–CL6.",
-    "Mô hình đo lường: quan hệ câu hỏi – nhóm (loading, AVE, CR).",
-    "Mô hình cấu trúc: quan hệ giữa các nhóm, tức các giả thuyết (β, R², f², Q²).",
-    "Lý do chọn: dữ liệu Likert không chuẩn, mô hình phức tạp (51 câu, 13 nhóm, 2 bậc), mục tiêu là tìm yếu tố ảnh hưởng lớn nhất.",
+    "# Cách tính",
+    "~ RII = ΣW / (A × N);  RII tổng = RII xác suất × RII tác động",
+    "- W: điểm 1–5 mỗi người chấm; A = 5; N = 314; RII từ 0,2 đến 1, càng cao càng quan trọng.",
+    "Ví dụ CL1 chậm ra quyết định: 0,821 × 0,675 = 0,554.",
+    "# Tác giả rút ra",
+    "Đứng đầu: chính phủ bất ổn (0,578), ước tính chi phí sai (0,568), ước tính tiến độ sai (0,556), chậm ra quyết định (0,554).",
+    "Nổi bật: 5/10 rủi ro hàng đầu thuộc chủ đầu tư và khâu khả thi – thiết kế; hợp đồng không rõ có xác suất cao nhất (0,875).",
+    "Ý nghĩa: không thể dành công sức như nhau cho mọi rủi ro; RII giúp xếp thứ tự ưu tiên.",
+  ], 0.45, 1.5, 6.3, 5.55, 15);
+  anh(s, SH("bb_bang7.png"), 7.0, 1.5, 5.9, 5.5, "Bảng 7 bài báo: RII của 10 rủi ro hàng đầu");
+}
+
+// ===== 9. PIM =====
+{
+  const s = slideMoi("Ma trận xác suất – tác động (PIM)", "Ma trận 5 nhân 5 chia vùng đỏ, vàng, xanh. Năm rủi ro hàng đầu ở vùng đỏ đậm, năm rủi ro tiếp theo ở vùng đỏ. Rủi ro xác suất và tác động cao xử lý trước.");
+  doan(s, [
+    "Cách đọc: đặt rủi ro vào ô theo mức xác suất (dọc) và tác động (ngang), mỗi trục 5 mức.",
+    "Vùng đỏ (nhạt, đậm): rủi ro nghiêm trọng, phải né tránh hoặc giảm thiểu.",
+    "Vùng vàng: rủi ro trung bình, cần kiểm soát.",
+    "Vùng xanh (nhạt, đậm): rủi ro thấp, theo dõi hoặc bỏ qua.",
+    "Kết quả (Bảng 6): hạng 1–5 ở vùng đỏ đậm (ước tính chi phí, tiến độ sai, bất ổn chính trị, khả thi sai, chậm ra quyết định); hạng 6–10 ở vùng đỏ.",
+    "Ý nghĩa: rủi ro xác suất và tác động cao xử lý trước, rủi ro thấp để sau trong kế hoạch ứng phó.",
+  ], 0.45, 1.5, 6.3, 5.55, 15);
+  anh(s, SH("bb_hinh3_vi.png"), 7.0, 1.45, 5.9, 2.75, "Hình 3 bài báo: ma trận rủi ro");
+  anh(s, SH("bb_bang6.png"), 7.0, 4.35, 5.9, 2.7, "Bảng 6 bài báo: PIM của 10 rủi ro hàng đầu");
+}
+
+// ===== 10. Mô hình hai bậc =====
+{
+  const s = slideMoi("Mô hình PLS-SEM hai bậc của bài báo", "PLS-SEM ước lượng quan hệ nhân – quả giữa các khái niệm không đo trực tiếp được. Bậc 1: 51 câu đo 13 nhóm. Bậc 2: 13 nhóm gom thành nội bộ và bên ngoài, cùng tác động lên ảnh hưởng tới thành công dự án.");
+  doan(s, [
+    "PLS-SEM: mô hình phương trình cấu trúc theo bình phương tối thiểu riêng phần; ước lượng quan hệ nhân – quả phức tạp giữa các biến tiềm ẩn.",
+    "Biến tiềm ẩn (vòng tròn): ví dụ “rủi ro chủ đầu tư”, đo qua các câu hỏi CL1–CL6 (ô chữ nhật).",
     "Bậc 1: 51 câu hỏi đo 13 nhóm rủi ro.",
-    "Bậc 2: 7 nhóm gom thành rủi ro nội bộ, 6 nhóm thành rủi ro bên ngoài; hai khối cùng tác động lên EF.",
-    "Giả thuyết: H1–H13 “nhóm X ảnh hưởng tới thành công dự án”; β dương nghĩa là rủi ro càng lớn thì dự án càng kém thành công.",
-  ], 0.45, 1.45, 6.4, 5.6, 13);
-  anh(s, SH("bb_hinh4_vi.png"), 6.95, 1.5, 6.0, 5.55, "Hình 4 bài báo: mô hình nghiên cứu (nguyên nhân – kết quả)");
+    "Bậc 2: 7 nhóm → rủi ro nội bộ; 6 nhóm → rủi ro bên ngoài.",
+    "Biến kết quả: “ảnh hưởng tới thành công dự án”, đo bằng 5 hậu quả.",
+    "Ưu thế: không đòi dữ liệu phân phối chuẩn, chạy được mô hình nhiều biến, nhiều bậc.",
+  ], 0.45, 1.5, 6.2, 5.55, 15);
+  anh(s, SH("bb_hinh4_vi.png"), 6.85, 1.5, 6.05, 5.55, "Hình 4 bài báo: mô hình nghiên cứu (nguyên nhân – kết quả)");
 }
 
-// ===== 6. Thuật toán và tiêu chí =====
+// ===== 11. Cách hoạt động =====
 {
-  const s = slideMoi("Cách hoạt động (2): thuật toán và tiêu chí đánh giá", "Thuật toán lặp tìm trọng số, sau đó bootstrap để có sai số chuẩn và t. Mô hình đo lường xét loading, CR, AVE, giá trị phân biệt; mô hình cấu trúc xét R², f², Q². Hình 6 của bài báo là quy tắc loại câu hỏi có loading thấp.");
+  const s = slideMoi("Cách hoạt động và tiêu chí đánh giá", "Thuật toán lặp tính điểm nhóm rồi hồi quy giữa các nhóm. Bootstrap 5000 lần để tính t. Bảng 3 của bài báo: đánh giá mô hình đo lường rồi mô hình cấu trúc. Hình 6 là quy tắc giữ hoặc loại câu hỏi.");
   doan(s, [
-    "# Thuật toán PLS (Mode A, lược đồ đường dẫn)",
-    "~ (1) Khởi tạo trọng số bằng 1 → (2) xấp xỉ ngoài Yⱼ = Σ wₖⱼ·xₖⱼ → (3) xấp xỉ trong Zⱼ = Σ eⱼᵢ·Yᵢ → (4) cập nhật wₖⱼ = cov(xₖⱼ, Zⱼ) → (5) lặp tới khi thay đổi < 10⁻⁷; β là hệ số hồi quy OLS giữa các biến tiềm ẩn.",
-    "Bootstrap: rút 5000 mẫu có hoàn lại, t = β / SE(β); giả thuyết được ủng hộ khi |t| > 1,96.",
-    "# Mô hình đo lường",
-    "Ngưỡng: loading ≥ 0,708; 0,70 ≤ CR ≤ 0,95; AVE ≥ 0,5.",
-    "Giá trị phân biệt: Fornell–Larcker (√AVE lớn hơn mọi tương quan); HTMT < 0,85 (Henseler, 2015).",
-    "# Mô hình cấu trúc",
-    "R²: 0,75 / 0,50 / 0,25 là mạnh / trung bình / yếu; f² = (R²_có − R²_bỏ)/(1 − R²_có): 0,02 / 0,15 / 0,35.",
-    "Q²: Q² = 1 − SSE/SSO bằng blindfolding, cần Q² > 0.",
-    "GoF: = √(AVE trung bình × R² trung bình), bài báo dùng ngưỡng 0,36, nhưng không còn được khuyến nghị.",
-  ], 0.45, 1.5, 7.0, 5.5, 14);
-  anh(s, SH("bb_hinh6_vi.png"), 7.65, 1.4, 5.3, 2.95, "Hình 6 bài báo (vẽ lại): quy tắc giữ hoặc loại câu hỏi");
-  kyhieu(s, [
-    "xₖⱼ, wₖⱼ: điểm và trọng số của câu hỏi k thuộc nhóm j.",
-    "Yⱼ, Zⱼ: điểm nhóm j tính từ câu hỏi của nó; điểm nhóm j đoán từ các nhóm nối với nó.",
-    "eⱼᵢ, cov: trọng số giữa hai nhóm; mức hai biến cùng tăng, cùng giảm.",
-    "SE, t: β dao động bao nhiêu qua 5000 lần rút mẫu; β gấp mấy lần SE.",
-    "AVE, CR: trung bình loading²; độ tin cậy cả nhóm tính từ loading.",
-    "HTMT: tương quan khác nhóm ÷ tương quan cùng nhóm.",
-    "R²_có, R²_bỏ: R² khi có và khi bỏ một nhóm.",
-    "SSE, SSO: sai số khi đoán phần dữ liệu bị che; độ lớn phần dữ liệu thật.",
-  ], 7.65, 4.45, 5.3, 2.6, 10.5);
+    "# Cách hoạt động",
+    "~ Thuật toán lặp: tính điểm từng nhóm từ câu hỏi, điều chỉnh trọng số câu hỏi đến khi ổn định, rồi hồi quy giữa các nhóm để ra hệ số β.",
+    "~ Bootstrap 5000 lần: rút lại mẫu để biết β dao động bao nhiêu; t = β / sai số; t > 1,96 là có ý nghĩa.",
+    "# Đánh giá mô hình đo lường (Bảng 3 bài báo)",
+    "~ Độ tin cậy từng câu (loading ≥ 0,7), độ tin cậy tổng hợp CR, AVE ≥ 0,5, cross-loading, √AVE (Fornell–Larcker).",
+    "# Đánh giá mô hình cấu trúc",
+    "~ Hệ số đường dẫn β, R², f², Q² (khả năng dự báo), GoF.",
+  ], 0.45, 1.5, 6.8, 5.55, 15);
+  anh(s, SH("bb_hinh6_vi.png"), 7.55, 1.5, 5.35, 5.5, "Hình 6 bài báo: quy tắc giữ hoặc loại câu hỏi theo loading");
 }
 
-// ===== 7. Kết quả bài báo =====
+// ===== 12. Kết quả đo lường =====
 {
-  const s = slideMoi("Kết quả của bài báo", "Mô hình đo lường đạt các ngưỡng. Hệ số khối bên ngoài 0,673, khối nội bộ 0,200, R² 0,72. f² của khối bên ngoài 0,471 là lớn, khối nội bộ 0,042 là nhỏ. Bảng 11 cho cả 13 hệ số có t từ 26 đến 44, nhưng phần thảo luận lại viết H5 không được ủng hộ.");
+  const s = slideMoi("Kết quả mô hình đo lường", "Các câu giữ lại có loading trên 0,7. Mười ba nhóm đạt alpha, CR, AVE. Khối nội bộ AVE 0,570, khối bên ngoài 0,638. Tác giả bỏ EF3 để tăng AVE của biến kết quả.");
   doan(s, [
-    "# Mô hình đo lường",
-    "Độ tin cậy: cả 13 nhóm đạt α, CR, AVE theo bài báo; Q² (Bảng 14): EF 0,369; bên ngoài 0,590; nội bộ 0,527, đều > 0.",
-    "# Mô hình cấu trúc (Bảng 11–13)",
-    "Rủi ro bên ngoài → EF: β = 0,673; t = 10,495; f² = 0,471 (lớn).",
-    "Rủi ro nội bộ → EF: β = 0,200; t = 3,121; f² = 0,042 (nhỏ).",
-    "Độ giải thích: R² = 0,720; GoF = 0,638.",
-    "- β: khối tăng 1 đơn vị chuẩn thì hậu quả tăng β đơn vị; t = β/SE, > 1,96 là có ý nghĩa; f²: mức R² giảm khi bỏ khối (≥ 0,35 lớn, < 0,15 nhỏ); R²: % hậu quả được giải thích; Q² > 0: dự báo được.",
-    "Nhóm mạnh nhất: chính trị PO 0,236; kinh tế EC 0,231; quản lý dự án MR 0,213; khả thi và thiết kế FD 0,197.",
-    "Nhóm yếu nhất: tư vấn CN 0,097; nhà thầu CO 0,114; đấu thầu và hợp đồng TC 0,143.",
-    "13 giả thuyết: Bảng 11 cho p ≤ 0,001, t từ 26,25 đến 44,08; nhưng phần thảo luận viết H5 không được ủng hộ.",
-    "# Kết luận của tác giả",
-    "~ Ở Yemen, rủi ro bên ngoài (chính trị, kinh tế, an ninh) mạnh hơn rủi ro nội bộ; khuyến nghị chủ đầu tư lập kế hoạch quản lý rủi ro, theo dõi rủi ro suốt vòng đời dự án, ra quyết định nhanh hơn, không chậm thanh toán, hạn chế thay đổi giữa chừng.",
-  ], 0.45, 1.5, 6.4, 5.55, 13);
-  anh(s, SH("bb_hinh8_vi.png"), 7.05, 1.5, 5.9, 5.5, "Hình 8 bài báo (vẽ lại): hệ số đường dẫn của các nhóm");
+    "Loading: theo tác giả, các câu giữ lại đều > 0,7 (riêng biến kết quả có hai câu 0,59–0,60); cross-loading cho thấy mỗi câu gắn chặt với nhóm của nó.",
+    "Độ tin cậy: 13 nhóm đạt Cronbach's α, CR và AVE.",
+    "Khối bậc 2: nội bộ AVE 0,570, CR 0,976; bên ngoài AVE 0,638, CR 0,972.",
+    "Biến kết quả: bỏ EF3 (chất lượng kém) để tăng AVE; còn 4 hậu quả, AVE 0,549.",
+    "Giá trị phân biệt: tác giả dùng cross-loading và √AVE (Fornell–Larcker), kết luận đạt.",
+  ], 0.45, 1.6, 6.2, 5.4, 16);
+  anh(s, SH("bb_hinh5.png"), 6.85, 1.45, 6.05, 5.6, "Hình 5 bài báo: AVE (trong vòng tròn) và loading");
 }
 
-// ===== 8. Ứng dụng, ưu nhược, xu hướng =====
+// ===== 13. Kết quả cấu trúc =====
+{
+  const s = slideMoi("Kết quả mô hình cấu trúc", "Khối bên ngoài beta 0,673, f bình phương 0,471; khối nội bộ 0,200, f bình phương 0,042. R² 0,72, Q² 0,369, GoF 0,638. Nhóm mạnh nhất: chính trị, kinh tế, quản lý dự án, khả thi thiết kế.");
+  doan(s, [
+    "Rủi ro bên ngoài → thành công dự án: β = 0,673; t = 10,5; f² = 0,471 (lớn).",
+    "Rủi ro nội bộ → thành công dự án: β = 0,200; t = 3,1; f² = 0,042 (nhỏ).",
+    "Độ giải thích: R² = 0,720 (72%); Q² = 0,369 > 0: có khả năng dự báo; GoF = 0,638 > 0,36.",
+    "Nhóm mạnh nhất: chính trị 0,236; kinh tế 0,231; quản lý dự án 0,213; khả thi – thiết kế 0,197.",
+    "Bảng 11: cả 13 nhóm có p < 0,01.",
+  ], 0.45, 1.6, 6.3, 5.4, 16);
+  anh(s, SH("bb_hinh8_vi.png"), 7.0, 1.5, 5.9, 5.5, "Hình 8 bài báo: hệ số đường dẫn");
+}
+
+// ===== 14. Thảo luận =====
+{
+  const s = slideMoi("Thảo luận: tác giả lý giải kết quả", "Nội bộ: quản lý dự án, khả thi thiết kế, nguồn lực vật tư mạnh nhất. Bên ngoài: chính trị, kinh tế, an ninh; xung đột từ 2015 làm dừng phần lớn dự án. Hậu quả nặng nhất là trễ tiến độ.");
+  khung(s, 0.45, 1.45, 6.1, 3.35);
+  doan(s, [
+    "# Rủi ro nội bộ",
+    "Quản lý dự án (0,213): chủ đầu tư yếu khâu lập kế hoạch, tổ chức, điều hành, kiểm soát.",
+    "Khả thi – thiết kế (0,197): lỗi thiết kế, khả thi sơ sài, ước tính chi phí, tiến độ sai theo dự án suốt quá trình xây dựng.",
+    "Nguồn lực – vật tư (0,186): vật tư ảnh hưởng cả chi phí, chất lượng, thời gian.",
+    "Chủ đầu tư: chính phủ bất ổn, chậm ra quyết định có RII cao nhất nhóm.",
+  ], 0.6, 1.55, 5.8, 4.4, 16);
+  khung(s, 6.8, 1.45, 6.1, 3.35);
+  doan(s, [
+    "# Rủi ro bên ngoài",
+    "Chính trị (0,236): bất ổn chính trị nằm ở vùng đỏ đậm.",
+    "Kinh tế (0,231): chính sách tài khóa quyết định môi trường đầu tư.",
+    "An ninh (0,180): xung đột bộ tộc; tuyến vận chuyển không an toàn có RII cao nhất nhóm.",
+    "Bất khả kháng: xung đột từ 2015 làm dừng phần lớn dự án dầu khí; chiến tranh đứng thứ 6 theo RII.",
+  ], 6.95, 1.55, 5.8, 4.4, 16);
+  doan(s, [
+    "Hậu quả theo điểm trung bình: trễ tiến độ đứng đầu (3,917), tiếp theo là không đạt mục tiêu (3,420), dừng dự án (2,975).",
+  ], 0.45, 5.0, 12.45, 0.85, 16);
+}
+
+// ===== 15. Khuyến nghị =====
+{
+  const s = slideMoi("Khuyến nghị của tác giả", "Tác giả đưa khuyến nghị cho chủ đầu tư, nhà thầu, tư vấn và chính phủ, cùng hướng nghiên cứu tiếp theo.");
+  const o = [
+    [0.45, 1.45, "Chủ đầu tư", ["Lập kế hoạch quản lý rủi ro: nhận diện, ứng phó theo mức tác động.", "Ra quyết định nhanh, giảm thủ tục hành chính.", "Hạn chế thay đổi giữa chừng; thỏa thuận trước cách xử lý.", "Không chậm thanh toán."]],
+    [6.75, 1.45, "Nhà thầu", ["Thuê kỹ sư có năng lực, kinh nghiệm.", "Đào tạo, xây dựng văn hóa đánh giá rủi ro.", "Chiến lược chuỗi cung ứng dài hạn, không để chậm vật tư.", "Cập nhật bản vẽ, phạm vi công việc để giảm lỗi thi công."]],
+    [0.45, 3.85, "Tư vấn", ["Nắm sát yêu cầu tại công trường, theo dõi thay đổi thiết kế.", "Báo cáo tiến độ hằng quý để phát hiện chậm trễ.", "Quản lý hợp đồng, chủ động nhận diện rủi ro."]],
+    [6.75, 3.85, "Chính phủ", ["Làm đường, hạ tầng tới mỏ dầu khí.", "Giảm thủ tục, chống tham nhũng trong đấu thầu.", "Ổn định kinh tế, chính trị để thu hút đầu tư dài hạn.", "Đào tạo người dân địa phương tham gia ngành."]],
+  ];
+  o.forEach(([x, y, t, ds]) => {
+    khung(s, x, y, 6.1, 2.25);
+    doan(s, ["# " + t, ...ds], x + 0.15, y + 0.08, 5.8, 2.1, 15);
+  });
+  doan(s, [
+    "Hướng nghiên cứu tác giả đề xuất: lặp lại nghiên cứu ở nước khác để so sánh; tách theo loại dự án; xét cả mặt tích cực của rủi ro.",
+  ], 0.45, 6.25, 12.45, 0.8, 14);
+}
+
+// ===== 16. Ứng dụng, ưu nhược, xu hướng =====
 {
   const s = slideMoi("Ứng dụng, ưu điểm, hạn chế và xu hướng", "PLS-SEM dùng nhiều trong marketing, hệ thống thông tin và quản lý xây dựng. Ưu điểm: không cần phân phối chuẩn, mô hình nhiều bậc. Hạn chế: thiên lệch loading và hệ số, không có chỉ số phù hợp toàn cục. Xu hướng: PLSpredict, HTMT, công cụ mã nguồn mở.");
   const o = [
-    [0.45, 1.5, "Ứng dụng", ["Marketing, hệ thống thông tin, quản trị chiến lược.", "Quản lý xây dựng: mô hình hóa nguyên nhân chậm tiến độ, vượt chi phí, rủi ro dự án (như bài báo).", "Kết hợp với RII, PIM: RII, PIM trả lời “rủi ro nào quan trọng”; PLS-SEM trả lời “nhóm nào ảnh hưởng tới kết quả và mạnh đến đâu”."]],
-    [6.75, 1.5, "Ưu điểm", ["Không cần dữ liệu phân phối chuẩn, hợp với thang Likert.", "Chạy được mô hình nhiều biến, nhiều bậc (51 câu, 13 nhóm, 2 bậc).", "Có sẵn phần mềm: SmartPLS, seminr (R)."]],
-    [0.45, 4.3, "Hạn chế", ["Loading thường bị ước lượng cao, hệ số đường dẫn bị ước lượng thấp (PLSc khắc phục).", "Không có chỉ số phù hợp toàn cục được thừa nhận; GoF không phân biệt mô hình đúng, sai.", "Mô hình bậc cao có nhiều cách ước lượng, cho kết quả khác nhau.", "Dữ liệu cắt ngang không đủ khẳng định nhân quả."]],
-    [6.75, 4.3, "Xu hướng", ["Đánh giá dự báo ngoài mẫu bằng PLSpredict (Shmueli, 2019).", "Dùng HTMT thay Fornell–Larcker (Henseler, 2015).", "Chuẩn hóa cách ước lượng mô hình bậc cao (lặp chỉ báo, hai giai đoạn).", "Dùng công cụ mã nguồn mở như seminr (R)."]],
+    [0.45, 1.45, "Ứng dụng", ["Marketing, hệ thống thông tin, quản trị chiến lược.", "Quản lý xây dựng: nguyên nhân chậm tiến độ, vượt chi phí.", "Kết hợp RII, PIM: biết rủi ro nào quan trọng và nhóm nào ảnh hưởng mạnh."]],
+    [6.75, 1.45, "Ưu điểm", ["Không cần dữ liệu phân phối chuẩn, hợp thang Likert.", "Chạy được mô hình nhiều biến, nhiều bậc.", "Có sẵn phần mềm: SmartPLS, seminr (R)."]],
+    [0.45, 4.3, "Hạn chế", ["Loading thường bị ước lượng cao, hệ số đường dẫn thấp.", "Không có chỉ số phù hợp toàn cục được thừa nhận.", "Mô hình bậc cao có nhiều cách ước lượng.", "Dữ liệu một thời điểm chưa đủ khẳng định nhân quả."]],
+    [6.75, 4.3, "Xu hướng", ["Đánh giá dự báo ngoài mẫu bằng PLSpredict.", "Dùng HTMT thay Fornell–Larcker.", "Chuẩn hóa cách ước lượng mô hình bậc cao.", "Công cụ mã nguồn mở như seminr (R)."]],
   ];
   o.forEach(([x, y, t, ds]) => {
     khung(s, x, y, 6.1, 2.65);
-    doan(s, ["# " + t, ...ds], x + 0.15, y + 0.1, 5.8, 2.45, 15);
+    doan(s, ["# " + t, ...ds], x + 0.15, y + 0.1, 5.8, 2.45, 16.5);
   });
 }
 
-// ===== 9. Tái hiện: số liệu công bố, mô phỏng, cỡ mẫu =====
+// ===== 17. Tái hiện (1) =====
 {
-  const s = slideMoi("Tái hiện (1): số liệu công bố, mô phỏng và cỡ mẫu", "Tác giả không công bố dữ liệu nên tái hiện theo ba hướng. Hướng 1 tính lại từ các bảng đã in: RII, AVE, CR, Q² khớp, nhưng Fornell–Larcker không đạt ở nhóm RM và AVE biến kết quả lệch. Hướng 2 chạy lại trên 314 phiếu mô phỏng: sai số chuẩn hai đường bậc 2 trùng bài báo, nhưng hệ số và t của 13 nhóm không tái hiện được. Muốn sai số 0,003–0,006 như bài báo cần khoảng 34.500 đến 138.000 phiếu.");
+  const s = slideMoi("Tái hiện (1): số liệu công bố và dữ liệu mô phỏng", "Tác giả không công bố dữ liệu nên kiểm tra theo ba hướng. Số liệu đã in: RII, AVE, CR, Q² khớp; Fornell–Larcker không đạt ở RM. Mô phỏng 314 phiếu cho hệ số nhóm → khối và t cùng độ lớn Bảng 11. Nhưng đó là hệ số nhóm → khối; ảnh hưởng thật của từng nhóm tới thành công dự án chỉ 0,03–0,12.");
   doan(s, [
-    "Vấn đề: bài báo không công bố dữ liệu gốc. Ba hướng: (1) kiểm tra số liệu đã in; (2) chạy lại quy trình trên 314 phiếu mô phỏng; (3) làm 4 bước của bài báo trên dữ liệu thật Aceh.",
-    "# Hướng 1: số liệu đã công bố",
-    "Khớp: RII 10/10; AVE, CR 13/13; Q² 3/3; R², f² nhất quán với ma trận tương quan.",
-    "Không đạt: Fornell–Larcker ở nhóm RM (0,845 > √AVE 0,833); AVE biến kết quả 0,494 (bài in 0,549).",
-    "# Hướng 2: 314 phiếu mô phỏng",
-    "Trùng bài báo: SE của hai đường bậc 2 ≈ 0,064; Q² gần như trùng.",
-    "Không tái hiện được: hệ số 13 nhóm chỉ 0,03–0,12, t = 4,6–7,8 (bài báo 26–44); HTMT vượt 0,85 ở 3 cặp.",
-    "Cỡ mẫu: SE giảm theo 1/√n, ở n = 314 SE = 0,063; muốn SE 0,003–0,006 như bài báo cần khoảng 34.500–138.000 phiếu.",
-    "- n: số phiếu; SE: sai số chuẩn; tăng số phiếu 4 lần thì SE giảm một nửa; n cần ≈ 314 × (0,063 ÷ SE muốn)²; √AVE: căn bậc hai của AVE.",
-  ], 0.45, 1.5, 6.6, 5.5, 14);
-  anh(s, HINH("quy_trinh_tai_hien.png"), 7.3, 1.5, 5.65, 3.0, "Quy trình tái hiện ba hướng");
-  anh(s, KQ("tn_co_mau.png"), 7.3, 4.55, 5.65, 2.5, "Sai số chuẩn theo cỡ mẫu");
+    "Vấn đề: tác giả không công bố dữ liệu, nên kiểm tra theo 3 hướng: số liệu đã in, dữ liệu mô phỏng, dữ liệu thật Aceh.",
+    "# Số liệu đã in",
+    "Khớp: RII 10/10, AVE và CR 13/13, Q² 3/3.",
+    "Lệch: Fornell–Larcker không đạt ở RM (0,845 > 0,833); AVE biến kết quả 0,494 (bài in 0,549).",
+    "# 314 phiếu mô phỏng theo tham số bài báo",
+    "Khớp: hệ số nhóm → khối bậc 2 và t (25–44) cùng độ lớn với Bảng 11; sai số hai đường khối → thành công ≈ 0,064.",
+    "Phát hiện: Bảng 11 ghi “nhóm → thành công dự án” nhưng số liệu là hệ số nhóm → khối. Ảnh hưởng thật của từng nhóm tới thành công (tổng hiệu ứng) chỉ 0,03–0,12, t = 4,6–7,8: vẫn có ý nghĩa nhưng nhỏ hơn nhiều.",
+  ], 0.45, 1.5, 6.5, 5.55, 14);
+  anh(s, HINH("quy_trinh_tai_hien.png"), 7.2, 1.45, 5.7, 2.55, "Quy trình tái hiện ba hướng");
+  anh(s, SH("so_sanh_t.png"), 7.2, 4.1, 5.7, 2.95, "Giá trị t của 13 nhóm: bài báo và mô phỏng 314 phiếu");
 }
 
-// ===== 10. Tái hiện: dữ liệu thật Aceh =====
+// ===== 18. Tái hiện (2): Aceh =====
 {
-  const s = slideMoi("Tái hiện (2): áp dụng trên dữ liệu thật Aceh", `Dữ liệu Rauzana trên Mendeley Data, 68 nhà thầu ở Aceh chấm 60 nguyên nhân chậm trễ. Làm đúng bốn bước như Kassem. R² ${so(aceh.r2)}, β nội bộ ${so(aceh.bINT)}, bên ngoài ${so(aceh.bEXT)}: hai khối mạnh ngang nhau, khác Yemen. t chỉ khoảng 2–3.`);
+  const s = slideMoi("Tái hiện (2): áp dụng trên dữ liệu thật Aceh", `Dữ liệu Rauzana trên Mendeley Data, 68 nhà thầu ở Aceh chấm 60 nguyên nhân chậm trễ. Làm đúng bốn bước như Kassem. R² ${so(aceh.r2)}, β nội bộ ${so(aceh.bINT)}, bên ngoài ${so(aceh.bEXT)}: hai khối mạnh ngang nhau, khác Yemen.`);
   doan(s, [
-    "Dữ liệu: Rauzana (2021), Mendeley Data, giấy phép CC BY: 68 nhà thầu ở Aceh (Indonesia) chấm 60 nguyên nhân chậm tiến độ, chia 10 nhóm X1–X10.",
-    "Bước 1 – mô tả, α: đọc dữ liệu khớp bài gốc (α từ 0,638 đến 0,944).",
-    `Bước 2 – RII: top 3 là ${aceh.rii.map((r) => `${r.yeu_to.toLowerCase()} (${so(r.rii, 3)})`).join("; ")}.`,
-    "Bước 3 – PIM: không làm được vì bảng hỏi không hỏi xác suất (ghi rõ trong báo cáo).",
-    `Bước 4 – PLS-SEM bậc 2: loại 5 câu loading thấp theo quy tắc Hình 6 của bài báo, sau đó CR, AVE, cross-loading, Fornell–Larcker đều đạt; β nội bộ = ${so(aceh.bINT, 3)} (t = ${so(aceh.tINT)}), β bên ngoài = ${so(aceh.bEXT, 3)} (t = ${so(aceh.tEXT)}), R² = ${so(aceh.r2)}.`,
+    "Dữ liệu: Rauzana (2021), Mendeley Data: 68 nhà thầu ở Aceh (Indonesia) chấm 60 nguyên nhân chậm tiến độ, 10 nhóm.",
+    "Cách làm: đúng các bước của Kassem (α, RII, PLS-SEM hai bậc); không làm PIM vì phiếu không hỏi xác suất; loại 5 câu loading thấp theo Hình 6.",
+    `Kết quả: β nội bộ = ${so(aceh.bINT, 3)} (t = ${so(aceh.tINT)}), β bên ngoài = ${so(aceh.bEXT, 3)} (t = ${so(aceh.tEXT)}), R² = ${so(aceh.r2)}.`,
     `Giả thuyết: chấp nhận ${aceh.chapNhan.length}/${aceh.soGt} (p < 0,05): ${aceh.chapNhan.join(", ")}.`,
-    "So với Kassem: hai khối mạnh ngang nhau, không phải bên ngoài mạnh hơn hẳn; t chỉ khoảng 2–3, không phải 26–44; nhóm bên ngoài mạnh nhất là Chính trị, với câu điểm cao nhất là chậm phê duyệt ngân sách, không phải xung đột.",
-  ], 0.45, 1.5, 6.6, 5.5, 14);
-  anh(s, KQ("aceh_rii_top10.png"), 7.3, 1.5, 5.65, 2.8, "10 nguyên nhân có RII cao nhất (Aceh)");
-  anh(s, KQ("th_aceh_gia_thuyet.png"), 7.3, 4.4, 5.65, 2.65, "Hệ số và khoảng tin cậy 95% của H1–H10");
+    "So với Kassem: hai khối mạnh ngang nhau, không phải bên ngoài mạnh hơn hẳn; rủi ro đứng đầu là chậm phê duyệt ngân sách.",
+  ], 0.45, 1.5, 6.6, 5.55, 15);
+  anh(s, KQ("aceh_rii_top10.png"), 7.3, 1.5, 5.6, 2.8, "10 nguyên nhân có RII cao nhất (Aceh)");
+  anh(s, KQ("th_aceh_gia_thuyet.png"), 7.3, 4.4, 5.6, 2.65, "Hệ số và khoảng tin cậy 95% của H1–H10");
 }
 
-// ===== 12. Hai ví dụ thực tế =====
+// ===== 19. Hai ví dụ thực tế =====
 {
-  const s = slideMoi("Hai ví dụ thực tế: Thái Bình 2 và Nghi Sơn", "Thái Bình 2: tổng mức đầu tư tăng 32,7%, thanh tra kết luận chỉ định thầu sai luật, tổng thầu thiếu năng lực. Nghi Sơn: lỗi mối hàn làm chậm khoảng 16 tháng; khi vận hành gặp giá dầu, COVID, hợp đồng bao tiêu. Ở giai đoạn xây dựng, các nguyên nhân mà nguồn nêu đều thuộc rủi ro nội bộ theo cách xếp nhóm của báo cáo, khác với Yemen.");
+  const s = slideMoi("Hai ví dụ thực tế: Thái Bình 2 và Nghi Sơn", "Thái Bình 2: tổng mức đầu tư tăng 32,7%, thanh tra kết luận chỉ định thầu sai luật, tổng thầu thiếu năng lực. Nghi Sơn: lỗi mối hàn làm chậm khoảng 16 tháng; khi vận hành gặp giá dầu, COVID, hợp đồng bao tiêu. Ở giai đoạn xây dựng, nguyên nhân mà nguồn nêu đều thuộc rủi ro nội bộ, khác Yemen.");
   doan(s, [
-    "# Ví dụ 1: Nhiệt điện Thái Bình 2 (PVN)",
-    "Chi phí: tổng mức đầu tư 31.505,4 tỷ đồng (2010) → 41.799,1 tỷ đồng sau 2 lần điều chỉnh, tăng 32,7%; lãi vay 81,867 triệu USD giai đoạn 2016–2019.",
-    "Tiến độ: gói EPC 45 tháng từ 2011; gần như dừng thi công từ 8/2018; khánh thành 27/4/2023.",
-    "Thanh tra Chính phủ (2020): chỉ định PVC làm tổng thầu khi chưa đủ điều kiện, trái Luật Đấu thầu; PVC chưa làm tổng thầu EPC dự án tương tự.",
-    "# Ví dụ 2: Lọc hóa dầu Nghi Sơn",
-    "Quy mô: khoảng 9–9,2 tỷ USD, 200.000 thùng/ngày; tổng thầu EPC do JGC đứng đầu.",
-    "Xây dựng: lỗi mối hàn và lỗi thi công; chạy thử chậm 54% (1/2018); vận hành thương mại chậm khoảng 16 tháng.",
-    "Vận hành: giá dầu, COVID-19, hợp đồng bao tiêu 15 năm; lỗ lũy kế hơn 61.000 tỷ đồng; năm 2022 giảm 20% công suất.",
+    "# Nhiệt điện Thái Bình 2 (PVN)",
+    "Chi phí: 31.505,4 → 41.799,1 tỷ đồng (+32,7%); lãi vay 81,867 triệu USD (2016–2019).",
+    "Tiến độ: gói EPC 45 tháng từ 2011; gần như dừng từ 8/2018; khánh thành 27/4/2023.",
+    "Thanh tra Chính phủ (2020): chỉ định PVC làm tổng thầu khi chưa đủ điều kiện.",
+    "# Lọc hóa dầu Nghi Sơn",
+    "Xây dựng: lỗi mối hàn, lỗi thi công; vận hành thương mại chậm khoảng 16 tháng.",
+    "Vận hành: giá dầu, COVID-19, hợp đồng bao tiêu 15 năm; lỗ lũy kế hơn 61.000 tỷ đồng.",
     "# Đối chiếu với bài báo",
-    "~ Giai đoạn xây dựng: nguyên nhân mà nguồn nêu đều thuộc rủi ro nội bộ (Thái Bình 2: CL, CO, TC; Nghi Sơn: CO), khác với Yemen; giai đoạn vận hành của Nghi Sơn thì rủi ro kinh tế, hợp đồng là chính (việc xếp nhóm là diễn giải của báo cáo).",
-  ], 0.45, 1.5, 7.0, 5.5, 13.5);
-  anh(s, KQ("bd_thai_binh_2.png"), 7.65, 1.5, 5.3, 2.45, "Tổng mức đầu tư và tiến độ Thái Bình 2");
+    "~ Giai đoạn xây dựng: nguyên nhân đều thuộc rủi ro nội bộ (chủ đầu tư, nhà thầu, đấu thầu), khác Yemen; rủi ro kinh tế, hợp đồng nổi lên khi vận hành (cách xếp nhóm là diễn giải của báo cáo).",
+  ], 0.45, 1.5, 7.0, 5.55, 14);
+  anh(s, KQ("bd_thai_binh_2.png"), 7.65, 1.5, 5.25, 2.45, "Tổng mức đầu tư và tiến độ Thái Bình 2");
   bang(s, [["Nhóm", "Thái Bình 2", "Nghi Sơn"],
-    ["CL", "Chỉ định thầu khi chưa đủ điều kiện", "PVN thanh toán sớm, đàm phán tái cơ cấu (vận hành)"],
+    ["CL", "Chỉ định thầu khi chưa đủ điều kiện", "Đàm phán tái cơ cấu (vận hành)"],
     ["CO", "PVC thiếu năng lực tổng thầu EPC", "Lỗi mối hàn, lỗi thi công"],
-    ["TC", "Chỉ định thầu sai luật", "Bao tiêu 15 năm, cơ chế giá (vận hành)"],
-    ["MR", "Tiến độ kéo dài nhiều năm (hệ quả)", "Sai phạm tài chính tại Ban QLDA (vận hành)"],
-    ["EC", "Lãi vay 81,867 triệu USD", "Giá dầu, nhu cầu xăng giảm"]], 7.65, 4.1, 5.2, [0.6, 2.3, 2.3], 10.5, 0.42);
+    ["TC", "Chỉ định thầu sai luật", "Bao tiêu 15 năm (vận hành)"],
+    ["EC", "Lãi vay 81,867 triệu USD", "Giá dầu, nhu cầu giảm"]], 7.65, 4.2, 5.25, [0.6, 2.3, 2.35], 11, 0.48);
 }
 
-// ===== 13. MS Project =====
+// ===== 20. MS Project =====
 {
-  const s = slideMoi("Phân tích tiến độ hai dự án bằng MS Project", "Bài báo đo trễ tiến độ bằng cảm nhận. Em nhập các mốc có nguồn vào MS Project với nhiều baseline và ngày thực tế. Nghi Sơn trễ 502 ngày ở mốc vận hành thương mại; Thái Bình 2 khánh thành muộn khoảng 8,4 năm so với mốc ước tính của gói EPC.");
+  const s = slideMoi("Đo độ trễ hai dự án bằng MS Project", "Bài báo đo trễ tiến độ bằng cảm nhận. Ở đây nhập các mốc có nguồn vào MS Project với baseline và ngày thực tế. Nghi Sơn trễ 502 ngày ở mốc vận hành thương mại; Thái Bình 2 muộn khoảng 8,4 năm so với mốc ước tính.");
   doan(s, [
-    "Mục đích: bài báo đo “trễ tiến độ” bằng cảm nhận Likert; ở đây đo trực tiếp bằng số ngày theo cách so sánh kế hoạch với thực tế (as-planned vs as-built).",
-    "Cách làm: nhập các mốc có nguồn chính thống vào MS Project (file XML); Nghi Sơn 4 baseline (1/2013, 2/2017, 2/2018, 8/2018), Thái Bình 2 hai baseline; có ngày thực tế, liên kết FS, chi phí, trường Text1 ghi nhóm rủi ro.",
-    "Công thức: Độ trễ = Ngày thực tế − Ngày baseline (cột Finish Variance, lịch 7 ngày).",
-    "- Baseline: ngày xong theo kế hoạch đã lưu; Finish Variance dương là trễ; Cost Variance = chi phí thực tế − chi phí kế hoạch.",
-    "Nghi Sơn: hoàn thành cơ khí 30/4/2017 − 31/12/2016 = +120 ngày; vận hành thương mại 14/11/2018 − 30/6/2017 = +502 ngày (≈ 16,5 tháng); kế hoạch 2/2017 vẫn vỡ 318 ngày.",
-    "Thái Bình 2: khánh thành 27/4/2023 − 30/11/2014 (ước tính: khởi công + 45 tháng) = +3070 ngày ≈ 8,4 năm; Cost Variance 10.293,7 tỷ đồng (32,7%).",
-    "Nhận xét: ở Nghi Sơn chỉ hai kế hoạch lập sát mốc (2/2018, 8/2018) mới đạt; độ trễ đo khách quan bổ sung được cho dữ liệu tự đánh giá của bài báo.",
-  ], 0.45, 1.5, 5.55, 5.5, 13.5);
-  anh(s, SH("ms_nghi_son_variance_bang.png"), 6.2, 1.5, 6.75, 2.6, "Bảng Variance của Nghi Sơn trên MS Project (cột Chênh lệch = Finish Variance)");
-  anh(s, path.join(ROOT, "report", "hinh", "chup", "ms_thai_binh_2_tracking.png"), 6.2, 4.2, 6.75, 2.85, "Tracking Gantt của Thái Bình 2 trên MS Project");
+    "Mục đích: bài báo đo “trễ tiến độ” bằng cảm nhận; ở đây đo bằng số ngày thật.",
+    "Cách làm: nhập các mốc có nguồn vào MS Project, lưu kế hoạch gốc (baseline) và ngày thực tế; độ trễ = ngày thực tế − ngày baseline.",
+    "Nghi Sơn: hoàn thành cơ khí trễ 120 ngày; vận hành thương mại trễ 502 ngày (≈ 16,5 tháng).",
+    "Thái Bình 2: khánh thành trễ khoảng 3070 ngày (≈ 8,4 năm) so với mốc ước tính; vượt 10.293,7 tỷ đồng.",
+    "Ý nghĩa: số đo khách quan bổ sung cho dữ liệu tự đánh giá của bài báo.",
+  ], 0.45, 1.5, 5.6, 5.55, 15);
+  anh(s, SH("ms_nghi_son_variance_bang.png"), 6.25, 1.5, 6.65, 2.6, "Bảng Variance của Nghi Sơn trên MS Project");
+  anh(s, path.join(ROOT, "report", "hinh", "chup", "ms_thai_binh_2_tracking.png"), 6.25, 4.2, 6.65, 2.85, "Tracking Gantt của Thái Bình 2 trên MS Project");
 }
 
-// ===== 14. Kế hoạch ứng phó =====
+// ===== 21. Kế hoạch ứng phó =====
 {
-  const s = slideMoi("Phân tích mở rộng: kế hoạch ứng phó rủi ro", "Bài báo dừng ở xếp hạng. Theo PMBOK, bước tiếp theo là lập kế hoạch ứng phó. Cả 10 rủi ro đều ở vùng đỏ nên cần thêm tiêu chí khả năng kiểm soát: 4 rủi ro ngoài tầm kiểm soát chỉ có thể chuyển giao, báo cáo lên trên.");
+  const s = slideMoi("Phân tích mở rộng: kế hoạch ứng phó rủi ro", "Bài báo dừng ở xếp hạng và khuyến nghị chung. Báo cáo chuyển 10 rủi ro hàng đầu thành kế hoạch ứng phó. Bốn rủi ro nằm ngoài tầm kiểm soát chỉ có thể chuyển giao hoặc báo cáo lên trên.");
   bang(s, [["Mã", "Rủi ro", "Chiến lược", "Hành động chính"],
     ["CL2", "Chính phủ bất ổn", "Báo cáo lên trên, chấp nhận chủ động", "Dự phòng thời gian cho các mốc cần nhà nước phê duyệt"],
     ["FD4", "Ước tính chi phí sai", "Giảm thiểu", "Ước tính ba điểm, thẩm tra dự toán độc lập"],
-    ["FD5", "Ước tính tiến độ sai", "Giảm thiểu", "PERT, phân tích đường găng, dự phòng việc găng"],
-    ["CL1", "Chậm ra quyết định", "Giảm thiểu", "Ma trận RACI, thời hạn phê duyệt trong hợp đồng"],
+    ["FD5", "Ước tính tiến độ sai", "Giảm thiểu", "Phân tích đường găng, dự phòng việc găng"],
+    ["CL1", "Chậm ra quyết định", "Giảm thiểu", "Phân vai rõ, thời hạn phê duyệt trong hợp đồng"],
     ["PO1", "Bất ổn chính trị", "Chuyển giao, báo cáo lên trên", "Bảo hiểm rủi ro chính trị, điều khoản ổn định"],
-    ["FM3", "Chiến tranh trong nước", "Chuyển giao, chấp nhận chủ động", "Bất khả kháng, kế hoạch tạm dừng và sơ tán"],
+    ["FM3", "Chiến tranh trong nước", "Chuyển giao, chấp nhận chủ động", "Điều khoản bất khả kháng, kế hoạch tạm dừng và sơ tán"],
     ["TC3", "Hợp đồng không rõ", "Né tránh", "Mẫu hợp đồng chuẩn (FIDIC), rà soát pháp lý"],
     ["RM1", "Thiếu lao động", "Giảm thiểu", "Kế hoạch nguồn lực sớm, đào tạo lao động"],
     ["FD1", "Khả thi không đúng", "Né tránh", "Thẩm tra độc lập, cổng phê duyệt"],
-    ["EC1", "Khủng hoảng kinh tế", "Chuyển giao, giảm thiểu", "Điều chỉnh giá, phòng ngừa tỷ giá"]], 0.45, 1.45, 7.9, [0.65, 2.0, 2.0, 3.25], 10.5, 0.4);
+    ["EC1", "Khủng hoảng kinh tế", "Chuyển giao, giảm thiểu", "Điều chỉnh giá, phòng ngừa tỷ giá"]], 0.45, 1.45, 7.9, [0.65, 2.0, 2.0, 3.25], 11, 0.42);
   doan(s, [
-    "Cơ sở: PMBOK có 5 chiến lược cho mối đe dọa; bài báo chỉ đưa khuyến nghị chung cho từng bên.",
-    "Nhận xét 1: quy đổi từ RII (0,6–0,8 là mức 4, 0,8–1 là mức 5) thì cả 10 rủi ro có P × I (P: xác suất, I: tác động) từ 16 đến 20, cùng vùng đỏ, nên PIM không giúp xếp ưu tiên.",
+    "Cơ sở: 5 chiến lược cho mối đe dọa: né tránh, chuyển giao, giảm thiểu, chấp nhận, báo cáo lên trên.",
+    "Nhận xét 1: theo Bảng 6, PIM chỉ tách hai mức (đỏ đậm: hạng 1–5; đỏ: hạng 6–10), cần thêm tiêu chí khả năng kiểm soát.",
     "Nhận xét 2: 4/10 rủi ro (CL2, PO1, FM3, EC1) nằm ngoài tầm kiểm soát của dự án.",
-    "Nhận xét 3: 6 rủi ro còn lại người quản lý dự án tác động được, trong đó 3 rủi ro khả thi và thiết kế (FD1, FD4, FD5) thuộc các quy trình lập kế hoạch của quản lý dự án.",
-    "Sổ đăng ký rủi ro (file Excel): nguyên nhân, dấu hiệu cảnh báo, chỉ số theo dõi.",
-  ], 8.6, 1.5, 4.25, 5.55, 13.5);
+    "Nhận xét 3: 6 rủi ro còn lại người quản lý dự án xử lý được, nhất là khâu khả thi – thiết kế.",
+  ], 8.6, 1.5, 4.3, 5.55, 14);
 }
 
-// ===== 15. Phản biện và kết luận =====
+// ===== 22. Đánh giá và kết luận =====
 {
-  const s = slideMoi("Đánh giá phản biện và kết luận", "Điểm mạnh: kết hợp ba lớp phân tích, mẫu đủ lớn, khung 13 nhóm dùng lại được, tính toán cơ bản đúng. Hạn chế: không công bố dữ liệu, giá trị phân biệt không đạt, 13 giả thuyết không tái hiện được. Kết luận tổng quát dùng được; kết luận từng nhóm cần kiểm chứng.");
-  khung(s, 0.45, 1.45, 4.1, 3.25);
-  doan(s, ["# Điểm mạnh", "Kết hợp RII, PIM và PLS-SEM trên cùng dữ liệu.", "314 phiếu, đúng đối tượng chủ đầu tư, nhà thầu, tư vấn.", "Khung 13 nhóm rủi ro dùng lại được (Thái Bình 2, Nghi Sơn).", "RII, AVE, CR, Q² tính lại khớp."], 0.6, 1.55, 3.85, 3.4, 14.5);
-  khung(s, 4.7, 1.45, 4.1, 3.25);
-  doan(s, ["# Hạn chế", "Không công bố dữ liệu, không báo cáo HTMT.", "Fornell–Larcker không đạt ở RM; AVE biến kết quả lệch.", "13 giả thuyết t = 26–44 không tái hiện được.", "Dùng GoF; mâu thuẫn trình bày (H5, Q²).", "Cỡ mẫu không thống nhất giữa các bài (314 và 357); chỉ khảo sát Yemen thời kỳ xung đột."], 4.85, 1.55, 3.85, 3.4, 14.5);
+  const s = slideMoi("Đánh giá và kết luận", "Điểm mạnh: ba lớp phân tích, mẫu đúng đối tượng, khung 13 nhóm dùng lại được, số liệu cơ bản tính lại khớp. Hạn chế: không công bố dữ liệu, Fornell–Larcker không đạt ở RM, Bảng 11 dùng hệ số nhóm → khối để kiểm định giả thuyết. Kết luận chính dùng được; mức ảnh hưởng từng nhóm nhỏ hơn bài báo gợi ý; kết quả phụ thuộc bối cảnh.");
+  khung(s, 0.45, 1.45, 4.1, 3.3);
+  doan(s, ["# Điểm mạnh", "Kết hợp RII, PIM và PLS-SEM trên cùng dữ liệu.", "314 phiếu, đúng đối tượng chủ đầu tư, nhà thầu, tư vấn.", "Khung 13 nhóm rủi ro dùng lại được (Thái Bình 2, Nghi Sơn).", "RII, AVE, CR, Q² tính lại khớp."], 0.6, 1.55, 3.85, 3.15, 14);
+  khung(s, 4.7, 1.45, 4.1, 3.3);
+  doan(s, ["# Hạn chế", "Không công bố dữ liệu, không báo cáo HTMT.", "Fornell–Larcker không đạt ở RM; AVE biến kết quả lệch.", "Bảng 11 dùng hệ số nhóm → khối để kiểm định H1–H13.", "Chỉ khảo sát Yemen thời kỳ xung đột."], 4.85, 1.55, 3.85, 3.15, 14);
   doan(s, [
     "# Kết luận",
-    "Kết luận chính nhất quán với số liệu đã công bố: ở Yemen rủi ro bên ngoài mạnh hơn nội bộ.",
-    "Kết luận cho từng nhóm cần thận trọng: t quá lớn so với 314 phiếu.",
-    "Ở Thái Bình 2, Nghi Sơn, nguyên nhân giai đoạn xây dựng mà nguồn nêu đều thuộc rủi ro nội bộ; ở Aceh hai khối ngang nhau.",
-    "Hướng tiếp: công bố dữ liệu, dùng HTMT, PLSpredict, thêm biến kết quả khách quan (độ trễ đo bằng MS Project), thêm chiều giai đoạn dự án.",
-  ], 0.45, 4.85, 8.35, 2.2, 14);
-  anh(s, KQ("bd_fornell_larcker.png"), 9.05, 1.45, 3.9, 3.45, "Fornell–Larcker tính lại từ Bảng 8–9");
-  anh(s, KQ("th_sai_so_chuan.png"), 9.05, 5.05, 3.9, 2.0, "SE suy ra từ Bảng 11");
+    "Kết luận chính của tác giả nhất quán với số liệu: ở Yemen, rủi ro bên ngoài mạnh hơn rủi ro nội bộ.",
+    "Ảnh hưởng của từng nhóm tới thành công dự án nhỏ hơn con số Bảng 11 gợi ý.",
+    "Thái Bình 2, Nghi Sơn (giai đoạn xây dựng) và Aceh cho kết quả khác: kết quả phụ thuộc bối cảnh.",
+  ], 0.45, 4.95, 8.35, 2.1, 14);
+  anh(s, KQ("bd_fornell_larcker.png"), 9.05, 1.45, 3.85, 5.6, "Fornell–Larcker tính lại từ Bảng 8–9");
 }
 
 // ===== Cảm ơn =====
