@@ -340,7 +340,44 @@ function kyhieu(s, dong, x, y, w, h, co = 11) {
     "Nội bộ → thành công: β = 0,200; t = 3,1.",
     "13 nhóm (H1–H13): đều p < 0,01; mạnh nhất chính trị 0,236, kinh tế 0,231.",
   ], 0.45, 1.5, 6.3, 1.8, 15);
-  anh(s, SH("bb_bang11.png"), 0.45, 3.35, 6.3, 3.7, "Bảng 11 bài báo: hệ số đường dẫn và kiểm định");
+  {
+    // Bảng 11 vẽ theo bố cục bài báo; chỉ dịch tiêu đề cột
+    const dl = [
+      ["1", "Client—CL -> Risks Effect on Project Success", "0.169", "0.169", "0.006", "26.250", "<0.001 **"],
+      ["2", "Consultant—CN -> Risks Effect on Project Success", "0.097", "0.097", "0.003", "30.864", "0.001 **"],
+      ["3", "Contractor—CO -> Risks Effect on Project Success", "0.114", "0.115", "0.004", "32.193", "0.001 **"],
+      ["4", "Country Economic—EC -> Risks Effect on Project Success", "0.231", "0.231", "0.005", "44.082", "0.001 **"],
+      ["5", "Environmental and Safety—EN -> Risks Effect on Project Success", "0.154", "0.153", "0.005", "29.027", "<0.001 **"],
+      ["6", "External Risk Factors -> Risks Effect on Project Success", "0.673", "0.668", "0.064", "10.495", "<0.001 **"],
+      ["7", "Feasibility study and Design—FD -> Risks Effect on Project Success", "0.197", "0.197", "0.006", "35.234", "<0.001 **"],
+      ["8", "Force Majeure—FM -> Risks Effect on Project Success", "0.152", "0.152", "0.004", "36.113", "<0.001 **"],
+      ["9", "Internal Risk Factors -> Risks Effect on Project Success", "0.200", "0.206", "0.064", "3.121", "0.002 **"],
+      ["10", "Local Peoples—LP -> Risks Effect on Project Success", "0.152", "0.152", "0.005", "33.357", "<0.001 **"],
+      ["11", "Political Risk—PO -> Risks Effect on Project Success", "0.236", "0.237", "0.006", "42.177", "<0.001 **"],
+      ["12", "Project Management—MR -> Risks Effect on Project Success", "0.213", "0.213", "0.006", "36.280", "<0.001 **"],
+      ["13", "Resources and Material Supply—RM -> Risks Effect on Project Success", "0.186", "0.186", "0.005", "40.916", "<0.001 **"],
+      ["14", "Security Risk—SE -> Risks Effect on Project Success", "0.180", "0.180", "0.004", "40.554", "<0.001 **"],
+      ["15", "Tendering & Contract—TC -> Risks Effect on Project Success", "0.143", "0.143", "0.003", "43.683", "<0.001 **"],
+    ];
+    const X = 0.45, W = 6.3, y0 = 3.3;
+    const cw = [0.28, 3.02, 0.62, 0.58, 0.62, 0.62, 0.56];
+    const xs = cw.reduce((a, w, i) => [...a, a[i] + w], [X]);
+    const ke = (y, day) => s.addShape(pres.shapes.LINE, { x: X, y, w: W, h: 0, line: { color: "000000", width: day ? 1.25 : 0.6 } });
+    const o = (t, i, y, h, opt = {}) => s.addText(t, { x: xs[i], y, w: cw[i], h, fontFace: FONT, fontSize: 7.5, color: "000000", margin: 0.01, valign: "middle", align: i > 1 ? "center" : "left", ...opt });
+    s.addText([{ text: "Bảng 11. ", options: { bold: true } }, { text: "Hệ số đường dẫn của các giả thuyết nghiên cứu." }],
+      { x: X, y: y0, w: W, h: 0.24, fontFace: FONT, fontSize: 9.5, color: "000000", margin: 0, align: "center" });
+    const yt = y0 + 0.28;
+    ke(yt, true);
+    const dau = ["TT", "Giả thuyết", "Mẫu gốc (O)", "Trung bình mẫu (M)", "Độ lệch chuẩn (STDEV)", "Thống kê t (|O/STDEV|)", "Giá trị p"];
+    dau.forEach((t, i) => o(t, i, yt + 0.02, 0.44, { bold: true, fontSize: 7.5 }));
+    const yd = yt + 0.48;
+    ke(yd, false);
+    const rh = 0.175;
+    dl.forEach((r, k) => r.forEach((t, i) => o(t, i, yd + 0.02 + k * rh, rh, i === 1 ? { fontSize: 6.8 } : {})));
+    const yc = yd + 0.04 + dl.length * rh;
+    ke(yc, true);
+    s.addText("Ghi chú: ** p < 0,01.", { x: X, y: yc + 0.02, w: W, h: 0.2, fontFace: FONT, fontSize: 8, color: "000000", margin: 0, align: "center" });
+  }
   anh(s, SH("bb_hinh7_vi.png"), 6.85, 1.4, 6.05, 5.65, "Hình 7 bài báo: kết quả phân tích đường dẫn, β (t)");
 }
 
