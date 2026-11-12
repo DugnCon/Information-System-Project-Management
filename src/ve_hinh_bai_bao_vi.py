@@ -439,12 +439,123 @@ def ve_hinh5():
     plt.close(fig)
 
 
+
+def ve_hinh7():
+    """Hình 7 bài báo: kết quả phân tích đường dẫn, β (t) trên mũi tên, loading trong ô; dịch sang tiếng Việt."""
+    # β (t) đọc từ Hình 7 của bài báo
+    BT = {"EC": (0.231, 43.616), "PO": (0.236, 42.708), "LP": (0.152, 33.490), "EN": (0.154, 29.703),
+          "SE": (0.180, 40.638), "FM": (0.152, 36.679), "CL": (0.169, 26.999), "CO": (0.114, 32.185),
+          "CN": (0.097, 31.135), "FD": (0.197, 35.779), "TC": (0.143, 44.154), "MR": (0.213, 36.588),
+          "RM": (0.186, 41.034), "EXT": (0.673, 10.568), "INT": (0.200, 3.147)}
+    import pandas as pd
+    pub = OUT.parents[1] / "data" / "published"
+    ld = pd.read_csv(pub / "bang8_loading.csv").set_index("cau").loading
+    ave = pd.read_csv(pub / "bang8_chi_so_nhom.csv").set_index("nhom").ave
+    so = lambda v: f"{v:.3f}".replace(".", ",")
+    so2 = lambda v: f"{v:.3f}".replace(".", ",")
+
+    fig, ax = plt.subplots(figsize=(8.4, 7.0))
+    ax.set_xlim(0, 13)
+    ax.set_ylim(-0.35, 11.3)
+    ax.axis("off")
+    ax.set_aspect("equal")
+    r = 0.52
+
+    def tron(x, y, tren, duoi_chu=None, co=7.5):
+        ax.add_patch(plt.Circle((x, y), r, fc="white", ec="black", lw=1.2, zorder=3))
+        ax.text(x, y, tren, ha="center", va="center", fontsize=co, weight="bold", zorder=4, linespacing=1.15)
+        if duoi_chu:
+            ax.text(x, y - r - 0.08, duoi_chu, ha="center", va="top", fontsize=7, zorder=4, linespacing=1.1, bbox=dict(fc="white", ec="none", pad=0.5))
+
+    def o(x, y, chu, w, h, co=6.5):
+        ax.add_patch(plt.Rectangle((x - w / 2, y - h / 2), w, h, fc="white", ec="black", lw=0.7, zorder=3))
+        ax.text(x, y, chu, ha="center", va="center", fontsize=co, zorder=4, linespacing=1.1)
+
+    def mui(x0, y0, x1, y1, lw=0.7):
+        ax.annotate("", xy=(x1, y1), xytext=(x0, y0), zorder=2,
+                    arrowprops=dict(arrowstyle="-|>", color="black", lw=lw, shrinkA=0, shrinkB=0, mutation_scale=7))
+
+    def toi_tron(x0, y0, x1, y1, lw=0.8, ma=None, t=0.5):
+        dx, dy = x1 - x0, y1 - y0
+        L = (dx * dx + dy * dy) ** 0.5
+        mui(x0 + dx / L * r, y0 + dy / L * r, x1 - dx / L * r, y1 - dy / L * r, lw)
+        if ma:
+            b_, t_ = BT[ma]
+            ax.text(x0 + dx * t, y0 + dy * t, f"{so(b_)} ({so2(t_)})", ha="center", va="center", fontsize=6.3,
+                    zorder=5, bbox=dict(fc="white", ec="none", pad=0.6))
+
+    ef, ext, inn = (6.5, 8.75), (5.15, 5.7), (7.85, 5.7)
+    tron(*ef, "EF")
+    ax.text(ef[0] + r + 0.15, ef[1] - 0.05, "Ảnh hưởng của rủi ro\ntới thành công dự án", ha="left", va="center", fontsize=7, weight="bold", zorder=5, bbox=dict(fc="white", ec="none", pad=0.5))
+    tron(*ext, "[+]")
+    ax.text(ext[0], ext[1] - r - 0.1, "Rủi ro\nbên ngoài", ha="center", va="top", fontsize=7, weight="bold", zorder=5, bbox=dict(fc="white", ec="none", pad=0.5))
+    tron(*inn, "[+]")
+    ax.text(inn[0], inn[1] - r - 0.1, "Rủi ro\nnội bộ", ha="center", va="top", fontsize=7, weight="bold", zorder=5, bbox=dict(fc="white", ec="none", pad=0.5))
+    toi_tron(ext[0], ext[1], ef[0], ef[1], lw=2.2, ma="EXT")
+    toi_tron(inn[0], inn[1], ef[0], ef[1], lw=1.0, ma="INT")
+
+    # EF còn 4 hậu quả, loading (p) đúng theo Hình 7
+    kq = [(1.9, "Vượt chi phí\n0,549", 1.6), (4.6, "Không đạt mục tiêu\n0,803", 2.1),
+          (8.4, "Dừng dự án\n0,737", 1.6), (11.1, "Trễ tiến độ\n0,840", 1.6)]
+    for x, chu, w in kq:
+        o(x, 10.75, chu, w, 0.62, co=7.5)
+        dx, dy = x - ef[0], 10.44 - ef[1]
+        L = (dx * dx + dy * dy) ** 0.5
+        mui(ef[0] + dx / L * r, ef[1] + dy / L * r, x, 10.44)
+
+    ngoai = [("EC", "Kinh tế quốc gia", 9.35), ("PO", "Chính trị", 7.6), ("LP", "Người dân địa phương", 6.0),
+             ("EN", "Môi trường, an toàn", 4.45), ("SE", "An ninh", 2.9), ("FM", "Bất khả kháng", 1.35)]
+    for ma, ten, y in ngoai:
+        x = 2.55
+        cau = [c for c in ld.index if c.rstrip("0123456789") == ma]
+        tron(x, y, ma, ten)
+        toi_tron(x, y, *ext, ma=ma, t=0.56)
+        n = len(cau)
+        for k, c in enumerate(cau):
+            yb = y + (n - 1) / 2 * 0.4 - k * 0.4
+            o(0.72, yb, f"{c}  {so(ld[c])}", 1.3, 0.34)
+            mui(x - r, y, 1.37, yb)
+
+    noi = [("CL", "Chủ đầu tư", 9.05), ("CO", "Nhà thầu", 7.15), ("CN", "Tư vấn", 5.6),
+           ("FD", "Khả thi, thiết kế", 3.9), ("TC", "Đấu thầu, hợp đồng", 2.05)]
+    for ma, ten, y in noi:
+        x = 10.45
+        cau = [c for c in ld.index if c.rstrip("0123456789") == ma]
+        tron(x, y, ma, ten)
+        toi_tron(x, y, *inn, ma=ma, t=0.56)
+        n = len(cau)
+        for k, c in enumerate(cau):
+            yb = y + (n - 1) / 2 * 0.41 - k * 0.41
+            o(12.28, yb, f"{c}  {so(ld[c])}", 1.3, 0.34)
+            mui(x + r, y, 11.63, yb)
+
+    duoi = [("MR", "Quản lý\ndự án", 4.75, 2.95, -1), ("RM", "Nguồn lực,\nvật tư", 8.1, 7.45, 1)]
+    for ma, ten, x, xs, phia in duoi:
+        y = 2.05
+        cau = [c for c in ld.index if c.rstrip("0123456789") == ma]
+        tron(x, y, ma)
+        ax.text(x + phia * (r + 0.1), y + 0.25, ten, ha="left" if phia > 0 else "right", va="center",
+                fontsize=7, zorder=4)
+        toi_tron(x, y, *inn, ma=ma, t=0.5)
+        for k, c in enumerate(cau):
+            xb = xs + k * 0.9
+            o(xb, 0.15, f"{c}\n{so(ld[c])}", 0.82, 0.55)
+            mui(x, y - r, xb, 0.43)
+
+    ax.text(0.0, 11.25, "Trên mũi tên: hệ số đường dẫn β (giá trị t).  Trong ô: loading; mọi loading có p = 0,000.", fontsize=7.5,
+            style="italic", color="#444", va="top")
+    fig.tight_layout()
+    fig.savefig(OUT / "bb_hinh7_vi.png", dpi=220, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     ve_hinh1()
     ve_hinh2()
     ve_hinh3()
     ve_hinh4()
     ve_hinh5()
+    ve_hinh7()
     ve_hinh6()
     ve_hinh8()
     print("ok")

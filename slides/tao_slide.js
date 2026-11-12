@@ -341,7 +341,7 @@ function kyhieu(s, dong, x, y, w, h, co = 11) {
     "13 nhóm (H1–H13): đều p < 0,01; mạnh nhất chính trị 0,236, kinh tế 0,231.",
   ], 0.45, 1.5, 6.3, 1.8, 15);
   anh(s, SH("bb_bang11.png"), 0.45, 3.35, 6.3, 3.7, "Bảng 11 bài báo: hệ số đường dẫn và kiểm định");
-  anh(s, SH("bb_hinh7.png"), 6.95, 1.45, 5.95, 5.6, "Hình 7 bài báo: kết quả phân tích đường dẫn (β và t)");
+  anh(s, SH("bb_hinh7_vi.png"), 6.85, 1.4, 6.05, 5.65, "Hình 7 bài báo: kết quả phân tích đường dẫn, β (t)");
 }
 
 // ===== 14. Kết quả cấu trúc: độ giải thích =====
