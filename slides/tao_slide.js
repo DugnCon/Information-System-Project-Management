@@ -450,14 +450,19 @@ function kyhieu(s, dong, x, y, w, h, co = 11) {
 // ===== 18. Tái hiện (1) =====
 {
   const s = slideMoi("Tái hiện (1): số liệu công bố và dữ liệu mô phỏng", "Tác giả không công bố dữ liệu nên kiểm tra theo ba hướng. Số liệu đã in phần lớn khớp; Fornell–Larcker không đạt ở RM. Mô phỏng 314 phiếu cho thấy t 25–44 ở Bảng 11 là hệ số nhóm → khối; ảnh hưởng thật của từng nhóm tới thành công chỉ 0,03–0,12.");
-  doan(s, [
-    "# Số liệu đã in",
-    "Khớp: RII 10/10, AVE và CR 13/13, Q² 3/3.",
-    "Lệch: Fornell–Larcker không đạt ở RM (0,845 > 0,833, Bảng 9).",
-    "# 314 phiếu mô phỏng",
-    "t của nhóm → khối (25–44) cùng độ lớn Bảng 11.",
-    "Phát hiện: Bảng 11 ghi “nhóm → thành công” nhưng là hệ số nhóm → khối; ảnh hưởng thật (tổng hiệu ứng) chỉ 0,03–0,12, t = 4,6–7,8.",
-  ], 0.45, 1.5, 6.5, 5.55, 15);
+  doan(s, ["Tác giả không công bố dữ liệu, nên đối chiếu số liệu đã in (dòng 1–4) và chạy lại trên 314 phiếu mô phỏng theo tham số bài báo (dòng 5–9)."], 0.45, 1.4, 6.55, 0.6, 13);
+  bang(s, [["Chỉ số", "Bài báo", "Tái hiện", "Đánh giá"],
+    ["1. RII 10 rủi ro hàng đầu", "Bảng 7", "Tính lại 10/10", "Khớp"],
+    ["2. AVE, CR của 13 nhóm", "Bảng 8", "Tính lại 13/13", "Khớp"],
+    ["3. Fornell–Larcker nhóm RM", "Ghi là đạt", "0,845 > √AVE 0,833", "Không đạt"],
+    ["4. AVE biến kết quả", "0,549 (Hình 5)", "0,494 (Bảng 8, 5 câu)", "Bảng, hình lệch"],
+    ["5. Q² (kết quả / ngoài / nội)", "0,369 / 0,590 / 0,527", "0,345 / 0,567 / 0,505", "Gần trùng"],
+    ["6. Sai số khối → thành công", "0,064", "0,064", "Khớp"],
+    ["7. t nhóm → khối (13 nhóm)", "26–44", "25–44", "Khớp"],
+    ["8. Tổng hiệu ứng nhóm → thành công", "Không báo cáo", "0,03–0,12 (t 4,6–7,8)", "Nhỏ hơn nhiều"],
+    ["9. HTMT", "Không báo cáo", "3 cặp > 0,85 (MR–RM 0,872)", "Nhóm chồng lấn"]],
+    0.45, 2.0, 6.55, [2.15, 1.45, 1.75, 1.2], 10.5, 0.4);
+  doan(s, ["Phát hiện: Bảng 11 ghi “nhóm → thành công dự án” nhưng số liệu là hệ số nhóm → khối (dòng 7); ảnh hưởng thật của từng nhóm là tổng hiệu ứng (dòng 8)."], 0.45, 6.45, 6.55, 0.62, 12.5);
   HV.taiHien(s, 7.2, 1.45, 5.7, 2.6, "Quy trình tái hiện ba hướng");
   HV.soSanhT(s, 7.2, 4.15, 5.7, 2.9, "Giá trị t của 13 nhóm: bài báo và mô phỏng 314 phiếu",
     Object.fromEntries(Object.entries(mpTong).map(([k, r]) => [k, +r.t_bai_bao])), mpKhoi,
@@ -467,13 +472,19 @@ function kyhieu(s, dong, x, y, w, h, co = 11) {
 // ===== 19. Tái hiện (2): Aceh =====
 {
   const s = slideMoi("Tái hiện (2): áp dụng trên dữ liệu thật Aceh", `Đúng hướng tác giả đề xuất: lặp lại ở nước khác. 68 nhà thầu ở Aceh. R² ${so(aceh.r2)}, β nội bộ ${so(aceh.bINT)}, bên ngoài ${so(aceh.bEXT)}: hai khối mạnh ngang nhau, khác Yemen.`);
-  doan(s, [
-    "Lý do: tác giả đề xuất lặp lại nghiên cứu ở nước khác.",
-    "Dữ liệu: Rauzana (2021), Mendeley Data; 68 nhà thầu ở Aceh (Indonesia), 60 nguyên nhân chậm tiến độ.",
-    "Cách làm: đúng các bước của Kassem; loại 5 câu loading thấp.",
-    `Kết quả: β nội bộ ${so(aceh.bINT, 3)}, bên ngoài ${so(aceh.bEXT, 3)}, R² = ${so(aceh.r2)}; chấp nhận ${aceh.chapNhan.length}/${aceh.soGt} giả thuyết.`,
-    "Ý nghĩa: hai khối ngang nhau, kết quả phụ thuộc bối cảnh.",
-  ], 0.45, 1.5, 6.6, 5.55, 16);
+  doan(s, ["Dữ liệu công khai Rauzana (2021), Mendeley Data: 68 nhà thầu ở Aceh (Indonesia) chấm 60 nguyên nhân chậm tiến độ, 10 nhóm. Làm đúng các bước của Kassem (đúng hướng tác giả đề xuất)."], 0.45, 1.4, 6.6, 0.85, 13);
+  bang(s, [["Chỉ số", "Kassem – Yemen", "Aceh (tính lại)"],
+    ["Cỡ mẫu / số yếu tố", "314 / 51", "68 / 60"],
+    ["Câu bị loại khi đo lường", "1 (EF3)", "5"],
+    ["Rủi ro đứng đầu (RII)", "Chính phủ bất ổn 0,578", "Chậm phê duyệt ngân sách 0,962"],
+    ["β nội bộ → kết quả (t)", "0,200 (3,1)", `${so(aceh.bINT, 3)} (${so(aceh.tINT, 1)})`],
+    ["β bên ngoài → kết quả (t)", "0,673 (10,5)", `${so(aceh.bEXT, 3)} (${so(aceh.tEXT, 1)})`],
+    ["R²", "0,720", so(aceh.r2, 3)],
+    ["f² nội bộ / bên ngoài", "0,042 / 0,471", "0,324 / 0,348"],
+    ["Q² / GoF", "0,369 / 0,638", "0,359 / 0,570"],
+    ["Giả thuyết chấp nhận", "13/13", `${aceh.chapNhan.length}/${aceh.soGt}: vật tư, lao động, chính trị, tội phạm`]],
+    0.45, 2.3, 6.6, [2.2, 1.9, 2.5], 11, 0.38);
+  doan(s, ["Ý nghĩa: ở Aceh hai khối mạnh ngang nhau, t chỉ khoảng 2–3: kết quả phụ thuộc bối cảnh."], 0.45, 6.45, 6.6, 0.6, 13);
   anh(s, KQ("aceh_rii_top10.png"), 7.3, 1.5, 5.6, 2.8, "10 nguyên nhân có RII cao nhất (Aceh)");
   anh(s, KQ("th_aceh_gia_thuyet.png"), 7.3, 4.4, 5.6, 2.65, "Hệ số và khoảng tin cậy 95% của H1–H10");
 }
