@@ -286,7 +286,29 @@ function kyhieu(s, dong, x, y, w, h, co = 11) {
     "Thuật toán lặp: tính điểm nhóm từ câu hỏi, chỉnh trọng số đến khi ổn định, rồi hồi quy giữa các nhóm ra β.",
     "Bootstrap 5000 lần: t = β / sai số; t > 1,96 là có ý nghĩa.",
   ], 0.45, 1.5, 6.6, 1.75, 15);
-  anh(s, SH("bb_bang3.png"), 0.45, 3.3, 6.6, 3.75, "Bảng 3 bài báo: các bước đánh giá PLS-SEM");
+  {
+    const d = { bold: true, fill: { color: "E8EEF7" }, color: XANH };
+    const nho = { fontSize: 12 };
+    s.addTable([
+      [{ text: "Đánh giá", options: d }, { text: "Tiêu chí", options: d }],
+      [{ text: "Mô hình đo lường\n(mô hình ngoài)", options: { bold: true, rowspan: 2, valign: "middle" } },
+        { text: [{ text: "Giá trị hội tụ", options: { bold: true, breakLine: true } },
+          { text: "1. Độ tin cậy từng câu hỏi (loading)", options: { ...nho, breakLine: true } },
+          { text: "2. Độ tin cậy tổng hợp (CR)", options: { ...nho, breakLine: true } },
+          { text: "3. Phương sai trích trung bình (AVE)", options: nho }] }],
+      [{ text: [{ text: "Giá trị phân biệt", options: { bold: true, breakLine: true } },
+          { text: "1. Hệ số tải chéo (cross-loading)", options: { ...nho, breakLine: true } },
+          { text: "2. Tương quan giữa các biến (căn bậc hai AVE)", options: nho }] }],
+      [{ text: "Mô hình cấu trúc\n(mô hình trong)", options: { bold: true, valign: "middle" } },
+        { text: [{ text: "1. Kiểm định giả thuyết (hệ số đường dẫn)", options: { ...nho, breakLine: true } },
+          { text: "2. Hệ số xác định R²", options: { ...nho, breakLine: true } },
+          { text: "3. Mức độ ảnh hưởng f²", options: { ...nho, breakLine: true } },
+          { text: "4. Khả năng dự báo Q²", options: { ...nho, breakLine: true } },
+          { text: "5. Độ phù hợp của mô hình (GoF)", options: nho }] }],
+    ], { x: 0.45, y: 2.55, w: 6.6, colW: [2.0, 4.6], fontFace: FONT, fontSize: 13, color: DEN, valign: "top",
+      border: { type: "solid", pt: 0.6, color: "9AA5B1" }, margin: 0.06, rowH: [0.36, 1.1, 0.85, 1.6] });
+    s.addText("Bảng 3 bài báo: các bước đánh giá PLS-SEM", { x: 0.45, y: 6.62, w: 6.6, h: 0.28, fontSize: 10, italic: true, color: XAM, fontFace: FONT, align: "center", margin: 0 });
+  }
   HV.hinh6(s, 7.55, 1.5, 5.35, 5.5, "Hình 6 bài báo: quy tắc giữ hoặc loại câu hỏi theo loading");
 }
 
