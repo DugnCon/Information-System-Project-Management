@@ -287,27 +287,34 @@ function kyhieu(s, dong, x, y, w, h, co = 11) {
     "Bootstrap 5000 lần: t = β / sai số; t > 1,96 là có ý nghĩa.",
   ], 0.45, 1.5, 6.6, 1.75, 15);
   {
-    const d = { bold: true, fill: { color: "E8EEF7" }, color: XANH };
-    const nho = { fontSize: 12 };
-    s.addTable([
-      [{ text: "Đánh giá", options: d }, { text: "Tiêu chí", options: d }],
-      [{ text: "Mô hình đo lường\n(mô hình ngoài)", options: { bold: true, rowspan: 2, valign: "middle" } },
-        { text: [{ text: "Giá trị hội tụ", options: { bold: true, breakLine: true } },
-          { text: "1. Độ tin cậy từng câu hỏi (loading)", options: { ...nho, breakLine: true } },
-          { text: "2. Độ tin cậy tổng hợp (CR)", options: { ...nho, breakLine: true } },
-          { text: "3. Phương sai trích trung bình (AVE)", options: nho }] }],
-      [{ text: [{ text: "Giá trị phân biệt", options: { bold: true, breakLine: true } },
-          { text: "1. Hệ số tải chéo (cross-loading)", options: { ...nho, breakLine: true } },
-          { text: "2. Tương quan giữa các biến (căn bậc hai AVE)", options: nho }] }],
-      [{ text: "Mô hình cấu trúc\n(mô hình trong)", options: { bold: true, valign: "middle" } },
-        { text: [{ text: "1. Kiểm định giả thuyết (hệ số đường dẫn)", options: { ...nho, breakLine: true } },
-          { text: "2. Hệ số xác định R²", options: { ...nho, breakLine: true } },
-          { text: "3. Mức độ ảnh hưởng f²", options: { ...nho, breakLine: true } },
-          { text: "4. Khả năng dự báo Q²", options: { ...nho, breakLine: true } },
-          { text: "5. Độ phù hợp của mô hình (GoF)", options: nho }] }],
-    ], { x: 0.45, y: 2.55, w: 6.6, colW: [2.0, 4.6], fontFace: FONT, fontSize: 13, color: DEN, valign: "top",
-      border: { type: "solid", pt: 0.6, color: "9AA5B1" }, margin: 0.06, rowH: [0.36, 1.1, 0.85, 1.6] });
-    s.addText("Bảng 3 bài báo: các bước đánh giá PLS-SEM", { x: 0.45, y: 6.62, w: 6.6, h: 0.28, fontSize: 10, italic: true, color: XAM, fontFace: FONT, align: "center", margin: 0 });
+    // Bảng 3 vẽ theo đúng bố cục bài báo: tiêu đề ở trên, 3 cột, không kẻ dọc, kẻ đậm trên/dưới
+    const X = 0.45, W = 6.6, c1 = 0.8, c2 = 2.35, c3 = W - c1 - c2;
+    const x2 = X + c1, x3 = x2 + c2;
+    const ke = (x, y, w, day) => s.addShape(pres.shapes.LINE, { x, y, w, h: 0, line: { color: "000000", width: day ? 1.5 : 0.6 } });
+    const chu = (t, x, y, w, h, o = {}) => s.addText(t, { x, y, w, h, fontFace: FONT, fontSize: 12, color: "000000", margin: 0.03, valign: "top", ...o });
+    const dong = (ds) => ds.map((d, i) => ({ text: d, options: { breakLine: i < ds.length - 1 } }));
+    const y0 = 2.45;
+    chu([{ text: "Bảng 3. ", options: { bold: true } }, { text: "Các bước phân tích PLS-SEM [61]." }], X, y0, W, 0.3, { fontSize: 12 });
+    const yTop = y0 + 0.4;
+    ke(X, yTop, W, true);
+    // Khối giá trị hội tụ
+    const yA = yTop + 0.08;
+    chu("PLS-SEM", X, yA, c1, 0.3, { bold: true });
+    chu("Đánh giá mô hình đo lường\n(mô hình ngoài)", x2, yA + 0.22, c2, 0.55, { bold: true });
+    chu("Giá trị hội tụ", x3, yA, c3, 0.26, { bold: true, align: "center" });
+    chu(dong(["1- Độ tin cậy từng câu hỏi", "2- Độ tin cậy tổng hợp", "3- Phương sai trích trung bình (AVE)"]), x3, yA + 0.26, c3, 0.8);
+    const yB = yA + 1.1;
+    ke(x3, yB, c3, false);
+    // Khối giá trị phân biệt
+    chu("Giá trị phân biệt", x3, yB + 0.05, c3, 0.26, { bold: true, align: "center" });
+    chu(dong(["1- Hệ số tải chéo", "2- Tương quan giữa các biến (căn bậc hai AVE)"]), x3, yB + 0.31, c3, 0.55);
+    const yC = yB + 0.92;
+    ke(x2, yC, c2 + c3, false);
+    // Khối mô hình cấu trúc
+    chu("Đánh giá mô hình cấu trúc\n(mô hình trong)", x2, yC + 0.06, c2, 0.55, { bold: true });
+    chu(dong(["1- Kiểm định giả thuyết (hệ số đường dẫn)", "2- Hệ số xác định R²", "3- Mức độ ảnh hưởng f²", "4- Khả năng dự báo Q²", "5- Độ phù hợp của mô hình (GoF)"]),
+      x3, yC + 0.4, c3, 1.35);
+    ke(X, yC + 1.62, W, true);
   }
   HV.hinh6(s, 7.55, 1.5, 5.35, 5.5, "Hình 6 bài báo: quy tắc giữ hoặc loại câu hỏi theo loading");
 }
