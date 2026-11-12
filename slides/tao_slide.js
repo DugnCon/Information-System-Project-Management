@@ -510,16 +510,26 @@ function kyhieu(s, dong, x, y, w, h, co = 11) {
 // ===== 20. Hai ví dụ thực tế =====
 {
   const s = slideMoi("Hai ví dụ thực tế: đo độ trễ bằng MS Project", "Bài báo đo trễ bằng cảm nhận; ở đây đo bằng số ngày thật. Thái Bình 2 vượt 32,7% chi phí, khánh thành trễ khoảng 8,4 năm; Nghi Sơn vận hành thương mại trễ 502 ngày. Giai đoạn xây dựng, nguyên nhân thuộc rủi ro nội bộ.");
-  doan(s, [
-    "# Nhiệt điện Thái Bình 2 (PVN)",
-    "Vượt 10.293,7 tỷ đồng (+32,7%); khánh thành trễ ≈ 8,4 năm.",
-    "Nguyên nhân: chỉ định PVC làm tổng thầu khi chưa đủ điều kiện (Thanh tra Chính phủ, 2020).",
-    "# Lọc hóa dầu Nghi Sơn",
-    "Vận hành thương mại trễ 502 ngày.",
-    "Nguyên nhân: lỗi mối hàn, lỗi thi công; khi vận hành: giá dầu, COVID-19, bao tiêu.",
-    "# Đối chiếu",
-    "~ Giai đoạn xây dựng: nguyên nhân thuộc rủi ro nội bộ, khác Yemen.",
-  ], 0.45, 1.5, 6.6, 5.55, 15);
+  HV.bangBao(s, 0.45, 1.35, 6.6, [1.75, 2.35, 2.5],
+    [{ text: "Bảng C. ", options: { bold: true } }, { text: "Thông số tiến độ và chi phí (đo trên MS Project)" }],
+    ["Chỉ số", "Nhiệt điện Thái Bình 2", "Lọc hóa dầu Nghi Sơn"],
+    [["Chủ đầu tư / tổng thầu", "PVN / PVC (chỉ định)", "NSRP / liên danh JGC"],
+     ["Mốc so sánh", "Khánh thành", "Vận hành thương mại"],
+     ["Kế hoạch (baseline)", "30/11/2014 (ước tính)", "30/6/2017"],
+     ["Thực tế", "27/4/2023", "14/11/2018"],
+     { o: ["Độ trễ", "+3070 ngày (≈ 8,4 năm)", "+502 ngày (≈ 16,5 tháng)"], dam: true },
+     { o: ["Chi phí", "31.505,4 → 41.799,1 tỷ (+32,7%)", "Lỗ lũy kế > 61.000 tỷ (vận hành)"], dam: true }],
+    { co: 9.5, rh: 0.27, hd: 0.3 });
+  HV.bangBao(s, 0.45, 3.95, 6.6, [1.5, 2.05, 2.05, 1.0],
+    [{ text: "Bảng D. ", options: { bold: true } }, { text: "Liên hệ nguyên nhân với nhóm rủi ro của Kassem" }],
+    ["Nhóm rủi ro", "Thái Bình 2", "Nghi Sơn", "Khối"],
+    [["CL – Chủ đầu tư", "Chỉ định thầu khi chưa đủ điều kiện", "Đàm phán tái cơ cấu (vận hành)", "Nội bộ"],
+     ["CO – Nhà thầu", "PVC thiếu năng lực tổng thầu EPC", "Lỗi mối hàn, lỗi thi công", "Nội bộ"],
+     ["TC – Đấu thầu, hợp đồng", "Chỉ định thầu sai luật", "Bao tiêu 15 năm (vận hành)", "Nội bộ"],
+     { o: ["EC – Kinh tế", "Lãi vay 81,867 triệu USD", "Giá dầu giảm (vận hành)", "Bên ngoài"], mau: "1F4E79" },
+     { o: ["FM – Bất khả kháng", "–", "COVID-19 (vận hành)", "Bên ngoài"], mau: "1F4E79" }],
+    { co: 9, rh: 0.36, hd: 0.3,
+      ghiChu: "Giai đoạn xây dựng: nguyên nhân đều thuộc nhóm nội bộ, khác Yemen; rủi ro bên ngoài chỉ nổi lên khi vận hành. Cách xếp nhóm là diễn giải của báo cáo." });
   anh(s, KQ("bd_thai_binh_2.png"), 7.3, 1.45, 5.6, 2.6, "Tổng mức đầu tư và tiến độ Thái Bình 2");
   anh(s, SH("ms_nghi_son_variance_bang.png"), 7.3, 4.2, 5.6, 2.85, "Độ trễ Nghi Sơn trên MS Project (cột Chênh lệch)");
 }
