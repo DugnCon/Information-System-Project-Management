@@ -219,11 +219,12 @@ module.exports = function taoHinhVe(pres, FONT) {
     const nhom = ["CL", "CO", "CN", "FD", "TC", "RM", "MR", "EC", "PO", "LP", "EN", "SE", "FM"];
     const mau = [CAM, "4472C4", "A9C4EB"];
     const nhan = ["Bài báo (Bảng 11)", "Mô phỏng: nhóm → khối", "Mô phỏng: tổng hiệu ứng"];
+    const lw3 = (W - 0.35) / 3;
     let lx = X + 0.35;
     nhan.forEach((t, i) => {
-      s.addShape(pres.shapes.RECTANGLE, { x: lx, y: Y + 0.07, w: 0.14, h: 0.14, fill: { color: mau[i] }, line: { type: "none" } });
-      s.addText(t, { x: lx + 0.18, y: Y, w: 1.6, h: 0.28, fontSize: 8.5, color: DEN, fontFace: FONT, margin: 0, valign: "middle" });
-      lx += 1.78;
+      s.addShape(pres.shapes.RECTANGLE, { x: lx, y: Y + 0.07, w: 0.12, h: 0.12, fill: { color: mau[i] }, line: { type: "none" } });
+      s.addText(t, { x: lx + 0.15, y: Y - 0.02, w: lw3 - 0.17, h: 0.36, fontSize: W < 5 ? 7.5 : 8.5, color: DEN, fontFace: FONT, margin: 0, valign: "top" });
+      lx += lw3;
     });
     const px = X + 0.35, py = Y + 0.4, pw = W - 0.4, ph = H - 0.4 - 0.3 - (cap ? 0.32 : 0), ymax = 50;
     [0, 10, 20, 30, 40, 50].forEach((v) => {
@@ -294,5 +295,29 @@ module.exports = function taoHinhVe(pres, FONT) {
     if (cap) chuThich(s, X, y3 + 1.2, W, cap);
   }
 
-  return { hop, the, net, gap, hinh1, quyTrinh, hinh2, hinh3, hinh6, hinh8, soSanhT, taiHien, deXuat };
+  // Bảng kiểu bài báo: tiêu đề trên, kẻ đậm trên/dưới, kẻ mảnh dưới tiêu đề cột, không kẻ dọc
+  function bangBao(s, X, Y, W, colW, tieuDe, dau, dong, o = {}) {
+    const co = o.co || 9, rh = o.rh || 0.26, hd = o.hd || 0.42;
+    const xs = colW.reduce((a, w, i) => [...a, a[i] + w], [X]);
+    const ke = (y, day) => s.addShape(pres.shapes.LINE, { x: X, y, w: W, h: 0, line: { color: "000000", width: day ? 1.25 : 0.6 } });
+    const o1 = (txt, i, y, h, opt = {}) => s.addText(txt, { x: xs[i], y, w: colW[i], h, fontFace: FONT, fontSize: co, color: "000000",
+      margin: 0.02, valign: "middle", align: i === 0 ? "left" : "center", ...opt });
+    s.addText(tieuDe, { x: X, y: Y, w: W, h: 0.26, fontFace: FONT, fontSize: co + 1.5, color: "000000", margin: 0, align: "left" });
+    const yt = Y + 0.3;
+    ke(yt, true);
+    dau.forEach((d, i) => o1(d, i, yt + 0.02, hd, { bold: true }));
+    let y = yt + hd + 0.04;
+    ke(y, false);
+    dong.forEach((r) => {
+      if (r.ngan) { ke(y + 0.01, false); return; }
+      const cells = r.o || r;
+      cells.forEach((c, i) => o1(c, i, y + 0.01, rh, r.dam ? { bold: true } : (r.mau ? { color: r.mau } : {})));
+      y += rh;
+    });
+    ke(y + 0.03, true);
+    if (o.ghiChu) s.addText(o.ghiChu, { x: X, y: y + 0.07, w: W, h: 0.4, fontFace: FONT, fontSize: co - 0.5, italic: true, color: "333333", margin: 0, valign: "top" });
+    return y + 0.03;
+  }
+
+  return { bangBao, hop, the, net, gap, hinh1, quyTrinh, hinh2, hinh3, hinh6, hinh8, soSanhT, taiHien, deXuat };
 };

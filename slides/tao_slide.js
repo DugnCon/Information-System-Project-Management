@@ -449,44 +449,62 @@ function kyhieu(s, dong, x, y, w, h, co = 11) {
 
 // ===== 18. Tái hiện (1) =====
 {
-  const s = slideMoi("Tái hiện (1): số liệu công bố và dữ liệu mô phỏng", "Tác giả không công bố dữ liệu nên kiểm tra theo ba hướng. Số liệu đã in phần lớn khớp; Fornell–Larcker không đạt ở RM. Mô phỏng 314 phiếu cho thấy t 25–44 ở Bảng 11 là hệ số nhóm → khối; ảnh hưởng thật của từng nhóm tới thành công chỉ 0,03–0,12.");
-  doan(s, ["Tác giả không công bố dữ liệu, nên đối chiếu số liệu đã in (dòng 1–4) và chạy lại trên 314 phiếu mô phỏng theo tham số bài báo (dòng 5–9)."], 0.45, 1.4, 6.55, 0.6, 13);
-  bang(s, [["Chỉ số", "Bài báo", "Tái hiện", "Đánh giá"],
-    ["1. RII 10 rủi ro hàng đầu", "Bảng 7", "Tính lại 10/10", "Khớp"],
-    ["2. AVE, CR của 13 nhóm", "Bảng 8", "Tính lại 13/13", "Khớp"],
-    ["3. Fornell–Larcker nhóm RM", "Ghi là đạt", "0,845 > √AVE 0,833", "Không đạt"],
-    ["4. AVE biến kết quả", "0,549 (Hình 5)", "0,494 (Bảng 8, 5 câu)", "Bảng, hình lệch"],
-    ["5. Q² (kết quả / ngoài / nội)", "0,369 / 0,590 / 0,527", "0,345 / 0,567 / 0,505", "Gần trùng"],
-    ["6. Sai số khối → thành công", "0,064", "0,064", "Khớp"],
-    ["7. t nhóm → khối (13 nhóm)", "26–44", "25–44", "Khớp"],
-    ["8. Tổng hiệu ứng nhóm → thành công", "Không báo cáo", "0,03–0,12 (t 4,6–7,8)", "Nhỏ hơn nhiều"],
-    ["9. HTMT", "Không báo cáo", "3 cặp > 0,85 (MR–RM 0,872)", "Nhóm chồng lấn"]],
-    0.45, 2.0, 6.55, [2.15, 1.45, 1.75, 1.2], 10.5, 0.4);
-  doan(s, ["Phát hiện: Bảng 11 ghi “nhóm → thành công dự án” nhưng số liệu là hệ số nhóm → khối (dòng 7); ảnh hưởng thật của từng nhóm là tổng hiệu ứng (dòng 8)."], 0.45, 6.45, 6.55, 0.62, 12.5);
-  HV.taiHien(s, 7.2, 1.45, 5.7, 2.6, "Quy trình tái hiện ba hướng");
-  HV.soSanhT(s, 7.2, 4.15, 5.7, 2.9, "Giá trị t của 13 nhóm: bài báo và mô phỏng 314 phiếu",
+  const s = slideMoi("Tái hiện (1): chạy lại trên 314 phiếu mô phỏng", "Sinh 314 phiếu theo tham số bài báo rồi chạy lại PLS-SEM, bootstrap 5000 lần. Hệ số nhóm → khối và t gần trùng Bảng 11. Nhưng ảnh hưởng thật của từng nhóm tới thành công dự án, tức tổng hiệu ứng, chỉ 0,03 đến 0,12.");
+  const pub = Object.fromEntries(fs.readFileSync(path.join(ROOT, "data", "published", "bang11_duong_dan.csv"), "utf8").trim().split(/\r?\n/).slice(1)
+    .map((d) => d.split(",")).map((c) => [c[0], { b: +c[2], t: +c[3] }]));
+  const mp = Object.fromEntries(docCsv("mp_he_so_duong_dan.csv").map((r) => [r.tu, r]));
+  const ten = { CL: "Chủ đầu tư", CO: "Nhà thầu", CN: "Tư vấn", FD: "Khả thi, thiết kế", TC: "Đấu thầu, hợp đồng", RM: "Nguồn lực, vật tư",
+    MR: "Quản lý dự án", EC: "Kinh tế", PO: "Chính trị", LP: "Người dân địa phương", EN: "Môi trường, an toàn", SE: "An ninh", FM: "Bất khả kháng" };
+  const f3 = (v) => so(v, 3), f1 = (v) => so(v, 1);
+  const dongNhom = (g) => [`${ten[g]} (${g})`, f3(pub[g].b), f3(+mp[g].beta), f1(pub[g].t), f1(+mp[g].t), `${f3(+mpTong[g].beta)} (${f1(+mpTong[g].t)})`];
+  const dong = [
+    { o: ["Khối bên ngoài → thành công", f3(pub.EXT.b), f3(+mp.EXT.beta), f1(pub.EXT.t), f1(+mp.EXT.t), "–"], dam: true },
+    { o: ["Khối nội bộ → thành công", f3(pub.INT.b), f3(+mp.INT.beta), f1(pub.INT.t), f1(+mp.INT.t), "–"], dam: true },
+    { ngan: true },
+    ...["EC", "PO", "LP", "EN", "SE", "FM", "CL", "CO", "CN", "FD", "TC", "RM", "MR"].map(dongNhom),
+  ];
+  HV.bangBao(s, 0.45, 1.4, 7.6, [2.45, 0.9, 1.0, 0.85, 0.95, 1.45],
+    [{ text: "Bảng A. ", options: { bold: true } }, { text: "Kết quả chạy lại trên 314 phiếu mô phỏng (bootstrap 5000 lần)" }],
+    ["Đường dẫn", "β bài báo", "β mô phỏng", "t bài báo", "t mô phỏng", "Tổng hiệu ứng tới thành công (t)"],
+    dong, { co: 10, rh: 0.29, hd: 0.5,
+      ghiChu: "13 dòng nhóm: β là hệ số nhóm → khối bậc 2 của nó. Tổng hiệu ứng = (nhóm → khối) × (khối → thành công), là ảnh hưởng thật của nhóm tới thành công dự án." });
+  HV.soSanhT(s, 8.35, 1.45, 4.55, 3.4, "Giá trị t của 13 nhóm",
     Object.fromEntries(Object.entries(mpTong).map(([k, r]) => [k, +r.t_bai_bao])), mpKhoi,
     Object.fromEntries(Object.entries(mpTong).map(([k, r]) => [k, +r.t])));
+  doan(s, [
+    "# Kết luận",
+    "Hai đường khối → thành công: cùng chiều với bài báo, bên ngoài mạnh hơn nội bộ.",
+    "13 nhóm: t ≈ 25–44 khớp Bảng 11, nhưng đó là hệ số nhóm → khối.",
+    "Ảnh hưởng thật tới thành công: 0,03–0,12, t = 4,6–7,8; vẫn có ý nghĩa nhưng nhỏ hơn nhiều.",
+  ], 8.35, 5.0, 4.55, 2.05, 12);
 }
 
 // ===== 19. Tái hiện (2): Aceh =====
 {
-  const s = slideMoi("Tái hiện (2): áp dụng trên dữ liệu thật Aceh", `Đúng hướng tác giả đề xuất: lặp lại ở nước khác. 68 nhà thầu ở Aceh. R² ${so(aceh.r2)}, β nội bộ ${so(aceh.bINT)}, bên ngoài ${so(aceh.bEXT)}: hai khối mạnh ngang nhau, khác Yemen.`);
-  doan(s, ["Dữ liệu công khai Rauzana (2021), Mendeley Data: 68 nhà thầu ở Aceh (Indonesia) chấm 60 nguyên nhân chậm tiến độ, 10 nhóm. Làm đúng các bước của Kassem (đúng hướng tác giả đề xuất)."], 0.45, 1.4, 6.6, 0.85, 13);
-  bang(s, [["Chỉ số", "Kassem – Yemen", "Aceh (tính lại)"],
-    ["Cỡ mẫu / số yếu tố", "314 / 51", "68 / 60"],
-    ["Câu bị loại khi đo lường", "1 (EF3)", "5"],
-    ["Rủi ro đứng đầu (RII)", "Chính phủ bất ổn 0,578", "Chậm phê duyệt ngân sách 0,962"],
-    ["β nội bộ → kết quả (t)", "0,200 (3,1)", `${so(aceh.bINT, 3)} (${so(aceh.tINT, 1)})`],
-    ["β bên ngoài → kết quả (t)", "0,673 (10,5)", `${so(aceh.bEXT, 3)} (${so(aceh.tEXT, 1)})`],
-    ["R²", "0,720", so(aceh.r2, 3)],
-    ["f² nội bộ / bên ngoài", "0,042 / 0,471", "0,324 / 0,348"],
-    ["Q² / GoF", "0,369 / 0,638", "0,359 / 0,570"],
-    ["Giả thuyết chấp nhận", "13/13", `${aceh.chapNhan.length}/${aceh.soGt}: vật tư, lao động, chính trị, tội phạm`]],
-    0.45, 2.3, 6.6, [2.2, 1.9, 2.5], 11, 0.38);
-  doan(s, ["Ý nghĩa: ở Aceh hai khối mạnh ngang nhau, t chỉ khoảng 2–3: kết quả phụ thuộc bối cảnh."], 0.45, 6.45, 6.6, 0.6, 13);
-  anh(s, KQ("aceh_rii_top10.png"), 7.3, 1.5, 5.6, 2.8, "10 nguyên nhân có RII cao nhất (Aceh)");
-  anh(s, KQ("th_aceh_gia_thuyet.png"), 7.3, 4.4, 5.6, 2.65, "Hệ số và khoảng tin cậy 95% của H1–H10");
+  const s = slideMoi("Tái hiện (2): áp dụng trên dữ liệu thật Aceh", `Dữ liệu Rauzana, 68 nhà thầu ở Aceh, 60 nguyên nhân chậm tiến độ. Làm đúng các bước của Kassem. β nội bộ ${so(aceh.bINT)}, bên ngoài ${so(aceh.bEXT)}, R² ${so(aceh.r2)}; chấp nhận 4 trên 10 giả thuyết.`);
+  const b2 = Object.fromEntries(docCsv("aceh_he_so_bac2.csv").filter((r) => r.den === "Y").map((r) => [r.tu, r]));
+  const gt = docCsv("aceh_gia_thuyet.csv");
+  const f3 = (v) => so(v, 3), f2 = (v) => so(v, 2);
+  const pv = (v) => (+v < 0.001 ? "< 0,001" : so(v, 3));
+  const dong = [
+    { o: ["Khối nội bộ → chậm trễ", "", f3(+b2.INT.beta), f3(+b2.INT.se), f2(+b2.INT.t), pv(b2.INT.p), "Có ý nghĩa"], dam: true },
+    { o: ["Khối bên ngoài → chậm trễ", "", f3(+b2.EXT.beta), f3(+b2.EXT.se), f2(+b2.EXT.t), pv(b2.EXT.p), "Có ý nghĩa"], dam: true },
+    { ngan: true },
+    ...gt.map((r) => ({ o: [`${r.gia_thuyet}: ${r.nhom}`, r.khoi, f3(+r.tong), f3(+r.se), f2(+r.t), pv(r.p), r.ket_luan],
+      mau: r.ket_luan === "Chấp nhận" ? "000000" : "777777" })),
+  ];
+  HV.bangBao(s, 0.45, 1.4, 7.3, [2.2, 1.0, 0.85, 0.8, 0.75, 0.8, 0.9],
+    [{ text: "Bảng B. ", options: { bold: true } }, { text: "Kết quả PLS-SEM hai bậc trên dữ liệu Aceh (68 phiếu, bootstrap 5000 lần)" }],
+    ["Đường dẫn / giả thuyết", "Khối", "β / tổng hiệu ứng", "Sai số", "t", "p", "Kết luận"],
+    dong, { co: 10, rh: 0.29, hd: 0.5,
+      ghiChu: `R² = ${so(aceh.r2, 3)}; f² nội bộ 0,324, bên ngoài 0,348; Q² = 0,359; GoF = 0,570. H1–H10 kiểm định bằng tổng hiệu ứng của nhóm tới mức chậm trễ.` });
+  anh(s, KQ("th_aceh_gia_thuyet.png"), 8.0, 1.45, 4.9, 3.0, "Tổng hiệu ứng và khoảng tin cậy 95% của H1–H10");
+  bang(s, [["Chỉ số", "Yemen", "Aceh"],
+    ["Cỡ mẫu", "314", "68"],
+    ["β nội bộ / ngoài", "0,200 / 0,673", `${f3(aceh.bINT)} / ${f3(aceh.bEXT)}`],
+    ["R²", "0,720", f3(aceh.r2)],
+    ["Giả thuyết chấp nhận", "13/13", `${aceh.chapNhan.length}/${aceh.soGt}`]], 8.0, 4.65, 4.9, [1.8, 1.5, 1.6], 10.5, 0.34);
+  doan(s, ["Ý nghĩa: ở Aceh hai khối ngang nhau, t chỉ 2–3: kết quả phụ thuộc bối cảnh."], 8.0, 6.5, 4.9, 0.55, 11.5);
 }
 
 // ===== 20. Hai ví dụ thực tế =====
