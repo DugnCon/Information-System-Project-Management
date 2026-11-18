@@ -1,0 +1,10 @@
+﻿ma,hoat_dong,truoc_FS,bat_dau_co_dinh_thang,a,m,b,thuc_te_quan_sat,nguon_hieu_chinh
+A,"Chọn nền tảng, kiến trúc (MarkLogic)",,0.0,2.0,3.0,5,10/2011-1/2012: 3 tháng,OIG tr. 16-17
+B,"Xác định, chốt yêu cầu và chính sách",,0.0,15.0,20.0,24,10/2011-6/2013: 20 tháng,"OIG tr. 15, 19, 21"
+C,Xây EIDM đến ATO,,8.6,7.0,9.0,12,6/2012-3/2013: 9 tháng,"OIG tr. 29, 68"
+D,Xây Data Services Hub đến ATO,A,,17.0,20.0,24,"Hub có ATO 6/9/2013 (tháng 23,2)","OIG tr. 29, 68"
+E1,Xây phần lõi FFM,A,,16.0,19.0,24,FFM chưa xong đến 30/9/2013,"OIG tr. 22-23, 27"
+E2,Hoàn thiện FFM theo yêu cầu đã chốt,B,,2.0,3.0,5,"Chính sách chốt 6/2013, FFM ra mắt 10/2013","OIG tr. 21, 26"
+F,Hạ tầng và năng lực tải,,13.0,8.0,10.5,13,11/2012-29/9/2013: gần 11 tháng,"OIG tr. 29, 67"
+G,"Kiểm thử tích hợp end-to-end, hiệu năng","C,D,E1,E2,F",,2.0,3.0,4,Không hoàn tất trước 1/10/2013,OIG tr. 27
+H,Kiểm thử bảo mật và ATO đầy đủ,G,,0.5,1.0,2,ATO tạm 27/9/2013; ATO đủ 12/3/2014,OIG tr. 29

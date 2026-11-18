@@ -1,0 +1,28 @@
+﻿phuong_an,ma,hoat_dong,truoc,thoi_luong,ES,EF,LS,LF,du_tru,gang
+Kế hoạch gốc,A,"Chọn nền tảng, kiến trúc (MarkLogic)",,3.0,0.0,3.0,0.5,3.5,0.5,
+Kế hoạch gốc,B,"Xác định, chốt yêu cầu và chính sách",,20.0,0.0,20.0,0.5,20.5,0.5,
+Kế hoạch gốc,C,Xây EIDM đến ATO,,9.0,8.6,17.6,14.5,23.5,5.9,
+Kế hoạch gốc,D,Xây Data Services Hub đến ATO,A,20.0,3.0,23.0,3.5,23.5,0.5,
+Kế hoạch gốc,E1,Xây phần lõi FFM,A,19.0,3.0,22.0,4.5,23.5,1.5,
+Kế hoạch gốc,E2,Hoàn thiện FFM theo yêu cầu đã chốt,B,3.0,20.0,23.0,20.5,23.5,0.5,
+Kế hoạch gốc,F,Hạ tầng và năng lực tải,,10.5,13.0,23.5,13.0,23.5,0.0,x
+Kế hoạch gốc,G,"Kiểm thử tích hợp end-to-end, hiệu năng","C,D,E1,E2,F",3.0,23.5,26.5,23.5,26.5,0.0,x
+Kế hoạch gốc,H,Kiểm thử bảo mật và ATO đầy đủ,G,1.0,26.5,27.5,26.5,27.5,0.0,x
+Cải tiến C1-C5,A,"Chọn nền tảng, kiến trúc (MarkLogic)",,3.0,0.0,3.0,1.92,4.92,1.92,
+Cải tiến C1-C5,B,"Xác định, chốt yêu cầu và chính sách",,12.0,0.0,12.0,7.37,19.37,7.37,
+Cải tiến C1-C5,C,Xây EIDM đến ATO,,9.0,8.6,17.6,12.92,21.92,4.32,
+Cải tiến C1-C5,D,Xây Data Services Hub đến ATO,A,17.0,3.0,20.0,4.92,21.92,1.92,
+Cải tiến C1-C5,E1,Xây phần lõi FFM,A,16.15,3.0,19.15,5.77,21.92,2.77,
+Cải tiến C1-C5,E2,Hoàn thiện FFM theo yêu cầu đã chốt,B,2.55,12.0,14.55,19.37,21.92,7.37,
+Cải tiến C1-C5,F,Hạ tầng và năng lực tải,,8.92,13.0,21.92,13.0,21.92,-0.0,x
+Cải tiến C1-C5,G,"Kiểm thử tích hợp end-to-end, hiệu năng","C,D,E1,E2,F",1.12,21.92,23.05,21.92,23.05,0.0,x
+Cải tiến C1-C5,H,Kiểm thử bảo mật và ATO đầy đủ,G,0.6,23.05,23.65,23.05,23.65,0.0,x
+Kế hoạch cải tiến C1-C6,A,"Chọn nền tảng, kiến trúc (MarkLogic)",,3.0,0.0,3.0,0.0,3.0,0.0,x
+Kế hoạch cải tiến C1-C6,B,"Xác định, chốt yêu cầu và chính sách",,12.0,0.0,12.0,5.45,17.45,5.45,
+Kế hoạch cải tiến C1-C6,C,Xây EIDM đến ATO,,9.0,8.6,17.6,11.0,20.0,2.4,
+Kế hoạch cải tiến C1-C6,D,Xây Data Services Hub đến ATO,A,17.0,3.0,20.0,3.0,20.0,0.0,x
+Kế hoạch cải tiến C1-C6,E1,Xây phần lõi FFM,A,16.15,3.0,19.15,3.85,20.0,0.85,
+Kế hoạch cải tiến C1-C6,E2,Hoàn thiện FFM theo yêu cầu đã chốt,B,2.55,12.0,14.55,17.45,20.0,5.45,
+Kế hoạch cải tiến C1-C6,F,Hạ tầng và năng lực tải,,8.92,9.0,17.92,11.08,20.0,2.08,
+Kế hoạch cải tiến C1-C6,G,"Kiểm thử tích hợp end-to-end, hiệu năng","C,D,E1,E2,F",1.12,20.0,21.12,20.0,21.12,0.0,x
+Kế hoạch cải tiến C1-C6,H,Kiểm thử bảo mật và ATO đầy đủ,G,0.6,21.12,21.73,21.12,21.73,0.0,x

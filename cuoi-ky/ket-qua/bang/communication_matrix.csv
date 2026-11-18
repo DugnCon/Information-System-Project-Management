@@ -1,0 +1,10 @@
+﻿thong_tin,nguoi_gui,nguoi_nhan,kenh,tan_suat,muc_dich,thuc_te_OIG
+Báo cáo trạng thái dự án (dashboard),Giám đốc dự án,"Administrator, HHS, Nhà Trắng","Họp, dashboard",Hằng tuần,"Cùng một bức tranh tiến độ, chi phí, rủi ro","Báo cáo qua nhiều tầng; Nhà Trắng và lãnh đạo nhận tin lạc quan (tr. 10, 30)"
+Yêu cầu nghiệp vụ đã ký duyệt,CCIIO (chủ nghiệp vụ),"OIS, nhà thầu",Kho tài liệu có kiểm soát,Đầu mỗi sprint,Khóa yêu cầu trước khi làm,Không có người duy nhất ký duyệt; yêu cầu không xác định đầu sprint (tr. 15-16)
+Yêu cầu thay đổi,Mọi bên,Change Control Board,Phiếu yêu cầu thay đổi,Khi phát sinh; CCB họp 2 tuần/lần,Kiểm soát phạm vi,CCB hay hủy họp; vài nghìn tài liệu không qua CCB (tr. 18)
+Sổ đăng ký rủi ro và cảnh báo độc lập,"Đánh giá độc lập, nhà thầu","Giám đốc dự án, Administrator, CIO",Báo cáo văn bản và họp,Hằng tháng; ngay khi rủi ro cao,Tin xấu lên được người quyết định,"18 cảnh báo, TurningPoint chỉ tới nhân viên kỹ thuật, McKinsey chỉ tới lãnh đạo (tr. 21-22)"
+Chỉ đạo kỹ thuật và hợp đồng,CO (qua COR),Nhà thầu,Văn bản chính thức,Khi phát sinh,Một đầu mối chỉ đạo,Nhà thầu nhận chỉ đạo không thống nhất từ nhiều đầu mối (tr. 14)
+"Kết quả kiểm thử, go/no-go","Đơn vị tích hợp, OIS","Administrator, CIO, CISO",Họp quyết định,Các mốc kiểm thử; 1 tháng trước ra mắt,Quyết định ra mắt dựa trên dữ liệu,"Không có thảo luận chính thức về lùi hạn; ngày 29/9 báo website sẵn sàng (tr. 28, 30)"
+Hướng dẫn cho bang và nhà bảo hiểm,CCIIO,"Bang, nhà bảo hiểm","Văn bản, hội thảo",Hằng tháng,Bang và nhà bảo hiểm chuẩn bị kịp,Hướng dẫn chậm; quy định giám sát sàn bang chốt muộn 10 tháng (tr. 11)
+Thông tin cho công chúng,OC,"Người dân, báo chí","Website, họp báo, tổng đài",Trước và trong kỳ đăng ký,Kỳ vọng đúng,"Họp báo hằng ngày sau sự cố; 62% người Mỹ không biết sàn mở 1/10 (tr. 27, 37)"
+Sự cố vận hành,XOC,"OECC, Executive On Call","Open bridge, ứng trực 24 giờ",Liên tục,Phát hiện và xử lý nhanh,"Có từ sau ra mắt và kỳ 2 (tr. 36, 48, 55)"

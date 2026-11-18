@@ -1,0 +1,7 @@
+﻿ma,bien_phap,bai_hoc_OIG,thay_doi
+C1,"Chủ dự án duy nhất, khóa yêu cầu sớm qua CCB","1, 4, 5","PERT B=(9, 12, 15); PERT E2=(2, 3, 5)"
+C2,Đơn vị tích hợp hệ thống từ đầu,8,G x0.75; p(R3)=0.3
+C3,"Kiểm thử end-to-end, hiệu năng, bảo mật liên tục từ sớm","7, 9",G x0.5; H x0.6; F x0.85; p(R4)=0.15
+C4,Ra mắt theo giai đoạn: phạm vi tối thiểu trước,4,D x0.85; E1 x0.85; E2 x0.85
+C5,Thử nghiệm khái niệm trước khi chỉ định nền tảng,2,"PERT A=(2, 3, 4); p(R1)=0.2"
+C6,"Lập kế hoạch năng lực, ký hợp đồng hạ tầng sớm 4 tháng",9,bắt đầu F = tháng 9.0

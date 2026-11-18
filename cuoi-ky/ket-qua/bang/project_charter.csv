@@ -1,0 +1,14 @@
+﻿muc,noi_dung,nguon
+Tên dự án,Xây dựng và vận hành sàn bảo hiểm liên bang (Federal Marketplace) - website HealthCare.gov,OIG tr. 1
+Căn cứ,"Luật ACA ký 23/3/2010; mỗi bang phải có sàn hoạt động trước 1/1/2014, bang không tự lập thì liên bang vận hành thay",OIG tr. 1
+Chủ quản / nhà tài trợ,HHS; CMS chịu trách nhiệm từ 1/2011. Nguồn không dùng từ 'sponsor'; không có 'business owner' rõ ràng,"OIG tr. 1, 10, 67"
+Giám đốc dự án,Không được chỉ định chính thức; đầu 2013 COO được giao nhưng không công bố,"OIG tr. 10, 22"
+Mục tiêu,"Đầu mối duy nhất để xem gói, xác định điều kiện (gồm Medicaid, tín dụng thuế) và mua bảo hiểm",OIG tr. 1
+Phạm vi,"EIDM (tài khoản, định danh); FFM: Eligibility & Enrollment, Plan Management, Financial Management; Data Services Hub; website, đơn trực tuyến, SHOP, bản tiếng Tây Ban Nha","OIG tr. 2, 13, 26, 71"
+Ngoài phạm vi,Sàn của 15 bang tự lập (SBM) - chỉ kết nối qua Hub,"OIG tr. 1-2, 27"
+Mốc chính,Ký hợp đồng 30/9/2011; ra mắt 1/10/2013 (ban đầu 1/7/2013); kỳ đăng ký 1: 1/10/2013-31/3/2014,"OIG tr. 1, 68, 80"
+Ngân sách,"6 hợp đồng chính ước tính 464 triệu USD; quỹ thực thi ACA 1 tỷ USD, HHS nhường hơn một nửa","OIG tr. 7, 42"
+Tiêu chí thành công,Ra mắt đúng hạn; xử lý được tải; đạt số đăng ký theo dự báo CBO 7 triệu năm 2014,OIG tr. 28; ASPE-11 tr. 2
+Giả định / ràng buộc,Hạn ra mắt cố định do cam kết công khai; đa số bang tự lập sàn (dự tính 2010: khoảng 8 bang dùng sàn liên bang),"OIG tr. 6, 28"
+Rủi ro cấp cao,"'High risk of failure': kỹ thuật phức tạp, hạn cố định, bất định về sứ mệnh, phạm vi, kinh phí",OIG tr. i
+Nhà thầu chính,"CGI Federal (FFM, website), QSSI (Hub, EIDM, tích hợp từ 10/2013), Terremark (hạ tầng), Accenture (FFM từ 1/2014)","OIG tr. 13, 67"
