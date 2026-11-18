@@ -1,0 +1,327 @@
+\chapter{Hồ sơ quản lý dự án}
+\label{chuong:ho-so}
+
+Chương này dựng lại chín sản phẩm quản lý dự án theo yêu cầu của đề bài cho HealthCare.gov: Project Charter, Stakeholder Register, WBS, lịch và biểu đồ Gantt, Cost Baseline, Resource Plan, Risk Register, Communication Matrix và Project Dashboard. CMS không công bố các tài liệu này; một số có thể chưa từng tồn tại: tài liệu ``concept of operations'' năm 2011 không được phát hành (OIG tr.~12), còn sổ đăng ký rủi ro chính thức không được nhắc tới trong báo cáo OIG. Vì vậy mỗi sản phẩm được dựng từ dữ kiện có nguồn trong báo cáo OIG~\cite{oig2016}, và mỗi mục kết thúc bằng nhận xét theo miền tri thức: một hồ sơ quản lý dự án đúng chuẩn lẽ ra phải có gì, và thực tế dự án thiếu gì. Mọi bảng được sinh bởi các script trong \texttt{src/} và có trong file \texttt{quan-ly-du-an/quan-ly-du-an.xlsx}.
+
+\section{Project Charter}
+\label{sec:charter}
+
+\begin{table}[H]
+\centering
+\caption{Project Charter của HealthCare.gov dựng lại từ nguồn}
+\label{tab:charter}
+\small
+\begin{tabularx}{\textwidth}{@{}L{3cm}XL{2.2cm}@{}}
+\toprule
+\textbf{Mục} & \textbf{Nội dung} & \textbf{OIG tr.} \\
+\midrule
+Tên dự án & Xây dựng và vận hành sàn bảo hiểm liên bang (Federal Marketplace), website HealthCare.gov & 1 \\
+Căn cứ & ACA ký 23/3/2010; mỗi bang phải có sàn hoạt động trước 1/1/2014; bang không tự lập thì liên bang vận hành thay & 1 \\
+Chủ quản & HHS; CMS chịu trách nhiệm từ 1/2011. Không có ``business owner'' rõ ràng & 1, 10, 67 \\
+Giám đốc dự án & Không được chỉ định chính thức; đầu 2013 COO được giao nhưng không công bố & 10, 22 \\
+Mục tiêu & Đầu mối duy nhất để xem gói, xác định điều kiện (Medicaid, tín dụng thuế) và mua bảo hiểm & 1 \\
+Phạm vi & EIDM; FFM (3 phân hệ); Data Services Hub; website, đơn trực tuyến, SHOP, bản tiếng Tây Ban Nha & 2, 13, 26 \\
+Ngoài phạm vi & Sàn của 15 bang tự lập, chỉ kết nối qua Hub & 1--2, 27 \\
+Mốc chính & Ký hợp đồng 30/9/2011; ra mắt 1/10/2013 (ban đầu 1/7/2013); kỳ đăng ký 1: 1/10/2013--31/3/2014 & 1, 68, 80 \\
+Ngân sách & 6 hợp đồng chính ước tính 464 triệu USD; quỹ thực thi ACA 1 tỷ USD, HHS nhường hơn một nửa cho cơ quan khác & 7, 42 \\
+Tiêu chí thành công & Ra mắt đúng hạn; chịu được tải; số đăng ký theo dự báo CBO (7 triệu năm 2014) & 28; ASPE \\
+Ràng buộc, giả định & Hạn ra mắt cố định do cam kết công khai; dự tính 2010: khoảng 8 bang dùng sàn liên bang & 6, 28 \\
+Rủi ro cấp cao & ``High risk of failure'': kỹ thuật phức tạp, hạn cố định, bất định về sứ mệnh, phạm vi, kinh phí & i \\
+Nhà thầu chính & CGI Federal (FFM), QSSI (Hub, EIDM, tích hợp từ 10/2013), Terremark (hạ tầng), Accenture (FFM từ 1/2014) & 13, 67 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Nhận xét (Tích hợp).} Hai ô quan trọng nhất của charter, ``chủ dự án'' và ``giám đốc dự án'', là hai ô trống trong thực tế. Charter theo PMBOK~\cite{pmbok6} có chức năng chính thức trao quyền cho giám đốc dự án sử dụng nguồn lực; HealthCare.gov không có văn bản như vậy. Cuối 2011 CIO Nhà Trắng đã khuyến nghị bổ nhiệm CEO dự án (OIG tr.~10), nhưng đến 8/2014, sau kỳ đăng ký 1, CMS mới thuê Marketplace CEO (OIG tr.~52). Ô ``tiêu chí thành công'' cũng thiếu cách đo: nguồn không nêu chỉ tiêu năng lực tải thiết kế, chỉ cho biết tải ngày ra mắt gấp 5 lần dự kiến (OIG tr.~32), và hạn 1/10/2013 bị một số người hiểu nhầm là hạn luật định, trong khi luật chỉ yêu cầu bảo hiểm có hiệu lực từ 1/1/2014 (OIG tr.~28).
+
+\section{Stakeholder Register}
+\label{sec:stakeholder}
+
+Bảng~\ref{tab:stakeholder} liệt kê 16 bên liên quan. Vai trò lấy từ OIG; mức quyền lực, quan tâm (thang 1--5), thái độ và mức tham gia là đánh giá của báo cáo dựa trên mô tả trong nguồn (giả định G12). Mức tham gia dùng thang của PMBOK 6: không biết, kháng cự, trung lập, hỗ trợ, dẫn dắt.
+
+{\footnotesize
+\begin{longtable}{@{}L{0.4cm}L{2.9cm}L{3.7cm}ccL{2.5cm}L{3.2cm}@{}}
+\caption{Stakeholder Register (Q: quyền lực, T: quan tâm)}\label{tab:stakeholder}\\
+\toprule
+\textbf{TT} & \textbf{Bên liên quan} & \textbf{Vai trò} & \textbf{Q} & \textbf{T} & \textbf{Tham gia: hiện tại $\to$ mong muốn} & \textbf{Chiến lược} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{TT} & \textbf{Bên liên quan} & \textbf{Vai trò} & \textbf{Q} & \textbf{T} & \textbf{Tham gia} & \textbf{Chiến lược} \\
+\midrule
+\endhead
+1 & Nhà Trắng & Định hướng chính sách, cam kết ngày ra mắt & 5 & 5 & Dẫn dắt $\to$ dẫn dắt & Quản lý chặt; nhận trạng thái thật \\
+2 & Bộ trưởng HHS & Chủ quản; thuê McKinsey rà soát & 5 & 4 & Hỗ trợ $\to$ dẫn dắt & Quản lý chặt; quyết định go/no-go \\
+3 & CMS Administrator & Lãnh đạo cơ quan thực hiện; ký ATO tạm & 5 & 5 & Hỗ trợ $\to$ dẫn dắt & Quản lý chặt; nhận cảnh báo trực tiếp \\
+4 & CCIIO & Chính sách, yêu cầu nghiệp vụ & 4 & 5 & Hỗ trợ $\to$ dẫn dắt & Quản lý chặt; làm chủ nghiệp vụ \\
+5 & OIS / CIISG & Kỹ thuật, văn phòng QLDA CNTT & 4 & 5 & Hỗ trợ $\to$ dẫn dắt & Quản lý chặt; tích hợp với CCIIO \\
+6 & OAGM & Ký, sửa hợp đồng (CO, COR) & 3 & 2 & Trung lập $\to$ hỗ trợ & Giữ hài lòng; chiến lược mua sắm \\
+7 & CGI Federal & Nhà thầu FFM, website & 3 & 5 & Hỗ trợ $\to$ hỗ trợ & Quản lý chặt; kênh báo rủi ro thẳng lên chủ dự án \\
+8 & QSSI & Nhà thầu Hub, EIDM; tích hợp từ 10/2013 & 3 & 5 & Hỗ trợ $\to$ hỗ trợ & Quản lý chặt \\
+9 & Terremark & Hạ tầng, năng lực tính toán & 2 & 4 & Trung lập $\to$ hỗ trợ & Thông tin đầy đủ; dự báo tải sớm \\
+10 & Các bang, cơ quan Medicaid bang & Chọn mô hình sàn; kết nối dữ liệu & 4 & 4 & Kháng cự $\to$ hỗ trợ & Quản lý chặt; hướng dẫn sớm \\
+11 & Nhà bảo hiểm & Cung cấp gói, nhận giao dịch & 3 & 5 & Trung lập $\to$ hỗ trợ & Quản lý chặt; môi trường kiểm thử sớm \\
+12 & IRS, SSA, cơ quan liên bang & Cung cấp dữ liệu qua Hub & 3 & 2 & Trung lập $\to$ hỗ trợ & Giữ hài lòng; thỏa thuận giao diện \\
+13 & Quốc hội & Giám sát; 10 phiên điều trần đến cuối 11/2013 & 5 & 3 & Kháng cự $\to$ trung lập & Quản lý chặt; báo cáo chính xác \\
+14 & Navigator, người hỗ trợ đăng ký & Hỗ trợ người dân đăng ký & 1 & 4 & Không biết $\to$ hỗ trợ & Thông tin đầy đủ; tài liệu, kênh hỗ trợ \\
+15 & Người dân & Người dùng cuối & 2 & 5 & Không biết $\to$ hỗ trợ & Thông tin đầy đủ; truyền thông kỳ vọng \\
+16 & Đánh giá độc lập (TurningPoint, McKinsey, cố vấn) & Cảnh báo rủi ro & 2 & 3 & Hỗ trợ $\to$ hỗ trợ & Thông tin đầy đủ; báo cáo thẳng lên chủ dự án \\
+\bottomrule
+\end{longtable}}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{ma_tran_cac_ben.png}
+\caption{Ma trận quyền lực -- quan tâm của 16 bên liên quan}
+\label{fig:ma-tran-cac-ben}
+\end{figure}
+
+\textbf{Nhận xét (Các bên liên quan).} Mười bên rơi vào ô ``quản lý chặt'' (Hình~\ref{fig:ma-tran-cac-ben}), nhiều hơn mức một dự án thường có, và gồm cả các bên có lợi ích khác nhau như Nhà Trắng (muốn đúng hạn) và nhà bảo hiểm (muốn được kiểm thử). Khoảng cách lớn nhất giữa mức tham gia hiện tại và mong muốn nằm ở chính các bên bên trong: Bộ trưởng HHS, Administrator, CCIIO và OIS đều ``hỗ trợ'' nhưng không ai ``dẫn dắt'' với tư cách chủ dự án, trong khi Nhà Trắng dẫn dắt về chính sách mà không chịu trách nhiệm quản lý dự án. Nhân viên mô tả tình trạng ``people at my level had a lot of bosses'' (OIG tr.~12). Hai bên ít quyền lực nhưng mang thông tin quan trọng, đánh giá độc lập (16) và nhà bảo hiểm (11), là những bên mà tiếng nói không đến được người ra quyết định (rủi ro R12, Bảng~\ref{tab:risk-register}); đây là chỗ nối sang ma trận truyền thông ở Mục~\ref{sec:truyen-thong}.
+
+\section{Cấu trúc phân rã công việc (WBS)}
+\label{sec:wbs}
+
+WBS được dựng theo các mốc có trong OIG, gồm 8 nhóm cấp 1 và 34 gói việc cấp 2 (Hình~\ref{fig:wbs}). Nhóm 7 và 8 là công việc phát sinh sau ra mắt; chúng được giữ trong WBS để so sánh kế hoạch với thực tế trong cùng một file MS Project.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{wbs.png}
+\caption{WBS của HealthCare.gov dựng từ các mốc trong OIG}
+\label{fig:wbs}
+\end{figure}
+
+\textbf{Nhận xét (Phạm vi).} Gói 3.1 (xác định và chốt yêu cầu) là điểm yếu của phạm vi. Bản mô tả công việc của FFM ``contained very broadly defined general technical requirements'' (OIG tr.~14); đến 12/2011 vẫn không có người duy nhất ký duyệt yêu cầu nghiệp vụ (OIG tr.~15); dự án làm Agile với sprint 2 tuần nhưng CMS không xác định yêu cầu ở đầu mỗi sprint (OIG tr.~16); kho tài liệu giữa 2013 có vài nghìn tài liệu mà không có dấu hiệu Change Control Board đã rà soát (OIG tr.~18). Việc cắt phạm vi diễn ra quá muộn: cuộc họp 20--23/8/2013 hoãn bản tiếng Tây Ban Nha, ngày 20/9/2013 bỏ công cụ ``anonymous shopper'', ngày 26/9/2013 công bố hoãn SHOP, tức chỉ 5 ngày trước ra mắt (OIG tr.~26--27). Cắt muộn không tiết kiệm được thời gian xây dựng vì phần lớn công sức đã bỏ ra; điều này được dùng làm căn cứ cho biện pháp ``ra mắt theo giai đoạn'' (C4, Bảng~\ref{tab:bien-phap}).
+
+\section{Lịch dự án và biểu đồ Gantt}
+\label{sec:gantt}
+
+Lịch được ghi vào file MS Project XML (\texttt{quan-ly-du-an/healthcare\_gov.xml}, định dạng MSPDI, lịch tên ``Standard'') với hai đường cơ sở: Baseline là kế hoạch ban đầu ra mắt 1/7/2013, Baseline1 là kế hoạch sau khi dời sang 1/10/2013 (OIG EN 67, tr.~80). Mỗi công việc có ngày thực tế (ActualStart, ActualFinish), liên kết FS với công việc trước, và các trường tùy biến ghi nguồn, đơn vị thực hiện, loại số liệu kế hoạch (``nguồn'', ``suy ra'' hoặc ``giả định G1--G4''). Hình~\ref{fig:gantt} là biểu đồ Gantt kế hoạch -- thực tế.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{gantt_ke_hoach_thuc_te.png}
+\caption{Biểu đồ Gantt kế hoạch và thực tế của HealthCare.gov}
+\label{fig:gantt}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Độ trễ các mốc so với kế hoạch}
+\label{tab:do-tre}
+\small
+\begin{tabularx}{\textwidth}{@{}lXccrl@{}}
+\toprule
+\textbf{WBS} & \textbf{Mốc} & \textbf{Kế hoạch} & \textbf{Thực tế} & \textbf{Trễ (ngày)} & \textbf{Loại KH} \\
+\midrule
+6.1 & Ra mắt (so với kế hoạch ban đầu) & 1/7/2013 & 1/10/2013 & 92 & nguồn \\
+6.1 & Ra mắt (so với kế hoạch sau khi dời) & 1/10/2013 & 1/10/2013 & 0 & nguồn \\
+6.2 & Website hoạt động ổn định & 1/10/2013 & 1/12/2013 & 61 & suy ra \\
+6.3 & Bản tiếng Tây Ban Nha & 1/10/2013 & đầu 12/2013 & 62 & nguồn \\
+6.4 & Hạn đăng ký có bảo hiểm từ 1/1/2014 & 15/12/2013 & 24/12/2013 & 9 & nguồn \\
+6.5 & Kết thúc kỳ đăng ký 1 & 31/3/2014 & 31/3/2014 & 0 & nguồn \\
+6.6 & Website SHOP & 1/10/2013 & 15/11/2014 & 410 & nguồn \\
+4.4 & Account Lite & 1/7/2013 & 30/7/2013 & 29 & nguồn \\
+3.2 & Các bang chốt mô hình sàn & 14/12/2012 & 1/1/2013 & 18 & nguồn \\
+3.1 & Chốt yêu cầu, chính sách & 31/12/2012 & 30/6/2013 & 181 & G1 \\
+4.3 & Hoàn thành xây FFM & 30/6/2013 & 30/9/2013 & 92 & G2 \\
+5.1 & Kiểm thử end-to-end trước ra mắt & 20/9/2013 & không làm & -- & G3 \\
+5.4 & ATO đầy đủ cho FFM & 27/9/2013 & 12/3/2014 & 166 & G4 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Nhận xét (Tiến độ).} Bảng~\ref{tab:do-tre} cho thấy ``ra mắt đúng hạn'' chỉ đúng về mặt hình thức: mốc 6.1 trễ 0 ngày, nhưng các mốc phản ánh việc hệ thống thực sự dùng được đều trễ 2 tháng (6.2, 6.3) đến 13,5 tháng (SHOP). Dự án đã giữ ngày bằng cách đổi phạm vi và chất lượng lấy thời gian: kiểm thử end-to-end bị bỏ (5.1), ATO đầy đủ (5.4) được thay bằng ATO tạm (5.3). Dấu hiệu sớm đã có từ giữa 2013: Account Lite, một phiên bản nhỏ của chức năng tạo tài khoản, trễ 29 ngày, và một tuần sau ngày kế hoạch OIS tìm thấy 105 lỗi (OIG tr.~24). Đây là một lần ``ra mắt thử'' cho thấy năng lực giao hàng của dự án, nhưng không làm thay đổi kế hoạch chính: từ 1/2013 đến 10/2013 không có thảo luận chính thức nào về việc lùi hạn (OIG tr.~28, EN 67). Bảng này là cơ sở cho chỉ số SPI(t) ở Mục~\ref{sec:pt-tien-do}.
+
+\section{Đường cơ sở chi phí (Cost Baseline)}
+\label{sec:cost-baseline}
+
+OIG chỉ công bố giá trị ước tính ban đầu và cập nhật (``as of early 2014'') của 6 hợp đồng chính, trong đó nêu tên 2 hợp đồng (OIG tr.~42--43). Giá trị 4 hợp đồng còn lại được tính bằng hiệu: $464 - 58 - 69 = 337$ triệu USD ban đầu và $824 - 207 - 180 = 437$ triệu USD cập nhật, tức tăng 29,7\%, nằm trong khoảng 1--54\% mà OIG nêu, nên phép tính hiệu là nhất quán với nguồn.
+
+\begin{table}[H]
+\centering
+\caption{Giá trị 6 hợp đồng chính: ban đầu và cập nhật đầu 2014 (triệu USD)}
+\label{tab:hop-dong}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Hợp đồng (nhà thầu)} & \textbf{Ban đầu} & \textbf{Đầu 2014} & \textbf{Tăng} & \textbf{Tăng (\%)} & \textbf{\% khoản tăng} \\
+\midrule
+FFM (CGI Federal) & 58 & 207 & 149 & 256,9 & 41,4\% \\
+Data Services Hub (QSSI) & 69 & 180 & 111 & 160,9 & 30,8\% \\
+4 hợp đồng còn lại$^{*}$ & 337 & 437 & 100 & 29,7 & 27,8\% \\
+\midrule
+Tổng 6 hợp đồng & 464 & 824 & 360 & 77,6 & 100\% \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize Nguồn: OIG tr.~42--43, EN 99. $^{*}$Tính hiệu từ nguồn.}
+\end{table}
+
+Để có đường cơ sở chi phí theo thời gian, báo cáo giả định (G5) ngân sách 464 triệu USD được kế hoạch chi trong 30 tháng, từ 10/2011 đến hết kỳ đăng ký 1 (3/2014), theo đường S có dạng hàm phân phối tích lũy Beta(2,2) (Bảng~\ref{tab:cost-baseline}, Hình~\ref{fig:evm-s}); đường tuyến tính được dùng để kiểm tra độ nhạy ở Mục~\ref{sec:pt-chi-phi}.
+
+\begin{table}[H]
+\centering
+\caption{Đường cơ sở chi phí 6 hợp đồng theo quý (PV lũy kế, triệu USD, giả định G5)}
+\label{tab:cost-baseline}
+\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+\textbf{Cuối quý} & 12/11 & 3/12 & 6/12 & 9/12 & 12/12 & 3/13 & 6/13 & 9/13 & 12/13 & 3/14 \\
+\midrule
+Chữ S (G5) & 13,0 & 48,3 & 100,2 & 163,3 & 232,0 & 300,7 & 363,8 & 415,7 & 451,0 & 464,0 \\
+Tuyến tính & 46,4 & 92,8 & 139,2 & 185,6 & 232,0 & 278,4 & 324,8 & 371,2 & 417,6 & 464,0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{evm_duong_s.png}
+\caption{Đường cơ sở chi phí và các điểm EVM tại ngày ra mắt (EV, AC theo giả định G6, G7)}
+\label{fig:evm-s}
+\end{figure}
+
+\textbf{Nhận xét (Chi phí và Mua sắm).} Hai hợp đồng FFM và Hub chỉ chiếm 27,4\% ngân sách ban đầu nhưng chiếm 72,2\% khoản tăng (Bảng~\ref{tab:hop-dong}): khoản vượt tập trung đúng vào hai thành phần nằm trên đường găng kỹ thuật. Nguyên nhân thuộc miền mua sắm nhiều hơn miền chi phí. CMS không lập chiến lược mua sắm; 55 trong 60 hợp đồng của sàn (92\%) được giao qua hợp đồng có sẵn; với FFM chỉ 4 nhà thầu nộp đề xuất và chỉ một đề xuất đạt kỹ thuật (OIG tr.~13). Hợp đồng FFM là loại cost-plus-fixed-fee, ít tạo động lực kiểm soát chi phí (OIG tr.~14), và từ 10/2013 đến 2/2014 CMS phải trả mọi chi phí hợp lệ để CGI sửa lỗi của chính sản phẩm (OIG tr.~43). Trong 3--12/2012, nhân viên không có thẩm quyền đã thêm việc vào hợp đồng CGI (``unauthorized commitment''), làm vượt 28 triệu USD (OIG tr.~18, EN 57). OIG cũng lưu ý rằng giá trị hợp đồng ``would have been expected to rise from the initial allotment'' (OIG tr.~42), nên một phần khoản tăng là ước tính ban đầu thấp chứ không hoàn toàn là lãng phí; Mục~\ref{sec:pt-chi-phi} xử lý điểm này bằng phân tích độ nhạy. Rủi ro tương ứng là R11 trong Bảng~\ref{tab:risk-register}.
+
+\section{Resource Plan}
+\label{sec:resource}
+
+\begin{table}[H]
+\centering
+\caption{Resource Plan: vai trò, đơn vị và quy mô theo nguồn}
+\label{tab:resource}
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.6cm}L{2.7cm}XL{1.7cm}@{}}
+\toprule
+\textbf{Vai trò} & \textbf{Đơn vị} & \textbf{Quy mô, ghi chú} & \textbf{OIG tr.} \\
+\midrule
+Chính sách, yêu cầu nghiệp vụ & CCIIO & Tới 30/45 vị trí Director/Deputy từng trống; một vị trí có 7 người lần lượt đảm nhiệm & 12 \\
+Quản lý kỹ thuật, văn phòng QLDA CNTT & OIS / CIISG & 39 người được điều thêm khoảng 2 tháng trước ra mắt & 7--8, 25 \\
+Hợp đồng & OAGM (CO, COR) & CO không phải lúc nào cũng chỉ định COR bằng văn bản & 14 \\
+Ngân sách & OFM & CCIIO và OIS có ngân sách riêng đến kỳ 2 & 8, 54 \\
+Truyền thông, tổng đài & OC & Thêm hàng nghìn nhân viên tổng đài sau sự cố & 37 \\
+Xây FFM, website & CGI Federal & 9/2011--3/2014; hợp đồng 58 $\to$ 207 triệu USD & 13, 42, 67 \\
+Xây Hub, EIDM; tích hợp & QSSI & Hub 69 $\to$ 180 triệu USD; tích hợp 10/2013--10/2015 & 13, 43, 67 \\
+Hạ tầng tính toán & Terremark & Từ 11/2012; tăng gấp đôi năng lực trong 72 giờ (26--29/9/2013) & 29, 67 \\
+Xây và vận hành FFM & Accenture & Từ 1/2014; letter contract rồi sole source & 42, 67 \\
+Sửa website (tech surge) & CTO Mỹ, đội ad hoc & Phần lớn tình nguyện, QSSI trả lương theo giờ & 34--35, 81 \\
+Nhân sự CMS trực tiếp & CMS & 51 người, cộng 60 người điều thêm (39 OIS, 21 nơi khác) thành 111, tăng 117\% & 25--26 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Nhận xét (Nguồn lực).} Nguồn không có biểu đồ phân bổ nhân lực theo thời gian, nên Resource Plan chỉ dựng được ở mức vai trò -- đơn vị. Điểm định lượng duy nhất là đợt tăng 117\% nhân sự CMS trong khoảng 2 tháng cuối (OIG tr.~25--26). Đây là cách tăng nguồn lực khi dự án đã trễ, và theo luật Brooks mà Schwalbe nhắc lại~\cite{schwalbe2019}, thêm người vào giai đoạn cuối thường làm tăng chi phí phối hợp hơn là rút ngắn tiến độ. Cùng lúc đó, những người có chuyên môn kỹ thuật cao nhất (CTO, CIO CMS, phần lớn OIS, CTO/CIO HHS) không được huy động (OIG tr.~25), nhân sự toàn CMS giảm khoảng 20\% trong 2011--2014 (OIG tr.~43), và trong 16 ngày đóng cửa chính phủ ngay sau ra mắt, nhân sự CCIIO, OIS, OC chỉ còn khoảng 1/3 (OIG tr.~34). Vai trò thiếu quan trọng nhất là \emph{đơn vị tích hợp hệ thống}: CMS tự coi mình đang làm vai trò này (OIG tr.~22) và chỉ thuê QSSI làm tích hợp ngày 24/10/2013, ba tuần sau sự cố.
+
+\section{Risk Register}
+\label{sec:risk-register}
+
+Sổ đăng ký rủi ro gồm 16 rủi ro, mỗi rủi ro có dấu hiệu hoặc cảnh báo được ghi trong OIG. Điểm $P$, $I$ được chấm ở góc nhìn đầu 2012 (sau khi ký hợp đồng), dựa trên các dấu hiệu đã có tại thời điểm đó; đây là đánh giá của báo cáo (G12). Cột ``MP'' cho biết rủi ro được đưa vào mô hình Monte Carlo ở Chương~\ref{chuong:ap-dung} dưới dạng sự kiện (R1, R3, R4) hoặc biện pháp (C1--C6).
+
+{\footnotesize
+\begin{longtable}{@{}L{0.7cm}L{3.0cm}L{4.0cm}cccL{3.5cm}L{0.9cm}@{}}
+\caption{Risk Register của HealthCare.gov (S = P $\times$ I)}\label{tab:risk-register}\\
+\toprule
+\textbf{Mã} & \textbf{Rủi ro} & \textbf{Dấu hiệu trong nguồn (OIG tr.)} & \textbf{P} & \textbf{I} & \textbf{S} & \textbf{Chiến lược: biện pháp} & \textbf{MP} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Mã} & \textbf{Rủi ro} & \textbf{Dấu hiệu trong nguồn} & \textbf{P} & \textbf{I} & \textbf{S} & \textbf{Chiến lược} & \textbf{MP} \\
+\midrule
+\endhead
+R01 & Yêu cầu, chính sách chậm chốt và thay đổi liên tục & CGI báo hằng tuần từ 2/2012; chính sách chốt 2/2013, 6/2013 (19, 21) & 5 & 5 & 25 & Giảm thiểu: chủ dự án ký duyệt yêu cầu, khóa yêu cầu theo đợt, CCB & C1 \\
+R02 & Không có chủ dự án, đầu mối quyết định & Không có business owner; 4 bộ phận được kể là dẫn dự án (10, 22) & 5 & 5 & 25 & Né tránh: bổ nhiệm giám đốc dự án có quyền hạn, công bố chính thức & C1 \\
+R06 & Không đủ thời gian kiểm thử end-to-end & Thành phần đến muộn; thiếu môi trường kiểm thử (27) & 5 & 5 & 25 & Giảm thiểu: môi trường kiểm thử sớm, kiểm thử liên tục, tiêu chí go/no-go & C3 \\
+R05 & Không có đơn vị tích hợp hệ thống & Cố vấn khuyến nghị; CMS tự nhận vai trò (22) & 4 & 5 & 20 & Chuyển giao: thuê đơn vị tích hợp từ đầu & C2 \\
+R07 & Năng lực tải không đủ & Top 10 Risks 4/2013; kiểm thử 26/9/2013 (21, 29) & 4 & 5 & 20 & Giảm thiểu: dự báo tải, kiểm thử hiệu năng sớm, hàng đợi & R4, C3, C6 \\
+R09 & Hạn cố định do cam kết chính trị & Không thảo luận lùi hạn (28, EN 67) & 5 & 4 & 20 & Giảm thiểu: ra mắt theo giai đoạn, phạm vi tối thiểu & C4 \\
+R12 & Cảnh báo không đến người quyết định & 18 cảnh báo 7/2011--7/2013 không được chia sẻ (21--22) & 5 & 4 & 20 & Giảm thiểu: dashboard chung, kênh báo cáo độc lập & -- \\
+R04 & Chất lượng code kém, quản lý cấu hình yếu & TurningPoint 2/2013; kiểm tra 8/2013; Account Lite 105 lỗi (22--24) & 4 & 4 & 16 & Giảm thiểu: kiểm định độc lập, Corrective Action Plan & R3, C2 \\
+R14 & Không có phương án dự phòng & Chỉ có đơn giấy qua tổng đài (36, 65) & 4 & 4 & 16 & Giảm thiểu: hệ thống dư thừa, kênh nộp đơn thay thế & -- \\
+R03 & Nhà thầu thiếu kinh nghiệm nền tảng NoSQL được chỉ định & CGI cảnh báo 1--2/2012 (16--17) & 4 & 3 & 12 & Giảm thiểu: thử nghiệm khái niệm, phương án thay thế & R1, C5 \\
+R08 & FFM chưa đủ điều kiện ATO & CISO cảnh báo 24/9/2013 (25, 29) & 3 & 4 & 12 & Chấp nhận có kế hoạch: ATO tạm kèm giảm thiểu & C3 \\
+R10 & Thiếu nhân sự, biến động vị trí chủ chốt & 30/45 vị trí từng trống (12) & 4 & 3 & 12 & Giảm thiểu: kế hoạch nhân sự, điều động sớm & -- \\
+R11 & Quản lý hợp đồng yếu, phát sinh chi phí & SOW chung chung; vượt 28 triệu USD (14--19, 79) & 4 & 3 & 12 & Giảm thiểu: chiến lược mua sắm, COR bằng văn bản & -- \\
+R13 & Số bang dùng sàn liên bang lớn hơn dự kiến & Dự tính 8 bang; thực tế 34/36 (6, 21) & 3 & 4 & 12 & Chấp nhận chủ động: thiết kế co giãn & -- \\
+R15 & Sự cố hạ tầng nhà cung cấp & Terremark ngừng 24 và 36 giờ cuối 10/2013 (38) & 3 & 4 & 12 & Giảm thiểu: nhiều trung tâm dữ liệu, SLA & -- \\
+R16 & Gián đoạn ngoài kiểm soát & Đóng cửa chính phủ, nhân sự còn 1/3 (34) & 2 & 3 & 6 & Chấp nhận: danh sách nhân sự thiết yếu & -- \\
+\bottomrule
+\end{longtable}}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.58\textwidth]{pim_rui_ro.png}
+\caption{Ma trận xác suất -- tác động của 16 rủi ro}
+\label{fig:pim}
+\end{figure}
+
+\textbf{Nhận xét (Rủi ro).} Có 9 rủi ro mức cao, 6 mức trung bình và 1 mức thấp (Hình~\ref{fig:pim}); cả 16 đều đã xảy ra trên thực tế. Kết quả ``tất cả đều xảy ra'' cần đọc thận trọng vì sổ đăng ký được dựng sau sự việc, nên có thiên lệch nhìn lại (hindsight bias). Tuy vậy, mỗi rủi ro đều có \emph{dấu hiệu được ghi nhận trước khi ra mắt}: OIG đếm được 18 cảnh báo bằng văn bản trong 7/2011--7/2013, và báo cáo TurningPoint 4/2013 đã liệt kê ``Top 10 Risks'' gồm năng lực tải và lệch chuẩn kiến trúc (OIG tr.~21). Vấn đề của HealthCare.gov không phải là không nhận diện được rủi ro mà là không có quy trình biến cảnh báo thành quyết định: lãnh đạo ``desensitized to bad news'' (OIG tr.~31), và trước ra mắt, phương án dự phòng duy nhất là nhận đơn giấy qua tổng đài (OIG tr.~36). Ba sự kiện R03, R04, R07 được đưa vào mô hình Monte Carlo (Bảng~\ref{tab:su-kien}); các nhóm nguyên nhân của bài báo trục ứng với các rủi ro này được đối chiếu ở Bảng~\ref{tab:doi-chieu-oig}. Bài học 9 của OIG viết: ``contingency planning for HealthCare.gov was almost nonexistent prior to the breakdown'' (OIG tr.~65).
+
+\section{Communication Matrix}
+\label{sec:truyen-thong}
+
+Ma trận truyền thông (Bảng~\ref{tab:truyen-thong}) được thiết kế theo các nhu cầu thông tin mà OIG cho thấy đã bị đứt gãy; cột cuối đối chiếu với điều đã xảy ra.
+
+\begin{table}[H]
+\centering
+\caption{Communication Matrix đề xuất và thực tế theo OIG}
+\label{tab:truyen-thong}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{2.5cm}L{2.0cm}L{2.2cm}L{2.1cm}X@{}}
+\toprule
+\textbf{Thông tin} & \textbf{Người gửi $\to$ nhận} & \textbf{Kênh} & \textbf{Tần suất} & \textbf{Thực tế (OIG tr.)} \\
+\midrule
+Trạng thái dự án (dashboard) & Giám đốc dự án $\to$ Administrator, HHS, Nhà Trắng & Họp, dashboard chung & Hằng tuần & Báo cáo qua nhiều tầng; ngày 29/9/2013 Administrator báo CTO Mỹ website sẵn sàng (10, 30) \\
+Yêu cầu nghiệp vụ đã ký & CCIIO $\to$ OIS, nhà thầu & Kho tài liệu có kiểm soát & Đầu mỗi sprint & Không có người duy nhất ký duyệt; yêu cầu không xác định đầu sprint (15--16) \\
+Yêu cầu thay đổi & Mọi bên $\to$ CCB & Phiếu yêu cầu thay đổi & CCB họp 2 tuần/lần & CCB hay hủy họp, không báo kịp nhà thầu (18) \\
+Rủi ro, cảnh báo độc lập & Đánh giá độc lập, nhà thầu $\to$ giám đốc dự án, Administrator, CIO & Báo cáo và họp & Hằng tháng; ngay khi có rủi ro cao & TurningPoint chỉ tới nhân viên kỹ thuật, McKinsey chỉ tới lãnh đạo cấp cao (21--22) \\
+Chỉ đạo hợp đồng & CO (qua COR) $\to$ nhà thầu & Văn bản chính thức & Khi phát sinh & Nhà thầu nhận chỉ đạo không thống nhất từ GTL, CO, COR (14) \\
+Kết quả kiểm thử, go/no-go & Đơn vị tích hợp $\to$ Administrator, CIO, CISO & Họp quyết định & Từng mốc; 1 tháng trước ra mắt & Không có thảo luận chính thức về lùi hạn; kỹ thuật chưa từng bàn ngày ra mắt với lãnh đạo (28) \\
+Hướng dẫn bang, nhà bảo hiểm & CCIIO $\to$ bang, nhà bảo hiểm & Văn bản, hội thảo & Hằng tháng & Hướng dẫn chậm; nhà bảo hiểm thiếu môi trường kiểm thử (11, 27) \\
+Thông tin công chúng & OC $\to$ người dân, báo chí & Website, họp báo, tổng đài & Trước và trong kỳ đăng ký & 62\% người Mỹ không biết sàn mở 1/10; họp báo hằng ngày sau sự cố (27, 37) \\
+Sự cố vận hành & XOC $\to$ OECC, Executive On Call & Open bridge, trực 24 giờ & Liên tục & Chỉ có sau ra mắt và ở kỳ 2 (36, 48, 55) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Nhận xét (Truyền thông).} Thông tin xấu có tồn tại nhưng đi sai đường: báo cáo kỹ thuật không đến lãnh đạo, báo cáo cho lãnh đạo không đến đội kỹ thuật, và Deputy CIO, người phụ trách kỹ thuật chính, không biết kết quả của McKinsey (OIG tr.~22). CGI giữ ``chain of command'' nên không báo thẳng lên Administrator, và sau này thừa nhận ``We should have been more emphatic in warning CMS of the risks of launching'' (OIG tr.~19). Sau sự cố, CMS tạo đúng những kênh mà ma trận trên đề xuất: XOC và OECC nối với nhau bằng ``open bridge'', Executive On Call trực 24 giờ, mục ``deep dives'' để đưa tin xấu lên lãnh đạo (OIG tr.~48, 54--55). Các kênh này không đòi hỏi công nghệ mới; chúng thiếu trước ra mắt vì không ai được giao trách nhiệm thiết lập (R02, R12).
+
+\section{Project Dashboard}
+\label{sec:dashboard}
+
+Dashboard (Hình~\ref{fig:dashboard}) tổng hợp năm nhóm chỉ số trên một trang: tiến độ (độ trễ mốc, SPI(t)), chi phí (hợp đồng, CPI hàm ý), rủi ro (PIM), chất lượng (số người dùng đồng thời) và kết quả (số người chọn gói so với dự báo CBO), cùng kết quả Monte Carlo của Chương~\ref{chuong:ap-dung}. Số liệu của dashboard ở sheet ``Dashboard so lieu'' trong file Excel.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{dashboard.png}
+\caption{Dashboard dự án HealthCare.gov}
+\label{fig:dashboard}
+\end{figure}
+
+\textbf{Nhận xét (Tích hợp và Chất lượng).} Dashboard cho thấy cùng một dự án có thể ``đúng hạn'' và ``đạt mục tiêu'' theo hai chỉ số rời rạc (ra mắt 1/10/2013; 7,11 triệu người chọn gói, 101,6\% dự báo CBO), nhưng thất bại theo các chỉ số còn lại. Ô chất lượng là nơi thể hiện rõ nhất: ngày ra mắt có 250.000 người dùng đồng thời, gấp 5 lần dự kiến, website sập trong 2 giờ (OIG tr.~32); đến 1/12/2013 hệ thống mới chịu được hơn 35.000 người dùng đồng thời với thời gian hoạt động trên 90\%, tăng từ 42\% đầu tháng 11 (OIG tr.~39); ở kỳ 2, hệ thống chịu 250.000 người dùng đồng thời mà không sập (OIG tr.~52). Trung vị thời gian đăng nhập giảm từ 18,46 giây ở kỳ 1 xuống 3,21 giây ở kỳ 2 (OIG tr.~51). Nếu một dashboard như vậy được cập nhật hằng tuần từ đầu 2013 với các chỉ số dẫn trước (tỷ lệ yêu cầu đã chốt, số lỗi mở, kết quả kiểm thử hiệu năng), những rủi ro mức cao ở Mục~\ref{sec:risk-register} có thể đã hiện ra trên cùng một trang cho cả lãnh đạo và đội kỹ thuật; đây là suy luận, vì nguồn không cho biết lãnh đạo sẽ phản ứng thế nào với một dashboard như vậy.
+
+\section{Tổng hợp theo mười miền tri thức}
+\label{sec:tong-hop-mien}
+
+\begin{table}[H]
+\centering
+\caption{Phát hiện chính theo mười miền tri thức}
+\label{tab:tong-hop-mien}
+\small
+\begin{tabularx}{\textwidth}{@{}L{2.3cm}XL{4.2cm}@{}}
+\toprule
+\textbf{Miền} & \textbf{Phát hiện chính (OIG tr.)} & \textbf{Thực hành lẽ ra cần có} \\
+\midrule
+Tích hợp & Không có chủ dự án, không có đơn vị tích hợp đến 10/2013 (10, 22, 36) & Charter trao quyền; đơn vị tích hợp \\
+Phạm vi & Yêu cầu chốt đến 6/2013; cắt phạm vi 5--42 ngày trước ra mắt (21, 26--27) & Khóa yêu cầu; phát hành theo giai đoạn \\
+Tiến độ & Ra mắt đúng ngày nhưng hệ thống ổn định trễ 61 ngày, SHOP trễ 410 ngày (39, 80) & Theo dõi mốc thực chất, SPI(t) \\
+Chi phí & 6 hợp đồng tăng 77,6\%; FFM tăng 256,9\% (42--43) & Đường cơ sở, EVM hằng tháng \\
+Chất lượng & Không kiểm thử end-to-end; ATO tạm; tải gấp 5 lần dự kiến (27, 29, 32) & Kiểm thử liên tục; tiêu chí go/no-go \\
+Nguồn lực & 30/45 vị trí trống; tăng 117\% người trong 2 tháng cuối (12, 25) & Kế hoạch nhân sự sớm \\
+Truyền thông & 18 cảnh báo không được chia sẻ rộng (21--22) & Ma trận truyền thông, dashboard chung \\
+Rủi ro & Nguồn không nhắc tới risk register; 18 cảnh báo không thành quyết định; dự phòng ``almost nonexistent'' (21, 65) & Risk register, phân tích định lượng \\
+Mua sắm & Không có chiến lược mua sắm; cost-plus; chỉ định nền tảng bằng TDL (13--17) & Chiến lược mua sắm, giám sát nhà thầu \\
+Các bên liên quan & Nhà Trắng dẫn chính sách; bang, nhà bảo hiểm thiếu hướng dẫn (11, 27) & Kế hoạch tham gia các bên \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Bảng~\ref{tab:tong-hop-mien} cho thấy thất bại không nằm ở một miền riêng lẻ. Tuy nhiên các miền không ngang hàng: thiếu tích hợp (không có chủ dự án, không có đơn vị tích hợp) là nguyên nhân gốc kéo theo phạm vi không chốt được, truyền thông đứt gãy và rủi ro không được xử lý. Nhận định này trùng với nhóm ``quản lý dự án kém'' và ``khoảng cách chính trị -- kế hoạch'' trong khung của bài báo trục (Bảng~\ref{tab:doi-chieu-oig}). Mục~\ref{sec:monte-carlo} kiểm tra nó bằng mô hình: nếu sửa từng miền riêng lẻ thì xác suất kịp hạn thay đổi bao nhiêu, và nếu sửa đồng thời thì sao.

@@ -1,0 +1,112 @@
+% Báo cáo cuối kỳ – Quản lý dự án HTTT
+% Định dạng theo bài mẫu KLTN (lớp report, gói vntex, font VNR 13pt)
+% Biên dịch bằng pdfLaTeX + Biber (Overleaf: Menu -> Compiler -> pdfLaTeX)
+\documentclass[a4paper,oneside]{report}
+\usepackage[fontsize=13pt]{scrextend}  % chữ thân bài 13pt như bài mẫu
+
+% ---------- Ngôn ngữ, phông chữ ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}               % font VNR (Computer Modern tiếng Việt) như bài mẫu
+\usepackage[vietnamese]{babel}
+
+% ---------- Trình bày trang ----------
+\usepackage[left=3cm,right=2cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.38}                      % khoảng cách dòng ~21,5pt như bài mẫu
+\usepackage{indentfirst}
+\setlength{\emergencystretch}{2em}   % tránh tràn lề khi có tên file dài
+
+% ---------- Toán, bảng, hình ----------
+\usepackage{amsmath,amssymb}
+\numberwithin{equation}{chapter}       % công thức đánh số (2.1), (2.2)... ở lề phải
+\usepackage{graphicx}
+\graphicspath{{hinh/}{../ket-qua/hinh/}}
+\usepackage{booktabs,longtable,tabularx,multirow,array}
+\renewcommand\tabularxcolumn[1]{>{\raggedright\arraybackslash}p{#1}}  % chữ trong bảng căn trái, không giãn
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}            % cột rộng cố định, căn trái
+\usepackage{float}
+\usepackage{etoolbox}
+\AtBeginEnvironment{table}{\setstretch{1.05}}     % bảng giãn dòng đơn, thân bài vẫn 1,38
+\AtBeginEnvironment{longtable}{\setstretch{1.05}}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\setlist{nosep}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+
+% ---------- Tài liệu tham khảo ----------
+\usepackage[backend=biber,style=numeric,sorting=none,maxbibnames=6,date=short,urldate=short]{biblatex}
+\DeclareLanguageMapping{vietnamese}{english}
+\addbibresource{refs.bib}
+\setcounter{biburlnumpenalty}{9000}
+\setcounter{biburllcpenalty}{7000}
+\setcounter{biburlucpenalty}{8000}
+\AtBeginBibliography{\small\sloppy\emergencystretch=3em}
+\DefineBibliographyStrings{vietnamese}{%
+  and = {và}, andothers = {và cộng sự}, andmore = {và cộng sự},
+  in = {Trong}, page = {tr\adddot}, pages = {tr\adddot},
+  byeditor = {biên tập bởi}, editor = {biên tập}, editors = {biên tập},
+  urlseen = {truy cập ngày}, version = {phiên bản}, techreport = {Báo cáo kỹ thuật},
+  january = {tháng 1}, february = {tháng 2}, march = {tháng 3}, april = {tháng 4},
+  may = {tháng 5}, june = {tháng 6}, july = {tháng 7}, august = {tháng 8},
+  september = {tháng 9}, october = {tháng 10}, november = {tháng 11}, december = {tháng 12}}
+\DefineBibliographyExtras{vietnamese}{%
+  \protected\def\mkbibdateshort#1#2#3{%
+    \iffieldundef{#3}{}{\mkdayzeros{\thefield{#3}}/}%
+    \iffieldundef{#2}{}{\mkmonthzeros{\thefield{#2}}/}%
+    \iffieldundef{#1}{}{\mkyearzeros{\thefield{#1}}}}%
+  \protected\def\mkbibdatelong#1#2#3{\mkbibdateshort{#1}{#2}{#3}}}
+\DeclareFieldFormat{edition}{\ifinteger{#1}{Tái bản lần thứ~#1}{#1}}
+\DeclareDelimFormat{finalnamedelim}{\addspace\bibstring{and}\space}
+
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Thông tin trang bìa (sửa ở đây) ----------
+\newcommand{\daihoc}{ĐẠI HỌC QUỐC GIA HÀ NỘI}
+\newcommand{\truongdh}{TRƯỜNG ĐẠI HỌC CÔNG NGHỆ}
+\newcommand{\hoten}{Đàm Đại Dũng}
+\newcommand{\mssv}{23020518}
+\newcommand{\lop}{Lớp}
+\newcommand{\monhoc}{Quản lý dự án hệ thống thông tin}
+\newcommand{\giangvien}{Nguyễn Thị Hậu}
+\newcommand{\namhoc}{HÀ NỘI - 2026}
+\newcommand{\tende}{PHÂN TÍCH DỰ ÁN HEALTHCARE.GOV\\THEO CÁC MIỀN TRI THỨC\\QUẢN LÝ DỰ ÁN}
+
+\begin{document}
+
+\input{chuong/00-bia}
+
+\pagenumbering{arabic}
+\input{chuong/01-tom-tat}
+
+\begingroup
+\setstretch{1.0}
+\tableofcontents
+\clearpage
+\input{chuong/02-thuat-ngu}
+\vspace{1.5em}
+{\let\clearpage\relax\listoffigures}
+{\let\clearpage\relax\listoftables}
+\clearpage
+\endgroup
+
+\input{chuong/03-mo-dau}
+\input{chuong/chuong1}
+\input{chuong/chuong2}
+\input{chuong/chuong3}
+\input{chuong/chuong4}
+\input{chuong/04-ket-luan}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{TÀI LIỆU THAM KHẢO}
+\begingroup
+\setstretch{1.0}
+\printbibliography[title={Tài liệu tham khảo}]
+\endgroup
+
+\appendix
+\input{chuong/05-phu-luc}
+
+\end{document}
