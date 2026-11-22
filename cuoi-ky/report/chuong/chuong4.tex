@@ -1,7 +1,7 @@
 \chapter{Phân tích mở rộng tài liệu}
 \label{chuong:tai-lieu}
 
-Chương này đặt bài báo của Anthopoulos và cộng sự~\cite{anthopoulos2016} vào dòng nghiên cứu về thất bại dự án CNTT khu vực công. Phần đầu tóm tắt bài báo và đối chiếu khung nguyên nhân của nó với báo cáo OIG~\cite{oig2016}. Hai phần tiếp theo phân tích (i) các tài liệu bài báo tham chiếu và (ii) các bài báo trích dẫn bài báo, dựa trên dữ liệu Crossref và OpenAlex~\cite{openalex} tải ngày 18/11/2026 (script \texttt{src/phan\_tich\_tai\_lieu.py}). Bài báo là bài trả phí; báo cáo không đọc được toàn văn, nên nội dung bài báo trong chương này lấy \emph{theo tóm tắt} và theo các bài viết về nó.
+Chương này đặt bài báo của Anthopoulos và cộng sự~\cite{anthopoulos2016} vào dòng nghiên cứu về thất bại dự án CNTT khu vực công. Phần đầu tóm tắt bài báo và đối chiếu khung nguyên nhân của nó với báo cáo OIG~\cite{oig2016}. Hai phần tiếp theo phân tích (i) các tài liệu bài báo tham chiếu và (ii) các bài báo trích dẫn bài báo, dựa trên dữ liệu Crossref và OpenAlex~\cite{openalex} tải ngày 18/11/2026 (script \texttt{src/phan\_tich\_tai\_lieu.py}). Bài báo là bài trả phí; báo cáo không đọc được toàn văn, nên nội dung bài báo trong chương này lấy theo tóm tắt và theo các bài viết về nó.
 
 \section{Bài báo trục và khung nguyên nhân thất bại}
 \label{sec:bai-truc}
@@ -15,7 +15,7 @@ Bài báo đăng trên \emph{Government Information Quarterly} (GIQ) 33(1), tr.~
   \item Phân tích các thảo luận trên Twitter để xem thất bại tác động đến dư luận ra sao. Kết quả cho thấy người dùng phản ứng ngay với sự cố, và những người có ảnh hưởng dẫn dắt hành vi của cộng đồng. Từ đó bài báo đề xuất bước đầu một cách phân loại hoạt động mạng xã hội khi dự án chính phủ điện tử thất bại.
 \end{enumerate}
 
-Bài phản biện của Husin~\cite{husin2018} (theo tóm tắt) có hai ý: bài báo chưa mô tả rõ cách xây dựng mô hình phân loại, nên câu trả lời cho câu hỏi nghiên cứu thứ nhất khó kiểm chứng; và dữ liệu Twitter khó đại diện cho người dùng HealthCare.gov. Ý thứ hai đáng lưu ý, vì người viết tweet không phải là người đăng ký bảo hiểm. Phân tích Twitter đo phản ứng của dư luận, không đo nguyên nhân thất bại.
+Bài phản biện của Husin~\cite{husin2018} (theo tóm tắt) có hai ý: bài báo chưa mô tả rõ cách xây dựng mô hình phân loại, nên câu trả lời cho câu hỏi nghiên cứu thứ nhất khó kiểm chứng; và dữ liệu Twitter khó đại diện cho người dùng HealthCare.gov. Ý thứ hai có cơ sở, vì người viết tweet và người đăng ký bảo hiểm là hai nhóm khác nhau. Phân tích Twitter đo phản ứng của dư luận; nó không cho biết nguyên nhân thất bại.
 
 \subsection{Đối chiếu với phát hiện của OIG}
 
@@ -43,7 +43,7 @@ Nhân sự & Có lúc 30 trên 45 vị trí lãnh đạo của CCIIO bị trốn
 \end{tabularx}
 \end{table}
 
-Hai nguồn khớp nhau ở chẩn đoán chính: dự án hỏng vì hạn chót mang tính chính trị lấn át kế hoạch kỹ thuật, chứ không vì một lỗi kỹ thuật đơn lẻ. Khác biệt nằm ở độ sâu. Nguồn báo chí chỉ thấy triệu chứng bên ngoài (website sập, chi phí tăng). OIG có tài liệu nội bộ nên thấy cơ chế bên trong: cảnh báo có từ năm 2011 nhưng không lên tới người ra quyết định, cơ cấu không có người chịu trách nhiệm chung, hợp đồng cost-plus-fixed-fee ít tạo động lực kiểm soát chi phí (OIG tr.~14). Như vậy khung của bài báo đúng ở mức nhóm nguyên nhân, nhưng cần nguồn nội bộ như OIG mới gán được nguyên nhân vào từng quy trình quản lý cụ thể. Ngoài ra, phần Twitter của bài báo bổ sung một góc mà OIG gần như không đo: phản ứng của công chúng. OIG chỉ ghi nhận 10 phiên điều trần trước Quốc hội tính đến cuối 11/2013 (tr.~37) và khảo sát KFF cho thấy 62\% người Mỹ không biết sàn mở cửa ngày 1/10 (tr.~27).
+Hai nguồn khớp nhau ở chẩn đoán chính. Dự án hỏng vì hạn chót mang tính chính trị lấn át kế hoạch kỹ thuật, và sự cố không quy được về một lỗi kỹ thuật đơn lẻ. Khác biệt nằm ở độ sâu. Nguồn báo chí chỉ thấy triệu chứng bên ngoài (website sập, chi phí tăng). OIG có tài liệu nội bộ nên thấy cơ chế bên trong: cảnh báo có từ năm 2011 nhưng không lên tới người ra quyết định, cơ cấu không có người chịu trách nhiệm chung, hợp đồng cost-plus-fixed-fee ít tạo động lực kiểm soát chi phí (OIG tr.~14). Khung của bài báo vì thế đúng ở mức nhóm nguyên nhân, nhưng cần nguồn nội bộ như OIG mới gán được nguyên nhân vào từng quy trình quản lý cụ thể. Ngoài ra, phần Twitter của bài báo bổ sung một góc mà OIG gần như không đo: phản ứng của công chúng. OIG chỉ ghi nhận 10 phiên điều trần trước Quốc hội tính đến cuối 11/2013 (tr.~37) và khảo sát KFF cho thấy 62\% người Mỹ không biết sàn mở cửa ngày 1/10 (tr.~27).
 
 \section{Tài liệu bài báo tham chiếu}
 \label{sec:tham-chieu}
@@ -59,7 +59,7 @@ Crossref ghi nhận 79 mục tham chiếu. Trong đó 37 mục có DOI. 20 mục
 \label{fig:tham-chieu}
 \end{figure}
 
-Nhóm lớn nhất (26 mục) là tài liệu về thất bại hoặc thành công dự án CNTT. Tiếp theo là chính phủ điện tử (20 mục, phần lớn đăng trên GIQ). Chỉ có 5 mục về mạng xã hội và phân tích cảm xúc, dù đây là phương pháp chính của phần thực nghiệm. Tài liệu về quản lý dự án theo nghĩa chuẩn kiến thức rất ít: PMBOK của PMI (2013), APM Body of Knowledge, IPMA và giáo trình của Kerzner. Như vậy bài báo dựa chủ yếu vào văn liệu hệ thống thông tin và hành chính công, không phân tích theo từng miền tri thức PMBOK. Đó là khoảng trống mà báo cáo này lấp ở các chương trước.
+Nhóm lớn nhất (26 mục) là tài liệu về thất bại hoặc thành công dự án CNTT. Tiếp theo là chính phủ điện tử (20 mục, phần lớn đăng trên GIQ). Chỉ có 5 mục về mạng xã hội và phân tích cảm xúc, dù đây là phương pháp chính của phần thực nghiệm. Tài liệu về quản lý dự án theo nghĩa chuẩn kiến thức rất ít: PMBOK của PMI (2013), APM Body of Knowledge, IPMA và giáo trình của Kerzner. Bài báo dựa chủ yếu vào văn liệu hệ thống thông tin và hành chính công và không phân tích theo từng miền tri thức PMBOK. Các chương trước của báo cáo bổ sung phần phân tích theo miền này.
 
 \subsection{Phân tích các tài liệu liên quan nhất}
 
@@ -85,14 +85,14 @@ Janssen, Klievink (2012)~\cite{janssen2012} & Dự án liên tổ chức ít dù
 \end{tabularx}
 \end{table}
 
-Có thể rút ra ba điểm từ nhóm tài liệu này. Thứ nhất, các nguyên nhân thất bại của HealthCare.gov không mới. Cảnh báo bị bỏ qua, quy mô quá lớn và áp lực chính trị lên ngày ra mắt đều đã được mô tả từ trước năm 2013. Như vậy vấn đề nằm ở việc tổ chức không học được bài học đã có, chứ không phải thiếu tri thức. Thứ hai, ba tài liệu khu vực công (Gauld, Loukis, Janssen) đều đặt yếu tố chính trị và liên tổ chức lên trên yếu tố kỹ thuật. Bài báo kế thừa trực tiếp hướng này. Thứ ba, Pinto và Mantel cho thấy kết luận ``thất bại'' phụ thuộc vào thước đo. Điều này hữu ích khi đánh giá HealthCare.gov: theo OIG, kỳ đăng ký 2 không có sự cố sập nào (tr.~51).
+Có thể rút ra ba điểm từ nhóm tài liệu này. Thứ nhất, các nguyên nhân thất bại của HealthCare.gov không mới. Cảnh báo bị bỏ qua, quy mô quá lớn và áp lực chính trị lên ngày ra mắt đều đã được mô tả từ trước năm 2013. Tri thức đã có sẵn; vấn đề nằm ở việc tổ chức không học được từ đó. Thứ hai, ba tài liệu khu vực công (Gauld, Loukis, Janssen) đều đặt yếu tố chính trị và liên tổ chức lên trên yếu tố kỹ thuật. Bài báo kế thừa trực tiếp hướng này. Thứ ba, Pinto và Mantel cho thấy kết luận ``thất bại'' phụ thuộc vào thước đo. Điều này hữu ích khi đánh giá HealthCare.gov: theo OIG, kỳ đăng ký 2 không có sự cố sập nào (tr.~51).
 
 \section{Các bài báo trích dẫn bài báo}
 \label{sec:trich-dan}
 
 \subsection{Thống kê}
 
-OpenAlex ghi nhận 409 công trình trích dẫn bài báo (Crossref chỉ đếm 245, do Crossref chỉ tính các nhà xuất bản nộp danh mục tham chiếu). Trong 409 công trình có 240 bài tạp chí, 61 bài hội nghị, 43 luận án và 41 chương sách. Hình~\ref{fig:trich-dan} cho thấy số bài tăng nhanh tới đỉnh năm 2020 (60 bài), sau đó giữ khoảng 35--47 bài mỗi năm. Như vậy bài báo vẫn được trích đều đặn mười năm sau khi xuất bản. Theo phân loại của OpenAlex, 266 bài (65\%) thuộc Khoa học xã hội, chủ yếu là hành chính công. Phần còn lại thuộc Khoa học quyết định (42), Khoa học máy tính (40) và Kinh doanh -- Quản lý (35). GIQ là nơi đăng nhiều nhất (23 bài). Số lần được trích của các bài này lệch mạnh: trung vị 5, cao nhất 672.
+OpenAlex ghi nhận 409 công trình trích dẫn bài báo (Crossref chỉ đếm 245, do Crossref chỉ tính các nhà xuất bản nộp danh mục tham chiếu). Trong 409 công trình có 240 bài tạp chí, 61 bài hội nghị, 43 luận án và 41 chương sách. Hình~\ref{fig:trich-dan} cho thấy số bài tăng nhanh tới đỉnh năm 2020 (60 bài), sau đó giữ khoảng 35--47 bài mỗi năm, tức bài báo vẫn được trích đều đặn mười năm sau khi xuất bản. Theo phân loại của OpenAlex, 266 bài (65\%) thuộc Khoa học xã hội, chủ yếu là hành chính công. Phần còn lại thuộc Khoa học quyết định (42), Khoa học máy tính (40) và Kinh doanh -- Quản lý (35). GIQ là nơi đăng nhiều nhất (23 bài). Số lần được trích của các bài này lệch mạnh: trung vị 5, cao nhất 672.
 
 \begin{figure}[!htbp]
 \centering
@@ -101,7 +101,7 @@ OpenAlex ghi nhận 409 công trình trích dẫn bài báo (Crossref chỉ đ�
 \label{fig:trich-dan}
 \end{figure}
 
-Gán hướng nghiên cứu cho từng bài theo từ khóa trong tiêu đề cho kết quả: thất bại, thành công và rủi ro dự án 74 bài; chấp nhận và niềm tin của người dùng 33; chuyển đổi số, thành phố thông minh 30; agile, đội dịch vụ số, quản trị CNTT 26; AI, thuật toán, dữ liệu 23; mạng xã hội, tham gia điện tử 13; còn 210 bài không khớp từ khóa. Cách gán thô và để lại hơn một nửa số bài ở nhóm ``Khác'', nhưng vẫn cho thấy hai hướng nổi bật: thất bại, thành công và rủi ro dự án; và cách tổ chức mới cho CNTT công như agile, đội dịch vụ số, lãnh đạo số.
+Gán hướng nghiên cứu cho từng bài theo từ khóa trong tiêu đề cho kết quả: thất bại, thành công và rủi ro dự án 74 bài; chấp nhận và niềm tin của người dùng 33; chuyển đổi số, thành phố thông minh 30; agile, đội dịch vụ số, quản trị CNTT 26; AI, thuật toán, dữ liệu 23; mạng xã hội, tham gia điện tử 13; còn 210 bài không khớp từ khóa. Cách gán thô và để lại hơn một nửa số bài ở nhóm ``Khác'', nhưng vẫn cho thấy hai hướng chính là thất bại, thành công và rủi ro dự án; và cách tổ chức mới cho CNTT công như agile, đội dịch vụ số, lãnh đạo số.
 
 \subsection{Bản đồ tri thức bằng VOSviewer}
 
@@ -131,13 +131,13 @@ Ba cụm này khớp với ba hướng đã nêu ở trên: thất bại và th�
 \label{fig:vos-ghep-cap}
 \end{figure}
 
-\subsection{Phân tích các bài nổi bật}
+\subsection{Phân tích các bài tiêu biểu}
 
 Bảng~\ref{tab:trich-dan-chon} trình bày bảy bài được chọn theo hai tiêu chí: liên quan trực tiếp tới quản lý dự án CNTT công, và được trích nhiều. Vì lý do này, một số bài được trích nhiều nhưng xa chủ đề quản lý dự án đã bị loại, như bài về tính chính danh của thuật toán (287 lần) hay ứng dụng truy vết COVID-19 (231 lần). Nội dung các bài lấy từ tóm tắt trên OpenAlex, Semantic Scholar hoặc kho lưu trữ của tác giả.
 
 \begin{table}[H]
 \centering
-\caption{Bảy bài trích dẫn nổi bật liên quan tới quản lý dự án (số lần được trích theo OpenAlex, 11/2026)}
+\caption{Bảy bài trích dẫn tiêu biểu liên quan tới quản lý dự án (số lần được trích theo OpenAlex, 11/2026)}
 \label{tab:trich-dan-chon}
 \small
 \begin{tabularx}{\textwidth}{@{}L{2.9cm}rX@{}}
@@ -155,13 +155,13 @@ Hafseld và cs. (2021)~\cite{hafseld2021} & 55 & Nghiên cứu tình huống m�
 \end{tabularx}
 \end{table}
 
-Các bài này cho thấy hướng nghiên cứu sau bài báo dịch chuyển theo ba hướng.
+Các bài này cho thấy nghiên cứu sau bài báo dịch chuyển theo ba hướng.
 
-\textbf{Từ chẩn đoán sang cách tổ chức.} Bài báo trả lời câu hỏi ``vì sao thất bại''. Hai bài của Mergel~\cite{mergel2016,mergel2019} trả lời câu hỏi ``tổ chức thế nào để không lặp lại''. Câu trả lời là chu kỳ ngắn, mua sắm mô-đun và một đội kỹ thuật trong chính phủ không phụ thuộc hoàn toàn vào nhà thầu. Điều này khớp với diễn biến thực tế: OIG ghi nhận đội công nghệ ad hoc sau 10/2013, văn hóa ``badgeless'' và cơ chế ``pens down'' trước kỳ 2 (OIG tr.~36, 47). HealthCare.gov ban đầu cũng dùng agile với sprint 2 tuần, nhưng CMS không chốt yêu cầu ở đầu mỗi sprint (OIG tr.~16). Agile chỉ có tác dụng khi có người sở hữu sản phẩm ra quyết định kịp thời. Đó chính là ``business owner'' mà dự án thiếu.
+\textbf{Từ chẩn đoán sang cách tổ chức.} Bài báo trả lời câu hỏi ``vì sao thất bại''. Hai bài của Mergel~\cite{mergel2016,mergel2019} trả lời câu hỏi ``tổ chức thế nào để không lặp lại''. Câu trả lời là chu kỳ ngắn, mua sắm mô-đun và một đội kỹ thuật trong chính phủ không phụ thuộc hoàn toàn vào nhà thầu. Điều này khớp với diễn biến thực tế: OIG ghi nhận đội công nghệ ad hoc sau 10/2013, văn hóa ``badgeless'' và cơ chế ``pens down'' trước kỳ 2 (OIG tr.~36, 47). HealthCare.gov ban đầu cũng dùng agile với sprint 2 tuần, nhưng CMS không chốt yêu cầu ở đầu mỗi sprint (OIG tr.~16). Agile chỉ có tác dụng khi có người sở hữu sản phẩm ra quyết định kịp thời, tức vai trò ``business owner'' mà dự án thiếu.
 
-\textbf{Từ danh sách yếu tố sang động lực hệ thống.} Toots, Choi và Chandler, Hafseld và cộng sự không dừng ở việc liệt kê yếu tố. Họ mô tả thất bại như kết quả của tương tác và vòng phản hồi (học hỏi, quán tính, độ phức tạp). Flyvbjerg và cộng sự đưa ra bằng chứng định lượng: rủi ro chi phí CNTT có đuôi dày, nên ước lượng theo phân phối chuẩn sẽ đánh giá thấp khả năng vượt chi cực lớn. Mức tăng 58 lên 207 triệu USD của hợp đồng FFM (gấp 3,6 lần, Bảng~\ref{tab:hop-dong}) có thể xem là một ví dụ cho đuôi đó; đây là diễn giải của báo cáo, không phải kết luận của Flyvbjerg. Hệ quả cho miền Chi phí và Rủi ro là dự phòng ngân sách phải dựa trên dữ liệu lịch sử của các dự án tương tự (reference class), không dựa trên ước lượng ba điểm thuần túy. Đây cũng là hạn chế của mô hình Monte Carlo ở Mục~\ref{sec:monte-carlo}, vốn dùng phân phối Beta-PERT.
+\textbf{Từ danh sách yếu tố sang động lực hệ thống.} Toots, Choi và Chandler, Hafseld và cộng sự không dừng ở việc liệt kê yếu tố. Họ mô tả thất bại như kết quả của tương tác và vòng phản hồi (học hỏi, quán tính, độ phức tạp). Flyvbjerg và cộng sự đưa ra bằng chứng định lượng: rủi ro chi phí CNTT có đuôi dày, nên ước lượng theo phân phối chuẩn sẽ đánh giá thấp khả năng vượt chi cực lớn. Mức tăng 58 lên 207 triệu USD của hợp đồng FFM (gấp 3,6 lần, Bảng~\ref{tab:hop-dong}) có thể xem là một ví dụ cho đuôi đó; đây là diễn giải của báo cáo, không phải kết luận của Flyvbjerg. Hệ quả cho miền Chi phí và Rủi ro là dự phòng ngân sách phải dựa trên dữ liệu lịch sử của các dự án tương tự (reference class) thay vì chỉ dựa trên ước lượng ba điểm. Đây cũng là hạn chế của mô hình Monte Carlo ở Mục~\ref{sec:monte-carlo}, vốn dùng phân phối Beta-PERT.
 
-\textbf{Đưa người dùng vào định nghĩa thành công.} Gil-Garc\'{i}a và Flores-Z\'{u}\~{n}iga gộp triển khai với chấp nhận. Góc này nối với phần Twitter của bài báo: thành công của một dịch vụ công trực tuyến được đo bằng việc người dân dùng nó, không chỉ bằng việc dự án bàn giao đúng hạn.
+\textbf{Đưa người dùng vào định nghĩa thành công.} Gil-Garc\'{i}a và Flores-Z\'{u}\~{n}iga gộp triển khai với chấp nhận. Góc này nối với phần Twitter của bài báo: thành công của một dịch vụ công trực tuyến được đo bằng cả việc dự án bàn giao đúng hạn lẫn việc người dân có dùng nó hay không.
 
 Ngoài danh sách OpenAlex còn có nghiên cứu của Fagnot, Ye và Desouza~\cite{fagnot2018} (theo tóm tắt). Bài phân tích HealthCare.gov cùng hai dự án khác là Virtual Case File của FBI và NPfIT của Anh, dưới góc nhìn hệ sinh thái. Cơ quan chủ quản được ví như ``loài then chốt''. Hai lỗi chính ở cấp cơ quan là tuyển người thiếu kinh nghiệm và không phản ứng với dấu hiệu cảnh báo sớm. Kết luận này trùng với phát hiện của OIG về nhân sự (tr.~12) và cảnh báo (tr.~21).
 
@@ -170,9 +170,9 @@ Ngoài danh sách OpenAlex còn có nghiên cứu của Fagnot, Ye và Desouza~\
 
 Từ bài báo, OIG và các tài liệu trên, có thể rút ra năm bài học áp dụng được cho dự án HTTT dùng vốn nhà nước:
 \begin{enumerate}
-  \item \textbf{Tách hạn chót chính trị khỏi hạn chót kỹ thuật.} Khi ngày ra mắt đã được công bố, cần ghi rõ trong điều lệ dự án đâu là mốc pháp lý bắt buộc và đâu là mốc có thể điều chỉnh. Ở HealthCare.gov, luật chỉ yêu cầu bảo hiểm có hiệu lực từ 1/1/2014, nhưng ngày 1/10/2013 được đối xử như mốc bất khả xâm phạm (OIG tr.~28; rủi ro R09). (Miền Tích hợp, Tiến độ.)
-  \item \textbf{Chỉ định một người chịu trách nhiệm cuối cùng} có quyền chốt yêu cầu. Thiếu vai trò này thì agile cũng không vận hành được~\cite{mergel2016}. (Miền Tích hợp, Nguồn lực.)
-  \item \textbf{Đưa cảnh báo độc lập lên thẳng cấp ra quyết định.} Danh sách 12 dấu hiệu của Kappelman và cộng sự~\cite{kappelman2006} có thể dùng làm phiếu kiểm tra định kỳ. Kết quả tư vấn giám sát không chỉ gửi cho bộ phận kỹ thuật (xem ma trận truyền thông, Bảng~\ref{tab:truyen-thong}). (Miền Rủi ro, Truyền thông.)
+  \item \textbf{Tách hạn chót chính trị khỏi hạn chót kỹ thuật.} Khi ngày ra mắt đã được công bố, cần ghi rõ trong điều lệ dự án đâu là mốc pháp lý bắt buộc và đâu là mốc có thể điều chỉnh. Ở HealthCare.gov, luật chỉ yêu cầu bảo hiểm có hiệu lực từ 1/1/2014, nhưng ngày 1/10/2013 được coi là mốc không thể dời (OIG tr.~28; rủi ro R09). (Miền Tích hợp, Tiến độ.)
+  \item \textbf{Chỉ định một người chịu trách nhiệm cuối cùng.} Người này có quyền chốt yêu cầu. Thiếu vai trò này thì agile cũng không vận hành được~\cite{mergel2016}. (Miền Tích hợp, Nguồn lực.)
+  \item \textbf{Đưa cảnh báo độc lập lên thẳng cấp ra quyết định.} Danh sách 12 dấu hiệu của Kappelman và cộng sự~\cite{kappelman2006} có thể dùng làm phiếu kiểm tra định kỳ. Kết quả tư vấn giám sát cần được gửi lên cấp ra quyết định, ngoài bộ phận kỹ thuật (xem ma trận truyền thông, Bảng~\ref{tab:truyen-thong}). (Miền Rủi ro, Truyền thông.)
   \item \textbf{Chia nhỏ phạm vi và hợp đồng.} Theo Goldfinch~\cite{goldfinch2007} và Flyvbjerg và cộng sự~\cite{flyvbjerg2022}, rủi ro tăng theo quy mô và theo mức phụ thuộc giữa các thành phần. Nên ra mắt theo giai đoạn hoặc theo nhóm người dùng; trong mô hình ở Mục~\ref{sec:monte-carlo}, đây là biện pháp có đóng góp lớn nhất khi kết hợp (C4). Cần kèm phép thử tải với số người dùng đồng thời lớn hơn dự báo. (Miền Phạm vi, Chất lượng, Mua sắm.)
   \item \textbf{Có năng lực kỹ thuật trong cơ quan nhà nước.} Một nhóm nhỏ kiểu đội dịch vụ số~\cite{mergel2019} giữ vai trò tích hợp hệ thống và đánh giá sản phẩm của nhà thầu, thay vì giao toàn bộ cho nhà thầu. (Miền Mua sắm, Nguồn lực.)
 \end{enumerate}
