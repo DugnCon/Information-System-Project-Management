@@ -1,0 +1,11 @@
+﻿kich_ban,emv_a,emv_b,emv_c,tot_nhat,p_hoa_von_a_b,p_hoa_von_a_c,p_hoa_von_b_c
+Cơ sở,-220.7,-68.9,-180.1,(b) Ra mắt theo giai đoạn,0.066,0.577,
+"R x0,5 (G13)",-172.3,-56.8,-168.0,(b) Ra mắt theo giai đoạn,0.085,0.768,
+"R x1,5 (G13)",-269.1,-81.0,-192.2,(b) Ra mắt theo giai đoạn,0.054,0.462,
+K = 0 (G14),-140.7,-48.9,-90.1,(b) Ra mắt theo giai đoạn,0.104,0.416,
+K = 300 (G14),-380.7,-108.9,-360.1,(b) Ra mắt theo giai đoạn,0.038,0.727,
+"B x0,5 (G13)",-198.8,-56.6,-147.2,(b) Ra mắt theo giai đoạn,0.037,0.48,
+"B x1,5 (G13)",-242.7,-81.3,-213.1,(b) Ra mắt theo giai đoạn,0.091,0.654,
+"p_b = 0,75p (G16)",-220.7,-96.5,-180.1,(b) Ra mắt theo giai đoạn,0.08,0.577,
+p_b = p (G16),-220.7,-124.1,-180.1,(b) Ra mắt theo giai đoạn,0.1,0.577,
+"p_b = p, hậu quả như (a) (G16)",-220.7,-234.5,-180.1,(c) Lùi 2 tháng,,0.577,0.501

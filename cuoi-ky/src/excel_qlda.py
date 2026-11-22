@@ -25,6 +25,22 @@ GIA_DINH = [
     ("G10", "Xác suất và tác động của 3 sự kiện rủi ro R1, R3, R4", "Lấy từ các rủi ro đã được cảnh báo trong OIG", "x0,5 / x1,5"),
     ("G11", "Mức hiệu quả của 6 biện pháp C1-C6", "Suy từ bài học OIG; không có số liệu đo trực tiếp", "Hiệu quả 75% và 50%"),
     ("G12", "Điểm P, I của rủi ro; quyền lực, quan tâm của các bên", "Đánh giá định tính của báo cáo từ mô tả trong OIG", "Không định lượng; nêu như hạn chế"),
+    ("G13", "Cây quyết định: chi phí khắc phục khi sập R = 207 - 58 - 28 = 121 triệu USD; chi phí duy trì B = 824/30 = 27,5 triệu USD/tháng",
+     "Suy từ số nguồn (OIG tr. 42, 79); không có số tiền sửa lỗi trong nguồn", "R, B x0,5 / x1,5"),
+    ("G14", "Chi phí uy tín, chính trị quy đổi của một lần sập công khai K = 100 triệu USD; công bố lùi hạn tốn 0,5K",
+     "Không đo được; đặt cùng bậc với R", "K = 0 và K = 300"),
+    ("G15", "P(sập | ra mắt đầy đủ 1/10/2013) = 0,8", "Chưa kiểm thử end-to-end; kiểm thử tải 26/9 không đạt (OIG tr. 27, 29); Monte Carlo cho P(sẵn sàng) < 0,01%",
+     "Quét p từ 0 đến 1; điểm hòa vốn"),
+    ("G16", "Ra mắt theo giai đoạn: p_b = 0,5p, hậu quả 50%, chắc chắn mất 0,5 tháng B; lùi 2 tháng: p_c = 0,5p, hậu quả R/2 + 1 tháng B + K",
+     "Mở dần theo nhóm người dùng giới hạn tải và phạm vi lỗi", "p_b = 0,75p; p_b = p; p_b = p và hậu quả như (a)"),
+    ("G17", "Nén tối đa và chi phí nén từng hoạt động (tối đa 25% thời lượng); năng suất người mới: tháng đầu năng lực 0,8, sau đó người mới đạt 50%",
+     "Schwalbe tr. 243 (khó nén quá 25%); Brooks (Schwalbe tr. 392); OIG tr. 25 (learning curve)", "Kịch bản lý tưởng x111/51"),
+    ("G18", "Fast tracking: kiểm thử G chồng lấn tối đa 1 tháng với các nhánh trước; mỗi tháng chồng lấn thêm 0,3 tháng làm lại, 5 triệu USD",
+     "Fast tracking làm tăng rủi ro làm lại (Schwalbe tr. 243)", "So sánh có và không fast tracking"),
+    ("G19", "Mã hóa 50 phát hiện OIG theo 6 nhóm nguyên nhân và miền tri thức; sơ đồ đầu mối cho số kênh truyền thông",
+     "Đánh giá của báo cáo; bảng mã hóa công khai để kiểm chứng", "Tính lại có miền phụ (trọng số 0,5)"),
+    ("G20", "Điểm tổng hợp miền = trung bình 3 chỉ số chuẩn hóa, trọng số bằng nhau",
+     "Không có cơ sở để ưu tiên chỉ số nào", "Xếp hạng Borda; bỏ lần lượt từng chỉ số"),
 ]
 
 XANH = PatternFill("solid", fgColor="DDEBF7")

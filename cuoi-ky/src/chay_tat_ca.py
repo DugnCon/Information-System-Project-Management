@@ -3,7 +3,8 @@ import runpy
 from pathlib import Path
 
 THU_TU = ["tien_do.py", "mo_phong_tien_do.py", "chi_phi.py", "rui_ro.py", "cac_ben.py", "ket_qua.py",
-          "excel_qlda.py"]
+          "cay_quyet_dinh.py", "nguyen_nhan_goc.py", "kenh_truyen_thong.py", "nen_tien_do.py",
+          "hoi_quy_dang_ky.py", "tong_hop_mien.py", "excel_qlda.py"]
 
 if __name__ == "__main__":
     goc = Path(__file__).resolve().parent
