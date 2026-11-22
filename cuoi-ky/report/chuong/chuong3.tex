@@ -223,6 +223,15 @@ CPM tất định cho ngày kết thúc 14/1/2014, sớm hơn P50 của mô ph�
 
 Hình~\ref{fig:tornado} cho thấy kiểm thử end-to-end G có tương quan hạng lớn nhất ($\rho = 0{,}70$) vì luôn nằm trên đường găng và chịu sự kiện R3. Trong các nhánh trước G, không nhánh nào chiếm ưu thế (chỉ số găng của A là 48\%, F 34\%, E1 31\%, B và E2 18\%, D 17\%). Ở kế hoạch gốc, đường găng ``di chuyển'' giữa các nhánh từ lần lặp này sang lần lặp khác, nên nếu chỉ rút ngắn một nhánh thì nhánh khác sẽ thay thế làm đường găng.
 
+\paragraph{Số lần lặp có đủ không.} Xác suất kịp hạn là một tỷ lệ ước lượng từ $N$ lần lặp độc lập, với sai số chuẩn tính theo~\eqref{eq:mc}. Với kế hoạch cải tiến, $\hat P = 0{,}730$ ở $N = 20.000$ cho $SE = 0{,}003$ và khoảng tin cậy 95\% là 72,4--73,7\%. Ở 1.000 lần lặp khoảng này còn rộng 69,1--74,7\%; từ khoảng 5.000 lần lặp ước lượng dao động trong $\pm 1$ điểm phần trăm (Hình~\ref{fig:mc-hoi-tu}). Sai số chuẩn của P50, ước lượng bằng bootstrap 500 lần, là 0,4 ngày với kế hoạch cải tiến và 0,5 ngày với kế hoạch gốc. Sai số do lấy mẫu nhỏ hơn nhiều so với độ nhạy theo giả định (mục~\ref{sec:mc-do-nhay}); muốn con số 73\% chắc hơn thì phải có dữ liệu tốt hơn cho G11, chạy thêm lần lặp không giúp được. Với kế hoạch gốc, không lần lặp nào kịp hạn ở mọi cỡ mẫu đã thử.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.78\textwidth]{mc_hoi_tu.png}
+\caption{Ước lượng xác suất kịp hạn của kế hoạch cải tiến theo số lần lặp}
+\label{fig:mc-hoi-tu}
+\end{figure}
+
 \subsection{Kế hoạch cải tiến}
 
 Kế hoạch cải tiến gồm 6 biện pháp, mỗi biện pháp lấy từ một bài học của OIG (tr.~61--66) và được chuyển thành thay đổi tham số của mô hình (Bảng~\ref{tab:bien-phap}). Mức thay đổi là giả định G11.
@@ -284,6 +293,7 @@ Bảng~\ref{tab:mc-ket-qua} cho ba kết quả:
 \end{enumerate}
 
 \subsection{Độ nhạy theo giả định}
+\label{sec:mc-do-nhay}
 
 \begin{table}[H]
 \centering
@@ -515,6 +525,15 @@ Biểu đồ nhân quả (xương cá, Ishikawa) truy vấn đề về nguyên n
 Theo nhóm (Hình~\ref{fig:xuong-ca}), kỹ thuật -- kiểm thử có nhiều phát hiện nhất (12), tiếp theo là lãnh đạo -- tổ chức, chính sách -- phạm vi, nhà thầu -- mua sắm (mỗi nhóm 9), truyền thông (7) và nguồn lực (4). Theo miền (Hình~\ref{fig:pareto}), Chất lượng đứng đầu (11 phát hiện, 22\%), sau đó là Tích hợp (8), Truyền thông (7), Phạm vi và Mua sắm (5). Sáu trên mười miền mới gom đủ 80\% số phát hiện, tức nguyên nhân dàn trải và quy tắc 80/20 không đúng ở đây. Tính thêm miền phụ (trọng số 0,5), ba miền đầu vẫn là Chất lượng, Tích hợp, rồi Truyền thông và Mua sắm đồng hạng.
 
 Hai nhóm đầu không cùng tầng nhân quả. Các lỗi kỹ thuật (lỗi code, quản lý cấu hình, không kiểm thử end-to-end) là nguyên nhân gần, xảy ra trong 2--9/2013. Các phát hiện về lãnh đạo, chính sách và mua sắm xảy ra từ 2010--2012 và tạo điều kiện cho lỗi kỹ thuật. Áp dụng ``5 whys'' cho ``không kiểm thử end-to-end'' (N34): thành phần đến muộn (OIG tr.~27) $\to$ yêu cầu chốt đến 6/2013 (tr.~21) $\to$ chính sách thay đổi liên tục, không có người duy nhất ký duyệt yêu cầu (tr.~15--16) $\to$ không có chủ dự án (tr.~10). Chuỗi này trùng với kết luận ``most critical was the absence of clear leadership'' của OIG (tr.~i).
+
+\paragraph{Các mốc theo thời gian.} Pareto đếm phát hiện nhưng không cho biết vấn đề xuất hiện lúc nào. Hình~\ref{fig:moc-thoi-gian} đếm 70 mốc của dòng thời gian OIG (tệp \texttt{data/moc\_thoi\_gian.csv}) theo miền và nửa năm. Trong 39 mốc trước ngày ra mắt, 25 mốc (64\%) rơi vào 12 tháng cuối. Mức dồn về cuối khác nhau giữa các miền: Chất lượng 7/8 mốc và Phạm vi 8/10 mốc nằm trong 12 tháng cuối, trong khi Mua sắm (2/5), Rủi ro (3/6) và Các bên liên quan (1/3) có mốc từ 2010--2012. Các mốc về hợp đồng, cảnh báo rủi ro và tổ chức xuất hiện sớm; các mốc về kiểm thử và lỗi chỉ dày lên từ giữa 2013. Phạm vi cũng dồn về cuối vì việc chốt chính sách và cắt phạm vi diễn ra trong năm 2013. Tích hợp không có mốc nào trước ngày ra mắt, vì vấn đề của miền này là thiếu một vai trò (đơn vị tích hợp), điều không ghi được thành một mốc. Phân bố này khớp một phần với phân tầng ở trên: tín hiệu về Mua sắm và Rủi ro có từ sớm, còn Chất lượng là nơi vấn đề biểu hiện muộn. Dòng thời gian của OIG là danh sách mốc do OIG chọn, không phải toàn bộ sự kiện, và giai đoạn gần ngày ra mắt được ghi chi tiết hơn, nên hình chỉ dùng để so sánh giữa các miền, không dùng để đo tần suất tuyệt đối.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{moc_theo_mien_nua_nam.png}
+\caption{Số mốc trong dòng thời gian OIG theo miền tri thức và nửa năm}
+\label{fig:moc-thoi-gian}
+\end{figure}
 
 \section{Số kênh truyền thông và vai trò của đơn vị tích hợp}
 \label{sec:kenh-truyen-thong}
