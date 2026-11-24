@@ -8,7 +8,13 @@ Chương này áp dụng các kỹ thuật ở Mục~\ref{sec:ky-thuat} lên d�
 
 \subsection{Dữ liệu và quy trình}
 
-Dữ liệu đầu vào gồm ba file CSV trong thư mục \texttt{data/}, mọi số đều gõ lại từ nguồn kèm số trang: \texttt{moc\_thoi\_gian.csv} (70 mốc 2010--2015 từ Phụ lục B và thân bài OIG~\cite{oig2016}), \texttt{hop\_dong.csv} (giá trị hợp đồng, OIG tr.~42--43, 79) và \texttt{dang\_ky.csv} (số người chọn gói tại 7 thời điểm, ASPE~\cite{aspe2013nov,aspe2013dec,aspe2014jan,aspe2014feb,aspe2014mar,aspe2014may}); file \texttt{nguon/du\_kien.md} ghi các dữ kiện kèm trang và các mục ``không có trong nguồn''. Phân tích viết bằng Python (numpy, pandas, scipy, matplotlib, openpyxl) trong 13 script: \texttt{tien\_do.py} (WBS, lịch, Gantt, file MS Project XML), \texttt{mo\_phong\_tien\_do.py} (CPM, Monte Carlo, độ nhạy), \texttt{chi\_phi.py} (hợp đồng, đường cơ sở, EVM), \texttt{rui\_ro.py}, \texttt{cac\_ben.py}, \texttt{ket\_qua.py} (số đăng ký, dashboard), sáu script cho các phân tích ở Mục~\ref{sec:hoi-quy}--\ref{sec:dong-gop-mien} (hồi quy, nén tiến độ, cây quyết định, nguyên nhân gốc, kênh truyền thông, tổng hợp miền) và \texttt{excel\_qlda.py} (file \texttt{quan-ly-du-an.xlsx} 12 sheet, sheet Cost-EVM dùng công thức Excel). Lệnh \texttt{python src/chay\_tat\_ca.py} chạy lại toàn bộ và cho cùng kết quả vì mô phỏng dùng hạt giống cố định (seed 2013).
+Dữ liệu đầu vào gồm ba file CSV trong thư mục \texttt{data/}, mọi số đều gõ lại từ nguồn kèm số trang: \texttt{moc\_thoi\_gian.csv} (70 mốc 2010--2015 từ Phụ lục B và thân bài OIG~\cite{oig2016}), \texttt{hop\_dong.csv} (giá trị hợp đồng, OIG tr.~42--43, 79) và \texttt{dang\_ky.csv} (số người chọn gói tại 7 thời điểm, ASPE~\cite{aspe2013nov,aspe2013dec,aspe2014jan,aspe2014feb,aspe2014mar,aspe2014may}); file \texttt{nguon/du\_kien.md} ghi các dữ kiện kèm trang và các mục ``không có trong nguồn''. Mọi phép tính được làm bằng phần mềm ứng dụng, mỗi số trong báo cáo đều kiểm tra lại được bằng cách mở tệp tương ứng:
+\begin{itemize}
+  \item \textbf{Microsoft Excel} (công thức trong ô, Solver, biểu đồ): \texttt{excel/tien-do-chi-phi.xlsx} gồm WBS, Gantt, độ trễ mốc, SPI($t$), EVM, đường cơ sở chi phí, CPM, nén tiến độ giải bằng Solver (Simplex LP) và số kênh truyền thông; \texttt{excel/rui-ro-quyet-dinh.xlsx} gồm ma trận rủi ro, cây quyết định EMV (Data Table cho độ nhạy), Pareto, xương cá, bản đồ nhiệt các mốc và tổng hợp miền; \texttt{excel/dang-ky-tai-lieu.xlsx} gồm số đăng ký, hồi quy gián đoạn (LINEST), thống kê tài liệu, luật Bradford và kiểm định $\chi^2$; \texttt{quan-ly-du-an/quan-ly-du-an.xlsx} chứa chín sản phẩm quản lý dự án và dashboard.
+  \item \textbf{RiskyProject 8}: mô phỏng Monte Carlo tiến độ trên mạng 9 hoạt động; tham số của từng kịch bản lập trong \texttt{excel/monte-carlo-riskyproject.xlsx} và xuất sang định dạng MS Project XML (\texttt{riskyproject/}).
+  \item \textbf{VOSviewer 1.6.21}: bản đồ thuật ngữ và mạng ghép cặp thư mục ở Chương~\ref{chuong:tai-lieu}.
+\end{itemize}
+Ô nền vàng trong các workbook là số nhập từ nguồn hoặc giả định (có ghi trang hoặc mã G), các ô còn lại là công thức.
 
 \subsection{Số từ nguồn và số do báo cáo ước lượng}
 
@@ -89,7 +95,7 @@ Nếu chỉ nhìn ngày ra mắt, SPI(t) bằng 1. Nếu lấy mốc ``hệ th�
 
 \subsection{Mạng công việc và CPM}
 
-Để phân tích đường găng, giai đoạn xây dựng 10/2011--10/2013 được rút gọn thành 9 hoạt động (Bảng~\ref{tab:mc-dau-vao}). Thời lượng tính bằng tháng kể từ 30/9/2011; hạn 1/10/2013 ứng với tháng 24,03 và hạn ban đầu 1/7/2013 ứng với tháng 21,04. Hai hoạt động có ngày bắt đầu cố định theo hợp đồng: EIDM (ký 18/6/2012, tháng 8,6), hạ tầng (Terremark từ 11/2012, tháng 13). Ước lượng PERT là giả định G9, được hiệu chỉnh sao cho giá trị khả dĩ nhất $m$ gần với thời lượng quan sát được trong OIG (cột cuối).
+Để phân tích đường găng, giai đoạn xây dựng 10/2011--10/2013 được rút gọn thành 9 hoạt động (Bảng~\ref{tab:mc-dau-vao}). Thời lượng tính bằng tháng kể từ 30/9/2011; hạn 1/10/2013 ứng với tháng 24,05 và hạn ban đầu 1/7/2013 ứng với tháng 21,03. Hai hoạt động có ngày bắt đầu cố định theo hợp đồng: EIDM (ký 18/6/2012, tháng 8,6), hạ tầng (Terremark từ 11/2012, tháng 13). Ước lượng PERT là giả định G9, được hiệu chỉnh sao cho giá trị khả dĩ nhất $m$ gần với thời lượng quan sát được trong OIG (cột cuối).
 
 \begin{table}[H]
 \centering
@@ -414,7 +420,7 @@ Theo M1, sau 1/12/2013 tỷ số tốc độ FFM/SBM tăng khoảng 4,3 lần ($
 \section{Nén tiến độ: crashing, fast tracking và việc điều thêm người}
 \label{sec:nen-tien-do}
 
-Schwalbe nêu hai kỹ thuật rút ngắn lịch: \emph{crashing} (thêm nguồn lực cho công việc găng, đổi chi phí lấy thời gian) và \emph{fast tracking} (làm song song những việc vốn tuần tự, đổi lại rủi ro làm lại), và lưu ý rất khó rút ngắn một lịch hợp lý quá 25\%~\cite[chương~6]{schwalbe2019}. Câu hỏi là trên mạng CPM ở Bảng~\ref{tab:cpm} (kết thúc tháng 27,5), hai kỹ thuật này có đưa được về hạn tháng 24,03 không.
+Schwalbe nêu hai kỹ thuật rút ngắn lịch: \emph{crashing} (thêm nguồn lực cho công việc găng, đổi chi phí lấy thời gian) và \emph{fast tracking} (làm song song những việc vốn tuần tự, đổi lại rủi ro làm lại), và lưu ý rất khó rút ngắn một lịch hợp lý quá 25\%~\cite[chương~6]{schwalbe2019}. Câu hỏi là trên mạng CPM ở Bảng~\ref{tab:cpm} (kết thúc tháng 27,5), hai kỹ thuật này có đưa được về hạn tháng 24,05 không.
 
 Với $s_j$ là thời điểm bắt đầu, $x_j$ số tháng nén của hoạt động $j$, $o$ số tháng kiểm thử G bắt đầu sớm (chồng lấn với các nhánh trước), chi phí nén nhỏ nhất để kết thúc trước $T$ là nghiệm của bài toán quy hoạch tuyến tính
 \begin{equation}
@@ -431,7 +437,7 @@ Phần thứ hai mô phỏng việc CMS điều thêm 60 người vào đội 51
 
 \begin{table}[H]
 \centering
-\caption{Kết quả nén tiến độ trên mạng CPM kế hoạch gốc (tháng từ 30/9/2011; hạn 24,03)}
+\caption{Kết quả nén tiến độ trên mạng CPM kế hoạch gốc (tháng từ 30/9/2011; hạn 24,05)}
 \label{tab:nen-tien-do}
 \footnotesize
 \begin{tabularx}{\textwidth}{@{}Xccrc@{}}
@@ -460,7 +466,7 @@ Brooks + fast tracking & 25,5 & 15/11/2013 & 60 & Trễ 45 ngày \\
 \label{fig:nen-tien-do}
 \end{figure}
 
-Có ba kết quả. Thứ nhất, kể cả khi nén từ lúc lập kế hoạch, crashing chỉ rút được khoảng 2,5 tháng, thêm fast tracking được 3,2 tháng, vẫn thiếu khoảng 8 ngày so với 3,47 tháng cần rút. Lý do là nhánh hạ tầng F bắt đầu cố định ở tháng 13 (Terremark từ 11/2012): nén F, G, H tối đa vẫn được $13 + 9 + 2{,}25 + 0{,}75 = 25$ tháng. Chỉ khi ký hợp đồng hạ tầng sớm 4 tháng (C6) thì nén mới đủ, và chi phí để kịp hạn (46,5 triệu USD theo G17) còn thấp hơn chi phí nén tối đa của hai kịch bản kia. Giới hạn ở đây đến từ quyết định mua sắm hạ tầng muộn. Thứ hai, điều 60 người ở tháng 22 không đủ ngay cả khi coi người là hoán đổi được; có hiệu ứng Brooks thì chỉ rút được 47--60 ngày. Thứ ba, theo Hình~\ref{fig:nen-tien-do} (phải), trong mô hình, lần điều người muộn nhất còn kịp hạn là đầu 7/2013 (tháng 21,1) nếu lý tưởng và khoảng 22/2/2013 (tháng 16,8) nếu có hiệu ứng Brooks, sớm hơn thực tế khoảng 5 tháng. CMS ``kịp'' ngày 1/10/2013 bằng cách bỏ phần lớn G và H (không kiểm thử end-to-end, ATO tạm), tức là đã cắt phạm vi thay vì nén lịch.
+Có ba kết quả. Thứ nhất, kể cả khi nén từ lúc lập kế hoạch, crashing chỉ rút được khoảng 2,5 tháng, thêm fast tracking được 3,2 tháng, vẫn thiếu khoảng 8 ngày so với 3,45 tháng cần rút. Lý do là nhánh hạ tầng F bắt đầu cố định ở tháng 13 (Terremark từ 11/2012): nén F, G, H tối đa vẫn được $13 + 9 + 2{,}25 + 0{,}75 = 25$ tháng. Chỉ khi ký hợp đồng hạ tầng sớm 4 tháng (C6) thì nén mới đủ, và chi phí để kịp hạn (46,5 triệu USD theo G17) còn thấp hơn chi phí nén tối đa của hai kịch bản kia. Giới hạn ở đây đến từ quyết định mua sắm hạ tầng muộn. Thứ hai, điều 60 người ở tháng 22 không đủ ngay cả khi coi người là hoán đổi được; có hiệu ứng Brooks thì chỉ rút được 47--60 ngày. Thứ ba, theo Hình~\ref{fig:nen-tien-do} (phải), trong mô hình, lần điều người muộn nhất còn kịp hạn là đầu 7/2013 (tháng 21,1) nếu lý tưởng và khoảng 22/2/2013 (tháng 16,8) nếu có hiệu ứng Brooks, sớm hơn thực tế khoảng 5 tháng. CMS ``kịp'' ngày 1/10/2013 bằng cách bỏ phần lớn G và H (không kiểm thử end-to-end, ATO tạm), tức là đã cắt phạm vi thay vì nén lịch.
 
 \section{Phân tích quyết định ra mắt bằng cây quyết định}
 \label{sec:cay-quyet-dinh}
@@ -506,7 +512,7 @@ Trong mô hình, ra mắt theo giai đoạn có EMV tốt nhất ($-69$ so với
 \section{Phân tích nguyên nhân gốc: biểu đồ xương cá và Pareto}
 \label{sec:nguyen-nhan-goc}
 
-Biểu đồ nhân quả (xương cá, Ishikawa) truy vấn đề về nguyên nhân gốc theo nhóm; biểu đồ Pareto xếp các nhóm theo tần suất để tìm số ít nhóm gây ra phần lớn vấn đề (quy tắc 80/20)~\cite[chương~8]{schwalbe2019}. Báo cáo mã hóa 50 phát hiện của OIG là \emph{nguyên nhân} của sự cố ra mắt (không tính hệ quả như tải gấp 5 lần, website sập), mỗi phát hiện có trang OIG, một trong sáu nhóm nguyên nhân, một miền tri thức chính và có thể một miền phụ. Bảng mã hóa ở \texttt{ket-qua/bang/ma\_hoa\_nguyen\_nhan.csv}; việc xếp nhóm và miền là đánh giá của báo cáo (G19).
+Biểu đồ nhân quả (xương cá, Ishikawa) truy vấn đề về nguyên nhân gốc theo nhóm; biểu đồ Pareto xếp các nhóm theo tần suất để tìm số ít nhóm gây ra phần lớn vấn đề (quy tắc 80/20)~\cite[chương~8]{schwalbe2019}. Báo cáo mã hóa 50 phát hiện của OIG là \emph{nguyên nhân} của sự cố ra mắt (không tính hệ quả như tải gấp 5 lần, website sập), mỗi phát hiện có trang OIG, một trong sáu nhóm nguyên nhân, một miền tri thức chính và có thể một miền phụ. Bảng mã hóa ở sheet ``Nguyên nhân OIG'' của \texttt{excel/rui-ro-quyet-dinh.xlsx}; việc xếp nhóm và miền là đánh giá của báo cáo (G19).
 
 \begin{figure}[!htbp]
 \centering

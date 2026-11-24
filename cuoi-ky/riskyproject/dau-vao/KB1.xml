@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Project xmlns="http://schemas.microsoft.com/project">
+  <Name>HealthCare.gov KB1</Name><Title>Gốc + C1</Title>
+  <ScheduleFromStart>1</ScheduleFromStart><StartDate>2011-09-30T08:00:00</StartDate>
+  <CalendarUID>1</CalendarUID><DefaultStartTime>08:00:00</DefaultStartTime><DefaultFinishTime>17:00:00</DefaultFinishTime>
+  <MinutesPerDay>480</MinutesPerDay><MinutesPerWeek>3360</MinutesPerWeek><DaysPerMonth>30</DaysPerMonth>
+  <DurationFormat>7</DurationFormat><WeekStartDay>1</WeekStartDay>
+  <ExtendedAttributes>
+    <ExtendedAttribute><FieldID>188743783</FieldID><FieldName>Duration1</FieldName><Alias>Thap</Alias></ExtendedAttribute>
+    <ExtendedAttribute><FieldID>188743784</FieldID><FieldName>Duration2</FieldName><Alias>Kha di</Alias></ExtendedAttribute>
+    <ExtendedAttribute><FieldID>188743785</FieldID><FieldName>Duration3</FieldName><Alias>Cao</Alias></ExtendedAttribute>
+  </ExtendedAttributes>
+  <Calendars><Calendar><UID>1</UID><Name>Lich 7 ngay</Name><IsBaseCalendar>1</IsBaseCalendar><WeekDays><WeekDay><DayType>1</DayType><DayWorking>1</DayWorking><WorkingTimes><WorkingTime><FromTime>08:00:00</FromTime><ToTime>12:00:00</ToTime></WorkingTime><WorkingTime><FromTime>13:00:00</FromTime><ToTime>17:00:00</ToTime></WorkingTime></WorkingTimes></WeekDay><WeekDay><DayType>2</DayType><DayWorking>1</DayWorking><WorkingTimes><WorkingTime><FromTime>08:00:00</FromTime><ToTime>12:00:00</ToTime></WorkingTime><WorkingTime><FromTime>13:00:00</FromTime><ToTime>17:00:00</ToTime></WorkingTime></WorkingTimes></WeekDay><WeekDay><DayType>3</DayType><DayWorking>1</DayWorking><WorkingTimes><WorkingTime><FromTime>08:00:00</FromTime><ToTime>12:00:00</ToTime></WorkingTime><WorkingTime><FromTime>13:00:00</FromTime><ToTime>17:00:00</ToTime></WorkingTime></WorkingTimes></WeekDay><WeekDay><DayType>4</DayType><DayWorking>1</DayWorking><WorkingTimes><WorkingTime><FromTime>08:00:00</FromTime><ToTime>12:00:00</ToTime></WorkingTime><WorkingTime><FromTime>13:00:00</FromTime><ToTime>17:00:00</ToTime></WorkingTime></WorkingTimes></WeekDay><WeekDay><DayType>5</DayType><DayWorking>1</DayWorking><WorkingTimes><WorkingTime><FromTime>08:00:00</FromTime><ToTime>12:00:00</ToTime></WorkingTime><WorkingTime><FromTime>13:00:00</FromTime><ToTime>17:00:00</ToTime></WorkingTime></WorkingTimes></WeekDay><WeekDay><DayType>6</DayType><DayWorking>1</DayWorking><WorkingTimes><WorkingTime><FromTime>08:00:00</FromTime><ToTime>12:00:00</ToTime></WorkingTime><WorkingTime><FromTime>13:00:00</FromTime><ToTime>17:00:00</ToTime></WorkingTime></WorkingTimes></WeekDay><WeekDay><DayType>7</DayType><DayWorking>1</DayWorking><WorkingTimes><WorkingTime><FromTime>08:00:00</FromTime><ToTime>12:00:00</ToTime></WorkingTime><WorkingTime><FromTime>13:00:00</FromTime><ToTime>17:00:00</ToTime></WorkingTime></WorkingTimes></WeekDay></WeekDays></Calendar></Calendars>
+  <Tasks>
+    <Task><UID>1</UID><ID>1</ID><Name>A Chọn nền tảng, kiến trúc (MarkLogic)</Name><Type>1</Type><IsNull>0</IsNull><OutlineNumber>1</OutlineNumber><OutlineLevel>1</OutlineLevel>
+      <Start>2011-09-30T08:00:00</Start><Finish>2011-12-30T08:00:00</Finish><Duration>PT730H24M0S</Duration><DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone><Summary>0</Summary><Estimated>0</Estimated><ConstraintType>0</ConstraintType>
+      <ExtendedAttribute><FieldID>188743783</FieldID><Value>PT487H12M0S</Value><DurationFormat>7</DurationFormat></ExtendedAttribute>
+      <ExtendedAttribute><FieldID>188743784</FieldID><Value>PT730H24M0S</Value><DurationFormat>7</DurationFormat></ExtendedAttribute>
+      <ExtendedAttribute><FieldID>188743785</FieldID><Value>PT1217H36M0S</Value><DurationFormat>7</DurationFormat></ExtendedAttribute>
+    </Task>
+    <Task><UID>2</UID><ID>2</ID><Name>B Xác định, chốt yêu cầu và chính sách</Name><Type>1</Type><IsNull>0</IsNull><OutlineNumber>2</OutlineNumber><OutlineLevel>1</OutlineLevel>
+      <Start>2011-09-30T08:00:00</Start><Finish>2012-09-29T08:00:00</Finish><Duration>PT2922H24M0S</Duration><DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone><Summary>0</Summary><Estimated>0</Estimated><ConstraintType>0</ConstraintType>
+      <ExtendedAttribute><FieldID>188743783</FieldID><Value>PT2191H12M0S</Value><DurationFormat>7</DurationFormat></ExtendedAttribute>
+      <ExtendedAttribute><FieldID>188743784</FieldID><Value>PT2922H24M0S</Value><DurationFormat>7</DurationFormat></ExtendedAttribute>
+      <ExtendedAttribute><FieldID>188743785</FieldID><Value>PT3652H48M0S</Value><DurationFormat>7</DurationFormat></ExtendedAttribute>
+    </Task>
+    <Task><UID>3</UID><ID>3</ID><Name>C Xây EIDM đến ATO</Name><Type>1</Type><IsNull>0</IsNull><OutlineNumber>3</OutlineNumber><OutlineLevel>1</OutlineLevel>
+      <Start>2012-06-18T08:00:00</Start><Finish>2013-03-19T08:00:00</Finish><Duration>PT2191H12M0S</Duration><DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone><Summary>0</Summary><Estimated>0</Estimated><ConstraintType>4</ConstraintType><ConstraintDate>2012-06-18T08:00:00</ConstraintDate>
+      <ExtendedAttribute><FieldID>188743783</FieldID><Value>PT1704H48M0S</Value><DurationFormat>7</DurationFormat></ExtendedAttribute>
+      <ExtendedAttribute><FieldID>188743784</FieldID><Value>PT2191H12M0S</Value><DurationFormat>7</DurationFormat></ExtendedAttribute>
+      <ExtendedAttribute><FieldID>188743785</FieldID><Value>PT2922H24M0S</Value><DurationFormat>7</DurationFormat></ExtendedAttribute>
+    </Task>
+    <Task><UID>4</UID><ID>4</ID><Name>D Xây Data Services Hub đến ATO</Name><Type>1</Type><IsNull>0</IsNull><OutlineNumber>4</OutlineNumber><OutlineLevel>1</OutlineLevel>
+      <Start>2011-12-30T08:00:00</Start><Finish>2013-08-30T08:00:00</Finish><Duration>PT4870H24M0S</Duration><DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone><Summary>0</Summary><Estimated>0</Estimated><ConstraintType>0</ConstraintType><PredecessorLink><PredecessorUID>1</PredecessorUID><Type>1</Type><CrossProject>0</CrossProject><LinkLag>0</LinkLag><LagFormat>7</LagFormat></PredecessorLink>
+      <ExtendedAttribute><FieldID>188743783</FieldID><Value>PT4139H12M0S</Value><DurationFormat>7</DurationFormat></ExtendedAttribute>
+      <ExtendedAttribute><FieldID>188743784</FieldID><Value>PT4870H24M0S</Value><DurationFormat>7</DurationFormat></ExtendedAttribute>
+      <ExtendedAttribute><FieldID>188743785</FieldID><Value>PT5844H0M0S</Value><DurationFormat>7</DurationFormat></ExtendedAttribute>
+    </Task>
+    <Task><UID>5</UID><ID>5</ID><Name>E1 Xây phần lõi FFM</Name><Type>1</Type><IsNull>0</IsNull><OutlineNumber>5</OutlineNumber><OutlineLevel>1</OutlineLevel>
+      <Start>2011-12-30T08:00:00</Start><Finish>2013-07-31T08:00:00</Finish><Duration>PT4626H24M0S</Duration><DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone><Summary>0</Summary><Estimated>0</Estimated><ConstraintType>0</ConstraintType><PredecessorLink><PredecessorUID>1</PredecessorUID><Type>1</Type><CrossProject>0</CrossProject><LinkLag>0</LinkLag><LagFormat>7</LagFormat></PredecessorLink>
+      <ExtendedAttribute><FieldID>188743783</FieldID><Value>PT3896H0M0S</Value><DurationFormat>7</DurationFormat></ExtendedAttribute>
+      <ExtendedAttribute><FieldID>188743784</FieldID><Value>PT4626H24M0S</Value><DurationFormat>7</DurationFormat></ExtendedAttribute>
+      <ExtendedAttribute><FieldID>188743785</FieldID><Value>PT5844H0M0S</Value><DurationFormat>7</DurationFormat></ExtendedAttribute>
+    </Task>
+    <Task><UID>6</UID><ID>6</ID><Name>E2 Hoàn thiện FFM theo yêu cầu đã chốt</Name><Type>1</Type><IsNull>0</IsNull><OutlineNumber>6</OutlineNumber><OutlineLevel>1</OutlineLevel>
+      <Start>2012-09-29T08:00:00</Start><Finish>2012-12-30T08:00:00</Finish><Duration>PT730H24M0S</Duration><DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone><Summary>0</Summary><Estimated>0</Estimated><ConstraintType>0</ConstraintType><PredecessorLink><PredecessorUID>2</PredecessorUID><Type>1</Type><CrossProject>0</CrossProject><LinkLag>0</LinkLag><LagFormat>7</LagFormat></PredecessorLink>
+      <ExtendedAttribute><FieldID>188743783</FieldID><Value>PT487H12M0S</Value><DurationFormat>7</DurationFormat></ExtendedAttribute>
+      <ExtendedAttribute><FieldID>188743784</FieldID><Value>PT730H24M0S</Value><DurationFormat>7</DurationFormat></ExtendedAttribute>
+      <ExtendedAttribute><FieldID>188743785</FieldID><Value>PT1217H36M0S</Value><DurationFormat>7</DurationFormat></ExtendedAttribute>
+    </Task>
+    <Task><UID>7</UID><ID>7</ID><Name>F Hạ tầng và năng lực tải</Name><Type>1</Type><IsNull>0</IsNull><OutlineNumber>7</OutlineNumber><OutlineLevel>1</OutlineLevel>
+      <Start>2012-10-30T08:00:00</Start><Finish>2013-09-14T08:00:00</Finish><Duration>PT2556H48M0S</Duration><DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone><Summary>0</Summary><Estimated>0</Estimated><ConstraintType>4</ConstraintType><ConstraintDate>2012-10-30T08:00:00</ConstraintDate>
+      <ExtendedAttribute><FieldID>188743783</FieldID><Value>PT1948H0M0S</Value><DurationFormat>7</DurationFormat></ExtendedAttribute>
+      <ExtendedAttribute><FieldID>188743784</FieldID><Value>PT2556H48M0S</Value><DurationFormat>7</DurationFormat></ExtendedAttribute>
+      <ExtendedAttribute><FieldID>188743785</FieldID><Value>PT3165H36M0S</Value><DurationFormat>7</DurationFormat></ExtendedAttribute>
+    </Task>
+    <Task><UID>8</UID><ID>8</ID><Name>G Kiểm thử tích hợp end-to-end, hiệu năng</Name><Type>1</Type><IsNull>0</IsNull><OutlineNumber>8</OutlineNumber><OutlineLevel>1</OutlineLevel>
+      <Start>2013-09-14T08:00:00</Start><Finish>2013-12-15T08:00:00</Finish><Duration>PT730H24M0S</Duration><DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone><Summary>0</Summary><Estimated>0</Estimated><ConstraintType>0</ConstraintType><PredecessorLink><PredecessorUID>3</PredecessorUID><Type>1</Type><CrossProject>0</CrossProject><LinkLag>0</LinkLag><LagFormat>7</LagFormat></PredecessorLink><PredecessorLink><PredecessorUID>4</PredecessorUID><Type>1</Type><CrossProject>0</CrossProject><LinkLag>0</LinkLag><LagFormat>7</LagFormat></PredecessorLink><PredecessorLink><PredecessorUID>5</PredecessorUID><Type>1</Type><CrossProject>0</CrossProject><LinkLag>0</LinkLag><LagFormat>7</LagFormat></PredecessorLink><PredecessorLink><PredecessorUID>6</PredecessorUID><Type>1</Type><CrossProject>0</CrossProject><LinkLag>0</LinkLag><LagFormat>7</LagFormat></PredecessorLink><PredecessorLink><PredecessorUID>7</PredecessorUID><Type>1</Type><CrossProject>0</CrossProject><LinkLag>0</LinkLag><LagFormat>7</LagFormat></PredecessorLink>
+      <ExtendedAttribute><FieldID>188743783</FieldID><Value>PT487H12M0S</Value><DurationFormat>7</DurationFormat></ExtendedAttribute>
+      <ExtendedAttribute><FieldID>188743784</FieldID><Value>PT730H24M0S</Value><DurationFormat>7</DurationFormat></ExtendedAttribute>
+      <ExtendedAttribute><FieldID>188743785</FieldID><Value>PT974H24M0S</Value><DurationFormat>7</DurationFormat></ExtendedAttribute>
+    </Task>
+    <Task><UID>9</UID><ID>9</ID><Name>H Kiểm thử bảo mật và ATO đầy đủ</Name><Type>1</Type><IsNull>0</IsNull><OutlineNumber>9</OutlineNumber><OutlineLevel>1</OutlineLevel>
+      <Start>2013-12-15T08:00:00</Start><Finish>2014-01-14T08:00:00</Finish><Duration>PT243H12M0S</Duration><DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone><Summary>0</Summary><Estimated>0</Estimated><ConstraintType>0</ConstraintType><PredecessorLink><PredecessorUID>8</PredecessorUID><Type>1</Type><CrossProject>0</CrossProject><LinkLag>0</LinkLag><LagFormat>7</LagFormat></PredecessorLink>
+      <ExtendedAttribute><FieldID>188743783</FieldID><Value>PT121H36M0S</Value><DurationFormat>7</DurationFormat></ExtendedAttribute>
+      <ExtendedAttribute><FieldID>188743784</FieldID><Value>PT243H12M0S</Value><DurationFormat>7</DurationFormat></ExtendedAttribute>
+      <ExtendedAttribute><FieldID>188743785</FieldID><Value>PT487H12M0S</Value><DurationFormat>7</DurationFormat></ExtendedAttribute>
+    </Task>
+  </Tasks>
+</Project>

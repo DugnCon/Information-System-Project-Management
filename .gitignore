@@ -34,3 +34,6 @@ quan-ly-du-an/README.md
 *.bcf
 *.run.xml
 report/main.pdf
+
+# Tệp khóa của Office
+~$*
