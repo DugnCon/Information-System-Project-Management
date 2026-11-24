@@ -15,7 +15,7 @@
   - `monte-carlo-riskyproject.xlsx`: tham số các kịch bản Monte Carlo và CPM tất định.
 - `quan-ly-du-an/`:
   - `quan-ly-du-an.xlsx`: chín sản phẩm quản lý dự án và dashboard.
-  - `healthcare_gov.xml`: lịch dự án định dạng MS Project.
+  - `healthcare_gov.mpp` (và bản `healthcare_gov.xml` cho ProjectLibre): lịch dự án lập trong Microsoft Project.
 - `riskyproject/`: mô phỏng Monte Carlo bằng RiskyProject 8.
   - Hướng dẫn chạy: `HUONG_DAN.md`.
   - Tệp đầu vào: `dau-vao/`.

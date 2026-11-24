@@ -95,7 +95,14 @@ WBS được dựng theo các mốc có trong OIG, gồm 8 nhóm cấp 1 và 34 
 \section{Lịch dự án và biểu đồ Gantt}
 \label{sec:gantt}
 
-Lịch được ghi vào file MS Project XML (\texttt{quan-ly-du-an/healthcare\_gov.xml}, định dạng MSPDI, lịch tên ``Standard'') với hai đường cơ sở: Baseline là kế hoạch ban đầu ra mắt 1/7/2013, Baseline1 là kế hoạch sau khi dời sang 1/10/2013 (OIG EN 67, tr.~80). Mỗi công việc có ngày thực tế (ActualStart, ActualFinish), liên kết FS với công việc trước, và các trường tùy biến ghi nguồn, đơn vị thực hiện, loại số liệu kế hoạch (``nguồn'', ``suy ra'' hoặc ``giả định G1--G4''). Hình~\ref{fig:gantt} là biểu đồ Gantt kế hoạch -- thực tế.
+Lịch được lập trong Microsoft Project (\texttt{quan-ly-du-an/healthcare\_gov.mpp}, kèm bản MS Project XML \texttt{healthcare\_gov.xml} mở được bằng ProjectLibre) với hai đường cơ sở: Baseline là kế hoạch ban đầu ra mắt 1/7/2013, Baseline1 là kế hoạch sau khi dời sang 1/10/2013 (OIG EN 67, tr.~80). Mỗi công việc có ngày thực tế (ActualStart, ActualFinish), liên kết FS với công việc trước, và các trường tùy biến ghi nguồn, đơn vị thực hiện, loại số liệu kế hoạch (``nguồn'', ``suy ra'' hoặc ``giả định G1--G4''). Hình~\ref{fig:msp-gantt} là chế độ xem Tracking Gantt của 42 công việc trong MS Project, gồm liên kết phụ thuộc và phần trăm hoàn thành; Hình~\ref{fig:gantt} vẽ lại các công việc chính để so sánh trực tiếp kế hoạch và thực tế.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{msp_tracking_gantt.png}
+\caption{Lịch dự án HealthCare.gov trong Microsoft Project (chế độ xem Tracking Gantt, 2010--2015)}
+\label{fig:msp-gantt}
+\end{figure}
 
 \begin{figure}[!htbp]
 \centering

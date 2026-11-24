@@ -143,7 +143,7 @@ Tổng & 112 & 296 & & \\
 
 \subsection{Bản đồ tri thức bằng VOSviewer}
 
-Để kiểm tra cách gán theo từ khóa ở trên bằng một công cụ chuyên dụng, báo cáo dùng VOSviewer~1.6.21 với dữ liệu OpenAlex của 415 bài trích dẫn (tiêu đề, tóm tắt và danh mục tham chiếu). Hai bản đồ được tạo và lưu tự động bằng tham số dòng lệnh của VOSviewer. Script tạo dữ liệu đầu vào nằm trong thư mục \texttt{src}.
+Để kiểm tra cách gán theo từ khóa ở trên bằng một công cụ chuyên dụng, báo cáo dùng VOSviewer~1.6.21 với dữ liệu OpenAlex của 415 bài trích dẫn (tiêu đề, tóm tắt và danh mục tham chiếu). VOSviewer đọc trực tiếp các tệp JSON trả về từ API OpenAlex (mục JSON của trình Create Map), nên mọi bước từ trích thuật ngữ, ghép cặp đến phân cụm đều do VOSviewer thực hiện. Tệp map, network và thesaurus lưu trong \texttt{ket-qua/vosviewer}.
 
 \textbf{Bản đồ đồng xuất hiện thuật ngữ} (Hình~\ref{fig:vos-chu-de}). Đầu vào là tiêu đề và tóm tắt, đếm nhị phân, giữ 55 thuật ngữ xuất hiện ít nhất 12 lần. Tệp thesaurus gộp từ đồng nghĩa, bỏ các từ chung về phương pháp và đổi nhãn sang tiếng Việt. Kỹ thuật phân cụm của VOSviewer chia các thuật ngữ thành ba cụm:
 \begin{itemize}
@@ -160,12 +160,19 @@ Ba cụm này khớp với ba hướng đã nêu ở trên: thất bại và th�
 \label{fig:vos-chu-de}
 \end{figure}
 
-\textbf{Mạng ghép cặp thư mục} (Hình~\ref{fig:vos-ghep-cap}). Hai bài được nối với nhau khi có ít nhất hai tài liệu tham chiếu chung (không tính bài báo trục); độ mạnh liên kết bằng số tài liệu chung. Mạng gồm 120 bài được trích nhiều nhất; thành phần liên thông lớn nhất có 104 bài, chia thành 10 cụm. Cụm lớn nhất (28 bài) là agile và đổi mới trong chính phủ, quanh Mergel (2016, 2019) và Toots (2019); tiếp theo là cụm chấp nhận chính phủ điện tử (20 bài). Hướng gần với môn học nhất là cụm 10 bài về quản lý dự án và chuyển đổi quy mô lớn, quanh Janssen (2016) và Hafseld (2021, 2022). Một cụm 10 bài khác gồm Schedler (2019) và các bài sau này của chính Anthopoulos (2016, 2017, 2021). Kích thước nút tỷ lệ với số lần được trích của bài.
+\textbf{Mạng ghép cặp thư mục} (Hình~\ref{fig:vos-ghep-cap}). Hai bài được nối với nhau khi có tài liệu tham chiếu chung; độ mạnh liên kết bằng số tài liệu chung (đếm đầy đủ). Mạng gồm 152 bài được trích ít nhất 10 lần. Vì bài nào cũng trích bài báo trục, mọi cặp đều có ít nhất một tham chiếu chung (11.476 liên kết, đúng bằng $152 \times 151/2$), nên các cụm được phân theo độ mạnh liên kết chứ không theo việc có hay không có liên kết. VOSviewer chia mạng thành 7 cụm:
+\begin{itemize}
+  \item \textbf{Quản trị và đổi mới khu vực công} (79 bài): quản trị thích ứng (Janssen, 2016), agile và đội dịch vụ số (Mergel, 2016, 2019), tính chính danh của quyết định bằng thuật toán (Grimmelikhuijsen, 2022), chatbot AI ở chính quyền bang (Chen, 2023).
+  \item \textbf{Niềm tin và chấp nhận chính phủ điện tử} (31 bài): niềm tin và ý định sử dụng (Hooda, 2022), chính phủ điện tử với tham nhũng và trốn thuế (Uyar, 2021; Arayankalam, 2020).
+  \item \textbf{Chính phủ thông minh và dự án chuyển đổi số} (23 bài): các bài sau này của chính Anthopoulos (2016, 2017, 2021), rào cản của chính phủ thông minh (Schedler, 2019), vì sao đổi mới chính phủ điện tử thất bại (Choi, 2019), độ phức tạp của một dự án chuyển đổi số (Hafseld, 2021, 2022). Đây là cụm gần với môn học nhất.
+  \item Bốn cụm nhỏ: tham gia điện tử và thất bại của hệ thống Osale.ee (Toots, 2019; 6 bài); thành công và triển khai chính phủ số ở nước đang phát triển, gồm mô hình ``thùng rác'' về thất bại dự án CNTT chính phủ (Gil-García, 2020; Zhu, 2016; 6 bài); điện toán đám mây ở khu vực công (4 bài); lãnh đạo điện tử (Van Wart, 2016, 2017; 3 bài).
+\end{itemize}
+So với cách gán theo từ khóa, VOSviewer tách thêm các nhóm nhỏ về đám mây, lãnh đạo điện tử và tham gia điện tử. Các bài về thất bại dự án không thành một cụm riêng mà nằm rải ở cụm 3, cụm tham gia điện tử và cụm nước đang phát triển. Kích thước nút tỷ lệ với số lần được trích của bài.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{vos_ghep_cap.png}
-\caption{Mạng ghép cặp thư mục của 104 bài trích dẫn bài báo được trích nhiều nhất (VOSviewer; nhãn: tác giả đầu, năm)}
+\caption{Mạng ghép cặp thư mục của 152 bài trích dẫn bài báo được trích ít nhất 10 lần (VOSviewer; nhãn: tác giả đầu, năm)}
 \label{fig:vos-ghep-cap}
 \end{figure}
 
