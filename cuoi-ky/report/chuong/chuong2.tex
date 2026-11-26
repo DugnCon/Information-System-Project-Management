@@ -1,8 +1,7 @@
 \chapter{Hồ sơ quản lý dự án}
 \label{chuong:ho-so}
 
-Chương này dựng lại chín sản phẩm quản lý dự án theo yêu cầu của đề bài cho HealthCare.gov: Project Charter, Stakeholder Register, WBS, lịch và biểu đồ Gantt, Cost Baseline, Resource Plan, Risk Register, Communication Matrix và Project Dashboard. CMS không công bố các tài liệu này; một số có thể chưa từng tồn tại: tài liệu ``concept of operations'' năm 2011 không được phát hành (OIG tr.~12), còn sổ đăng ký rủi ro chính thức không được nhắc tới trong báo cáo OIG. Vì vậy mỗi sản phẩm được dựng từ dữ kiện có nguồn trong báo cáo OIG~\cite{oig2016}, và mỗi mục kết thúc bằng nhận xét theo miền tri thức: một hồ sơ quản lý dự án đúng chuẩn lẽ ra phải có gì, và thực tế dự án thiếu gì. Mọi bảng có trong file \texttt{quan-ly-du-an/quan-ly-du-an.xlsx}, các cột tính toán là công thức Excel.
-
+Chương này dựng lại chín sản phẩm quản lý dự án theo yêu cầu của đề bài cho HealthCare.gov: Project Charter, Stakeholder Register, WBS, lịch và biểu đồ Gantt, Cost Baseline, Resource Plan, Risk Register, Communication Matrix và Project Dashboard. CMS không công bố các tài liệu này; một số có thể chưa từng tồn tại: tài liệu ``concept of operations'' năm 2011 không được phát hành (OIG tr.~12), còn sổ đăng ký rủi ro chính thức không được nhắc tới trong báo cáo OIG. Vì vậy mỗi sản phẩm được dựng từ dữ kiện có nguồn trong báo cáo OIG~\cite{oig2016}, và mỗi mục kết thúc bằng nhận xét theo lĩnh vực kiến thức: một hồ sơ quản lý dự án đúng chuẩn lẽ ra phải có gì, và thực tế dự án thiếu gì.
 \section{Project Charter}
 \label{sec:charter}
 
@@ -81,7 +80,7 @@ Bảng~\ref{tab:stakeholder} liệt kê 16 bên liên quan. Vai trò lấy từ 
 \section{Cấu trúc phân rã công việc (WBS)}
 \label{sec:wbs}
 
-WBS được dựng theo các mốc có trong OIG, gồm 8 nhóm cấp 1 và 34 gói việc cấp 2 (Hình~\ref{fig:wbs}). Nhóm 7 và 8 là công việc phát sinh sau ra mắt; chúng được giữ trong WBS để so sánh kế hoạch với thực tế trong cùng một file MS Project.
+WBS được dựng theo các mốc có trong OIG, gồm 8 nhóm cấp 1 và 34 gói việc cấp 2 (Hình~\ref{fig:wbs}). Nhóm 7 và 8 là công việc phát sinh sau ra mắt; chúng được giữ trong WBS để so sánh kế hoạch với thực tế trong cùng một lịch MS Project.
 
 \begin{figure}[!htbp]
 \centering
@@ -95,7 +94,7 @@ WBS được dựng theo các mốc có trong OIG, gồm 8 nhóm cấp 1 và 34 
 \section{Lịch dự án và biểu đồ Gantt}
 \label{sec:gantt}
 
-Lịch được lập trong Microsoft Project (\texttt{quan-ly-du-an/healthcare\_gov.mpp}, kèm bản MS Project XML \texttt{healthcare\_gov.xml} mở được bằng ProjectLibre) với hai đường cơ sở: Baseline là kế hoạch ban đầu ra mắt 1/7/2013, Baseline1 là kế hoạch sau khi dời sang 1/10/2013 (OIG EN 67, tr.~80). Mỗi công việc có ngày thực tế (ActualStart, ActualFinish), liên kết FS với công việc trước, và các trường tùy biến ghi nguồn, đơn vị thực hiện, loại số liệu kế hoạch (``nguồn'', ``suy ra'' hoặc ``giả định G1--G4''). Hình~\ref{fig:msp-gantt} là chế độ xem Tracking Gantt của 42 công việc trong MS Project, gồm liên kết phụ thuộc và phần trăm hoàn thành; Hình~\ref{fig:gantt} vẽ lại các công việc chính để so sánh trực tiếp kế hoạch và thực tế.
+Lịch được lập trong Microsoft Project với hai đường cơ sở: Baseline là kế hoạch ban đầu ra mắt 1/7/2013, Baseline1 là kế hoạch sau khi dời sang 1/10/2013 (OIG EN 67, tr.~80). Mỗi công việc có ngày thực tế (ActualStart, ActualFinish), liên kết FS với công việc trước, và các trường tùy biến ghi nguồn, đơn vị thực hiện, loại số liệu kế hoạch (``nguồn'', ``suy ra'' hoặc ``giả định G1--G4''). Hình~\ref{fig:msp-gantt} là chế độ xem Tracking Gantt của 42 công việc trong MS Project, gồm liên kết phụ thuộc và phần trăm hoàn thành; Hình~\ref{fig:gantt} vẽ lại các công việc chính để so sánh trực tiếp kế hoạch và thực tế.
 
 \begin{figure}[!htbp]
 \centering
@@ -187,7 +186,7 @@ Tuyến tính & 46,4 & 92,8 & 139,2 & 185,6 & 232,0 & 278,4 & 324,8 & 371,2 & 41
 \label{fig:evm-s}
 \end{figure}
 
-\textbf{Nhận xét (Chi phí và Mua sắm).} Hai hợp đồng FFM và Hub chỉ chiếm 27,4\% ngân sách ban đầu nhưng chiếm 72,2\% khoản tăng (Bảng~\ref{tab:hop-dong}), tức khoản vượt tập trung vào hai thành phần nằm trên đường găng kỹ thuật. Nguyên nhân thuộc miền mua sắm nhiều hơn miền chi phí. CMS không lập chiến lược mua sắm; 55 trong 60 hợp đồng của sàn (92\%) được giao qua hợp đồng có sẵn; với FFM chỉ 4 nhà thầu nộp đề xuất và chỉ một đề xuất đạt kỹ thuật (OIG tr.~13). Hợp đồng FFM là loại cost-plus-fixed-fee, ít tạo động lực kiểm soát chi phí (OIG tr.~14), và từ 10/2013 đến 2/2014 CMS phải trả mọi chi phí hợp lệ để CGI sửa lỗi của chính sản phẩm (OIG tr.~43). Trong 3--12/2012, nhân viên không có thẩm quyền đã thêm việc vào hợp đồng CGI (``unauthorized commitment''), làm vượt 28 triệu USD (OIG tr.~18, EN 57). OIG cũng lưu ý rằng giá trị hợp đồng ``would have been expected to rise from the initial allotment'' (OIG tr.~42), nên một phần khoản tăng phản ánh ước tính ban đầu thấp và không thể tính hết là lãng phí; Mục~\ref{sec:pt-chi-phi} xử lý điểm này bằng phân tích độ nhạy. Rủi ro tương ứng là R11 trong Bảng~\ref{tab:risk-register}.
+\textbf{Nhận xét (Chi phí và Mua sắm).} Hai hợp đồng FFM và Hub chỉ chiếm 27,4\% ngân sách ban đầu nhưng chiếm 72,2\% khoản tăng (Bảng~\ref{tab:hop-dong}), tức khoản vượt tập trung vào hai thành phần nằm trên đường găng kỹ thuật. Nguyên nhân thuộc lĩnh vực mua sắm nhiều hơn lĩnh vực chi phí. CMS không lập chiến lược mua sắm; 55 trong 60 hợp đồng của sàn (92\%) được giao qua hợp đồng có sẵn; với FFM chỉ 4 nhà thầu nộp đề xuất và chỉ một đề xuất đạt kỹ thuật (OIG tr.~13). Hợp đồng FFM là loại cost-plus-fixed-fee, ít tạo động lực kiểm soát chi phí (OIG tr.~14), và từ 10/2013 đến 2/2014 CMS phải trả mọi chi phí hợp lệ để CGI sửa lỗi của chính sản phẩm (OIG tr.~43). Trong 3--12/2012, nhân viên không có thẩm quyền đã thêm việc vào hợp đồng CGI (``unauthorized commitment''), làm vượt 28 triệu USD (OIG tr.~18, EN 57). OIG cũng lưu ý rằng giá trị hợp đồng ``would have been expected to rise from the initial allotment'' (OIG tr.~42), nên một phần khoản tăng phản ánh ước tính ban đầu thấp và không thể tính hết là lãng phí; Mục~\ref{sec:pt-chi-phi} xử lý điểm này bằng phân tích độ nhạy. Rủi ro tương ứng là R11 trong Bảng~\ref{tab:risk-register}.
 
 \section{Resource Plan}
 \label{sec:resource}
@@ -294,8 +293,7 @@ Sự cố vận hành & XOC $\to$ OECC, Executive On Call & Open bridge, trực 
 \section{Project Dashboard}
 \label{sec:dashboard}
 
-Dashboard (Hình~\ref{fig:dashboard}) tổng hợp năm nhóm chỉ số trên một trang: tiến độ (độ trễ mốc, SPI(t)), chi phí (hợp đồng, CPI hàm ý), rủi ro (PIM), chất lượng (số người dùng đồng thời) và kết quả (số người chọn gói so với dự báo CBO), cùng kết quả Monte Carlo của Chương~\ref{chuong:ap-dung}. Số liệu của dashboard ở sheet ``Dashboard so lieu'' trong file Excel.
-
+Dashboard (Hình~\ref{fig:dashboard}) tổng hợp năm nhóm chỉ số trên một trang: tiến độ (độ trễ mốc, SPI(t)), chi phí (hợp đồng, CPI hàm ý), rủi ro (PIM), chất lượng (số người dùng đồng thời) và kết quả (số người chọn gói so với dự báo CBO), cùng kết quả Monte Carlo của Chương~\ref{chuong:ap-dung}.
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{dashboard.png}
@@ -305,17 +303,17 @@ Dashboard (Hình~\ref{fig:dashboard}) tổng hợp năm nhóm chỉ số trên m
 
 \textbf{Nhận xét (Tích hợp và Chất lượng).} Dashboard cho thấy cùng một dự án có thể ``đúng hạn'' và ``đạt mục tiêu'' theo hai chỉ số rời rạc (ra mắt 1/10/2013; 7,11 triệu người chọn gói, 101,6\% dự báo CBO), nhưng thất bại theo các chỉ số còn lại. Ô chất lượng cho thấy điều này rõ nhất. Ngày ra mắt có 250.000 người dùng đồng thời, gấp 5 lần dự kiến, website sập trong 2 giờ (OIG tr.~32); đến 1/12/2013 hệ thống mới chịu được hơn 35.000 người dùng đồng thời với thời gian hoạt động trên 90\%, tăng từ 42\% đầu tháng 11 (OIG tr.~39); ở kỳ 2, hệ thống chịu 250.000 người dùng đồng thời mà không sập (OIG tr.~52). Trung vị thời gian đăng nhập giảm từ 18,46 giây ở kỳ 1 xuống 3,21 giây ở kỳ 2 (OIG tr.~51). Nếu một dashboard như vậy được cập nhật hằng tuần từ đầu 2013 với các chỉ số dẫn trước (tỷ lệ yêu cầu đã chốt, số lỗi mở, kết quả kiểm thử hiệu năng), những rủi ro mức cao ở Mục~\ref{sec:risk-register} có thể đã hiện ra trên cùng một trang cho cả lãnh đạo và đội kỹ thuật; đây là suy luận, vì nguồn không cho biết lãnh đạo sẽ phản ứng thế nào với một dashboard như vậy.
 
-\section{Tổng hợp theo mười miền tri thức}
+\section{Tổng hợp theo mười lĩnh vực kiến thức}
 \label{sec:tong-hop-mien}
 
 \begin{table}[H]
 \centering
-\caption{Phát hiện chính theo mười miền tri thức}
+\caption{Phát hiện chính theo mười lĩnh vực kiến thức}
 \label{tab:tong-hop-mien}
 \small
 \begin{tabularx}{\textwidth}{@{}L{2.3cm}XL{4.2cm}@{}}
 \toprule
-\textbf{Miền} & \textbf{Phát hiện chính (OIG tr.)} & \textbf{Thực hành lẽ ra cần có} \\
+\textbf{Lĩnh vực} & \textbf{Phát hiện chính (OIG tr.)} & \textbf{Thực hành lẽ ra cần có} \\
 \midrule
 Tích hợp & Không có chủ dự án, không có đơn vị tích hợp đến 10/2013 (10, 22, 36) & Charter trao quyền; đơn vị tích hợp \\
 Phạm vi & Yêu cầu chốt đến 6/2013; cắt phạm vi 5--42 ngày trước ra mắt (21, 26--27) & Khóa yêu cầu; phát hành theo giai đoạn \\
@@ -331,4 +329,4 @@ Các bên liên quan & Nhà Trắng dẫn chính sách; bang, nhà bảo hiểm 
 \end{tabularx}
 \end{table}
 
-Bảng~\ref{tab:tong-hop-mien} cho thấy thất bại không nằm ở một miền riêng lẻ. Tuy nhiên các miền không ngang hàng: thiếu tích hợp (không có chủ dự án, không có đơn vị tích hợp) là nguyên nhân gốc kéo theo phạm vi không chốt được, truyền thông đứt gãy và rủi ro không được xử lý. Nhận định này trùng với nhóm ``quản lý dự án kém'' và ``khoảng cách chính trị -- kế hoạch'' trong khung của bài báo trục (Bảng~\ref{tab:doi-chieu-oig}). Mục~\ref{sec:monte-carlo} kiểm tra nó bằng mô hình: nếu sửa từng miền riêng lẻ thì xác suất kịp hạn thay đổi bao nhiêu, và nếu sửa đồng thời thì sao. Mục~\ref{sec:dong-gop-mien} lượng hóa bảng này bằng ba chỉ số (số phát hiện OIG, điểm rủi ro, mức giảm xác suất kịp hạn): Chất lượng, Tích hợp và Phạm vi đứng đầu; Tiến độ và Chi phí là nơi thất bại biểu hiện hơn là nguyên nhân.
+Bảng~\ref{tab:tong-hop-mien} cho thấy thất bại không nằm ở một lĩnh vực riêng lẻ. Tuy nhiên các lĩnh vực không ngang hàng: thiếu tích hợp (không có chủ dự án, không có đơn vị tích hợp) là nguyên nhân gốc kéo theo phạm vi không chốt được, truyền thông đứt gãy và rủi ro không được xử lý. Nhận định này trùng với nhóm ``quản lý dự án kém'' và ``khoảng cách chính trị -- kế hoạch'' trong khung của bài báo trục (Bảng~\ref{tab:doi-chieu-oig}). Mục~\ref{sec:monte-carlo} kiểm tra nó bằng mô hình: nếu sửa từng lĩnh vực riêng lẻ thì xác suất kịp hạn thay đổi bao nhiêu, và nếu sửa đồng thời thì sao. Mục~\ref{sec:dong-gop-mien} lượng hóa bảng này bằng ba chỉ số (số phát hiện OIG, điểm rủi ro, mức giảm xác suất kịp hạn): Chất lượng, Tích hợp và Phạm vi đứng đầu; Tiến độ và Chi phí là nơi thất bại biểu hiện hơn là nguyên nhân.

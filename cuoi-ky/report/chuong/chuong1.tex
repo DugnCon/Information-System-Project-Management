@@ -1,7 +1,7 @@
 \chapter{Tổng quan dự án và cơ sở lý thuyết}
 \label{chuong:tong-quan}
 
-Chương này giới thiệu dự án HealthCare.gov, nhắc lại khung 10 miền tri thức quản lý dự án và các tiêu chí đánh giá thành công, sau đó trình bày các kỹ thuật định lượng được dùng ở Chương~\ref{chuong:ho-so} và Chương~\ref{chuong:ap-dung}. Nguồn chính là báo cáo tình huống của Văn phòng Tổng Thanh tra Bộ Y tế Mỹ (OIG)~\cite{oig2016}; số trang ghi theo số in ở chân trang của báo cáo này (``OIG tr.''). Số người đăng ký lấy từ các báo cáo của ASPE~\cite{aspe2013nov,aspe2013dec,aspe2014jan,aspe2014feb,aspe2014mar,aspe2014may}.
+Chương này giới thiệu dự án HealthCare.gov, nhắc lại khung 10 lĩnh vực kiến thức quản lý dự án và các tiêu chí đánh giá thành công, sau đó trình bày các kỹ thuật định lượng được dùng ở Chương~\ref{chuong:ho-so} và Chương~\ref{chuong:ap-dung}. Nguồn chính là báo cáo tình huống của Văn phòng Tổng Thanh tra Bộ Y tế Mỹ (OIG)~\cite{oig2016}; số trang ghi theo số in ở chân trang của báo cáo này (``OIG tr.''). Số người đăng ký lấy từ các báo cáo của ASPE~\cite{aspe2013nov,aspe2013dec,aspe2014jan,aspe2014feb,aspe2014mar,aspe2014may}.
 
 \section{Dự án HealthCare.gov}
 \label{sec:gioi-thieu}
@@ -39,7 +39,7 @@ Phía chủ đầu tư có HHS, CMS và trong CMS là các đơn vị: CCIIO (ch
 
 \subsection{Dòng thời gian tóm tắt}
 
-Bảng~\ref{tab:dong-thoi-gian} tóm tắt các mốc lớn. Toàn bộ 70 mốc có nguồn được lưu trong \texttt{data/moc\_thoi\_gian.csv}; lịch chi tiết ở Mục~\ref{sec:gantt}.
+Bảng~\ref{tab:dong-thoi-gian} tóm tắt các mốc lớn. Báo cáo thu thập 70 mốc, mỗi mốc kèm trang nguồn; lịch chi tiết ở Mục~\ref{sec:gantt}.
 
 \begin{table}[H]
 \centering
@@ -70,19 +70,19 @@ Giữa 2012 & Ngày ra mắt dời từ 1/7/2013 sang 1/10/2013 & 80 (EN 67) \\
 
 Có thể chia dự án thành bốn giai đoạn như OIG: chuẩn bị (2010--2012), đếm ngược (1--9/2013), ra mắt và khắc phục (10/2013--3/2014), kỳ đăng ký 2 (4/2014--2/2015). Phần phân tích định lượng tập trung vào giai đoạn từ khi ký hợp đồng (30/9/2011) đến hết kỳ đăng ký 1.
 
-\section{Mười miền tri thức quản lý dự án}
+\section{Mười lĩnh vực kiến thức quản lý dự án}
 \label{sec:mien-tri-thuc}
 
-PMBOK phiên bản 6~\cite{pmbok6} và giáo trình của Schwalbe~\cite{schwalbe2019} chia công việc quản lý dự án thành 10 miền tri thức, đan xen với 5 nhóm quy trình (khởi động, lập kế hoạch, thực hiện, giám sát và kiểm soát, kết thúc). PMBOK 7~\cite{pmbok7} chuyển sang 8 miền hiệu suất và các nguyên tắc, nhưng báo cáo dùng khung 10 miền vì đề bài yêu cầu và vì các sản phẩm như WBS, risk register, communication matrix gắn trực tiếp với từng miền. Bảng~\ref{tab:10-mien} nêu mục đích mỗi miền, câu hỏi đặt ra cho HealthCare.gov và sản phẩm tương ứng trong báo cáo.
+PMBOK phiên bản 6~\cite{pmbok6} và giáo trình của Schwalbe~\cite{schwalbe2019} chia công việc quản lý dự án thành 10 lĩnh vực kiến thức, đan xen với 5 nhóm quy trình (khởi động, lập kế hoạch, thực hiện, giám sát và kiểm soát, kết thúc). PMBOK 7~\cite{pmbok7} chuyển sang 8 lĩnh vực hiệu suất và các nguyên tắc, nhưng báo cáo dùng khung 10 lĩnh vực vì đề bài yêu cầu và vì các sản phẩm như WBS, risk register, communication matrix gắn trực tiếp với từng lĩnh vực. Bảng~\ref{tab:10-mien} nêu mục đích mỗi lĩnh vực, câu hỏi đặt ra cho HealthCare.gov và sản phẩm tương ứng trong báo cáo.
 
 \begin{table}[H]
 \centering
-\caption{Mười miền tri thức và cách áp dụng trong báo cáo}
+\caption{Mười lĩnh vực kiến thức và cách áp dụng trong báo cáo}
 \label{tab:10-mien}
 \small
 \begin{tabularx}{\textwidth}{@{}L{2.2cm}L{3.6cm}XL{2.6cm}@{}}
 \toprule
-\textbf{Miền} & \textbf{Mục đích} & \textbf{Câu hỏi với HealthCare.gov} & \textbf{Sản phẩm} \\
+\textbf{Lĩnh vực} & \textbf{Mục đích} & \textbf{Câu hỏi với HealthCare.gov} & \textbf{Sản phẩm} \\
 \midrule
 Tích hợp & Điều phối toàn dự án, kiểm soát thay đổi & Ai là chủ dự án? Có kiểm soát thay đổi không? & Project Charter, Dashboard \\
 Phạm vi & Xác định và kiểm soát việc phải làm & Yêu cầu được chốt khi nào? Cắt phạm vi lúc nào? & WBS \\
@@ -192,4 +192,4 @@ Ngoài bất định thời lượng, sự kiện rủi ro rời rạc $r$ xảy
 \end{equation}
 Với $N = 20.000$, sai số chuẩn lớn nhất (khi $\hat{P} = 0{,}5$) là 0,35 điểm phần trăm. Mô phỏng Monte Carlo khắc phục được nhược điểm của CPM tất định: khi nhiều nhánh song song cùng gần găng, thời điểm hội tụ $\max_i EF_i$ có kỳ vọng lớn hơn $\max_i \mathbb{E}[EF_i]$ (hiệu ứng hội tụ, merge bias), nên CPM với thời lượng khả dĩ nhất thường cho ngày hoàn thành quá lạc quan.
 
-Hai chỉ số độ nhạy được tính từ kết quả mô phỏng: \emph{chỉ số găng} của công việc $j$ là tỷ lệ số lần lặp mà $j$ nằm trên đường găng, và \emph{tương quan hạng Spearman} $\rho_j$ giữa thời lượng của $j$ và thời điểm hoàn thành. Công việc có $\rho_j$ lớn là nơi giảm bất định đem lại nhiều lợi ích nhất. Đây cũng là cách các phần mềm phân tích rủi ro tiến độ như RiskyProject trình bày kết quả; file lịch MS Project XML của báo cáo có thể nhập vào các phần mềm này để làm lại phân tích.
+Hai chỉ số độ nhạy được tính từ kết quả mô phỏng: \emph{chỉ số găng} của công việc $j$ là tỷ lệ số lần lặp mà $j$ nằm trên đường găng, và \emph{tương quan hạng Spearman} $\rho_j$ giữa thời lượng của $j$ và thời điểm hoàn thành. Công việc có $\rho_j$ lớn là nơi giảm bất định đem lại nhiều lợi ích nhất. Đây cũng là cách các phần mềm phân tích rủi ro tiến độ như RiskyProject trình bày kết quả.
