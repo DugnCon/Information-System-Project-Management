@@ -12,15 +12,11 @@
   - `tien-do-chi-phi.xlsx`: WBS, Gantt, độ trễ mốc, SPI(t), EVM, đường cơ sở chi phí, CPM, nén tiến độ (giải bằng Solver), số kênh truyền thông.
   - `rui-ro-quyet-dinh.xlsx`: ma trận rủi ro, cây quyết định EMV, Pareto, xương cá, bản đồ nhiệt các mốc, tổng hợp mười miền.
   - `dang-ky-tai-lieu.xlsx`: số đăng ký, hồi quy gián đoạn (LINEST), thống kê tài liệu tham chiếu và trích dẫn, luật Bradford, kiểm định chi bình phương.
-  - `monte-carlo-riskyproject.xlsx`: tham số các kịch bản Monte Carlo và CPM tất định.
+  - `monte-carlo.xlsx`: mô phỏng Monte Carlo tiến độ bằng add-in XLRisk (35 kịch bản, 20.000 lần lặp mỗi kịch bản).
 - `quan-ly-du-an/`:
   - `quan-ly-du-an.xlsx`: chín sản phẩm quản lý dự án và dashboard.
   - `healthcare_gov.mpp` (và bản `healthcare_gov.xml` cho ProjectLibre): lịch dự án lập trong Microsoft Project.
-- `riskyproject/`: mô phỏng Monte Carlo bằng RiskyProject 8.
-  - Hướng dẫn chạy: `HUONG_DAN.md`.
-  - Tệp đầu vào: `dau-vao/`.
-  - Kết quả: `ket-qua/`.
-- `ket-qua/hinh/`: hình dùng trong báo cáo, xuất từ Excel, RiskyProject và VOSviewer.
+- `ket-qua/hinh/`: hình dùng trong báo cáo, xuất từ Excel, MS Project và VOSviewer.
 - `ket-qua/vosviewer/`: tệp bản đồ VOSviewer.
 - `report/`: mã LaTeX của báo cáo.
 
@@ -29,6 +25,8 @@
 Mở workbook tương ứng trong Excel; mọi ô tính toán hiển thị công thức.
 
 Với nén tiến độ, mở add-in Solver và bấm Solve trên sheet `NenTienDo` của `tien-do-chi-phi.xlsx`.
+
+Với Monte Carlo, cài add-in XLRisk (miễn phí, mã nguồn mở: https://github.com/pyscripter/XLRisk), mở `monte-carlo.xlsx` và làm theo ghi chú ở sheet `Tong hop` (chạy lần lượt hai lượt mô phỏng). Kết quả lặp lại được khi chạy trong một phiên Excel mới.
 
 ## Biên dịch báo cáo
 

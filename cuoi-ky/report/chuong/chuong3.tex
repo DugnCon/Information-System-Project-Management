@@ -11,7 +11,8 @@ Chương này áp dụng các kỹ thuật ở Mục~\ref{sec:ky-thuat} lên d�
 Dữ liệu đầu vào gồm ba file CSV trong thư mục \texttt{data/}, mọi số đều gõ lại từ nguồn kèm số trang: \texttt{moc\_thoi\_gian.csv} (70 mốc 2010--2015 từ Phụ lục B và thân bài OIG~\cite{oig2016}), \texttt{hop\_dong.csv} (giá trị hợp đồng, OIG tr.~42--43, 79) và \texttt{dang\_ky.csv} (số người chọn gói tại 7 thời điểm, ASPE~\cite{aspe2013nov,aspe2013dec,aspe2014jan,aspe2014feb,aspe2014mar,aspe2014may}); file \texttt{nguon/du\_kien.md} ghi các dữ kiện kèm trang và các mục ``không có trong nguồn''. Mọi phép tính được làm bằng phần mềm ứng dụng, mỗi số trong báo cáo đều kiểm tra lại được bằng cách mở tệp tương ứng:
 \begin{itemize}
   \item \textbf{Microsoft Excel} (công thức trong ô, Solver, biểu đồ): \texttt{excel/tien-do-chi-phi.xlsx} gồm WBS, Gantt, độ trễ mốc, SPI($t$), EVM, đường cơ sở chi phí, CPM, nén tiến độ giải bằng Solver (Simplex LP) và số kênh truyền thông; \texttt{excel/rui-ro-quyet-dinh.xlsx} gồm ma trận rủi ro, cây quyết định EMV (Data Table cho độ nhạy), Pareto, xương cá, bản đồ nhiệt các mốc và tổng hợp miền; \texttt{excel/dang-ky-tai-lieu.xlsx} gồm số đăng ký, hồi quy gián đoạn (LINEST), thống kê tài liệu, luật Bradford và kiểm định $\chi^2$; \texttt{quan-ly-du-an/quan-ly-du-an.xlsx} chứa chín sản phẩm quản lý dự án và dashboard.
-  \item \textbf{RiskyProject 8}: mô phỏng Monte Carlo tiến độ trên mạng 9 hoạt động; tham số của từng kịch bản lập trong \texttt{excel/monte-carlo-riskyproject.xlsx} và xuất sang định dạng MS Project XML (\texttt{riskyproject/}).
+  \item \textbf{Excel với add-in XLRisk} (mã nguồn mở, cách dùng tương tự @RISK): mô phỏng Monte Carlo tiến độ trên mạng 9 hoạt động trong \texttt{excel/monte-carlo.xlsx}. Thời lượng nhập bằng hàm \texttt{RiskPert}, sự kiện rủi ro bằng \texttt{RiskBernoulli} và \texttt{RiskTriang}; mỗi kịch bản 20.000 lần lặp, lấy mẫu Latin Hypercube. Ở phiên bản XLRisk đang dùng, tham số seed không điều khiển mẫu Latin Hypercube; kết quả lặp lại được khi chạy trong một phiên Excel mới, vì chuỗi số ngẫu nhiên mặc định của VBA là cố định.
+  \item \textbf{Microsoft Project}: lịch 42 công việc (\texttt{quan-ly-du-an/healthcare\_gov.mpp}).
   \item \textbf{VOSviewer 1.6.21}: bản đồ thuật ngữ và mạng ghép cặp thư mục ở Chương~\ref{chuong:tai-lieu}.
 \end{itemize}
 Ô nền vàng trong các workbook là số nhập từ nguồn hoặc giả định (có ghi trang hoặc mã G), các ô còn lại là công thức.
@@ -189,7 +190,7 @@ Trong toàn bộ 18 tổ hợp độ nhạy (EV 50--70\%, AC 60--80\%, PV chữ 
 
 \subsection{Mô hình}
 
-Mô hình dùng mạng ở Bảng~\ref{tab:mc-dau-vao}, thời lượng lấy mẫu theo Beta-PERT~\eqref{eq:beta-pert} và ba sự kiện rủi ro rời rạc lấy từ Risk Register (Bảng~\ref{tab:su-kien}). Biến kết quả là thời điểm kết thúc hoạt động H (\emph{sẵn sàng ra mắt}: đã kiểm thử end-to-end và có ATO đầy đủ). Mỗi phương án chạy 20.000 lần lặp; xác suất kịp hạn tính theo~\eqref{eq:mc}.
+Mô hình dùng mạng ở Bảng~\ref{tab:mc-dau-vao}, thời lượng lấy mẫu theo Beta-PERT~\eqref{eq:beta-pert} và ba sự kiện rủi ro rời rạc lấy từ Risk Register (Bảng~\ref{tab:su-kien}). Biến kết quả là thời điểm kết thúc hoạt động H (\emph{sẵn sàng ra mắt}: đã kiểm thử end-to-end và có ATO đầy đủ). Mô hình được dựng trong Excel và chạy bằng add-in XLRisk, mỗi phương án 20.000 lần lặp; xác suất kịp hạn tính theo~\eqref{eq:mc} bằng công thức trên cột kết quả từng lần lặp.
 
 \begin{table}[H]
 \centering
@@ -209,7 +210,7 @@ R4 & Năng lực tải thiếu, phát hiện muộn (R07) & F & 0,5 & tam giác 
 
 \subsection{Kế hoạch gốc và kiểm chứng mô hình}
 
-Với kế hoạch gốc, không lần lặp nào trong 20.000 lần kịp hạn 1/10/2013 ($\hat P < 0{,}005\%$). Trung vị (P50) của thời điểm sẵn sàng là tháng 30,3 (8/4/2014), P80 là tháng 31,7 (20/5/2014), độ trễ trung bình 6,2 tháng. P50 của mô hình chỉ lệch khoảng 4 tuần so với ngày FFM có ATO đầy đủ trên thực tế (12/3/2014, OIG tr.~29), và hệ thống ở thực tế chỉ ``dùng được'' từ 1/12/2013 sau một đợt sửa khẩn cấp với nguồn lực ngoài kế hoạch. Sự gần nhau này chỉ là một điểm so sánh. Thời lượng PERT (G9) đã được hiệu chỉnh theo thời lượng quan sát trong OIG nên đây chưa phải kiểm chứng độc lập; nó chỉ cho thấy mô hình không lệch xa thực tế về độ lớn. Kết quả này nhất quán với nhận định ``high risk of failure'' của OIG (tr.~i) và cho thấy, trong phạm vi mô hình, ngày 1/10/2013 khó khả thi với cách tổ chức dự án đã dùng; CMS chỉ ``kịp'' bằng cách bỏ kiểm thử end-to-end và dùng ATO tạm.
+Với kế hoạch gốc, không lần lặp nào trong 20.000 lần kịp hạn 1/10/2013 ($\hat P < 0{,}005\%$). Trung vị (P50) của thời điểm sẵn sàng là tháng 30,2 (6/4/2014), P80 là tháng 31,7 (20/5/2014), độ trễ trung bình 6,2 tháng. P50 của mô hình chỉ lệch khoảng 4 tuần so với ngày FFM có ATO đầy đủ trên thực tế (12/3/2014, OIG tr.~29), và hệ thống ở thực tế chỉ ``dùng được'' từ 1/12/2013 sau một đợt sửa khẩn cấp với nguồn lực ngoài kế hoạch. Sự gần nhau này chỉ là một điểm so sánh. Thời lượng PERT (G9) đã được hiệu chỉnh theo thời lượng quan sát trong OIG nên đây chưa phải kiểm chứng độc lập; nó chỉ cho thấy mô hình không lệch xa thực tế về độ lớn. Kết quả này nhất quán với nhận định ``high risk of failure'' của OIG (tr.~i) và cho thấy, trong phạm vi mô hình, ngày 1/10/2013 khó khả thi với cách tổ chức dự án đã dùng; CMS chỉ ``kịp'' bằng cách bỏ kiểm thử end-to-end và dùng ATO tạm.
 
 CPM tất định cho ngày kết thúc 14/1/2014, sớm hơn P50 của mô phỏng gần 3 tháng. Khoảng chênh này là hiệu ứng hội tụ cộng với các sự kiện rủi ro. Vì vậy một bảng kế hoạch chỉ dùng giá trị khả dĩ nhất, như cách lập lịch thông thường, sẽ đánh giá thấp đáng kể độ trễ của dự án.
 
@@ -227,9 +228,9 @@ CPM tất định cho ngày kết thúc 14/1/2014, sớm hơn P50 của mô ph�
 \label{fig:tornado}
 \end{figure}
 
-Hình~\ref{fig:tornado} cho thấy kiểm thử end-to-end G có tương quan hạng lớn nhất ($\rho = 0{,}70$) vì luôn nằm trên đường găng và chịu sự kiện R3. Trong các nhánh trước G, không nhánh nào chiếm ưu thế (chỉ số găng của A là 48\%, F 34\%, E1 31\%, B và E2 18\%, D 17\%). Ở kế hoạch gốc, đường găng ``di chuyển'' giữa các nhánh từ lần lặp này sang lần lặp khác, nên nếu chỉ rút ngắn một nhánh thì nhánh khác sẽ thay thế làm đường găng.
+Hình~\ref{fig:tornado} cho thấy kiểm thử end-to-end G có tương quan hạng lớn nhất ($\rho = 0{,}71$) vì luôn nằm trên đường găng và chịu sự kiện R3. Trong các nhánh trước G, không nhánh nào chiếm ưu thế (chỉ số găng của A là 48\%, F 34\%, E1 31\%, B và E2 18\%, D 17\%). Ở kế hoạch gốc, đường găng ``di chuyển'' giữa các nhánh từ lần lặp này sang lần lặp khác, nên nếu chỉ rút ngắn một nhánh thì nhánh khác sẽ thay thế làm đường găng.
 
-\paragraph{Số lần lặp có đủ không.} Xác suất kịp hạn là một tỷ lệ ước lượng từ $N$ lần lặp độc lập, với sai số chuẩn tính theo~\eqref{eq:mc}. Với kế hoạch cải tiến, $\hat P = 0{,}730$ ở $N = 20.000$ cho $SE = 0{,}003$ và khoảng tin cậy 95\% là 72,4--73,7\%. Ở 1.000 lần lặp khoảng này còn rộng 69,1--74,7\%; từ khoảng 5.000 lần lặp ước lượng dao động trong $\pm 1$ điểm phần trăm (Hình~\ref{fig:mc-hoi-tu}). Sai số chuẩn của P50, ước lượng bằng bootstrap 500 lần, là 0,4 ngày với kế hoạch cải tiến và 0,5 ngày với kế hoạch gốc. Sai số do lấy mẫu nhỏ hơn nhiều so với độ nhạy theo giả định (mục~\ref{sec:mc-do-nhay}); muốn con số 73\% chắc hơn thì phải có dữ liệu tốt hơn cho G11, chạy thêm lần lặp không giúp được. Với kế hoạch gốc, không lần lặp nào kịp hạn ở mọi cỡ mẫu đã thử.
+\paragraph{Số lần lặp có đủ không.} Xác suất kịp hạn là một tỷ lệ ước lượng từ $N$ lần lặp độc lập, với sai số chuẩn tính theo~\eqref{eq:mc}. Với kế hoạch cải tiến, $\hat P = 0{,}734$ ở $N = 20.000$ cho $SE = 0{,}003$ và khoảng tin cậy 95\% là 72,7--74,0\%. Ở 1.000 lần lặp khoảng này còn rộng 71,3--76,7\%; từ khoảng 5.000 lần lặp ước lượng dao động trong $\pm 1$ điểm phần trăm (Hình~\ref{fig:mc-hoi-tu}). P50 của kế hoạch cải tiến chỉ dao động trong 23,03--23,06 tháng (khoảng một ngày) giữa các cỡ mẫu. Sai số do lấy mẫu nhỏ hơn nhiều so với độ nhạy theo giả định (mục~\ref{sec:mc-do-nhay}); muốn con số 73\% chắc hơn thì phải có dữ liệu tốt hơn cho G11, chạy thêm lần lặp không giúp được. Với kế hoạch gốc, không lần lặp nào kịp hạn ở mọi cỡ mẫu đã thử.
 
 \begin{figure}[!htbp]
 \centering
@@ -270,23 +271,23 @@ C6 & Lập kế hoạch năng lực, ký hợp đồng hạ tầng sớm 4 thán
 \toprule
 \textbf{Phương án} & \textbf{P(kịp hạn)} & \textbf{P50} & \textbf{P80} & \textbf{Trễ TB (tháng)} \\
 \midrule
-Kế hoạch gốc & $<$0,01\% & 8/4/2014 & 20/5/2014 & 6,2 \\
+Kế hoạch gốc & $<$0,01\% & 6/4/2014 & 20/5/2014 & 6,2 \\
 \midrule
-Gốc + C1 & 0,0\% & 2/4/2014 & 16/5/2014 & 6,1 \\
+Gốc + C1 & 0,0\% & 1/4/2014 & 15/5/2014 & 6,1 \\
 Gốc + C2 & 0,0\% & 1/3/2014 & 12/4/2014 & 5,1 \\
-Gốc + C3 & 0,3\% & 28/1/2014 & 14/3/2014 & 4,0 \\
-Gốc + C4 & 0,0\% & 15/3/2014 & 26/4/2014 & 5,4 \\
-Gốc + C5 & 0,0\% & 30/3/2014 & 11/5/2014 & 6,0 \\
-Gốc + C6 & 0,0\% & 27/3/2014 & 13/5/2014 & 5,9 \\
+Gốc + C3 & 0,3\% & 27/1/2014 & 14/3/2014 & 3,9 \\
+Gốc + C4 & 0,0\% & 14/3/2014 & 25/4/2014 & 5,4 \\
+Gốc + C5 & 0,0\% & 29/3/2014 & 10/5/2014 & 5,9 \\
+Gốc + C6 & 0,0\% & 26/3/2014 & 13/5/2014 & 5,8 \\
 \midrule
-Cải tiến bỏ C1 & 29,0\% & 1/11/2013 & 21/12/2013 & 1,4 \\
-Cải tiến bỏ C2 & 53,6\% & 26/9/2013 & 9/11/2013 & 0,6 \\
-Cải tiến bỏ C3 & 25,2\% & 28/10/2013 & 8/12/2013 & 1,2 \\
-Cải tiến bỏ C4 & 9,2\% & 4/12/2013 & 17/1/2014 & 2,2 \\
-Cải tiến bỏ C5 & 59,0\% & 19/9/2013 & 4/11/2013 & 0,5 \\
-Cải tiến bỏ C6 (= C1--C5) & 36,9\% & 14/10/2013 & 23/11/2013 & 0,8 \\
+Cải tiến bỏ C1 & 29,2\% & 1/11/2013 & 20/12/2013 & 1,4 \\
+Cải tiến bỏ C2 & 53,7\% & 26/9/2013 & 8/11/2013 & 0,6 \\
+Cải tiến bỏ C3 & 25,7\% & 27/10/2013 & 8/12/2013 & 1,2 \\
+Cải tiến bỏ C4 & 9,1\% & 3/12/2013 & 16/1/2014 & 2,2 \\
+Cải tiến bỏ C5 & 58,6\% & 19/9/2013 & 3/11/2013 & 0,5 \\
+Cải tiến bỏ C6 (= C1--C5) & 37,1\% & 13/10/2013 & 22/11/2013 & 0,8 \\
 \midrule
-\textbf{Kế hoạch cải tiến C1--C6} & \textbf{73,0\%} & \textbf{1/9/2013} & \textbf{13/10/2013} & \textbf{0,3} \\
+\textbf{Kế hoạch cải tiến C1--C6} & \textbf{73,4\%} & \textbf{31/8/2013} & \textbf{12/10/2013} & \textbf{0,3} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -294,8 +295,8 @@ Cải tiến bỏ C6 (= C1--C5) & 36,9\% & 14/10/2013 & 23/11/2013 & 0,8 \\
 Bảng~\ref{tab:mc-ket-qua} cho ba kết quả:
 \begin{enumerate}
   \item \textbf{Không biện pháp đơn lẻ nào đủ.} Áp từng biện pháp vào kế hoạch gốc, xác suất kịp hạn vẫn dưới 1\%; biện pháp mạnh nhất là kiểm thử liên tục (C3), dời P50 sớm hơn khoảng 2,3 tháng nhưng vẫn trễ 4 tháng. Đây là hệ quả của cấu trúc nhiều nhánh gần găng đã thấy ở Mục~\ref{sec:pt-tien-do}.
-  \item \textbf{Kết hợp cả sáu biện pháp.} Trong mô hình, xác suất kịp hạn tăng từ gần 0 lên 73\%, P50 sớm hơn hạn khoảng một tháng (1/9/2013), P80 là 13/10/2013. Kế hoạch cải tiến vẫn còn 27\% khả năng trễ, nhưng trễ trung bình chỉ 0,3 tháng thay vì 6,2 tháng.
-  \item \textbf{Đóng góp của từng biện pháp khi đã kết hợp.} Đóng góp được đo bằng mức giảm xác suất khi bỏ biện pháp đó. Bỏ C4 (ra mắt theo giai đoạn) làm xác suất giảm mạnh nhất, từ 73,0\% xuống 9,2\%; tiếp theo là C3 (25,2\%), C1 (29,0\%), C6 (36,9\%), C2 (53,6\%) và C5 (59,0\%). Khi các nhánh B, E2 đã được rút ngắn nhờ C1, đường găng chuyển sang A $\to$ D và A $\to$ E1 (chỉ số găng ở kế hoạch cải tiến: A 95\%, D 54\%, E1 41\%); C4 rút ngắn D, E1 nên có tác dụng lớn nhất, còn C6 cần thiết vì sau C1--C5 hạ tầng F trở thành nhánh găng (CPM của C1--C5 có F găng, kết thúc tháng 23,65).
+  \item \textbf{Kết hợp cả sáu biện pháp.} Trong mô hình, xác suất kịp hạn tăng từ gần 0 lên 73\%, P50 sớm hơn hạn khoảng một tháng (31/8/2013), P80 là 12/10/2013. Kế hoạch cải tiến vẫn còn 27\% khả năng trễ, nhưng trễ trung bình chỉ 0,3 tháng thay vì 6,2 tháng.
+  \item \textbf{Đóng góp của từng biện pháp khi đã kết hợp.} Đóng góp được đo bằng mức giảm xác suất khi bỏ biện pháp đó. Bỏ C4 (ra mắt theo giai đoạn) làm xác suất giảm mạnh nhất, từ 73,4\% xuống 9,1\%; tiếp theo là C3 (25,7\%), C1 (29,2\%), C6 (37,1\%), C2 (53,7\%) và C5 (58,6\%). Khi các nhánh B, E2 đã được rút ngắn nhờ C1, đường găng chuyển sang A $\to$ D và A $\to$ E1 (chỉ số găng ở kế hoạch cải tiến: A 95\%, D 54\%, E1 41\%); C4 rút ngắn D, E1 nên có tác dụng lớn nhất, còn C6 cần thiết vì sau C1--C5 hạ tầng F trở thành nhánh găng (CPM của C1--C5 có F găng, kết thúc tháng 23,65).
 \end{enumerate}
 
 \subsection{Độ nhạy theo giả định}
@@ -312,26 +313,26 @@ Bảng~\ref{tab:mc-ket-qua} cho ba kết quả:
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
 \textbf{Kịch bản} & \textbf{Gốc} & \textbf{Cải tiến} & \textbf{Gốc} & \textbf{Cải tiến} \\
 \midrule
-Cơ sở & 0,0\% & 73,0\% & 30,3 & 23,1 \\
-Thời lượng $\times 0{,}9$ (G9) & 0,04\% & 97,6\% & 28,1 & 20,9 \\
-Thời lượng $\times 1{,}1$ (G9) & 0,0\% & 21,8\% & 32,8 & 25,3 \\
-Phân phối tam giác thay Beta-PERT (G9) & 0,0\% & 65,8\% & 30,6 & 23,4 \\
-Xác suất rủi ro $\times 0{,}5$ (G10) & 0,0\% & 83,7\% & 29,4 & 22,7 \\
-Xác suất rủi ro $\times 1{,}5$ (G10) & 0,0\% & 62,4\% & 31,1 & 23,5 \\
-Mode của B = 18 tháng & 0,0\% & 73,0\% & 30,1 & 23,1 \\
-Mode của B = 22 tháng & 0,0\% & 73,0\% & 30,6 & 23,1 \\
-Hiệu quả biện pháp 75\% (G11) & 0,0\% & 35,7\% & 30,3 & 24,6 \\
-Hiệu quả biện pháp 50\% (G11) & 0,0\% & 5,3\% & 30,3 & 26,3 \\
-Seed khác (7) & 0,0\% & 73,7\% & 30,2 & 23,0 \\
+Cơ sở & 0,0\% & 73,4\% & 30,2 & 23,0 \\
+Thời lượng $\times 0{,}9$ (G9) & 0,04\% & 97,6\% & 28,0 & 20,9 \\
+Thời lượng $\times 1{,}1$ (G9) & 0,0\% & 22,0\% & 32,8 & 25,3 \\
+Phân phối tam giác thay Beta-PERT (G9) & 0,0\% & 65,8\% & 30,7 & 23,4 \\
+Xác suất rủi ro $\times 0{,}5$ (G10) & 0,0\% & 83,7\% & 29,4 & 22,6 \\
+Xác suất rủi ro $\times 1{,}5$ (G10) & 0,0\% & 62,5\% & 31,1 & 23,5 \\
+Mode của B = 18 tháng & 0,0\% & 73,5\% & 30,1 & 23,0 \\
+Mode của B = 22 tháng & 0,0\% & 73,3\% & 30,6 & 23,0 \\
+Hiệu quả biện pháp 75\% (G11) & 0,0\% & 36,0\% & 30,3 & 24,6 \\
+Hiệu quả biện pháp 50\% (G11) & 0,0\% & 5,5\% & 30,3 & 26,3 \\
+Lần chạy độc lập thứ hai & 0,0\% & 73,6\% & 30,3 & 23,1 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Bảng~\ref{tab:mc-do-nhay} cho thấy kết luận ``kế hoạch gốc gần như không thể kịp hạn'' vững trong mọi kịch bản (xác suất cao nhất 0,04\%): kể cả khi rút ngắn mọi thời lượng 10\%, P50 của kế hoạch gốc vẫn là tháng 28,1 (cuối 1/2014). Ngược lại, \emph{mức} xác suất của kế hoạch cải tiến nhạy với giả định: 22--98\% khi thời lượng thay đổi $\pm 10\%$, và chỉ còn 36\% hoặc 5\% nếu các biện pháp chỉ đạt 75\% hoặc 50\% hiệu quả giả định. Ngay cả trường hợp xấu nhất (hiệu quả 50\%), P50 của kế hoạch cải tiến vẫn sớm hơn kế hoạch gốc 4 tháng (tháng 26,3 so với 30,3). Mode của B không ảnh hưởng đến kế hoạch cải tiến vì C1 thay hẳn phân phối của B. Thay hạt giống ngẫu nhiên làm kết quả lệch 0,7 điểm phần trăm, cùng bậc với sai số chuẩn tính theo~\eqref{eq:mc} (khoảng 0,3 điểm phần trăm cho mỗi ước lượng).
+Bảng~\ref{tab:mc-do-nhay} cho thấy kết luận ``kế hoạch gốc gần như không thể kịp hạn'' vững trong mọi kịch bản (xác suất cao nhất 0,04\%): kể cả khi rút ngắn mọi thời lượng 10\%, P50 của kế hoạch gốc vẫn là tháng 28,0 (cuối 1/2014). Ngược lại, \emph{mức} xác suất của kế hoạch cải tiến nhạy với giả định: 22--98\% khi thời lượng thay đổi $\pm 10\%$, và chỉ còn 36\% hoặc 5,5\% nếu các biện pháp chỉ đạt 75\% hoặc 50\% hiệu quả giả định. Ngay cả trường hợp xấu nhất (hiệu quả 50\%), P50 của kế hoạch cải tiến vẫn sớm hơn kế hoạch gốc 4 tháng (tháng 26,3 so với 30,3). Mode của B không ảnh hưởng đến kế hoạch cải tiến vì C1 thay hẳn phân phối của B. Một lần chạy độc lập thứ hai với mẫu ngẫu nhiên khác cho 73,6\%, lệch 0,2 điểm phần trăm so với lượt chính, cùng bậc với sai số chuẩn tính theo~\eqref{eq:mc} (khoảng 0,3 điểm phần trăm cho mỗi ước lượng).
 
-Đọc theo cách của người lập kế hoạch: với mức tin cậy 80\%, kế hoạch cải tiến cần hạn khoảng 13/10/2013, tức thêm khoảng 2 tuần dự phòng so với 1/10/2013; kế hoạch gốc cần đến 20/5/2014. Các con số của kế hoạch cải tiến là kịch bản dựa trên giả định G11 về hiệu quả biện pháp và không nên đọc như dự báo. Kết luận vững là chiều so sánh (cải tiến luôn sớm hơn gốc), còn mức xác suất 73\% thì không vững.
+Đọc theo cách của người lập kế hoạch: với mức tin cậy 80\%, kế hoạch cải tiến cần hạn khoảng 12/10/2013, tức thêm khoảng 2 tuần dự phòng so với 1/10/2013; kế hoạch gốc cần đến 20/5/2014. Các con số của kế hoạch cải tiến là kịch bản dựa trên giả định G11 về hiệu quả biện pháp và không nên đọc như dự báo. Kết luận vững là chiều so sánh (cải tiến luôn sớm hơn gốc), còn mức xác suất 73\% thì không vững.
 
-Lịch MS Project XML (\texttt{healthcare\_gov.xml}) có thể nhập vào RiskyProject hoặc phần mềm tương tự để làm lại phân tích này trên lịch chi tiết 34 gói việc, gán phân phối thời lượng và sự kiện rủi ro trực tiếp vào từng công việc.
+Lịch MS Project (\texttt{healthcare\_gov.mpp}) có thể nhập vào một công cụ phân tích rủi ro tiến độ chuyên dụng như RiskyProject để làm lại phân tích này trên lịch chi tiết 34 gói việc, gán phân phối thời lượng và sự kiện rủi ro trực tiếp vào từng công việc.
 
 \section{Phân tích kết quả đăng ký}
 \label{sec:pt-dang-ky}
@@ -590,7 +591,7 @@ S_m = \frac{1}{3}\sum_{i=1}^{3} \frac{v_{mi}}{\max_{m'} v_{m'i}}
 \toprule
 \textbf{Miền} & \textbf{$S_m$} & \textbf{Hạng (Borda)} & \textbf{Bằng chứng khác} \\
 \midrule
-Chất lượng & 0,92 & 1 (1) & Kiểm thử tải 5 ngày trước ra mắt; G có $\rho = 0{,}70$, lớn nhất \\
+Chất lượng & 0,91 & 1 (1) & Kiểm thử tải 5 ngày trước ra mắt; G có $\rho = 0{,}71$, lớn nhất \\
 Tích hợp & 0,75 & 2 (1) & 66 kênh không có đầu mối tổng hợp; bỏ C1 làm P(kịp) giảm 44 điểm \% \\
 Phạm vi & 0,63 & 3 (3) & Bỏ C4 làm P(kịp) giảm 64 điểm \%; SHOP trễ 410 ngày \\
 Mua sắm & 0,51 & 4 (4) & FFM tăng 256,9\%; hạ tầng ký muộn làm nén tiến độ không đủ \\
@@ -620,9 +621,9 @@ Ba miền đầu (Chất lượng, Tích hợp, Phạm vi) giữ nguyên thứ h
 \midrule
 Tích hợp & Không có chủ dự án; CMS tự làm tích hợp & Chủ dự án có quyền hạn (C1); đơn vị tích hợp từ 2011 (C2) & Bỏ C1: 73\% $\to$ 29\%; bỏ C2: $\to$ 54\% \\
 Phạm vi & Yêu cầu chốt 6/2013; cắt phạm vi 8--9/2013 & Khóa yêu cầu 9/2012; phạm vi tối thiểu được chốt từ đầu, SHOP và bản tiếng Tây Ban Nha ở đợt 2 (C4) & Bỏ C4: 73\% $\to$ 9\% \\
-Chất lượng & Không kiểm thử end-to-end; kiểm thử hiệu năng 4,5 ngày trước ra mắt & Kiểm thử end-to-end, hiệu năng, bảo mật liên tục (C3); tiêu chí go/no-go & Bỏ C3: 73\% $\to$ 25\% \\
+Chất lượng & Không kiểm thử end-to-end; kiểm thử hiệu năng 4,5 ngày trước ra mắt & Kiểm thử end-to-end, hiệu năng, bảo mật liên tục (C3); tiêu chí go/no-go & Bỏ C3: 73\% $\to$ 26\% \\
 Mua sắm & Chỉ định nền tảng bằng TDL; hạ tầng ký 11/2012 & Thử nghiệm khái niệm (C5); hợp đồng hạ tầng sớm (C6) & Bỏ C5: $\to$ 59\%; bỏ C6: $\to$ 37\% \\
-Tiến độ & P(kịp) $<$0,01\%; P50 8/4/2014 & P(kịp) 73\%; P50 1/9/2013; P80 13/10/2013 & Trễ TB 6,2 $\to$ 0,3 tháng \\
+Tiến độ & P(kịp) $<$0,01\%; P50 6/4/2014 & P(kịp) 73\%; P50 31/8/2013; P80 12/10/2013 & Trễ TB 6,2 $\to$ 0,3 tháng \\
 Rủi ro, truyền thông & 18 cảnh báo không đến người quyết định & Risk register, dashboard hằng tuần, kênh báo cáo độc lập & Không định lượng \\
 \bottomrule
 \end{tabularx}
