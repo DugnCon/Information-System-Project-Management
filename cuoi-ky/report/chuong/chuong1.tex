@@ -68,7 +68,7 @@ Giữa 2012 & Ngày ra mắt dời từ 1/7/2013 sang 1/10/2013 & 80 (EN 67) \\
 \end{tabularx}
 \end{table}
 
-Có thể chia dự án thành bốn giai đoạn như OIG: chuẩn bị (2010--2012), đếm ngược (1--9/2013), ra mắt và khắc phục (10/2013--3/2014), kỳ đăng ký 2 (4/2014--2/2015). Phần phân tích định lượng tập trung vào giai đoạn từ khi ký hợp đồng (30/9/2011) đến hết kỳ đăng ký 1.
+OIG chia dự án thành bốn giai đoạn: chuẩn bị (2010--2012), đếm ngược (1--9/2013), ra mắt và khắc phục (10/2013--3/2014), kỳ đăng ký 2 (4/2014--2/2015). Phần phân tích định lượng tập trung vào giai đoạn từ khi ký hợp đồng (30/9/2011) đến hết kỳ đăng ký 1.
 
 \section{Mười lĩnh vực kiến thức quản lý dự án}
 \label{sec:mien-tri-thuc}
@@ -101,7 +101,7 @@ Các bên liên quan & Nhận diện và quản lý sự tham gia & Ai có quy�
 \section{Tiêu chí thành công của dự án}
 \label{sec:thanh-cong}
 
-Schwalbe~\cite{schwalbe2019} nêu ba cách định nghĩa thành công: (i) dự án đáp ứng các mục tiêu về phạm vi, thời gian và chi phí (ràng buộc tam giác); (ii) dự án làm hài lòng khách hàng hoặc nhà tài trợ; (iii) kết quả dự án đạt mục tiêu chính, ví dụ tạo ra lợi ích như dự kiến. Ba định nghĩa này có thể cho kết luận khác nhau trên cùng một dự án. Báo cáo dùng cả ba, với các chỉ số đo được từ nguồn (Bảng~\ref{tab:tieu-chi}).
+Schwalbe~\cite{schwalbe2019} nêu ba cách định nghĩa thành công: (i) dự án đáp ứng các mục tiêu về phạm vi, thời gian và chi phí (ràng buộc tam giác); (ii) dự án làm hài lòng khách hàng hoặc nhà tài trợ; (iii) kết quả dự án đạt mục tiêu chính, ví dụ tạo ra lợi ích như dự kiến. Báo cáo dùng cả ba, với các chỉ số đo được từ nguồn (Bảng~\ref{tab:tieu-chi}).
 
 \begin{table}[H]
 \centering
@@ -121,7 +121,7 @@ Hài lòng các bên & Điều trần Quốc hội, phản ánh của bang, nhà
 \end{tabularx}
 \end{table}
 
-Theo tiêu chí (i) và (ii), lần ra mắt 1/10/2013 là thất bại. Theo tiêu chí (iii), kết quả cuối kỳ 1 lại đạt: tổng số người chọn gói đến 31/3/2014 vượt dự báo 7 triệu của CBO, và OIG ghi nhận CMS ``met key enrollment goals'' (OIG tr.~42). Vì vậy Chương~\ref{chuong:ap-dung} phân tích riêng tiến độ, chi phí (Mục~\ref{sec:pt-tien-do}, \ref{sec:pt-chi-phi}) và kết quả (Mục~\ref{sec:pt-dang-ky}).
+Vì ba định nghĩa có thể cho kết luận khác nhau, Chương~\ref{chuong:ap-dung} phân tích riêng tiến độ, chi phí (Mục~\ref{sec:pt-tien-do}, \ref{sec:pt-chi-phi}) và kết quả (Mục~\ref{sec:pt-dang-ky}).
 
 \section{Các kỹ thuật định lượng}
 \label{sec:ky-thuat}
@@ -152,12 +152,12 @@ CV = EV - AC, \qquad SV = EV - PV, \qquad CPI = \frac{EV}{AC}, \qquad SPI = \fra
 EAC_1 = \frac{BAC}{CPI}, \qquad EAC_2 = AC + (BAC - EV), \qquad EAC_3 = AC + \frac{BAC - EV}{CPI \cdot SPI},
 \label{eq:eac}
 \end{equation}
-và chênh lệch khi hoàn thành $VAC = BAC - EAC$. Khi chỉ biết $BAC$ và một giá trị $EAC$ đã được cập nhật (như trường hợp 6 hợp đồng của HealthCare.gov), nếu giả định $EAC$ được tính theo $EAC_1$ thì có thể suy ra \emph{CPI hàm ý}:
+và chênh lệch khi hoàn thành $VAC = BAC - EAC$. Khi chỉ biết $BAC$ và một giá trị $EAC$ đã được cập nhật (như trường hợp 6 hợp đồng của HealthCare.gov), với giả định $EAC$ tính theo $EAC_1$, ta suy ra \emph{CPI hàm ý}:
 \begin{equation}
 CPI_{\text{hàm ý}} = \frac{BAC}{EAC}.
 \label{eq:cpi-ham-y}
 \end{equation}
-$SPI$ tính theo tiền có nhược điểm là luôn về 1 khi dự án kết thúc dù trễ. Phương pháp lịch trình thu được (earned schedule) mà PMBOK 6 nhắc tới như phần mở rộng của EVM~\cite{pmbok6} đo theo thời gian: với $ES$ là thời điểm theo kế hoạch lẽ ra đạt được khối lượng hiện có, $AT$ là thời gian thực tế đã trôi qua (cùng tính từ ngày bắt đầu),
+$SPI$ tính theo tiền luôn về 1 khi dự án kết thúc, kể cả khi dự án trễ. Phương pháp lịch trình thu được (earned schedule) mà PMBOK 6 nhắc tới như phần mở rộng của EVM~\cite{pmbok6} đo theo thời gian: với $ES$ là thời điểm theo kế hoạch lẽ ra đạt được khối lượng hiện có, $AT$ là thời gian thực tế đã trôi qua (cùng tính từ ngày bắt đầu),
 \begin{equation}
 SPI(t) = \frac{ES}{AT}.
 \label{eq:spi-t}
@@ -190,6 +190,6 @@ Ngoài bất định thời lượng, sự kiện rủi ro rời rạc $r$ xảy
 \hat{P}(T \le d^*) = \frac{1}{N}\sum_{s=1}^{N} \mathbf{1}\left[T^{(s)} \le d^*\right], \qquad SE = \sqrt{\frac{\hat{P}(1 - \hat{P})}{N}}.
 \label{eq:mc}
 \end{equation}
-Với $N = 20.000$, sai số chuẩn lớn nhất (khi $\hat{P} = 0{,}5$) là 0,35 điểm phần trăm. Mô phỏng Monte Carlo khắc phục được nhược điểm của CPM tất định: khi nhiều nhánh song song cùng gần găng, thời điểm hội tụ $\max_i EF_i$ có kỳ vọng lớn hơn $\max_i \mathbb{E}[EF_i]$ (hiệu ứng hội tụ, merge bias), nên CPM với thời lượng khả dĩ nhất thường cho ngày hoàn thành quá lạc quan.
+Với $N = 20.000$, sai số chuẩn lớn nhất (khi $\hat{P} = 0{,}5$) là 0,35 điểm phần trăm. Mô phỏng Monte Carlo khắc phục một nhược điểm của CPM tất định: khi nhiều nhánh song song cùng gần găng, thời điểm hội tụ $\max_i EF_i$ có kỳ vọng lớn hơn $\max_i \mathbb{E}[EF_i]$ (hiệu ứng hội tụ, merge bias), nên CPM với thời lượng khả dĩ nhất thường cho ngày hoàn thành quá lạc quan.
 
 Hai chỉ số độ nhạy được tính từ kết quả mô phỏng: \emph{chỉ số găng} của công việc $j$ là tỷ lệ số lần lặp mà $j$ nằm trên đường găng, và \emph{tương quan hạng Spearman} $\rho_j$ giữa thời lượng của $j$ và thời điểm hoàn thành. Công việc có $\rho_j$ lớn là nơi giảm bất định đem lại nhiều lợi ích nhất. Đây cũng là cách các phần mềm phân tích rủi ro tiến độ như RiskyProject trình bày kết quả.

@@ -1,25 +1,27 @@
 \chapter{Áp dụng công cụ và kỹ thuật trên dữ liệu}
 \label{chuong:ap-dung}
 
-Chương này áp dụng các kỹ thuật ở Mục~\ref{sec:ky-thuat} lên dữ liệu thu thập được để trả lời ba câu hỏi: (1) theo các chỉ số tiến độ, chi phí, rủi ro và kết quả, dự án đã lệch kế hoạch bao nhiêu; (2) nếu dự án áp dụng các thực hành quản lý dự án mà OIG rút ra thành bài học, khả năng sẵn sàng ra mắt đúng hạn 1/10/2013 tăng lên bao nhiêu; (3) lĩnh vực kiến thức nào đóng góp nhiều nhất vào thất bại. Câu hỏi (2) được trả lời bằng mô phỏng Monte Carlo trên mạng công việc so sánh kế hoạch gốc với kế hoạch cải tiến, bổ sung bằng nén tiến độ và cây quyết định. Câu hỏi (3) được trả lời bằng phân tích nguyên nhân gốc (xương cá, Pareto), số kênh truyền thông và một ma trận tổng hợp các bằng chứng định lượng (Mục~\ref{sec:dong-gop-mien}).
+Chương này áp dụng các kỹ thuật ở Mục~\ref{sec:ky-thuat} lên dữ liệu thu thập được để trả lời ba câu hỏi: (1) theo các chỉ số tiến độ, chi phí, rủi ro và kết quả, dự án đã lệch kế hoạch bao nhiêu; (2) nếu dự án áp dụng các thực hành quản lý dự án mà OIG rút ra thành bài học, khả năng sẵn sàng ra mắt đúng hạn 1/10/2013 tăng lên bao nhiêu; (3) lĩnh vực kiến thức nào đóng góp nhiều nhất vào thất bại. Câu hỏi (1) được trả lời bằng lịch trình thu được, CPM, EVM và số liệu đăng ký. Câu hỏi (2) được trả lời bằng mô phỏng Monte Carlo trên mạng công việc, so sánh kế hoạch gốc với kế hoạch cải tiến, kèm nén tiến độ và cây quyết định. Câu hỏi (3) được trả lời bằng phân tích nguyên nhân gốc (xương cá, Pareto), số kênh truyền thông và điểm tổng hợp các bằng chứng định lượng (Mục~\ref{sec:dong-gop-mien}).
 
 \section{Dữ liệu, công cụ và giả định}
 \label{sec:du-lieu}
 
+Mục này nêu dữ liệu, công cụ và các giả định dùng trong chương.
+
 \subsection{Dữ liệu và quy trình}
 
-Dữ liệu đầu vào gồm ba nhóm, mọi số đều gõ lại từ nguồn kèm số trang: 70 mốc thời gian 2010--2015 từ Phụ lục B và thân bài OIG~\cite{oig2016}, giá trị các hợp đồng (OIG tr.~42--43, 79) và số người chọn gói tại 7 thời điểm (ASPE~\cite{aspe2013nov,aspe2013dec,aspe2014jan,aspe2014feb,aspe2014mar,aspe2014may}). Các dữ kiện được ghi kèm trang, cùng danh sách những thông tin không có trong nguồn. Ba công cụ chuyên dụng được dùng:
+Dữ liệu đầu vào gồm ba nhóm, mỗi số đều ghi kèm trang nguồn: 70 mốc thời gian 2010--2015 từ Phụ lục B và thân bài OIG~\cite{oig2016}; giá trị các hợp đồng (OIG tr.~42--43, 79); số người chọn gói tại 7 thời điểm (ASPE~\cite{aspe2013nov,aspe2013dec,aspe2014jan,aspe2014feb,aspe2014mar,aspe2014may}). Báo cáo cũng lập danh sách những thông tin nguồn không có. Ba công cụ chuyên dụng được dùng:
 \begin{itemize}
   \item \textbf{Microsoft Project}: lịch 42 công việc với hai đường cơ sở (Mục~\ref{sec:gantt}).
   \item \textbf{XLRisk} (công cụ mô phỏng mã nguồn mở, cách dùng tương tự @RISK): mô phỏng Monte Carlo tiến độ trên mạng 9 hoạt động. Thời lượng lấy mẫu theo phân phối PERT, sự kiện rủi ro theo phân phối Bernoulli với tác động tam giác; mỗi kịch bản 20.000 lần lặp, lấy mẫu Latin Hypercube.
   \item \textbf{VOSviewer 1.6.21}: bản đồ thuật ngữ và mạng ghép cặp thư mục ở Chương~\ref{chuong:tai-lieu}.
 \end{itemize}
 Các kỹ thuật còn lại (EVM, CPM, cây quyết định, Pareto, hồi quy, kiểm định thống kê) được tính trực tiếp theo các công thức ở Chương~\ref{chuong:tong-quan}; bài toán nén tiến độ được giải bằng quy hoạch tuyến tính.
-Số liệu đầu vào đều ghi rõ là số từ nguồn (kèm trang) hay giả định của báo cáo (kèm mã G).
+Mỗi số liệu đầu vào đều ghi rõ là số từ nguồn (kèm trang) hay giả định của báo cáo (kèm mã G).
 
 \subsection{Số từ nguồn và số do báo cáo ước lượng}
 
-Nguồn không có lịch kế hoạch chi tiết từng gói việc, không có PV theo tháng, không có số liệu chi phí thực tế tại ngày ra mắt và không có phân bổ nhân lực. Các kỹ thuật EVM và Monte Carlo lại cần những số này. Báo cáo xử lý theo ba nguyên tắc: (i) chỗ nào nguồn có thì dùng số nguồn; (ii) chỗ nào thiếu thì đặt giả định, ghi trong Bảng~\ref{tab:gia-dinh} và~\ref{tab:gia-dinh-2} kèm lý do; (iii) mọi giả định ảnh hưởng đến kết luận đều được kiểm tra độ nhạy. Trong các bảng kết quả, số do báo cáo ước lượng được đánh dấu bằng mã giả định tương ứng.
+Nguồn không có lịch kế hoạch chi tiết từng gói việc, PV theo tháng, chi phí thực tế tại ngày ra mắt và phân bổ nhân lực, trong khi EVM và Monte Carlo cần các số này. Báo cáo xử lý theo ba nguyên tắc: (i) chỗ nào nguồn có thì dùng số nguồn; (ii) chỗ nào thiếu thì đặt giả định, ghi trong Bảng~\ref{tab:gia-dinh} và~\ref{tab:gia-dinh-2} kèm lý do; (iii) mọi giả định ảnh hưởng đến kết luận đều được kiểm tra độ nhạy. Trong các bảng kết quả, số do báo cáo ước lượng được đánh dấu bằng mã giả định tương ứng.
 
 \begin{table}[H]
 \centering
@@ -70,6 +72,8 @@ G20 & Điểm tổng hợp lĩnh vực: 3 chỉ số, trọng số bằng nhau &
 \section{Phân tích tiến độ}
 \label{sec:pt-tien-do}
 
+Mục này đo mức lệch tiến độ bằng lịch trình thu được và tìm đường găng bằng CPM.
+
 \subsection{Lịch trình thu được theo các mốc}
 
 Áp dụng công thức~\eqref{eq:spi-t} cho các mốc có ngày kế hoạch và ngày thực tế, tính bằng tháng từ ngày ký hợp đồng 30/9/2011, được Bảng~\ref{tab:spi-t}.
@@ -92,11 +96,11 @@ Kiểm thử end-to-end FFM & 23,7 & 37,5 & 0,63 & G3 \\
 \end{tabularx}
 \end{table}
 
-Nếu chỉ nhìn ngày ra mắt, SPI(t) bằng 1. Nếu lấy mốc ``hệ thống dùng được'' (1/12/2013), SPI(t) là 0,92; nếu lấy mốc ``đủ phạm vi'' hoặc ``đã kiểm thử end-to-end'' (chỉ đạt ở kỳ 2, 11/2014), SPI(t) còn khoảng 0,63--0,64, tức dự án cần thời gian gấp khoảng 1,6 lần kế hoạch để giao đúng thứ đã cam kết. Đây là lý do mô hình mô phỏng ở Mục~\ref{sec:monte-carlo} lấy mốc ``sẵn sàng ra mắt'' (đã kiểm thử end-to-end và có ATO đầy đủ) làm biến kết quả thay cho ngày ra mắt.
+Nếu chỉ nhìn ngày ra mắt, SPI(t) bằng 1. Với mốc ``hệ thống dùng được'' (1/12/2013), SPI(t) là 0,92. Với mốc ``đủ phạm vi'' hoặc ``đã kiểm thử end-to-end'' (chỉ đạt ở kỳ 2, 11/2014), SPI(t) còn khoảng 0,63--0,64: dự án cần khoảng 1,6 lần thời gian kế hoạch để giao đủ những gì đã cam kết. Vì vậy mô hình ở Mục~\ref{sec:monte-carlo} dùng mốc ``sẵn sàng ra mắt'' (đã kiểm thử end-to-end và có ATO đầy đủ) làm biến kết quả thay cho ngày ra mắt.
 
 \subsection{Mạng công việc và CPM}
 
-Để phân tích đường găng, giai đoạn xây dựng 10/2011--10/2013 được rút gọn thành 9 hoạt động (Bảng~\ref{tab:mc-dau-vao}). Thời lượng tính bằng tháng kể từ 30/9/2011; hạn 1/10/2013 ứng với tháng 24,05 và hạn ban đầu 1/7/2013 ứng với tháng 21,03. Hai hoạt động có ngày bắt đầu cố định theo hợp đồng: EIDM (ký 18/6/2012, tháng 8,6), hạ tầng (Terremark từ 11/2012, tháng 13). Ước lượng PERT là giả định G9, được hiệu chỉnh sao cho giá trị khả dĩ nhất $m$ gần với thời lượng quan sát được trong OIG (cột cuối).
+Giai đoạn xây dựng 10/2011--10/2013 được rút gọn thành 9 hoạt động để phân tích đường găng (Bảng~\ref{tab:mc-dau-vao}). Thời lượng tính bằng tháng kể từ 30/9/2011; hạn 1/10/2013 ứng với tháng 24,05 và hạn ban đầu 1/7/2013 ứng với tháng 21,03. Hai hoạt động có ngày bắt đầu cố định theo hợp đồng: EIDM (ký 18/6/2012, tháng 8,6), hạ tầng (Terremark từ 11/2012, tháng 13). Ước lượng PERT là giả định G9, được hiệu chỉnh sao cho giá trị khả dĩ nhất $m$ gần với thời lượng quan sát được trong OIG (cột cuối).
 
 \begin{table}[H]
 \centering
@@ -120,7 +124,7 @@ H & Kiểm thử bảo mật, ATO đầy đủ & G & -- & (0,5; 1; 2) & ATO tạ
 \end{tabularx}
 \end{table}
 
-Chạy CPM theo~\eqref{eq:cpm-xuoi}--\eqref{eq:cpm-nguoc} với thời lượng khả dĩ nhất, kế hoạch gốc kết thúc ở tháng 27,5 (khoảng 14/1/2014), trễ 3,5 tháng so với hạn (Bảng~\ref{tab:cpm}). Đường găng tất định là F $\to$ G $\to$ H, nhưng B, D, E2 và A chỉ có 0,5 tháng dự trữ, E1 có 1,5 tháng, nghĩa là năm nhánh song song cùng hội tụ vào G gần như cùng lúc. Cấu trúc ``nhiều nhánh gần găng'' này đúng với mô tả của OIG rằng các thành phần ``arrived too late'' để kiểm thử end-to-end (OIG tr.~27), và là điều kiện khiến hiệu ứng hội tụ ở Mục~\ref{sec:ky-thuat} làm ngày hoàn thành thực tế còn muộn hơn CPM tất định.
+Chạy CPM theo~\eqref{eq:cpm-xuoi}--\eqref{eq:cpm-nguoc} với thời lượng khả dĩ nhất, kế hoạch gốc kết thúc ở tháng 27,5 (khoảng 14/1/2014), trễ 3,5 tháng so với hạn (Bảng~\ref{tab:cpm}). Đường găng tất định là F $\to$ G $\to$ H. Các nhánh B, D, E2 và A chỉ có 0,5 tháng dự trữ, E1 có 1,5 tháng, nên năm nhánh song song hội tụ vào G gần như cùng lúc. Cấu trúc ``nhiều nhánh gần găng'' này khớp với mô tả của OIG rằng các thành phần ``arrived too late'' để kiểm thử end-to-end (OIG tr.~27). Nó cũng là điều kiện để hiệu ứng hội tụ (Mục~\ref{sec:ky-thuat}) đẩy ngày hoàn thành thực tế muộn hơn CPM tất định.
 
 \begin{table}[H]
 \centering
@@ -151,9 +155,11 @@ H & 1,0 & 27,5 & 0,0 & 0,6 & 21,1 & 21,7 & 0,0 \\
 \section{Phân tích chi phí}
 \label{sec:pt-chi-phi}
 
+Mục này đo mức lệch chi phí bằng CPI hàm ý từ giá trị hợp đồng và bằng EVM tại ngày ra mắt.
+
 \subsection{CPI hàm ý từ giá trị hợp đồng}
 
-Áp dụng~\eqref{eq:cpi-ham-y} cho Bảng~\ref{tab:hop-dong}, chỉ dùng số nguồn: CPI hàm ý của FFM là $58/207 = 0{,}28$, của Hub là $69/180 = 0{,}38$, của 4 hợp đồng còn lại là $337/437 = 0{,}77$ và của cả 6 hợp đồng là $464/824 = 0{,}56$; VAC tổng là $-360$ triệu USD. Một CPI hàm ý 0,56 nghĩa là mỗi USD giá trị công việc theo ước tính ban đầu cuối cùng tốn khoảng 1,78 USD. Con số này dựa trên một giả định về cách tính (EAC là $BAC/CPI$), và như OIG lưu ý, giá trị hợp đồng vốn được dự kiến tăng (OIG tr.~42), nên CPI hàm ý đo độ lệch so với \emph{ước tính ban đầu}, gồm cả phần ước tính thấp lẫn phần hiệu suất kém.
+Áp dụng~\eqref{eq:cpi-ham-y} cho Bảng~\ref{tab:hop-dong}, chỉ dùng số nguồn: CPI hàm ý của FFM là $58/207 = 0{,}28$, của Hub là $69/180 = 0{,}38$, của 4 hợp đồng còn lại là $337/437 = 0{,}77$ và của cả 6 hợp đồng là $464/824 = 0{,}56$; VAC tổng là $-360$ triệu USD. CPI hàm ý 0,56 nghĩa là mỗi USD giá trị công việc theo ước tính ban đầu cuối cùng tốn khoảng 1,78 USD. Cách tính này giả định EAC bằng $BAC/CPI$. Theo OIG, giá trị hợp đồng vốn được dự kiến tăng (OIG tr.~42), nên CPI hàm ý đo độ lệch so với \emph{ước tính ban đầu}, gồm cả phần ước tính thấp lẫn phần hiệu suất kém.
 
 \subsection{EVM tại ngày ra mắt}
 
@@ -183,14 +189,16 @@ EAC báo cáo đầu 2014 (nguồn) & 824,0 & OIG tr.~42 \\
 \end{tabular}
 \end{table}
 
-Trong toàn bộ 18 tổ hợp độ nhạy (EV 50--70\%, AC 60--80\%, PV chữ S hoặc tuyến tính), CPI nằm trong khoảng 0,35--0,66 và SPI trong khoảng 0,56--0,88; không có tổ hợp nào cho CPI hay SPI gần 1. Kết luận định tính ``vượt chi và chậm tiến độ đáng kể tại ngày ra mắt'' vì vậy không phụ thuộc vào giả định cụ thể. Con số cụ thể thì phụ thuộc: tổ hợp EV 60\%, AC 60\% (hoặc EV 70\%, AC 70\%) cho đúng $EAC_1 = 824$ như số OIG báo cáo. EAC báo cáo đầu 2014 (824) nằm giữa $EAC_2$ và $EAC_1$ của kịch bản cơ sở, tức thấp hơn dự báo theo xu hướng hiệu suất. Hợp đồng FFM còn kết thúc sớm khi CGI bị thay bằng Accenture, nên 824 triệu USD chưa phải tổng chi phí của dự án; nguồn cũng không có số tiền sửa lỗi và giá trị hợp đồng Accenture.
+Trong cả 18 tổ hợp độ nhạy (EV 50--70\%, AC 60--80\%, PV chữ S hoặc tuyến tính), CPI nằm trong khoảng 0,35--0,66 và SPI trong khoảng 0,56--0,88; không tổ hợp nào cho CPI hay SPI gần 1. Kết luận ``vượt chi và chậm tiến độ đáng kể tại ngày ra mắt'' vì vậy không phụ thuộc vào giả định cụ thể. Các con số cụ thể thì phụ thuộc: tổ hợp EV 60\%, AC 60\% (hoặc EV 70\%, AC 70\%) cho đúng $EAC_1 = 824$ như số OIG báo cáo. EAC báo cáo đầu 2014 (824) nằm giữa $EAC_2$ và $EAC_1$ của kịch bản cơ sở, tức thấp hơn dự báo theo xu hướng hiệu suất. Con số 824 triệu USD cũng chưa phải tổng chi phí của dự án, vì hợp đồng FFM kết thúc sớm khi CGI bị thay bằng Accenture; nguồn không có số tiền sửa lỗi và giá trị hợp đồng Accenture.
 
 \section{Phân tích rủi ro tiến độ bằng Monte Carlo}
 \label{sec:monte-carlo}
 
+Mục này ước lượng xác suất sẵn sàng ra mắt đúng hạn của kế hoạch gốc và kế hoạch cải tiến.
+
 \subsection{Mô hình}
 
-Mô hình dùng mạng ở Bảng~\ref{tab:mc-dau-vao}, thời lượng lấy mẫu theo Beta-PERT~\eqref{eq:beta-pert} và ba sự kiện rủi ro rời rạc lấy từ Risk Register (Bảng~\ref{tab:su-kien}). Biến kết quả là thời điểm kết thúc hoạt động H (\emph{sẵn sàng ra mắt}: đã kiểm thử end-to-end và có ATO đầy đủ). Mô hình được chạy bằng công cụ XLRisk, mỗi phương án 20.000 lần lặp; xác suất kịp hạn tính theo~\eqref{eq:mc} bằng công thức trên cột kết quả từng lần lặp.
+Mô hình dùng mạng ở Bảng~\ref{tab:mc-dau-vao}, thời lượng lấy mẫu theo Beta-PERT~\eqref{eq:beta-pert} và ba sự kiện rủi ro rời rạc lấy từ Risk Register (Bảng~\ref{tab:su-kien}). Biến kết quả là thời điểm kết thúc hoạt động H (\emph{sẵn sàng ra mắt}: đã kiểm thử end-to-end và có ATO đầy đủ). Mô hình được chạy bằng XLRisk, mỗi phương án 20.000 lần lặp; xác suất kịp hạn tính theo~\eqref{eq:mc} trên kết quả của từng lần lặp.
 
 \begin{table}[H]
 \centering
@@ -210,9 +218,9 @@ R4 & Năng lực tải thiếu, phát hiện muộn (R07) & F & 0,5 & tam giác 
 
 \subsection{Kế hoạch gốc và kiểm chứng mô hình}
 
-Với kế hoạch gốc, không lần lặp nào trong 20.000 lần kịp hạn 1/10/2013 ($\hat P < 0{,}005\%$). Trung vị (P50) của thời điểm sẵn sàng là tháng 30,2 (6/4/2014), P80 là tháng 31,7 (20/5/2014), độ trễ trung bình 6,2 tháng. P50 của mô hình chỉ lệch khoảng 4 tuần so với ngày FFM có ATO đầy đủ trên thực tế (12/3/2014, OIG tr.~29), và hệ thống ở thực tế chỉ ``dùng được'' từ 1/12/2013 sau một đợt sửa khẩn cấp với nguồn lực ngoài kế hoạch. Sự gần nhau này chỉ là một điểm so sánh. Thời lượng PERT (G9) đã được hiệu chỉnh theo thời lượng quan sát trong OIG nên đây chưa phải kiểm chứng độc lập; nó chỉ cho thấy mô hình không lệch xa thực tế về độ lớn. Kết quả này nhất quán với nhận định ``high risk of failure'' của OIG (tr.~i) và cho thấy, trong phạm vi mô hình, ngày 1/10/2013 khó khả thi với cách tổ chức dự án đã dùng; CMS chỉ ``kịp'' bằng cách bỏ kiểm thử end-to-end và dùng ATO tạm.
+Với kế hoạch gốc, không lần lặp nào trong 20.000 lần kịp hạn 1/10/2013 ($\hat P < 0{,}005\%$). Trung vị (P50) của thời điểm sẵn sàng là tháng 30,2 (6/4/2014), P80 là tháng 31,7 (20/5/2014), độ trễ trung bình 6,2 tháng. P50 này chỉ lệch khoảng 4 tuần so với ngày FFM có ATO đầy đủ trên thực tế (12/3/2014, OIG tr.~29); hệ thống thực tế chỉ ``dùng được'' từ 1/12/2013, sau một đợt sửa khẩn cấp với nguồn lực ngoài kế hoạch. Đây chưa phải kiểm chứng độc lập, vì thời lượng PERT (G9) đã được hiệu chỉnh theo thời lượng quan sát trong OIG; sự gần nhau này chỉ cho thấy mô hình không lệch xa thực tế về độ lớn. Kết quả nhất quán với nhận định ``high risk of failure'' của OIG (tr.~i): trong phạm vi mô hình, ngày 1/10/2013 khó khả thi với cách tổ chức dự án đã dùng.
 
-CPM tất định cho ngày kết thúc 14/1/2014, sớm hơn P50 của mô phỏng gần 3 tháng. Khoảng chênh này là hiệu ứng hội tụ cộng với các sự kiện rủi ro. Vì vậy một bảng kế hoạch chỉ dùng giá trị khả dĩ nhất, như cách lập lịch thông thường, sẽ đánh giá thấp đáng kể độ trễ của dự án.
+CPM tất định cho ngày kết thúc 14/1/2014, sớm hơn P50 của mô phỏng gần 3 tháng. Khoảng chênh này đến từ hiệu ứng hội tụ cộng với các sự kiện rủi ro.
 
 \begin{figure}[!htbp]
 \centering
@@ -228,9 +236,9 @@ CPM tất định cho ngày kết thúc 14/1/2014, sớm hơn P50 của mô ph�
 \label{fig:tornado}
 \end{figure}
 
-Hình~\ref{fig:tornado} cho thấy kiểm thử end-to-end G có tương quan hạng lớn nhất ($\rho = 0{,}71$) vì luôn nằm trên đường găng và chịu sự kiện R3. Trong các nhánh trước G, không nhánh nào chiếm ưu thế (chỉ số găng của A là 48\%, F 34\%, E1 31\%, B và E2 18\%, D 17\%). Ở kế hoạch gốc, đường găng ``di chuyển'' giữa các nhánh từ lần lặp này sang lần lặp khác, nên nếu chỉ rút ngắn một nhánh thì nhánh khác sẽ thay thế làm đường găng.
+Theo Hình~\ref{fig:tornado}, kiểm thử end-to-end G có tương quan hạng lớn nhất ($\rho = 0{,}71$), vì G luôn nằm trên đường găng và chịu sự kiện R3. Trong các nhánh trước G, không nhánh nào chiếm ưu thế: chỉ số găng của A là 48\%, F 34\%, E1 31\%, B và E2 18\%, D 17\%. Ở kế hoạch gốc, đường găng ``di chuyển'' giữa các nhánh từ lần lặp này sang lần lặp khác. Rút ngắn một nhánh thì nhánh khác thế chỗ làm đường găng, nên không biện pháp đơn lẻ nào đủ.
 
-\paragraph{Số lần lặp có đủ không.} Xác suất kịp hạn là một tỷ lệ ước lượng từ $N$ lần lặp độc lập, với sai số chuẩn tính theo~\eqref{eq:mc}. Với kế hoạch cải tiến, $\hat P = 0{,}734$ ở $N = 20.000$ cho $SE = 0{,}003$ và khoảng tin cậy 95\% là 72,7--74,0\%. Ở 1.000 lần lặp khoảng này còn rộng 71,3--76,7\%; từ khoảng 5.000 lần lặp ước lượng dao động trong $\pm 1$ điểm phần trăm (Hình~\ref{fig:mc-hoi-tu}). P50 của kế hoạch cải tiến chỉ dao động trong 23,03--23,06 tháng (khoảng một ngày) giữa các cỡ mẫu. Sai số do lấy mẫu nhỏ hơn nhiều so với độ nhạy theo giả định (mục~\ref{sec:mc-do-nhay}); muốn con số 73\% chắc hơn thì phải có dữ liệu tốt hơn cho G11, chạy thêm lần lặp không giúp được. Với kế hoạch gốc, không lần lặp nào kịp hạn ở mọi cỡ mẫu đã thử.
+\paragraph{Số lần lặp có đủ không.} Xác suất kịp hạn là một tỷ lệ ước lượng từ $N$ lần lặp độc lập, sai số chuẩn tính theo~\eqref{eq:mc}. Với kế hoạch cải tiến, $\hat P = 0{,}734$ ở $N = 20.000$ cho $SE = 0{,}003$ và khoảng tin cậy 95\% là 72,7--74,0\%. Ở 1.000 lần lặp, khoảng này rộng 71,3--76,7\%; từ khoảng 5.000 lần lặp, ước lượng chỉ dao động trong $\pm 1$ điểm phần trăm (Hình~\ref{fig:mc-hoi-tu}). P50 của kế hoạch cải tiến dao động trong 23,03--23,06 tháng (khoảng một ngày) giữa các cỡ mẫu. Với kế hoạch gốc, không lần lặp nào kịp hạn ở mọi cỡ mẫu đã thử. Sai số do lấy mẫu nhỏ hơn nhiều so với độ nhạy theo giả định (Mục~\ref{sec:mc-do-nhay}); muốn con số 73\% chắc hơn thì cần dữ liệu tốt hơn cho G11, chạy thêm lần lặp không giúp được.
 
 \begin{figure}[!htbp]
 \centering
@@ -294,13 +302,15 @@ Cải tiến bỏ C6 (= C1--C5) & 37,1\% & 13/10/2013 & 22/11/2013 & 0,8 \\
 
 Bảng~\ref{tab:mc-ket-qua} cho ba kết quả:
 \begin{enumerate}
-  \item \textbf{Không biện pháp đơn lẻ nào đủ.} Áp từng biện pháp vào kế hoạch gốc, xác suất kịp hạn vẫn dưới 1\%; biện pháp mạnh nhất là kiểm thử liên tục (C3), dời P50 sớm hơn khoảng 2,3 tháng nhưng vẫn trễ 4 tháng. Đây là hệ quả của cấu trúc nhiều nhánh gần găng đã thấy ở Mục~\ref{sec:pt-tien-do}.
-  \item \textbf{Kết hợp cả sáu biện pháp.} Trong mô hình, xác suất kịp hạn tăng từ gần 0 lên 73\%, P50 sớm hơn hạn khoảng một tháng (31/8/2013), P80 là 12/10/2013. Kế hoạch cải tiến vẫn còn 27\% khả năng trễ, nhưng trễ trung bình chỉ 0,3 tháng thay vì 6,2 tháng.
-  \item \textbf{Đóng góp của từng biện pháp khi đã kết hợp.} Đóng góp được đo bằng mức giảm xác suất khi bỏ biện pháp đó. Bỏ C4 (ra mắt theo giai đoạn) làm xác suất giảm mạnh nhất, từ 73,4\% xuống 9,1\%; tiếp theo là C3 (25,7\%), C1 (29,2\%), C6 (37,1\%), C2 (53,7\%) và C5 (58,6\%). Khi các nhánh B, E2 đã được rút ngắn nhờ C1, đường găng chuyển sang A $\to$ D và A $\to$ E1 (chỉ số găng ở kế hoạch cải tiến: A 95\%, D 54\%, E1 41\%); C4 rút ngắn D, E1 nên có tác dụng lớn nhất, còn C6 cần thiết vì sau C1--C5 hạ tầng F trở thành nhánh găng (CPM của C1--C5 có F găng, kết thúc tháng 23,65).
+  \item \textbf{Không biện pháp đơn lẻ nào đủ.} Áp từng biện pháp vào kế hoạch gốc, xác suất kịp hạn vẫn dưới 1\%. Biện pháp mạnh nhất là kiểm thử liên tục (C3): P50 sớm hơn khoảng 2,3 tháng nhưng vẫn trễ 4 tháng. Nguyên nhân là cấu trúc nhiều nhánh gần găng đã nêu ở Mục~\ref{sec:pt-tien-do}.
+  \item \textbf{Kết hợp cả sáu biện pháp.} Trong mô hình, xác suất kịp hạn tăng từ gần 0 lên 73\%, P50 sớm hơn hạn khoảng một tháng (31/8/2013), P80 là 12/10/2013. Kế hoạch cải tiến còn 27\% khả năng trễ, nhưng trễ trung bình chỉ 0,3 tháng so với 6,2 tháng.
+  \item \textbf{Đóng góp của từng biện pháp khi đã kết hợp.} Đóng góp được đo bằng mức giảm xác suất khi bỏ biện pháp đó khỏi kế hoạch cải tiến. Bỏ C4 (ra mắt theo giai đoạn) làm xác suất giảm mạnh nhất, từ 73,4\% xuống 9,1\%; tiếp theo là C3 (25,7\%), C1 (29,2\%), C6 (37,1\%), C2 (53,7\%) và C5 (58,6\%). Khi C1 đã rút ngắn B và E2, đường găng chuyển sang A $\to$ D và A $\to$ E1 (chỉ số găng ở kế hoạch cải tiến: A 95\%, D 54\%, E1 41\%). C4 rút ngắn D và E1 nên có tác dụng lớn nhất. C6 cũng cần thiết vì sau C1--C5, hạ tầng F trở thành nhánh găng (CPM của C1--C5 có F găng, kết thúc tháng 23,65).
 \end{enumerate}
 
 \subsection{Độ nhạy theo giả định}
 \label{sec:mc-do-nhay}
+
+Mục này kiểm tra kết quả Monte Carlo khi thay đổi các giả định G9--G11 (Bảng~\ref{tab:mc-do-nhay}).
 
 \begin{table}[H]
 \centering
@@ -328,14 +338,14 @@ Lần chạy độc lập thứ hai & 0,0\% & 73,6\% & 30,3 & 23,1 \\
 \end{tabular}
 \end{table}
 
-Bảng~\ref{tab:mc-do-nhay} cho thấy kết luận ``kế hoạch gốc gần như không thể kịp hạn'' vững trong mọi kịch bản (xác suất cao nhất 0,04\%): kể cả khi rút ngắn mọi thời lượng 10\%, P50 của kế hoạch gốc vẫn là tháng 28,0 (cuối 1/2014). Ngược lại, \emph{mức} xác suất của kế hoạch cải tiến nhạy với giả định: 22--98\% khi thời lượng thay đổi $\pm 10\%$, và chỉ còn 36\% hoặc 5,5\% nếu các biện pháp chỉ đạt 75\% hoặc 50\% hiệu quả giả định. Ngay cả trường hợp xấu nhất (hiệu quả 50\%), P50 của kế hoạch cải tiến vẫn sớm hơn kế hoạch gốc 4 tháng (tháng 26,3 so với 30,3). Mode của B không ảnh hưởng đến kế hoạch cải tiến vì C1 thay hẳn phân phối của B. Một lần chạy độc lập thứ hai với mẫu ngẫu nhiên khác cho 73,6\%, lệch 0,2 điểm phần trăm so với lượt chính, cùng bậc với sai số chuẩn tính theo~\eqref{eq:mc} (khoảng 0,3 điểm phần trăm cho mỗi ước lượng).
+Kết luận ``kế hoạch gốc gần như không thể kịp hạn'' vững trong mọi kịch bản (xác suất cao nhất 0,04\%). Kể cả khi mọi thời lượng rút ngắn 10\%, P50 của kế hoạch gốc vẫn là tháng 28,0 (cuối 1/2014). \emph{Mức} xác suất của kế hoạch cải tiến thì nhạy với giả định: 22--98\% khi thời lượng thay đổi $\pm 10\%$, và chỉ còn 36\% hoặc 5,5\% nếu các biện pháp chỉ đạt 75\% hoặc 50\% hiệu quả giả định. Trong trường hợp xấu nhất (hiệu quả 50\%), P50 của kế hoạch cải tiến vẫn sớm hơn kế hoạch gốc 4 tháng (tháng 26,3 so với 30,3). Mode của B không ảnh hưởng đến kế hoạch cải tiến vì C1 thay hẳn phân phối của B. Lần chạy độc lập thứ hai với mẫu ngẫu nhiên khác cho 73,6\%, lệch 0,2 điểm phần trăm so với lượt chính, cùng bậc với sai số chuẩn tính theo~\eqref{eq:mc} (khoảng 0,3 điểm phần trăm cho mỗi ước lượng).
 
-Đọc theo cách của người lập kế hoạch: với mức tin cậy 80\%, kế hoạch cải tiến cần hạn khoảng 12/10/2013, tức thêm khoảng 2 tuần dự phòng so với 1/10/2013; kế hoạch gốc cần đến 20/5/2014. Các con số của kế hoạch cải tiến là kịch bản dựa trên giả định G11 về hiệu quả biện pháp và không nên đọc như dự báo. Kết luận vững là chiều so sánh (cải tiến luôn sớm hơn gốc), còn mức xác suất 73\% thì không vững.
-
-Lịch MS Project của báo cáo có thể nhập vào một công cụ phân tích rủi ro tiến độ chuyên dụng như RiskyProject để làm lại phân tích này trên lịch chi tiết 34 gói việc, gán phân phối thời lượng và sự kiện rủi ro trực tiếp vào từng công việc.
+Với mức tin cậy 80\%, kế hoạch cải tiến cần hạn khoảng 12/10/2013, tức thêm khoảng 2 tuần dự phòng so với 1/10/2013; kế hoạch gốc cần đến 20/5/2014.
 
 \section{Phân tích kết quả đăng ký}
 \label{sec:pt-dang-ky}
+
+Mục này đánh giá dự án theo kết quả đăng ký của kỳ 1.
 
 \subsection{Số người chọn gói so với dự báo CBO}
 
@@ -382,13 +392,13 @@ SBM (sàn bang) & 3.729 & 17.228 & 4,6 \\
 \end{tabular}
 \end{table}
 
-Tốc độ đăng ký ở cả hai loại sàn đều tăng mạnh về cuối kỳ do hiệu ứng hạn chót (đỉnh trước 24/12/2013 và 31/3/2014), nên bội số của tổng không thể quy hết cho việc sửa website. SBM, các sàn không dùng HealthCare.gov, đóng vai trò nhóm đối chứng: tốc độ SBM tăng 4,6 lần, tốc độ FFM tăng 17,1 lần, tức FFM tăng nhanh hơn SBM khoảng $17{,}1/4{,}6 \approx 3{,}7$ lần. Phần chênh này là ước lượng thô cho tác động riêng của việc HealthCare.gov bị lỗi rồi được sửa. Tỷ trọng FFM trong tổng tăng từ 25,2\% (2/11/2013) lên 67,5\% (31/3/2014), trong khi FFM phục vụ 36 bang so với 15 bang của SBM.
+Tốc độ đăng ký ở cả hai loại sàn đều tăng mạnh về cuối kỳ do hiệu ứng hạn chót (đỉnh trước 24/12/2013 và 31/3/2014), nên không thể quy hết bội số của tổng cho việc sửa website. SBM, tức các sàn không dùng HealthCare.gov, đóng vai trò nhóm đối chứng: tốc độ SBM tăng 4,6 lần, tốc độ FFM tăng 17,1 lần, nghĩa là FFM tăng nhanh hơn SBM khoảng $17{,}1/4{,}6 \approx 3{,}7$ lần. Phần chênh này là ước lượng thô cho tác động riêng của việc HealthCare.gov bị lỗi rồi được sửa. Tỷ trọng FFM trong tổng tăng từ 25,2\% (2/11/2013) lên 67,5\% (31/3/2014), trong khi FFM phục vụ 36 bang so với 15 bang của SBM.
 
-Dùng tỷ lệ FFM/SBM cuối kỳ (2,075) làm mức ``bình thường'' (giả định G8), số người FFM ``bị hụt'' so với mức bình thường ước khoảng 335 nghìn đến 30/11/2013 và khoảng 790--880 nghìn trong giai đoạn 28/12/2013--1/2/2014, rồi được bù hết vào cuối kỳ. Ước lượng này chỉ minh họa vì các sàn bang cũng có trục trặc riêng, nhưng nó cho thấy về phía kết quả, sự cố chủ yếu làm việc đăng ký chậm lại và phần hụt được bù trước cuối kỳ. Hạn kỳ đăng ký 6 tháng do quy định ấn định đã cho dự án một khoảng đệm mà ngày ra mắt không có.
+Dùng tỷ lệ FFM/SBM cuối kỳ (2,075) làm mức ``bình thường'' (giả định G8), số người FFM ``bị hụt'' so với mức bình thường ước khoảng 335 nghìn đến 30/11/2013 và khoảng 790--880 nghìn trong giai đoạn 28/12/2013--1/2/2014, rồi được bù hết vào cuối kỳ. Ước lượng này chỉ để minh họa, vì các sàn bang cũng có trục trặc riêng. Về phía kết quả, sự cố chủ yếu làm việc đăng ký chậm lại, và phần hụt được bù trước cuối kỳ. Kỳ đăng ký 6 tháng do quy định ấn định đã cho dự án một khoảng đệm mà ngày ra mắt không có.
 
 \subsection{Đánh giá theo tiêu chí kết quả}
 
-Đến 31/3/2014, tổng số người chọn gói là 7,11 triệu, bằng 101,6\% dự báo 7 triệu; tính cả SEP đến 19/4/2014 là 8,02 triệu (114,6\%). Tính cả SEP, FFM có 5,4 triệu người (OIG tr.~42 dẫn ASPE); OIG ghi nhận CMS ``met key enrollment goals'' (OIG tr.~42). Ở kỳ 2, khoảng 9,9 triệu người đã đăng ký và đóng phí, vượt dự báo đã điều chỉnh của HHS (9 triệu) nhưng thấp hơn dự báo của CBO (13 triệu) (OIG tr.~52). Theo tiêu chí (iii) ở Mục~\ref{sec:thanh-cong}, dự án thành công về kết quả kỳ 1, đổi lại bằng giá trị hợp đồng tăng 77,6\% và 2 tháng đầu hệ thống gần như không dùng được.
+Đến 31/3/2014, tổng số người chọn gói là 7,11 triệu, bằng 101,6\% dự báo 7 triệu; tính cả SEP đến 19/4/2014 là 8,02 triệu (114,6\%). Tính cả SEP, FFM có 5,4 triệu người (OIG tr.~42 dẫn ASPE); OIG ghi nhận CMS ``met key enrollment goals'' (OIG tr.~42). Ở kỳ 2, khoảng 9,9 triệu người đã đăng ký và đóng phí, vượt dự báo đã điều chỉnh của HHS (9 triệu) nhưng thấp hơn dự báo của CBO (13 triệu) (OIG tr.~52). Theo tiêu chí (iii) ở Mục~\ref{sec:thanh-cong}, dự án thành công về kết quả kỳ 1, với cái giá là giá trị hợp đồng tăng 77,6\% và hệ thống gần như không dùng được trong 2 tháng đầu.
 
 \subsection{Hồi quy gián đoạn trên chuỗi đăng ký}
 \label{sec:hoi-quy}
@@ -416,12 +426,12 @@ M2, $R^2 = 0{,}96$ & $\beta_1$ (xu hướng/tháng) & 0,31 & $[0{,}03;\ 0{,}59]$
 \end{tabular}
 \end{table}
 
-Theo M1, sau 1/12/2013 tỷ số tốc độ FFM/SBM tăng khoảng 4,3 lần ($p = 0{,}015$). Nhưng tỷ số đã tăng ngay trong tháng 11 (từ 0,34 lên 0,75), khi thời gian hoạt động của website tăng từ 42\% lên hơn 90\% (OIG tr.~39). Khi đưa xu hướng vào (M2), phần dịch mức chỉ còn khoảng 1,7 lần và khoảng tin cậy chứa 0: với 6 quan sát và 3 bậc tự do, dữ liệu không tách được cú nhảy 1/12/2013 khỏi quá trình hồi phục liên tục. Dữ liệu chỉ cho thấy lợi thế của FFM so với SBM tăng đều khoảng 1,36 lần mỗi tháng, khớp với mô tả của OIG rằng việc sửa diễn ra suốt hai tháng (OIG tr.~37--39).
+Theo M1, sau 1/12/2013 tỷ số tốc độ FFM/SBM tăng khoảng 4,3 lần ($p = 0{,}015$). Nhưng tỷ số đã tăng ngay trong tháng 11 (từ 0,34 lên 0,75), khi thời gian hoạt động của website tăng từ 42\% lên hơn 90\% (OIG tr.~39). Khi đưa xu hướng vào (M2), phần dịch mức chỉ còn khoảng 1,7 lần và khoảng tin cậy chứa 0: với 6 quan sát và 3 bậc tự do, dữ liệu không tách được cú nhảy 1/12/2013 khỏi quá trình hồi phục liên tục. Điều dữ liệu cho thấy là lợi thế của FFM so với SBM tăng đều khoảng 1,36 lần mỗi tháng, khớp với mô tả của OIG rằng việc sửa diễn ra suốt hai tháng (OIG tr.~37--39).
 
 \section{Nén tiến độ: crashing, fast tracking và việc điều thêm người}
 \label{sec:nen-tien-do}
 
-Schwalbe nêu hai kỹ thuật rút ngắn lịch: \emph{crashing} (thêm nguồn lực cho công việc găng, đổi chi phí lấy thời gian) và \emph{fast tracking} (làm song song những việc vốn tuần tự, đổi lại rủi ro làm lại), và lưu ý rất khó rút ngắn một lịch hợp lý quá 25\%~\cite[chương~6]{schwalbe2019}. Câu hỏi là trên mạng CPM ở Bảng~\ref{tab:cpm} (kết thúc tháng 27,5), hai kỹ thuật này có đưa được về hạn tháng 24,05 không.
+Mục này kiểm tra xem nén tiến độ có đưa được kế hoạch gốc về hạn hay không. Schwalbe nêu hai kỹ thuật rút ngắn lịch: \emph{crashing} (thêm nguồn lực cho công việc găng, đổi chi phí lấy thời gian) và \emph{fast tracking} (làm song song những việc vốn tuần tự, đổi lại rủi ro làm lại), đồng thời lưu ý rất khó rút ngắn một lịch hợp lý quá 25\%~\cite[chương~6]{schwalbe2019}. Câu hỏi cụ thể là: trên mạng CPM ở Bảng~\ref{tab:cpm} (kết thúc tháng 27,5), hai kỹ thuật này có đưa ngày kết thúc về hạn tháng 24,05 không.
 
 Với $s_j$ là thời điểm bắt đầu, $x_j$ số tháng nén của hoạt động $j$, $o$ số tháng kiểm thử G bắt đầu sớm (chồng lấn với các nhánh trước), chi phí nén nhỏ nhất để kết thúc trước $T$ là nghiệm của bài toán quy hoạch tuyến tính
 \begin{equation}
@@ -467,7 +477,7 @@ Brooks + fast tracking & 25,5 & 15/11/2013 & 60 & Trễ 45 ngày \\
 \label{fig:nen-tien-do}
 \end{figure}
 
-Có ba kết quả. Thứ nhất, kể cả khi nén từ lúc lập kế hoạch, crashing chỉ rút được khoảng 2,5 tháng, thêm fast tracking được 3,2 tháng, vẫn thiếu khoảng 8 ngày so với 3,45 tháng cần rút. Lý do là nhánh hạ tầng F bắt đầu cố định ở tháng 13 (Terremark từ 11/2012): nén F, G, H tối đa vẫn được $13 + 9 + 2{,}25 + 0{,}75 = 25$ tháng. Chỉ khi ký hợp đồng hạ tầng sớm 4 tháng (C6) thì nén mới đủ, và chi phí để kịp hạn (46,5 triệu USD theo G17) còn thấp hơn chi phí nén tối đa của hai kịch bản kia. Giới hạn ở đây đến từ quyết định mua sắm hạ tầng muộn. Thứ hai, điều 60 người ở tháng 22 không đủ ngay cả khi coi người là hoán đổi được; có hiệu ứng Brooks thì chỉ rút được 47--60 ngày. Thứ ba, theo Hình~\ref{fig:nen-tien-do} (phải), trong mô hình, lần điều người muộn nhất còn kịp hạn là đầu 7/2013 (tháng 21,1) nếu lý tưởng và khoảng 22/2/2013 (tháng 16,8) nếu có hiệu ứng Brooks, sớm hơn thực tế khoảng 5 tháng. CMS ``kịp'' ngày 1/10/2013 bằng cách bỏ phần lớn G và H (không kiểm thử end-to-end, ATO tạm), tức là đã cắt phạm vi thay vì nén lịch.
+Bảng~\ref{tab:nen-tien-do} cho ba kết quả. Thứ nhất, kể cả khi nén từ lúc lập kế hoạch, crashing chỉ rút được khoảng 2,5 tháng, thêm fast tracking được 3,2 tháng, vẫn thiếu khoảng 8 ngày so với 3,45 tháng cần rút. Nguyên nhân là nhánh hạ tầng F bắt đầu cố định ở tháng 13 (Terremark từ 11/2012): nén F, G, H tối đa vẫn được $13 + 9 + 2{,}25 + 0{,}75 = 25$ tháng. Chỉ khi ký hợp đồng hạ tầng sớm 4 tháng (C6) thì nén mới đủ, và chi phí để kịp hạn (46,5 triệu USD theo G17) còn thấp hơn chi phí nén tối đa của hai kịch bản kia. Giới hạn ở đây nằm ở quyết định mua sắm hạ tầng muộn. Thứ hai, điều 60 người ở tháng 22 không đủ ngay cả khi coi người là hoán đổi được; có hiệu ứng Brooks thì chỉ rút được 47--60 ngày. Thứ ba, theo Hình~\ref{fig:nen-tien-do} (phải), lần điều người muộn nhất còn kịp hạn trong mô hình là đầu 7/2013 (tháng 21,1) nếu lý tưởng và khoảng 22/2/2013 (tháng 16,8) nếu có hiệu ứng Brooks, sớm hơn thực tế khoảng 5 tháng. Trên thực tế, CMS giữ ngày 1/10/2013 bằng cách cắt phạm vi thay vì nén lịch.
 
 \section{Phân tích quyết định ra mắt bằng cây quyết định}
 \label{sec:cay-quyet-dinh}
@@ -508,7 +518,7 @@ $p_b = p$, hậu quả (b) như (a) & $-221$ & $-235$ & $\mathbf{-180}$ & -- & 0
 \par\smallskip{\footnotesize Số đậm: EMV lớn nhất. $p^*$: xác suất sập mà tại đó hai phương án có EMV bằng nhau.}
 \end{table}
 
-Trong mô hình, ra mắt theo giai đoạn có EMV tốt nhất ($-69$ so với $-221$ triệu USD), và ra mắt đầy đủ chỉ tốt hơn khi xác suất sập dưới khoảng 7\% (4--10\% trong các kịch bản độ nhạy), thấp hơn nhiều so với tình trạng lúc đó: kiểm thử tải 5 ngày trước ra mắt không đạt, chưa kiểm thử end-to-end (OIG tr.~27, 29), Monte Carlo cho xác suất sẵn sàng dưới 0,01\%. Lùi ngày (c) tốt hơn (a) khi $p > 0{,}58$ nhưng kém (b) nếu mở dần làm sự cố nhỏ hơn. Dòng cuối của Bảng~\ref{tab:emv} là giới hạn của kết luận: nếu mở dần không giảm được hậu quả thì (c) là phương án tốt nhất. Trừ dòng này, (a) có EMV kém nhất tại $p = 0{,}8$. $K$ và các tham số của (b), (c) không đo được từ nguồn, và hạn 1/10 là cam kết công khai của Nhà Trắng (OIG tr.~28), nên chi phí chính trị của việc lùi hạn có thể lớn hơn $0{,}5K$; kết luận vì vậy chỉ đúng trong mô hình. Ở kỳ 2, CMS đã chọn hướng (b): ``ruthless prioritization'' và hoãn chức năng chưa sẵn sàng (OIG tr.~46--47).
+Trong mô hình, ra mắt theo giai đoạn có EMV tốt nhất ($-69$ so với $-221$ triệu USD). Ra mắt đầy đủ chỉ tốt hơn khi xác suất sập dưới khoảng 7\% (4--10\% trong các kịch bản độ nhạy), thấp hơn nhiều so với tình trạng lúc đó: kiểm thử tải 5 ngày trước ra mắt không đạt, chưa kiểm thử end-to-end (OIG tr.~27, 29), và Monte Carlo cho xác suất sẵn sàng dưới 0,01\%. Lùi ngày (c) tốt hơn (a) khi $p > 0{,}58$ nhưng kém (b) nếu mở dần làm sự cố nhỏ hơn. Dòng cuối của Bảng~\ref{tab:emv} cho thấy giới hạn của kết luận: nếu mở dần không giảm được hậu quả thì (c) là phương án tốt nhất. Ở các dòng còn lại, (a) có EMV kém nhất tại $p = 0{,}8$. $K$ và các tham số của (b), (c) không đo được từ nguồn. Hạn 1/10 lại là cam kết công khai của Nhà Trắng (OIG tr.~28), nên chi phí chính trị của việc lùi hạn có thể lớn hơn $0{,}5K$. Kết luận này vì vậy chỉ đúng trong mô hình.
 
 \section{Phân tích nguyên nhân gốc: biểu đồ xương cá và Pareto}
 \label{sec:nguyen-nhan-goc}
@@ -529,11 +539,11 @@ Biểu đồ nhân quả (xương cá, Ishikawa) truy vấn đề về nguyên n
 \label{fig:pareto}
 \end{figure}
 
-Theo nhóm (Hình~\ref{fig:xuong-ca}), kỹ thuật -- kiểm thử có nhiều phát hiện nhất (12), tiếp theo là lãnh đạo -- tổ chức, chính sách -- phạm vi, nhà thầu -- mua sắm (mỗi nhóm 9), truyền thông (7) và nguồn lực (4). Theo lĩnh vực (Hình~\ref{fig:pareto}), Chất lượng đứng đầu (11 phát hiện, 22\%), sau đó là Tích hợp (8), Truyền thông (7), Phạm vi và Mua sắm (5). Sáu trên mười lĩnh vực mới gom đủ 80\% số phát hiện, tức nguyên nhân dàn trải và quy tắc 80/20 không đúng ở đây. Tính thêm lĩnh vực phụ (trọng số 0,5), ba lĩnh vực đầu vẫn là Chất lượng, Tích hợp, rồi Truyền thông và Mua sắm đồng hạng.
+Theo nhóm (Hình~\ref{fig:xuong-ca}), kỹ thuật -- kiểm thử có nhiều phát hiện nhất (12), tiếp theo là lãnh đạo -- tổ chức, chính sách -- phạm vi, nhà thầu -- mua sắm (mỗi nhóm 9), truyền thông (7) và nguồn lực (4). Theo lĩnh vực (Hình~\ref{fig:pareto}), Chất lượng đứng đầu (11 phát hiện, 22\%), sau đó là Tích hợp (8), Truyền thông (7), Phạm vi và Mua sắm (5). Phải gộp sáu trên mười lĩnh vực mới đủ 80\% số phát hiện: nguyên nhân dàn trải, và quy tắc 80/20 không đúng ở đây. Khi tính thêm lĩnh vực phụ (trọng số 0,5), ba vị trí đầu vẫn là Chất lượng, Tích hợp, rồi Truyền thông và Mua sắm đồng hạng.
 
 Hai nhóm đầu không cùng tầng nhân quả. Các lỗi kỹ thuật (lỗi code, quản lý cấu hình, không kiểm thử end-to-end) là nguyên nhân gần, xảy ra trong 2--9/2013. Các phát hiện về lãnh đạo, chính sách và mua sắm xảy ra từ 2010--2012 và tạo điều kiện cho lỗi kỹ thuật. Áp dụng ``5 whys'' cho ``không kiểm thử end-to-end'' (N34): thành phần đến muộn (OIG tr.~27) $\to$ yêu cầu chốt đến 6/2013 (tr.~21) $\to$ chính sách thay đổi liên tục, không có người duy nhất ký duyệt yêu cầu (tr.~15--16) $\to$ không có chủ dự án (tr.~10). Chuỗi này trùng với kết luận ``most critical was the absence of clear leadership'' của OIG (tr.~i).
 
-\paragraph{Các mốc theo thời gian.} Pareto đếm phát hiện nhưng không cho biết vấn đề xuất hiện lúc nào. Hình~\ref{fig:moc-thoi-gian} đếm 70 mốc của dòng thời gian OIG theo lĩnh vực và nửa năm. Trong 39 mốc trước ngày ra mắt, 25 mốc (64\%) rơi vào 12 tháng cuối. Mức dồn về cuối khác nhau giữa các lĩnh vực: Chất lượng 7/8 mốc và Phạm vi 8/10 mốc nằm trong 12 tháng cuối, trong khi Mua sắm (2/5), Rủi ro (3/6) và Các bên liên quan (1/3) có mốc từ 2010--2012. Các mốc về hợp đồng, cảnh báo rủi ro và tổ chức xuất hiện sớm; các mốc về kiểm thử và lỗi chỉ dày lên từ giữa 2013. Phạm vi cũng dồn về cuối vì việc chốt chính sách và cắt phạm vi diễn ra trong năm 2013. Tích hợp không có mốc nào trước ngày ra mắt, vì vấn đề của lĩnh vực này là thiếu một vai trò (đơn vị tích hợp), điều không ghi được thành một mốc. Phân bố này khớp một phần với phân tầng ở trên: tín hiệu về Mua sắm và Rủi ro có từ sớm, còn Chất lượng là nơi vấn đề biểu hiện muộn. Dòng thời gian của OIG là danh sách mốc do OIG chọn, không phải toàn bộ sự kiện, và giai đoạn gần ngày ra mắt được ghi chi tiết hơn, nên hình chỉ dùng để so sánh giữa các lĩnh vực, không dùng để đo tần suất tuyệt đối.
+\paragraph{Các mốc theo thời gian.} Hình~\ref{fig:moc-thoi-gian} đếm 70 mốc của dòng thời gian OIG theo lĩnh vực và nửa năm; trong 39 mốc trước ngày ra mắt, 25 mốc (64\%) rơi vào 12 tháng cuối. Chất lượng (7/8 mốc) và Phạm vi (8/10 mốc) dồn về 12 tháng cuối, trong khi Mua sắm (2/5 mốc trong 12 tháng cuối) và Rủi ro (3/6) có mốc từ 2010--2012. Các mốc do OIG chọn và giai đoạn gần ngày ra mắt được ghi chi tiết hơn, nên hình chỉ dùng để so sánh giữa các lĩnh vực.
 
 \begin{figure}[!htbp]
 \centering
@@ -545,7 +555,7 @@ Hai nhóm đầu không cùng tầng nhân quả. Các lỗi kỹ thuật (lỗi
 \section{Số kênh truyền thông và vai trò của đơn vị tích hợp}
 \label{sec:kenh-truyen-thong}
 
-Với $n$ đầu mối trao đổi trực tiếp với nhau, số kênh truyền thông là~\cite[chương~10]{schwalbe2019}
+Mục này dùng số kênh truyền thông để so sánh hai thay đổi về cấu trúc của dự án. Với $n$ đầu mối trao đổi trực tiếp với nhau, số kênh truyền thông là~\cite[chương~10]{schwalbe2019}
 \begin{equation}
 K(n) = \frac{n(n-1)}{2},
 \label{eq:kenh}
@@ -570,72 +580,45 @@ Như trên, 6 đơn vị CMS vẫn nối lưới với nhau & 12 & 66 & 22 & $-6
 \end{tabularx}
 \end{table}
 
-Hai quyết định về cấu trúc đi theo hai chiều ngược nhau. Điều thêm 60 người làm số người tăng 117\% nhưng số kênh tiềm năng tăng gần 4,8 lần, đúng cơ chế Brooks đã đưa vào Mục~\ref{sec:nen-tien-do}. Ngược lại, khi QSSI làm đơn vị tích hợp (24/10/2013) và đảm nhận cả báo cáo lên lãnh đạo (OIG tr.~55), mạng 12 đầu mối chính giảm từ 66 xuống 12 kênh, hoặc 22 nếu các đơn vị CMS vẫn trao đổi trực tiếp. Trên thực tế không phải cả 66 kênh đều được dùng. Vấn đề là trước 10/2013 không kênh nào được giao trách nhiệm tổng hợp, nên cảnh báo của TurningPoint chỉ đến kỹ thuật, của McKinsey chỉ đến lãnh đạo (OIG tr.~22). Mặt khác, nếu đầu mối trung tâm thiếu năng lực thì mọi trao đổi bị dồn ứ ở đó, nên mô hình hub-and-spoke chỉ hiệu quả khi đơn vị tích hợp có đủ thẩm quyền, như QSSI sau 10/2013 (OIG tr.~36, 55).
+Hai quyết định về cấu trúc đi theo hai chiều ngược nhau. Điều thêm 60 người làm số người tăng 117\% nhưng số kênh tiềm năng tăng gần 4,8 lần, đúng cơ chế Brooks đã đưa vào Mục~\ref{sec:nen-tien-do}. Khi QSSI làm đơn vị tích hợp (24/10/2013) và đảm nhận cả báo cáo lên lãnh đạo (OIG tr.~55), mạng 12 đầu mối chính giảm từ 66 xuống 12 kênh, hoặc 22 nếu các đơn vị CMS vẫn trao đổi trực tiếp. Trên thực tế không phải cả 66 kênh đều được dùng. Vấn đề là trước 10/2013 không kênh nào được giao trách nhiệm tổng hợp, nên cảnh báo của TurningPoint chỉ đến cấp kỹ thuật, của McKinsey chỉ đến lãnh đạo (OIG tr.~22). Nếu đầu mối trung tâm thiếu năng lực thì mọi trao đổi dồn ứ ở đó; mô hình hub-and-spoke chỉ hiệu quả khi đơn vị tích hợp có đủ thẩm quyền, như QSSI sau 10/2013 (OIG tr.~36, 55).
 
 \section{Mức đóng góp của các lĩnh vực kiến thức vào thất bại}
 \label{sec:dong-gop-mien}
 
-Báo cáo dùng ba chỉ số \emph{nguyên nhân} có giá trị cho mọi lĩnh vực: (i) số phát hiện OIG theo lĩnh vực chính (Mục~\ref{sec:nguyen-nhan-goc}); (ii) tổng điểm rủi ro $S$ theo lĩnh vực (Bảng~\ref{tab:risk-register}); (iii) tổng mức giảm xác suất kịp hạn khi bỏ các biện pháp thuộc lĩnh vực khỏi kế hoạch cải tiến (Bảng~\ref{tab:mc-ket-qua}, gán biện pháp cho lĩnh vực như Bảng~\ref{tab:so-sanh}). Với $v_{mi}$ là giá trị chỉ số $i$ của lĩnh vực $m$, điểm tổng hợp là
+Mục này trả lời câu hỏi (3) bằng một điểm tổng hợp từ ba chỉ số \emph{nguyên nhân} có giá trị cho mọi lĩnh vực: (i) số phát hiện OIG theo lĩnh vực chính (Mục~\ref{sec:nguyen-nhan-goc}); (ii) tổng điểm rủi ro $S$ theo lĩnh vực (Bảng~\ref{tab:risk-register}); (iii) tổng mức giảm xác suất kịp hạn khi bỏ các biện pháp thuộc lĩnh vực khỏi kế hoạch cải tiến (Bảng~\ref{tab:mc-ket-qua}, gán biện pháp cho lĩnh vực như Bảng~\ref{tab:dong-gop-mien}). Với $v_{mi}$ là giá trị chỉ số $i$ của lĩnh vực $m$, điểm tổng hợp là
 \begin{equation}
 S_m = \frac{1}{3}\sum_{i=1}^{3} \frac{v_{mi}}{\max_{m'} v_{m'i}}
 \label{eq:diem-mien}
 \end{equation}
-(trọng số bằng nhau, G20). Tiến độ và Chi phí là nơi thất bại \emph{biểu hiện} (SPI(t) 0,63--0,92; CPI hàm ý 0,56) nên được đọc riêng.
+(trọng số bằng nhau, G20). Tiến độ và Chi phí là nơi thất bại \emph{biểu hiện} nên được đọc riêng. Bảng~\ref{tab:dong-gop-mien} cho điểm, thứ hạng của từng lĩnh vực và biện pháp tương ứng trong kế hoạch cải tiến.
 \begin{table}[H]
 \centering
-\caption{Xếp hạng lĩnh vực kiến thức và bằng chứng định lượng khác trong báo cáo}
+\caption{Xếp hạng lĩnh vực kiến thức, biện pháp cải tiến và hiệu quả trong mô hình}
 \label{tab:dong-gop-mien}
 \footnotesize
-\begin{tabularx}{\textwidth}{@{}lccX@{}}
+\begin{tabularx}{\textwidth}{@{}L{2.3cm}ccXL{3.1cm}@{}}
 \toprule
-\textbf{Lĩnh vực} & \textbf{$S_m$} & \textbf{Hạng (Borda)} & \textbf{Bằng chứng khác} \\
+\textbf{Lĩnh vực} & \textbf{$S_m$} & \textbf{Hạng (Borda)} & \textbf{Biện pháp cải tiến} & \textbf{Hiệu quả trong mô hình} \\
 \midrule
-Chất lượng & 0,91 & 1 (1) & Kiểm thử tải 5 ngày trước ra mắt; G có $\rho = 0{,}71$, lớn nhất \\
-Tích hợp & 0,75 & 2 (1) & 66 kênh không có đầu mối tổng hợp; bỏ C1 làm P(kịp) giảm 44 điểm \% \\
-Phạm vi & 0,63 & 3 (3) & Bỏ C4 làm P(kịp) giảm 64 điểm \%; SHOP trễ 410 ngày \\
-Mua sắm & 0,51 & 4 (4) & FFM tăng 256,9\%; hạ tầng ký muộn làm nén tiến độ không đủ \\
-Truyền thông & 0,29 & 5 (5) & 18 cảnh báo không đến người quyết định \\
-Nguồn lực & 0,16 & 6 (6) & Thêm 60 người ở tháng 22 vẫn trễ 15--58 ngày \\
-Rủi ro & 0,15 & 7 (8) & EMV: ra mắt đầy đủ kém hơn (b) khi $p > 0{,}07$ \\
-Tiến độ (biểu hiện) & 0,14 & 8 (7) & SPI(t) 0,63--0,92; P(kịp) $<$0,01\% \\
-Chi phí (biểu hiện) & 0,12 & 9 (8) & CPI hàm ý 0,56; CPI (EVM) 0,35--0,66 \\
-Các bên liên quan & 0,06 & 10 (10) & Hướng dẫn bang chậm; 62\% dân không biết sàn mở \\
+Chất lượng & 0,91 & 1 (1) & Kiểm thử end-to-end, hiệu năng, bảo mật liên tục (C3); tiêu chí go/no-go & Bỏ C3: 73\% $\to$ 26\% \\
+Tích hợp & 0,75 & 2 (1) & Chủ dự án có quyền hạn (C1); đơn vị tích hợp từ 2011 (C2) & Bỏ C1: 73\% $\to$ 29\%; bỏ C2: $\to$ 54\% \\
+Phạm vi & 0,63 & 3 (3) & Khóa yêu cầu 9/2012; phạm vi tối thiểu được chốt từ đầu, SHOP và bản tiếng Tây Ban Nha ở đợt 2 (C4) & Bỏ C4: 73\% $\to$ 9\% \\
+Mua sắm & 0,51 & 4 (4) & Thử nghiệm khái niệm (C5); hợp đồng hạ tầng sớm (C6) & Bỏ C5: $\to$ 59\%; bỏ C6: $\to$ 37\% \\
+Truyền thông & 0,29 & 5 (5) & Risk register, dashboard hằng tuần, kênh báo cáo độc lập (chung với Rủi ro) & Không định lượng \\
+Nguồn lực & 0,16 & 6 (6) & -- & -- \\
+Rủi ro & 0,15 & 7 (8) & Như dòng Truyền thông & Không định lượng \\
+Tiến độ (biểu hiện) & 0,14 & 8 (7) & -- & -- \\
+Chi phí (biểu hiện) & 0,12 & 9 (8) & -- & -- \\
+Các bên liên quan & 0,06 & 10 (10) & -- & -- \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Ba lĩnh vực đầu (Chất lượng, Tích hợp, Phạm vi) giữ nguyên thứ hạng khi xếp theo Borda và khi bỏ lần lượt từng chỉ số; Mua sắm đứng thứ 4 hoặc 5. Phần dưới bảng kém vững hơn: Truyền thông, Nguồn lực và Rủi ro không có biện pháp nào trong mô hình Monte Carlo nên chỉ số (iii) bằng 0, tức bị đánh giá thấp do cách xây mô hình. Kết hợp với chuỗi ``5 whys'' ở Mục~\ref{sec:nguyen-nhan-goc}, cách đọc phù hợp là: Chất lượng là nơi nguyên nhân gần biểu hiện nhiều nhất, còn Tích hợp và Phạm vi là nguyên nhân gốc có ảnh hưởng lớn nhất lên tiến độ trong mô hình. Thứ hạng dựa trên mã hóa và giả định của báo cáo (G11, G12, G19, G20) nên chỉ có ý nghĩa tương đối; điều vững hơn là ba lĩnh vực này đều nằm trong bốn lĩnh vực đầu theo cả ba chỉ số, vốn được đo theo ba cách độc lập.
+Ba lĩnh vực đầu (Chất lượng, Tích hợp, Phạm vi) giữ nguyên thứ hạng khi xếp theo Borda và khi bỏ lần lượt từng chỉ số; Mua sắm đứng thứ 4 hoặc 5. Phần dưới bảng kém vững hơn: Truyền thông, Nguồn lực và Rủi ro không có biện pháp nào trong mô hình Monte Carlo nên chỉ số (iii) bằng 0, tức bị đánh giá thấp do cách xây mô hình. Kết hợp với chuỗi ``5 whys'' ở Mục~\ref{sec:nguyen-nhan-goc}, Chất lượng là nơi nguyên nhân gần biểu hiện nhiều nhất, còn Tích hợp và Phạm vi là nguyên nhân gốc có ảnh hưởng lớn nhất lên tiến độ trong mô hình. Thứ hạng dựa trên mã hóa và giả định của báo cáo (G11, G12, G19, G20) nên chỉ có ý nghĩa tương đối. Kết quả vững hơn là ba lĩnh vực này đều nằm trong bốn lĩnh vực đầu theo cả ba chỉ số.
 
-\section{So sánh kế hoạch gốc và kế hoạch cải tiến}
+\paragraph{So sánh kế hoạch gốc và kế hoạch cải tiến.}
 \label{sec:so-sanh}
+Hai cột cuối của Bảng~\ref{tab:dong-gop-mien} đặt mỗi lĩnh vực cạnh biện pháp của kế hoạch cải tiến và xác suất kịp hạn khi bỏ biện pháp đó (Bảng~\ref{tab:mc-ket-qua}). Bốn lĩnh vực đứng đầu đều có biện pháp trong mô hình, và bỏ biện pháp của Phạm vi (C4) làm xác suất giảm mạnh nhất. Biện pháp cho Truyền thông và Rủi ro chỉ ở mức định tính.
 
-\begin{table}[H]
-\centering
-\caption{Kế hoạch gốc và kế hoạch cải tiến theo các lĩnh vực kiến thức}
-\label{tab:so-sanh}
-\footnotesize
-\begin{tabularx}{\textwidth}{@{}L{2cm}XXL{2.6cm}@{}}
-\toprule
-\textbf{Lĩnh vực} & \textbf{Kế hoạch gốc (thực tế)} & \textbf{Kế hoạch cải tiến} & \textbf{Hiệu quả (mô hình)} \\
-\midrule
-Tích hợp & Không có chủ dự án; CMS tự làm tích hợp & Chủ dự án có quyền hạn (C1); đơn vị tích hợp từ 2011 (C2) & Bỏ C1: 73\% $\to$ 29\%; bỏ C2: $\to$ 54\% \\
-Phạm vi & Yêu cầu chốt 6/2013; cắt phạm vi 8--9/2013 & Khóa yêu cầu 9/2012; phạm vi tối thiểu được chốt từ đầu, SHOP và bản tiếng Tây Ban Nha ở đợt 2 (C4) & Bỏ C4: 73\% $\to$ 9\% \\
-Chất lượng & Không kiểm thử end-to-end; kiểm thử hiệu năng 4,5 ngày trước ra mắt & Kiểm thử end-to-end, hiệu năng, bảo mật liên tục (C3); tiêu chí go/no-go & Bỏ C3: 73\% $\to$ 26\% \\
-Mua sắm & Chỉ định nền tảng bằng TDL; hạ tầng ký 11/2012 & Thử nghiệm khái niệm (C5); hợp đồng hạ tầng sớm (C6) & Bỏ C5: $\to$ 59\%; bỏ C6: $\to$ 37\% \\
-Tiến độ & P(kịp) $<$0,01\%; P50 6/4/2014 & P(kịp) 73\%; P50 31/8/2013; P80 12/10/2013 & Trễ TB 6,2 $\to$ 0,3 tháng \\
-Rủi ro, truyền thông & 18 cảnh báo không đến người quyết định & Risk register, dashboard hằng tuần, kênh báo cáo độc lập & Không định lượng \\
-\bottomrule
-\end{tabularx}
-\end{table}
+Kết quả chính của chương là kế hoạch gốc gần như không thể kịp hạn 1/10/2013 trong mọi kịch bản; chỉ khi kết hợp cả sáu biện pháp, xác suất sẵn sàng ra mắt đúng hạn mới tăng lên khoảng 73\% (theo giả định G11). Hạn chế chính là các giả định G9--G11 không đo trực tiếp được từ nguồn, và phân phối Beta-PERT, tam giác có đuôi mỏng trong khi rủi ro dự án CNTT có đuôi dày~\cite{flyvbjerg2022} (Mục~\ref{sec:trich-dan}). Phần Kết luận tổng hợp các kết quả này để trả lời ba câu hỏi nêu ở đầu chương.
 
-Kết luận của chương có bốn ý.
-
-Thứ nhất, các kỹ thuật cho cùng một chẩn đoán từ ba hướng độc lập: SPI(t) của các mốc thực chất 0,63--0,92, CPI hàm ý 0,56 (EVM tại ngày ra mắt cho CPI 0,35--0,66 trong mọi tổ hợp giả định), và mô hình Monte Carlo cho xác suất kịp hạn gần bằng 0. Ngày ra mắt ``đúng hạn'' che giấu một dự án trễ khoảng 2 tháng về chức năng chính và hơn một năm về phạm vi đầy đủ.
-
-Thứ hai, theo kịch bản G11, áp dụng đồng thời các thực hành quản lý dự án mà OIG rút ra làm tăng đáng kể khả năng thành công. Trong mô hình, xác suất sẵn sàng đúng hạn tăng từ gần 0 lên 73\%, trễ trung bình giảm từ 6,2 xuống 0,3 tháng. Mức tăng cụ thể phụ thuộc vào giả định hiệu quả của biện pháp (5--98\% trong các kịch bản độ nhạy), nhưng chiều của kết quả không đổi trong mọi kịch bản: kế hoạch cải tiến luôn sớm hơn kế hoạch gốc ít nhất 4 tháng ở P50.
-
-Thứ ba, các biện pháp chỉ có tác dụng khi đi cùng nhau. Không biện pháp đơn lẻ nào đưa xác suất lên quá 1\%, vì dự án có nhiều nhánh song song cùng gần găng. Biện pháp có đóng góp lớn nhất khi đã kết hợp là ra mắt theo giai đoạn (C4) và kiểm thử liên tục (C3), cả hai đều là những việc CMS đã làm ở kỳ đăng ký 2 (``ruthless prioritization'', Pens Down và kiểm thử end-to-end, OIG tr.~46--47), và kỳ 2 đã ra mắt không sập (OIG tr.~51). Đây chỉ là minh họa định tính phù hợp với mô hình và chưa thể coi là kiểm chứng, vì kỳ 2 có phạm vi, đội ngũ và hệ thống đã ổn định khác hẳn kỳ 1.
-
-Thứ tư, các kỹ thuật bổ sung cùng chỉ về một hướng. Nén tiến độ không đủ đưa kế hoạch gốc về hạn, kể cả khi điều 60 người (Mục~\ref{sec:nen-tien-do}); trong mô hình EMV, ra mắt theo giai đoạn tốt hơn ra mắt đầy đủ khi xác suất sập vượt khoảng 7\% (Mục~\ref{sec:cay-quyet-dinh}); nguyên nhân dàn trải trên sáu lĩnh vực nhưng Chất lượng, Tích hợp và Phạm vi đứng đầu bảng xếp hạng tổng hợp, trong đó Tích hợp và Phạm vi là nguyên nhân gốc, Chất lượng là nơi nguyên nhân gần biểu hiện (Mục~\ref{sec:nguyen-nhan-goc}, \ref{sec:dong-gop-mien}).
-
-Hạn chế chính của phân tích là các giả định G9--G11: thời lượng và hiệu quả biện pháp không đo được trực tiếp từ nguồn, nên các con số xác suất nên được hiểu là so sánh tương đối giữa hai cách tổ chức dự án hơn là dự báo tuyệt đối. Sổ đăng ký rủi ro và việc chọn biện pháp C1--C6 đều làm sau sự việc nên có thiên lệch nhìn lại. Phân phối Beta-PERT và tam giác có đuôi mỏng, trong khi Flyvbjerg và cộng sự~\cite{flyvbjerg2022} cho thấy rủi ro dự án CNTT có đuôi dày (Mục~\ref{sec:trich-dan}), nên P80 của cả hai kế hoạch có thể lạc quan. EVM chỉ tính được ở mức 6 hợp đồng vì nguồn không có số liệu chi phí theo thời gian.
