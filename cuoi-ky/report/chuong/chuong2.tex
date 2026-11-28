@@ -1,8 +1,8 @@
-\chapter{Hồ sơ quản lý dự án}
+\chapter{Tái lập hồ sơ quản lý dự án}
 \label{chuong:ho-so}
 
 Chương này dựng lại chín sản phẩm quản lý dự án theo yêu cầu của đề bài cho HealthCare.gov: Project Charter, Stakeholder Register, WBS, lịch và biểu đồ Gantt, Cost Baseline, Resource Plan, Risk Register, Communication Matrix và Project Dashboard. CMS không công bố các tài liệu này, và một số có thể chưa từng tồn tại: tài liệu ``concept of operations'' năm 2011 không được phát hành (OIG tr.~12), còn sổ đăng ký rủi ro chính thức không được nhắc tới trong báo cáo OIG. Mỗi sản phẩm vì vậy được dựng từ dữ kiện có nguồn trong báo cáo OIG~\cite{oig2016}. Mỗi mục kết thúc bằng một nhận xét ngắn về điều dự án thực tế thiếu; đánh giá đầy đủ theo lĩnh vực kiến thức ở Chương~\ref{chuong:ap-dung}.
-\section{Project Charter}
+\section{Điều lệ dự án (Project Charter)}
 \label{sec:charter}
 
 Bảng~\ref{tab:charter} dựng lại Project Charter từ các dữ kiện OIG; cột cuối ghi số trang nguồn.
@@ -35,7 +35,7 @@ Nhà thầu chính & CGI Federal (FFM), QSSI (Hub, EIDM, tích hợp từ 10/201
 
 \textbf{Nhận xét.} Hai ô quan trọng nhất của charter là ``chủ dự án'' và ``giám đốc dự án'', và cả hai đều trống trên thực tế. CIO Nhà Trắng khuyến nghị bổ nhiệm CEO dự án từ cuối 2011 (OIG tr.~10), nhưng đến 8/2014 CMS mới thuê Marketplace CEO (OIG tr.~52). Ô ``tiêu chí thành công'' thiếu cách đo: nguồn không nêu năng lực tải thiết kế, chỉ cho biết tải ngày ra mắt gấp 5 lần dự kiến (OIG tr.~32). Hạn 1/10/2013 còn bị hiểu nhầm là hạn luật định, trong khi luật chỉ yêu cầu bảo hiểm có hiệu lực từ 1/1/2014 (OIG tr.~28).
 
-\section{Stakeholder Register}
+\section{Danh mục các bên liên quan (Stakeholder Register)}
 \label{sec:stakeholder}
 
 Bảng~\ref{tab:stakeholder} liệt kê 16 bên liên quan. Vai trò lấy từ OIG; mức quyền lực, quan tâm (thang 1--5), thái độ và mức tham gia là đánh giá của báo cáo dựa trên mô tả trong nguồn (giả định G12). Mức tham gia dùng thang của PMBOK 6: không biết, kháng cự, trung lập, hỗ trợ, dẫn dắt.
@@ -168,7 +168,7 @@ Tổng 6 hợp đồng & 464 & 824 & 360 & 77,6 & 100\% \\
 
 \textbf{Nhận xét.} Hai hợp đồng FFM và Hub chiếm 27,4\% ngân sách ban đầu nhưng chiếm 72,2\% khoản tăng (Bảng~\ref{tab:hop-dong}), tức khoản vượt tập trung vào hai thành phần nằm trên đường găng kỹ thuật. Nguồn không cho thấy ngân sách có khoản dự phòng rủi ro nào, nên mọi khoản phát sinh đều hiện ra như vượt chi. Nguyên nhân được phân tích ở Mục~\ref{sec:pt-chi-phi}.
 
-\section{Resource Plan}
+\section{Kế hoạch nguồn lực (Resource Plan)}
 \label{sec:resource}
 
 Bảng~\ref{tab:resource} liệt kê các vai trò, đơn vị đảm nhận và quy mô nhân lực theo nguồn.
@@ -199,7 +199,7 @@ Nhân sự CMS trực tiếp & CMS & 51 người, cộng 60 người điều th�
 
 \textbf{Nhận xét.} Nguồn không có biểu đồ phân bổ nhân lực theo thời gian, nên Resource Plan chỉ dựng được ở mức vai trò -- đơn vị. Điểm định lượng duy nhất là đợt tăng 117\% nhân sự CMS trong 2 tháng cuối (OIG tr.~25--26), trong khi những người có chuyên môn kỹ thuật cao nhất (CTO, CIO CMS, phần lớn OIS) không được huy động (OIG tr.~25). Vai trò thiếu quan trọng nhất là \emph{đơn vị tích hợp hệ thống}: CMS tự coi mình đang làm vai trò này (OIG tr.~22) và chỉ thuê QSSI làm tích hợp ngày 24/10/2013, ba tuần sau sự cố.
 
-\section{Risk Register}
+\section{Sổ đăng ký rủi ro (Risk Register)}
 \label{sec:risk-register}
 
 Sổ đăng ký rủi ro gồm 16 rủi ro; mỗi rủi ro có dấu hiệu hoặc cảnh báo được ghi trong OIG. Điểm $P$, $I$ được chấm ở góc nhìn đầu 2012 (sau khi ký hợp đồng), dựa trên các dấu hiệu đã có tại thời điểm đó. Đây là đánh giá của báo cáo (G12). Cột ``MP'' cho biết rủi ro được đưa vào mô hình Monte Carlo dưới dạng sự kiện (R1, R3, R4, Chương~\ref{chuong:ap-dung}) hoặc biện pháp (C1--C6, Chương~\ref{chuong:de-xuat}).
@@ -243,7 +243,7 @@ R16 & Gián đoạn ngoài kiểm soát & Đóng cửa chính phủ, nhân sự 
 
 \textbf{Nhận xét.} Sổ đăng ký có 9 rủi ro mức cao, 6 mức trung bình và 1 mức thấp (Hình~\ref{fig:pim}); cả 16 đều đã xảy ra. Sổ được dựng sau sự việc nên có thiên lệch nhìn lại (hindsight bias), nhưng mỗi rủi ro đều có \emph{dấu hiệu được ghi nhận trước khi ra mắt}: OIG đếm được 18 cảnh báo bằng văn bản trong 7/2011--7/2013, và báo cáo TurningPoint 4/2013 đã liệt kê ``Top 10 Risks'' gồm năng lực tải (OIG tr.~21). Kế hoạch dự phòng ``was almost nonexistent prior to the breakdown'' (OIG tr.~65).
 
-\section{Communication Matrix}
+\section{Ma trận truyền thông (Communication Matrix)}
 \label{sec:truyen-thong}
 
 Ma trận truyền thông (Bảng~\ref{tab:truyen-thong}) được thiết kế theo các luồng thông tin mà OIG ghi nhận đã bị đứt gãy. Cột cuối đối chiếu với điều đã xảy ra.
@@ -272,7 +272,7 @@ Sự cố vận hành & XOC $\to$ OECC, Executive On Call & Open bridge, trực 
 
 \textbf{Nhận xét.} Thông tin xấu có tồn tại nhưng đi sai đường: báo cáo kỹ thuật không đến lãnh đạo, báo cáo cho lãnh đạo không đến đội kỹ thuật. Deputy CIO không biết kết quả của McKinsey (OIG tr.~22); CGI giữ ``chain of command'' nên không báo thẳng lên Administrator (OIG tr.~19). Sau sự cố, CMS lập đúng những kênh mà ma trận trên đề xuất: ``open bridge'' giữa XOC và OECC, Executive On Call trực 24 giờ, mục ``deep dives'' để đưa tin xấu lên lãnh đạo (OIG tr.~48, 54--55).
 
-\section{Project Dashboard}
+\section{Bảng điều khiển dự án (Project Dashboard)}
 \label{sec:dashboard}
 
 Dashboard (Hình~\ref{fig:dashboard}) tổng hợp năm nhóm chỉ số trên một trang: tiến độ (độ trễ mốc, SPI(t)), chi phí (hợp đồng, CPI hàm ý), rủi ro (PIM), chất lượng (số người dùng đồng thời) và kết quả (số người chọn gói so với dự báo CBO), cùng kết quả Monte Carlo của Chương~\ref{chuong:ap-dung} và~\ref{chuong:de-xuat}.

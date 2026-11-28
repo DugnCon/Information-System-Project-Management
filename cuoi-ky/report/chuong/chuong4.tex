@@ -1,9 +1,9 @@
-\chapter{Quản lý dự án theo phương án đề xuất}
+\chapter{Tái thiết kế phương án quản lý dự án}
 \label{chuong:de-xuat}
 
 Chương~\ref{chuong:ap-dung} đã phân tích cách CMS quản lý dự án. Chương này trình bày cách quản lý của báo cáo: đặt báo cáo vào vị trí của chủ dự án tại ngày 30/9/2011, khi hợp đồng FFM và Hub vừa được ký, và lập lại kế hoạch quản lý cho HealthCare.gov với cùng hạn 1/10/2013, cùng mục tiêu và cùng ngân sách ước tính ban đầu. Kế hoạch đi theo thứ tự ưu tiên ở Bảng~\ref{tab:tong-hop-mien}: Tích hợp và Phạm vi trước, sau đó là Tiến độ, Chi phí và Mua sắm, Chất lượng và Rủi ro, cuối cùng là Nguồn lực, Truyền thông và cơ chế kiểm soát. Mỗi quyết định dựa trên một kết quả định lượng ở Chương~\ref{chuong:ap-dung} hoặc một bài học của OIG (tr.~61--66). Mục~\ref{sec:tai-lieu} đối chiếu phương án với văn liệu: bài báo trục, các tài liệu nó tham chiếu và các bài trích dẫn nó. Kế hoạch được lập khi đã biết kết quả, nên mục cuối đánh giá lại nó bằng chính các kỹ thuật đã dùng để đánh giá kế hoạch gốc.
 
-\section{Tích hợp và Các bên liên quan: cơ cấu điều hành}
+\section{Mô hình quản trị và phân quyền}
 \label{sec:de-xuat-tich-hop}
 
 Chuỗi ``5 whys'' ở Mục~\ref{sec:nguyen-nhan-goc} dừng ở việc không có chủ dự án, nên quyết định đầu tiên là cơ cấu điều hành (Bảng~\ref{tab:dieu-hanh}). Mỗi vai trò lấp một chỗ trống mà OIG đã ghi nhận.
@@ -53,7 +53,7 @@ Hướng dẫn bang, nhà bảo hiểm & I & A & I & C & R & C & I & I \\
 
 Quy trình kiểm soát thay đổi được siết theo mốc. Trước Cổng 1, mọi thay đổi qua CCB. Sau Cổng 1, CCB chỉ nhận thay đổi bắt buộc theo luật hoặc theo chính sách đã công bố; các hạng mục còn lại chuyển sang đợt 2. Thay đổi làm lệch đường găng quá 2 tuần hoặc tốn quá 1\% ngân sách phải lên Ban chỉ đạo. Với các bên bên ngoài, bang và nhà bảo hiểm nhận hướng dẫn hằng tháng từ CCIIO, và nhà bảo hiểm có môi trường kiểm thử kết nối từ Cổng 2, thay vì thiếu môi trường kiểm thử như thực tế (OIG tr.~27).
 
-\section{Phạm vi: ra mắt theo hai đợt}
+\section{Chiến lược phát hành theo giai đoạn}
 \label{sec:de-xuat-pham-vi}
 
 Phạm vi tối thiểu cho ngày ra mắt đã được CMS xác định, nhưng chỉ ở 8/2013 (OIG tr.~26, 72); ở kỳ 2, CMS cắt khoảng một nửa hạng mục và hệ thống không sập (OIG tr.~46). Kế hoạch đề xuất chốt phạm vi hai đợt ngay từ Cổng 1 (Bảng~\ref{tab:pham-vi-2-dot}).
@@ -75,10 +75,10 @@ Phạm vi tối thiểu cho ngày ra mắt đã được CMS xác định, nhưn
 
 WBS ở Hình~\ref{fig:wbs} thay đổi ở hai chỗ: gói 3.1 (xác định và chốt yêu cầu) tách thành yêu cầu đợt 1 và đợt 2; thêm nhóm ``Tích hợp và cổng chất lượng'' do đơn vị tích hợp phụ trách. Ba hạng mục đợt 2 đúng là ba hạng mục CMS đã phải cắt trong 6 tuần cuối (Mục~\ref{sec:wbs}); khác biệt là chúng được cắt khi còn 12 tháng xây dựng, nên thời gian tiết kiệm được dùng cho phần lõi.
 
-\section{Tiến độ: sáu biện pháp và lịch đề xuất}
+\section{Lộ trình tiến độ và mô phỏng rủi ro}
 \label{sec:monte-carlo}
 
-\subsection{Sáu biện pháp và mô phỏng Monte Carlo}
+\subsection{Mô phỏng tác động của sáu biện pháp}
 
 Sáu biện pháp được lấy từ bài học của OIG (tr.~61--66) và chuyển thành thay đổi tham số của mô hình Monte Carlo ở Mục~\ref{sec:pt-tien-do} (Bảng~\ref{tab:bien-phap}). Mức thay đổi là giả định G11.
 
@@ -157,7 +157,7 @@ Lần chạy độc lập thứ hai & 0,0\% & 73,6\% & 30,3 & 23,1 \\
 
 Kết luận ``kế hoạch gốc gần như không thể kịp hạn'' vững trong mọi kịch bản (Bảng~\ref{tab:mc-do-nhay}). \emph{Mức} 73\% của kế hoạch đề xuất thì nhạy: 22--98\% khi thời lượng thay đổi $\pm 10\%$, và chỉ còn 5,5\% nếu các biện pháp chỉ đạt 50\% hiệu quả giả định. Ngay cả trong trường hợp xấu nhất này, P50 của kế hoạch đề xuất vẫn sớm hơn kế hoạch gốc 4 tháng. Vì xác suất kịp hạn không chắc chắn, kế hoạch cần thêm hai lớp bảo vệ: đệm tiến độ (Mục~\ref{sec:lich-de-xuat}) và quy tắc ra mắt theo giai đoạn (Mục~\ref{sec:de-xuat-rui-ro}).
 
-\subsection{Lịch đề xuất trong MS Project}
+\subsection{Lịch triển khai trên MS Project}
 \label{sec:lich-de-xuat}
 
 Lịch đề xuất được lập trong Microsoft Project với 9 hoạt động của mạng công việc, thời lượng khả dĩ nhất sau khi áp C1--C6, ba cổng quyết định và một khoảng đệm tiến độ trước ngày ra mắt (Hình~\ref{fig:msp-de-xuat}). Bảng~\ref{tab:cpm-de-xuat} so sánh kết quả CPM với kế hoạch gốc.
@@ -197,7 +197,7 @@ Kết thúc & \multicolumn{2}{c}{27,5 (14/1/2014)} & \multicolumn{4}{c}{21,7 (22
 
 MS Project tính ra H kết thúc ngày 20/7/2013 (tháng 21,65; bảng CPM làm tròn thành 21,7). Đường găng của lịch là A $\to$ D $\to$ Cổng 2 $\to$ G $\to$ H, khớp với kết quả mô phỏng (chỉ số găng của A là 95\%, D là 54\%). Khoảng từ 20/7 đến 1/10/2013 (73 ngày, 2,4 tháng) không được dùng để làm thêm việc mà được giữ làm \emph{đệm tiến độ} của toàn dự án. Đệm này đưa ngày ra mắt từ ngày kết thúc theo CPM lên mức P73 của phân phối mô phỏng; P50 (31/8/2013) nằm trong đệm, P80 (12/10/2013) vượt hạn 11 ngày. Phần rủi ro còn lại do quy tắc ra mắt theo giai đoạn ở Cổng 3 xử lý. Cổng 3 đặt ngày 3/9/2013, gần P50, để quyết định go/no-go còn bốn tuần cho phương án dự phòng. Đợt 2 (SHOP, tiếng Tây Ban Nha) bắt đầu sau ra mắt, với thời lượng 3 tháng là giả định của báo cáo.
 
-\section{Chi phí và Mua sắm: dự phòng và chiến lược hợp đồng}
+\section{Ngân sách có dự phòng và chiến lược hợp đồng}
 \label{sec:de-xuat-chi-phi}
 
 \textbf{Đường cơ sở chi phí có dự phòng.} Kế hoạch gốc chỉ có ước tính 464 triệu USD cho 6 hợp đồng, không có khoản dự phòng nào được ghi nhận. Kế hoạch đề xuất tách ngân sách thành ba phần theo PMBOK~\cite{pmbok6}: đường cơ sở (BAC), dự phòng rủi ro (contingency reserve, cho các rủi ro đã nhận diện) và dự phòng quản lý (management reserve, cho rủi ro chưa nhận diện). Dự phòng rủi ro được tính từ mô phỏng: khoảng cách từ ngày kết thúc theo CPM đến P80 của kế hoạch đề xuất, nhân với tốc độ chi theo kế hoạch $BAC/30$ tháng. Dự phòng quản lý là 5\% BAC (G21).
@@ -249,7 +249,7 @@ Kiểm thử end-to-end (G3) & 20/9/2013 & không làm & 27/10/2013 & 9/12/2013 
 
 Mốc khóa yêu cầu lẽ ra đã chuyển đỏ từ 19/2/2013, 223 ngày trước ra mắt, đủ để giảm phạm vi hoặc lùi hạn. Thực tế, Account Lite trễ 29 ngày nhưng không vượt ngưỡng vàng, và mốc kiểm thử end-to-end chỉ báo động sau ngày ra mắt. Vì vậy theo dõi riêng ngày ra mắt hay các mốc cuối là không đủ: mốc khóa yêu cầu là chỉ số dẫn trước có giá trị nhất, và đây là lý do Cổng 1 được đặt ở đó.
 
-\section{Chất lượng và Rủi ro: cổng go/no-go và kế hoạch ứng phó}
+\section{Cổng chất lượng và kế hoạch ứng phó rủi ro}
 \label{sec:de-xuat-rui-ro}
 
 \textbf{Cổng chất lượng.} Chất lượng đứng đầu Bảng~\ref{tab:tong-hop-mien} vì kiểm thử bị dồn về cuối rồi bị bỏ. Kế hoạch đề xuất đặt ba cổng với tiêu chí đo được (Bảng~\ref{tab:cong}); không qua cổng thì không sang giai đoạn sau. Các mức tiêu chí là đề xuất của báo cáo.
@@ -294,7 +294,7 @@ R07 Thiếu năng lực tải (20) & Giảm thiểu: hạ tầng sớm, kiểm t
 
 Hai rủi ro cùng điểm 20 còn lại được xử lý bằng cơ cấu: R09 (hạn chính trị) bằng quy tắc quyết định ở Cổng 3, R12 (cảnh báo không đến người quyết định) bằng kênh báo cáo của đánh giá độc lập lên thẳng Ban chỉ đạo.
 
-\section{Nguồn lực và Truyền thông}
+\section{Nhân lực và cơ chế truyền thông}
 \label{sec:de-xuat-truyen-thong}
 
 \textbf{Nguồn lực.} Theo Mục~\ref{sec:nen-tien-do}, có hiệu ứng Brooks thì lần điều người muộn nhất còn kịp hạn là khoảng 22/2/2013. Kế hoạch đề xuất lấy ngày này làm hạn cuối cho mọi quyết định tăng nhân lực, và ưu tiên huy động người có chuyên môn (CTO, CIO CMS, OIS) thay cho tăng số lượng. Đơn vị tích hợp được ký từ đầu nên không cần ``tech surge'' sau ra mắt.
@@ -320,7 +320,7 @@ Rủi ro mức cao chưa có người phụ trách & $> 0$ & Rủi ro \\
 \end{tabularx}
 \end{table}
 
-\section{Phân tích tài liệu: cơ sở cho phương án quản lý}
+\section{Cơ sở học thuật cho phương án}
 \label{sec:tai-lieu}
 
 Mục này đặt bài báo của Anthopoulos và cộng sự~\cite{anthopoulos2016} vào dòng nghiên cứu về thất bại dự án CNTT khu vực công. Phần đầu tóm tắt bài báo và đối chiếu khung nguyên nhân của nó với báo cáo OIG~\cite{oig2016}. Hai phần tiếp theo phân tích (i) các tài liệu bài báo tham chiếu và (ii) các bài báo trích dẫn bài báo, dựa trên dữ liệu Crossref và OpenAlex~\cite{openalex} tải ngày 18/11/2026. Bài báo thu phí và báo cáo không tiếp cận được toàn văn, nên nội dung bài báo trong chương này lấy theo tóm tắt và các bài viết về nó.
@@ -367,7 +367,7 @@ Nhân sự & Có lúc 30 trên 45 vị trí lãnh đạo của CCIIO bị trốn
 
 Hai nguồn khớp nhau ở chẩn đoán chính: hạn chót mang tính chính trị lấn át kế hoạch kỹ thuật, và sự cố không quy được về một lỗi kỹ thuật đơn lẻ. Khác biệt nằm ở độ sâu. Nguồn báo chí chỉ thấy triệu chứng (website sập, chi phí tăng); OIG có tài liệu nội bộ nên thấy cơ chế bên trong: cảnh báo không lên tới người ra quyết định, không có người chịu trách nhiệm chung, hợp đồng ít tạo động lực kiểm soát chi phí. Khung của bài báo đúng ở mức nhóm nguyên nhân; muốn gán nguyên nhân vào từng lĩnh vực kiến thức như Chương~\ref{chuong:ap-dung} thì cần nguồn nội bộ như OIG.
 
-\subsection{Tài liệu bài báo tham chiếu}
+\subsection{Nền tảng văn liệu bài báo kế thừa}
 \label{sec:tham-chieu}
 
 \paragraph{Thống kê.}
@@ -409,7 +409,7 @@ Janssen, Klievink (2012)~\cite{janssen2012} & Dự án liên tổ chức ít dù
 
 Nhóm tài liệu này cho thấy hai điểm. Thứ nhất, các nguyên nhân thất bại của HealthCare.gov không mới: cảnh báo bị bỏ qua, quy mô quá lớn và áp lực chính trị lên ngày ra mắt đều đã được mô tả từ trước năm 2013. Thứ hai, ba tài liệu khu vực công (Gauld, Loukis, Janssen) đều đặt yếu tố chính trị và liên tổ chức lên trên yếu tố kỹ thuật, và bài báo kế thừa trực tiếp hướng này.
 
-\subsection{Các bài báo trích dẫn bài báo}
+\subsection{Dòng nghiên cứu sau bài báo}
 \label{sec:trich-dan}
 
 \paragraph{Thống kê.}
@@ -515,7 +515,7 @@ Các bài này cho thấy nghiên cứu sau bài báo dịch chuyển theo ba h�
 Ngoài danh sách OpenAlex còn có nghiên cứu của Fagnot, Ye và Desouza~\cite{fagnot2018} (theo tóm tắt). Bài phân tích HealthCare.gov cùng hai dự án khác là Virtual Case File của FBI và NPfIT của Anh, dưới góc nhìn hệ sinh thái. Cơ quan chủ quản được ví như ``loài then chốt''. Hai lỗi chính ở cấp cơ quan là tuyển người thiếu kinh nghiệm và không phản ứng với dấu hiệu cảnh báo sớm. Kết luận này trùng với phát hiện của OIG về nhân sự (tr.~12) và cảnh báo (tr.~21).
 
 
-\section{Đánh giá kế hoạch đề xuất}
+\section{Đánh giá hiệu quả phương án}
 \label{sec:so-sanh}
 
 Bảng~\ref{tab:doi-chieu-10} đặt cách CMS đã quản lý (Chương~\ref{chuong:ap-dung}) cạnh cách quản lý đề xuất cho từng lĩnh vực kiến thức. Bảng~\ref{tab:so-sanh} so sánh hai cách theo các chỉ số định lượng đã dùng để đánh giá dự án.

@@ -1,9 +1,9 @@
-\chapter{Tổng quan dự án và cơ sở lý thuyết}
+\chapter{Bối cảnh dự án và nền tảng phương pháp}
 \label{chuong:tong-quan}
 
 Chương này giới thiệu dự án HealthCare.gov, các tiêu chí đánh giá thành công và các kỹ thuật định lượng được dùng ở các chương sau. Nguồn chính là báo cáo tình huống của Văn phòng Tổng Thanh tra Bộ Y tế Mỹ (OIG)~\cite{oig2016}; số trang ghi theo số in ở chân trang của báo cáo này (``OIG tr.''). Số người đăng ký lấy từ các báo cáo của ASPE~\cite{aspe2013nov,aspe2013dec,aspe2014jan,aspe2014feb,aspe2014mar,aspe2014may}.
 
-\section{Dự án HealthCare.gov}
+\section{Giới thiệu dự án HealthCare.gov}
 \label{sec:gioi-thieu}
 
 \subsection{Bối cảnh và mục tiêu}
@@ -12,7 +12,7 @@ Luật Chăm sóc sức khỏe hợp túi tiền (Affordable Care Act -- ACA) đ
 
 Từ 1/2011, Trung tâm Dịch vụ Medicare và Medicaid (CMS) chịu trách nhiệm xây dựng sàn (OIG tr.~1, 67). Năm 2010, Bộ Y tế (HHS) dự tính chỉ khoảng 8 bang dùng sàn liên bang; thực tế ở kỳ đăng ký 1 có 36 bang (OIG tr.~6, 27). Ngay từ đầu OIG đã đánh giá dự án có ``a high risk of failure, given the technical complexity required, the fixed deadline, and a high degree of uncertainty about mission, scope, and funding'' (OIG tr.~i).
 
-\subsection{Phạm vi và cấu trúc hệ thống}
+\subsection{Kiến trúc và phạm vi hệ thống}
 
 Hệ thống gồm ba khối chính, mỗi khối do một nhà thầu xây (Bảng~\ref{tab:thanh-phan}). Terremark cung cấp hạ tầng tính toán từ 11/2012 (OIG tr.~67). Phía chủ đầu tư có nhiều đơn vị cùng tham gia: CCIIO (chính sách, yêu cầu nghiệp vụ), OIS (kỹ thuật), OAGM (hợp đồng), OFM (ngân sách), OC (truyền thông) và CMCS (Medicaid) (OIG tr.~7--8). Nhà Trắng định hướng chính sách (OIG tr.~11). CMS ``never declared a clear `business owner'\,''; khi được hỏi bộ phận nào dẫn dự án, nhân viên kể ra bốn bộ phận khác nhau (OIG tr.~10).
 
@@ -33,7 +33,7 @@ Data Services Hub & Chuyển dữ liệu giữa sàn liên bang, sàn bang, cơ 
 \par\smallskip{\footnotesize Nguồn: OIG tr.~2, 13, 67, 71.}
 \end{table}
 
-\subsection{Dòng thời gian tóm tắt}
+\subsection{Các mốc phát triển chính}
 
 Bảng~\ref{tab:dong-thoi-gian} tóm tắt các mốc lớn trong 70 mốc báo cáo thu thập được; lịch chi tiết ở Mục~\ref{sec:gantt}.
 
@@ -62,12 +62,12 @@ Giữa 2012 & Ngày ra mắt dời từ 1/7/2013 sang 1/10/2013 & 80 (EN 67) \\
 \end{tabularx}
 \end{table}
 
-\section{Tiêu chí thành công của dự án}
+\section{Khung đánh giá thành công}
 \label{sec:thanh-cong}
 
 Schwalbe~\cite{schwalbe2019} nêu ba cách định nghĩa thành công: (i) dự án đáp ứng mục tiêu về phạm vi, thời gian và chi phí; (ii) dự án làm hài lòng khách hàng hoặc nhà tài trợ; (iii) kết quả dự án đạt mục tiêu chính. Báo cáo đo (i) bằng độ trễ các mốc, SPI($t$), mức tăng giá trị hợp đồng và CPI; đo (ii) bằng các phản ánh của bang, nhà bảo hiểm và Quốc hội trong OIG; đo (iii) bằng số người chọn gói so với dự báo 7 triệu của CBO.
 
-\section{Các kỹ thuật định lượng}
+\section{Bộ công cụ phân tích định lượng}
 \label{sec:ky-thuat}
 
 \textbf{Phương pháp đường găng (CPM).} Với liên kết kết thúc -- bắt đầu, lượt tính xuôi và lượt tính ngược cho công việc $j$ có thời lượng $d_j$ là

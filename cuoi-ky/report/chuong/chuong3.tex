@@ -1,9 +1,9 @@
-\chapter{Phân tích cách quản lý dự án HealthCare.gov}
+\chapter{Chẩn đoán hiệu quả quản lý dự án}
 \label{chuong:ap-dung}
 
 Chương này phân tích cách CMS đã quản lý dự án. Các kỹ thuật ở Mục~\ref{sec:ky-thuat} được áp dụng lên dữ liệu đã thu thập để đánh giá dự án theo từng nhóm lĩnh vực kiến thức: Tiến độ; Chi phí và Mua sắm; Chất lượng, Tích hợp và Phạm vi; Nguồn lực và Truyền thông; Rủi ro và Các bên liên quan; cuối cùng là kết quả của dự án. Mục cuối tổng hợp mức đóng góp của từng lĩnh vực vào thất bại, làm căn cứ cho kế hoạch quản lý đề xuất ở Chương~\ref{chuong:de-xuat}.
 
-\section{Dữ liệu, công cụ và giả định}
+\section{Dữ liệu, công cụ và giả định nền}
 \label{sec:du-lieu}
 
 Dữ liệu đầu vào gồm ba nhóm, mỗi số đều ghi kèm trang nguồn: 70 mốc thời gian 2010--2015 từ OIG~\cite{oig2016}; giá trị các hợp đồng (OIG tr.~42--43, 79); số người chọn gói tại 7 thời điểm (ASPE~\cite{aspe2013nov,aspe2013dec,aspe2014jan,aspe2014feb,aspe2014mar,aspe2014may}). Ba công cụ chuyên dụng được dùng: \textbf{Microsoft Project} cho lịch dự án; \textbf{XLRisk} (công cụ mô phỏng mã nguồn mở, cách dùng tương tự @RISK) cho mô phỏng Monte Carlo, mỗi kịch bản 20.000 lần lặp, lấy mẫu Latin Hypercube; \textbf{VOSviewer 1.6.21} cho bản đồ thư mục học ở Mục~\ref{sec:tai-lieu}. Các kỹ thuật còn lại được tính theo công thức ở Chương~\ref{chuong:tong-quan}; bài toán nén tiến độ được giải bằng quy hoạch tuyến tính.
@@ -38,7 +38,7 @@ G21, G22 & Dự phòng quản lý 5\% BAC; ngưỡng SPI($t$) vàng 0,95, đỏ 
 \bottomrule
 \end{longtable}}
 
-\section{Tiến độ}
+\section{Hiệu quả tiến độ}
 \label{sec:pt-tien-do}
 
 \textbf{Lịch trình thu được.} Áp dụng~\eqref{eq:spi-t} cho các mốc có ngày kế hoạch và ngày thực tế, tính bằng tháng từ ngày ký hợp đồng 30/9/2011, được Bảng~\ref{tab:spi-t}.
@@ -121,7 +121,7 @@ Theo Hình~\ref{fig:tornado}, kiểm thử end-to-end G có tương quan hạng 
 
 \textbf{Đánh giá.} Lĩnh vực Tiến độ \emph{không đạt}. Quan trọng hơn mức trễ là cách dự án đo tiến độ: CMS theo dõi ngày ra mắt, không theo dõi mốc sẵn sàng, nên đến tháng 9/2013 vẫn không có tín hiệu chính thức nào về việc lùi hạn (OIG tr.~28).
 
-\section{Chi phí và Mua sắm}
+\section{Hiệu quả chi phí và mua sắm}
 \label{sec:pt-chi-phi}
 
 \textbf{CPI hàm ý.} Áp dụng~\eqref{eq:cpi-ham-y} cho Bảng~\ref{tab:hop-dong}: CPI hàm ý của FFM là $58/207 = 0{,}28$, của Hub là $69/180 = 0{,}38$, của 4 hợp đồng còn lại là $337/437 = 0{,}77$ và của cả 6 hợp đồng là $464/824 = 0{,}56$; VAC tổng là $-360$ triệu USD. Mỗi USD giá trị công việc theo ước tính ban đầu cuối cùng tốn khoảng 1,78 USD. OIG lưu ý giá trị hợp đồng ``would have been expected to rise from the initial allotment'' (OIG tr.~42), nên CPI hàm ý gồm cả phần ước tính thấp lẫn phần hiệu suất kém.
@@ -155,7 +155,7 @@ Trong cả 18 tổ hợp độ nhạy (EV 50--70\%, AC 60--80\%, PV chữ S ho�
 
 \textbf{Đánh giá.} Chi phí \emph{không đạt}; Mua sắm \emph{không đạt} và là nguyên nhân của phần lớn khoản vượt.
 
-\section{Chất lượng, Tích hợp và Phạm vi}
+\section{Nguyên nhân gốc: chất lượng, tích hợp và phạm vi}
 \label{sec:nguyen-nhan-goc}
 
 Ba lĩnh vực này được phân tích cùng nhau bằng biểu đồ nhân quả (xương cá) và biểu đồ Pareto~\cite[chương~8]{schwalbe2019}. Báo cáo mã hóa 50 phát hiện của OIG là \emph{nguyên nhân} của sự cố ra mắt (không tính hệ quả như tải gấp 5 lần, website sập); mỗi phát hiện có trang OIG, một trong sáu nhóm nguyên nhân, một lĩnh vực kiến thức chính và có thể một lĩnh vực phụ (G19).
@@ -180,7 +180,7 @@ Hai nhóm đầu không cùng tầng nhân quả. Lỗi kỹ thuật (lỗi code
 
 \textbf{Đánh giá.} Chất lượng \emph{không đạt} và là nơi lỗi biểu hiện. Tích hợp \emph{không đạt} và là nguyên nhân gốc: không có chủ dự án, không có đơn vị tích hợp, không có Change Control Board hoạt động thực chất (OIG tr.~18). Phạm vi \emph{không đạt}: yêu cầu chốt muộn 6 tháng so với G1 và phạm vi chỉ bị cắt trong 6 tuần cuối.
 
-\section{Nguồn lực và Truyền thông}
+\section{Năng lực đội ngũ và luồng thông tin}
 \label{sec:nen-tien-do}
 
 \textbf{Nén tiến độ và việc điều thêm người.} Khi dự án đã trễ, CMS điều thêm 60 người vào đội 51 người ở cuối 7/2013, tháng 22 (OIG tr.~25--26). Để đánh giá quyết định này, báo cáo so sánh nó với hai kỹ thuật rút ngắn lịch của Schwalbe: \emph{crashing} (thêm nguồn lực cho công việc găng) và \emph{fast tracking} (làm song song những việc vốn tuần tự)~\cite[chương~6]{schwalbe2019}. Với $s_j$ là thời điểm bắt đầu, $x_j$ số tháng nén của hoạt động $j$, $o$ số tháng kiểm thử G bắt đầu sớm, chi phí nén nhỏ nhất để kết thúc trước $T$ là nghiệm của
@@ -249,7 +249,7 @@ Như trên, 6 đơn vị CMS vẫn nối lưới với nhau & 12 & 66 & 22 & $-6
 
 \textbf{Đánh giá.} Nguồn lực \emph{không đạt}: thiếu vai trò tích hợp, và người được điều vào quá muộn. Truyền thông \emph{không đạt}: thông tin có nhưng không có đầu mối tổng hợp.
 
-\section{Rủi ro và Các bên liên quan}
+\section{Rủi ro, quyết định ra mắt và các bên liên quan}
 \label{sec:cay-quyet-dinh}
 
 Risk Register (Mục~\ref{sec:risk-register}) cho thấy rủi ro đã được nhận diện; câu hỏi là quyết định ra mắt có xử lý chúng hợp lý không. Từ 8/2013, CMS đã biết FFM chưa xong (OIG tr.~22--23) nhưng không có thảo luận chính thức nào về việc lùi ngày (OIG tr.~28). Cây quyết định so sánh các phương án bằng giá trị tiền tệ kỳ vọng
@@ -291,7 +291,7 @@ Về các bên liên quan, Nhà Trắng là bên duy nhất ``dẫn dắt'' (B�
 
 \textbf{Đánh giá.} Rủi ro \emph{không đạt}: nhận diện đủ nhưng không có quy trình biến cảnh báo thành quyết định, và quyết định ra mắt đầy đủ có EMV kém nhất. Các bên liên quan \emph{đạt một phần}: các bên được tham vấn, nhưng ưu tiên chính trị lấn át ý kiến của các bên nắm thông tin kỹ thuật.
 
-\section{Kết quả của dự án}
+\section{Giá trị mang lại cho người dùng}
 \label{sec:pt-dang-ky}
 
 CBO dự báo 7 triệu người đăng ký sàn trong năm 2014 (ASPE~\cite{aspe2013nov} tr.~2). Bảng~\ref{tab:dang-ky} so sánh số lũy kế với mốc này.
@@ -320,7 +320,7 @@ Tốc độ chọn gói bình quân trên FFM tăng từ 2.249 người/ngày (1
 
 \textbf{Đánh giá.} Theo tiêu chí (iii), dự án \emph{đạt}: đến 31/3/2014 có 7,11 triệu người chọn gói, bằng 101,6\% dự báo; kỳ 2 có khoảng 9,9 triệu người đăng ký và đóng phí (OIG tr.~52). Kỳ đăng ký 6 tháng do quy định ấn định đóng vai trò khoảng đệm mà ngày ra mắt không có: cái giá của sự cố là hai tháng đầu chậm và chi phí tăng, còn số người đăng ký cuối kỳ không bị hụt.
 
-\section{Tổng hợp theo lĩnh vực kiến thức}
+\section{Bức tranh tổng thể theo lĩnh vực kiến thức}
 \label{sec:dong-gop-mien}
 
 Để xếp hạng mức đóng góp vào thất bại, báo cáo dùng một điểm tổng hợp từ ba chỉ số \emph{nguyên nhân}: (i) số phát hiện OIG theo lĩnh vực chính (Hình~\ref{fig:pareto}); (ii) tổng điểm rủi ro $S$ theo lĩnh vực (Bảng~\ref{tab:risk-register}); (iii) tổng mức giảm xác suất kịp hạn khi bỏ các biện pháp thuộc lĩnh vực khỏi kế hoạch cải tiến (Bảng~\ref{tab:mc-ket-qua}, Chương~\ref{chuong:de-xuat}). Với $v_{mi}$ là giá trị chỉ số $i$ của lĩnh vực $m$,
