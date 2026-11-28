@@ -1,7 +1,7 @@
 \chapter{Tổng quan dự án và cơ sở lý thuyết}
 \label{chuong:tong-quan}
 
-Chương này giới thiệu dự án HealthCare.gov, khung mười lĩnh vực kiến thức dùng để tổ chức phân tích và các kỹ thuật định lượng được dùng ở các chương sau. Nguồn chính là báo cáo tình huống của Văn phòng Tổng Thanh tra Bộ Y tế Mỹ (OIG)~\cite{oig2016}; số trang ghi theo số in ở chân trang của báo cáo này (``OIG tr.''). Số người đăng ký lấy từ các báo cáo của ASPE~\cite{aspe2013nov,aspe2013dec,aspe2014jan,aspe2014feb,aspe2014mar,aspe2014may}.
+Chương này giới thiệu dự án HealthCare.gov, các tiêu chí đánh giá thành công và các kỹ thuật định lượng được dùng ở các chương sau. Nguồn chính là báo cáo tình huống của Văn phòng Tổng Thanh tra Bộ Y tế Mỹ (OIG)~\cite{oig2016}; số trang ghi theo số in ở chân trang của báo cáo này (``OIG tr.''). Số người đăng ký lấy từ các báo cáo của ASPE~\cite{aspe2013nov,aspe2013dec,aspe2014jan,aspe2014feb,aspe2014mar,aspe2014may}.
 
 \section{Dự án HealthCare.gov}
 \label{sec:gioi-thieu}
@@ -58,34 +58,6 @@ Giữa 2012 & Ngày ra mắt dời từ 1/7/2013 sang 1/10/2013 & 80 (EN 67) \\
 1/12/2013 & Website ổn định: hơn 90\% thời gian hoạt động & 39 \\
 31/3/2014 & Kết thúc kỳ đăng ký 1 & 42, 69 \\
 15/11/2014 & Kỳ đăng ký 2 bắt đầu, không sập & 51--52 \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\section{Mười lĩnh vực kiến thức quản lý dự án}
-\label{sec:mien-tri-thuc}
-
-PMBOK phiên bản 6~\cite{pmbok6} và giáo trình của Schwalbe~\cite{schwalbe2019} chia công việc quản lý dự án thành 10 lĩnh vực kiến thức, đan xen với 5 nhóm quy trình (khởi động, lập kế hoạch, thực hiện, giám sát và kiểm soát, kết thúc). PMBOK 7~\cite{pmbok7} chuyển sang 8 lĩnh vực hiệu suất, nhưng báo cáo dùng khung 10 lĩnh vực vì các sản phẩm như WBS, Risk Register, Communication Matrix gắn trực tiếp với từng lĩnh vực. Khung này được dùng hai lần: Chương~\ref{chuong:ap-dung} \emph{đánh giá} dự án theo từng lĩnh vực, Chương~\ref{chuong:de-xuat} \emph{quản lý lại} dự án theo từng lĩnh vực (Bảng~\ref{tab:10-mien}).
-
-\begin{table}[H]
-\centering
-\caption{Mười lĩnh vực kiến thức và kỹ thuật dùng trong báo cáo}
-\label{tab:10-mien}
-\footnotesize
-\begin{tabularx}{\textwidth}{@{}L{2.2cm}XL{3.6cm}L{3.4cm}@{}}
-\toprule
-\textbf{Lĩnh vực} & \textbf{Câu hỏi với HealthCare.gov} & \textbf{Kỹ thuật đánh giá (Chương~\ref{chuong:ap-dung})} & \textbf{Quản lý đề xuất (Chương~\ref{chuong:de-xuat})} \\
-\midrule
-Tích hợp & Ai là chủ dự án? Có kiểm soát thay đổi không? & Xương cá, 5 whys & Cơ cấu điều hành, RACI, CCB \\
-Phạm vi & Yêu cầu được chốt khi nào? & Pareto, độ trễ mốc & Phạm vi hai đợt, khóa yêu cầu \\
-Tiến độ & Các mốc trễ bao nhiêu? Đường găng ở đâu? & SPI($t$), CPM, Monte Carlo & Lịch MS Project, đệm tiến độ \\
-Chi phí & Hợp đồng tăng bao nhiêu? & CPI hàm ý, EVM & Dự phòng chi phí, ngưỡng EVM \\
-Chất lượng & Có kiểm thử end-to-end không? & Xương cá, Pareto & Cổng chất lượng go/no-go \\
-Nguồn lực & Đủ người, đúng vai trò không? & Nén tiến độ, luật Brooks & Điều người sớm, đơn vị tích hợp \\
-Truyền thông & Cảnh báo có tới người quyết định không? & Số kênh truyền thông & Mô hình đầu mối, dashboard \\
-Rủi ro & Rủi ro nào đã được cảnh báo? & PIM, Monte Carlo & Cây quyết định, kế hoạch ứng phó \\
-Mua sắm & Hợp đồng và nhà thầu được quản lý ra sao? & Phân tích hợp đồng & Thử nghiệm khái niệm, hạ tầng sớm \\
-Các bên liên quan & Ai cần được quản lý chặt? & Ma trận quyền lực -- quan tâm & Kênh tham gia của bang, nhà bảo hiểm \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -153,7 +125,3 @@ Sự kiện rủi ro rời rạc $r$ xảy ra với xác suất $p_r$ và cộng
 \end{equation}
 Với $N = 20.000$, sai số chuẩn lớn nhất là 0,35 điểm phần trăm. Khi nhiều nhánh song song cùng gần găng, thời điểm hội tụ $\max_i EF_i$ có kỳ vọng lớn hơn $\max_i \mathbb{E}[EF_i]$ (hiệu ứng hội tụ), nên CPM với thời lượng khả dĩ nhất thường cho ngày hoàn thành quá lạc quan. Từ kết quả mô phỏng tính thêm \emph{chỉ số găng} (tỷ lệ số lần lặp mà công việc nằm trên đường găng) và \emph{tương quan hạng Spearman} $\rho_j$ giữa thời lượng công việc và thời điểm hoàn thành.
 
-\section*{Kết luận chương}
-\addcontentsline{toc}{section}{Kết luận chương}
-
-HealthCare.gov là một dự án hệ thống thông tin công có hạn chót cố định, nhiều đơn vị chủ quản và ba thành phần do các nhà thầu khác nhau xây dựng; ngay từ đầu OIG đã đánh giá dự án có rủi ro thất bại cao. Khung mười lĩnh vực kiến thức được dùng hai lần trong báo cáo: để phân tích cách CMS quản lý dự án (Chương~\ref{chuong:ap-dung}) và để quản lý lại dự án theo phương án đề xuất (Chương~\ref{chuong:de-xuat}). Các kỹ thuật định lượng cần cho hai việc đó (CPM, EVM và lịch trình thu được, PIM, PERT và Monte Carlo) đã được trình bày cùng các công thức sẽ dùng.

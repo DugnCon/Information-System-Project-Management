@@ -24,7 +24,6 @@ Quy ước màu trong các workbook: ô vàng (hoặc xanh lá nhạt ở TDCP, 
 |---|---|---|
 | Bảng 1.1 Thành phần hệ thống | Văn bản từ OIG (không có số) | Không cần demo |
 | Bảng 1.2 Các mốc chính | RRQD, sheet `Mốc thời gian` (70 mốc từ `data/moc_thoi_gian.csv`) | Lọc cột Ngày để chỉ các mốc trong bảng |
-| Bảng 1.3 Mười lĩnh vực | Văn bản | Không cần demo |
 
 ### Chương 2
 
@@ -81,26 +80,26 @@ Quy ước màu trong các workbook: ô vàng (hoặc xanh lá nhạt ở TDCP, 
 | Bảng 4.11 Ứng phó 5 rủi ro | KHDX, `Rui ro top 5` | Đặt C12 và D12 (R04) bằng 5: R04 lên hạng 4, R07 rời top 5, C32 báo khác, ô ứng phó R04 hiện "(chưa lập kế hoạch ứng phó)" |
 | Quy tắc Cổng 3 (p* ≈ 7%) | KHDX, `Quyet dinh Cong 3` | Đổi p (B14) sang 0,05: phương án chọn G17 thành (a). Data > What-If Analysis > Goal Seek: Set cell G27, To value 0, By changing B14 → p ≈ 0,066 |
 | Bảng 4.12 Dashboard đề xuất | KHDX, `Dashboard de xuat` | Đổi ngày trạng thái B4 sang 21/2/2013: SPI(t) và tỷ lệ yêu cầu chuyển đỏ. Nhập B46:E46 = 20, 25, 30, 35: chỉ số lỗi chuyển đỏ |
-| Bảng 4.13 Đối chiếu mười lĩnh vực | Văn bản tổng hợp | Không cần demo |
-| Bảng 4.14 So sánh | KHDX, `So sanh` (mỗi ô liên kết sheet tính ra nó; cột E, F ghi nguồn) | Chọn ô C13, bấm Formulas > Trace Precedents |
+| Bảng 4.17 Đối chiếu mười lĩnh vực | Văn bản tổng hợp | Không cần demo |
+| Bảng 4.18 So sánh | KHDX, `So sanh` (mỗi ô liên kết sheet tính ra nó; cột E, F ghi nguồn) | Chọn ô C13, bấm Formulas > Trace Precedents |
 
-### Chương 5
+### Chương 4, Mục 4.7 (phân tích tài liệu)
 
 | Bảng / Hình | Tệp, sheet / view | Thao tác demo |
 |---|---|---|
-| Bảng 5.1 Đối chiếu OIG | Văn bản | Không cần demo |
-| Hình 5.1 Tài liệu tham chiếu | DKTL, `ThamChieu` (O8:O16: 79 mục, trung vị 2008, tuổi 7,5, chỉ số Price 38,2%), `BieuDo` | Chỉ các ô thống kê |
-| Bảng 5.2 Bảy tài liệu | Văn bản | Không cần demo |
-| Hình 5.2 Bài trích dẫn | DKTL, `TrichDan` (409 bài, cột T, AA), `BieuDo` | Chỉ đếm theo năm |
+| Bảng 4.13 Đối chiếu OIG | Văn bản | Không cần demo |
+| Hình 4.3 Tài liệu tham chiếu | DKTL, `ThamChieu` (O8:O16: 79 mục, trung vị 2008, tuổi 7,5, chỉ số Price 38,2%), `BieuDo` | Chỉ các ô thống kê |
+| Bảng 4.14 Bảy tài liệu | Văn bản | Không cần demo |
+| Hình 4.4 Bài trích dẫn | DKTL, `TrichDan` (409 bài, cột T, AA), `BieuDo` | Chỉ đếm theo năm |
 | Luật Bradford | DKTL, `Bradford` | Chỉ ba vùng 27 / 109 / 130 nơi đăng |
-| Bảng 5.3 Hướng × giai đoạn, χ² | DKTL, `HuongGiaiDoan` (B14 χ² = 18,99; B16 p = 0,004; B19 V = 0,22) | Chỉ CHISQ.TEST |
-| Hình 5.3 Bản đồ đồng xuất hiện | VOS: `chu_de_map.txt` + `chu_de_network.txt` | Xem mục 2 |
-| Hình 5.4 Mạng ghép cặp | VOS: `ghep_cap_map.txt` + `ghep_cap_network.txt` | Xem mục 2 |
-| Bảng 5.4 Bảy bài tiêu biểu | DKTL, `TrichDan` (số lần được trích) | Lọc theo tên tác giả |
+| Bảng 4.15 Hướng × giai đoạn, χ² | DKTL, `HuongGiaiDoan` (B14 χ² = 18,99; B16 p = 0,004; B19 V = 0,22) | Chỉ CHISQ.TEST |
+| Hình 4.5 Bản đồ đồng xuất hiện | VOS: `chu_de_map.txt` + `chu_de_network.txt` | Xem mục 2 |
+| Hình 4.6 Mạng ghép cặp | VOS: `ghep_cap_map.txt` + `ghep_cap_network.txt` | Xem mục 2 |
+| Bảng 4.16 Bảy bài tiêu biểu | DKTL, `TrichDan` (số lần được trích) | Lọc theo tên tác giả |
 
 ## 2. Thao tác với công cụ chuyên dụng
 
-**XLRisk (Monte Carlo).** Mở MC, bật add-in XLRisk (File > Options > Add-ins nếu chưa có tab). Tham số mô phỏng ở sheet `XLRisk` (Simulation Settings: 20.000 lần lặp, seed 2013, Latin Hypercube). Một lượt 15 kịch bản mất khoảng 10 phút, nên khi demo trực tiếp nên đặt số lần lặp 1.000 rồi chạy (tab XLRisk > Simulate), sau đó chỉ kết quả mới và giải thích rằng kết quả chính thức 20.000 lần nằm ở `Ket qua` và `Tong hop`. Không lưu tệp sau khi chạy thử. Sheet `Tong hop` mục 3 cho thấy từ khoảng 5.000 lần lặp P(kịp hạn) đã ổn định.
+**XLRisk (Monte Carlo).** Mở MC, add-in XLRisk đã được cài tại `%APPDATA%\Microsoft\AddIns\XLRisk.xlam` và tự bật khi mở Excel (nếu không thấy tab XLRisk: File > Options > Add-ins > Excel Add-ins > Go, tick XLRisk). Tham số mô phỏng ở sheet `XLRisk` (Simulation Settings: 20.000 lần lặp, seed 2013, Latin Hypercube). Một lượt 15 kịch bản mất khoảng 10 phút, nên khi demo trực tiếp nên đặt số lần lặp 1.000 rồi chạy (tab XLRisk > Simulate), sau đó chỉ kết quả mới và giải thích rằng kết quả chính thức 20.000 lần nằm ở `Ket qua` và `Tong hop`. Không lưu tệp sau khi chạy thử. Sheet `Tong hop` mục 3 cho thấy từ khoảng 5.000 lần lặp P(kịp hạn) đã ổn định.
 
 **Microsoft Project.** `healthcare_gov.mpp`: View > Tracking Gantt (42 công việc, hai đường cơ sở). `ke_hoach_de_xuat.mpp`: chọn view "Gantt đề xuất" (View > Other Views nếu không thấy), Format > Critical Tasks để tô đường găng, chỉ Cổng 3 ngày 3/9/2013 và thanh "Dự trữ tiến độ" 73 ngày.
 
