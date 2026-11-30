@@ -5,17 +5,19 @@
 - `nguon/`: tài liệu gốc và `du_kien.md`.
   - Tài liệu gốc gồm OIG OEI-06-14-00350 và các báo cáo ASPE.
   - `du_kien.md` ghi các dữ kiện kèm số trang.
-- `data/`: dữ liệu gõ lại từ nguồn.
+- `data/`: dữ liệu gõ lại từ nguồn (CSV), đã nạp vào cơ sở dữ liệu Access.
   - Từ OIG và ASPE: `moc_thoi_gian.csv`, `hop_dong.csv`, `dang_ky.csv`.
   - Dữ liệu tài liệu từ Crossref và OpenAlex.
-- `excel/`: các workbook tính toán. Mọi số tính ra đều là công thức Excel; ô nền vàng là số nhập từ nguồn hoặc giả định, có ghi trang hoặc mã G.
-  - `tien-do-chi-phi.xlsx`: WBS, Gantt, độ trễ mốc, SPI(t), EVM, đường cơ sở chi phí, CPM, nén tiến độ (giải bằng Solver), số kênh truyền thông.
-  - `rui-ro-quyet-dinh.xlsx`: ma trận rủi ro, cây quyết định EMV, Pareto, xương cá, bản đồ nhiệt các mốc, tổng hợp mười lĩnh vực.
-  - `dang-ky-tai-lieu.xlsx`: số đăng ký, hồi quy gián đoạn (LINEST), thống kê tài liệu tham chiếu và trích dẫn, luật Bradford, kiểm định chi bình phương.
-  - `monte-carlo.xlsx`: mô phỏng Monte Carlo tiến độ bằng add-in XLRisk (35 kịch bản, 20.000 lần lặp mỗi kịch bản).
-  - `ke-hoach-de-xuat.xlsx`: kế hoạch quản lý đề xuất: mốc lịch theo tháng, ngân sách có dự phòng rủi ro (từ P80 của mô phỏng) và dự phòng quản lý, ngưỡng cảnh báo SPI(t) áp lên số liệu thực tế.
+- `du-lieu/healthcare_gov.accdb`: Microsoft Access, công cụ **lưu** dữ liệu.
+  - 22 bảng, mỗi bảng có khóa chính và cột nguồn (trang OIG, báo cáo ASPE hoặc mã giả định G): `MocThoiGian`, `HopDong`, `DangKy`, `RuiRo`, `BenLienQuan`, `CongViecWBS`, `PhatHienOIG`, `HoatDongPERT`, `SuKienRuiRo`, `BienPhap`, `GiaDinh`, `ThamSo`, `CayQuyetDinh`, `NenTienDo`, `NhanSu`, `KenhTruyenThong`, `NguonLuc`, `NguoiDungDongThoi`, `LichDeXuat`, `TaiLieuThamChieu`, `ThamChieuOpenAlex`, `BaiTrichDan`.
+  - Ba truy vấn chỉ lọc dữ liệu (`q_...`), không tính toán.
+- `excel/phan-tich.xlsx`: Microsoft Excel, công cụ **tính**. Một workbook duy nhất thay cho sáu workbook trước đây.
+  - Sheet `Muc luc`: mọi sheet, nội dung, bảng/hình của báo cáo mà sheet tính ra, bảng Access mà sheet đọc.
+  - Sheet `Huong dan`: Refresh All, chạy XLRisk, chạy Solver, ô còn nhập trong Excel.
+  - Sheet `Kiem tra`: 62 số chính của báo cáo so với giá trị tính trong tệp (phải là 62/62).
+  - Sheet `C1_` đến `C4_`: phân tích theo chương của báo cáo (WBS, Gantt, độ trễ, SPI(t), EVM, CPM, nén tiến độ bằng Solver, số kênh truyền thông, sổ rủi ro, cây quyết định, Pareto, xương cá, đăng ký, tài liệu, Monte Carlo bằng XLRisk, kế hoạch đề xuất).
+  - Sheet `DL_`: 22 bảng Excel nạp từ Access qua kết nối OLE DB (`Access_<Bảng>`). Ô đầu vào của các sheet phân tích là công thức tới các bảng này, nên sửa số trong Access rồi Data > Refresh All thì mọi kết quả tính lại.
 - `quan-ly-du-an/`:
-  - `quan-ly-du-an.xlsx`: chín sản phẩm quản lý dự án và dashboard.
   - `healthcare_gov.mpp` (và bản `healthcare_gov.xml` cho ProjectLibre): lịch dự án thực tế lập trong Microsoft Project.
   - `ke_hoach_de_xuat.mpp` (và bản `.xml`): lịch đề xuất với sáu biện pháp, ba cổng quyết định và đệm tiến độ.
 - `ket-qua/hinh/`: hình dùng trong báo cáo, xuất từ Excel, MS Project và VOSviewer.
@@ -24,11 +26,14 @@
 
 ## Kiểm tra lại số liệu
 
-Mở workbook tương ứng trong Excel; mọi ô tính toán hiển thị công thức.
+1. Mở `excel/phan-tich.xlsx`, Data > Refresh All để nạp lại dữ liệu từ `du-lieu/healthcare_gov.accdb`.
+2. Mở sheet `Kiem tra`: ô B3 phải là 62/62.
 
-Với nén tiến độ, mở add-in Solver và bấm Solve trên sheet `NenTienDo` của `tien-do-chi-phi.xlsx`.
+Kết nối dùng đường dẫn tuyệt đối tới `C:\Esclipe_Web\Quan ly du an HTTT\cuoi-ky\du-lieu\healthcare_gov.accdb`. Nếu chuyển thư mục, sửa Data Source trong Data > Queries & Connections > Properties > Definition của từng kết nối. Khi không có Access, tệp vẫn mở được với dữ liệu lần nạp cuối.
 
-Với Monte Carlo, cài add-in XLRisk (miễn phí, mã nguồn mở: https://github.com/pyscripter/XLRisk), mở `monte-carlo.xlsx` và làm theo ghi chú ở sheet `Tong hop` (chạy lần lượt hai lượt mô phỏng). Kết quả lặp lại được khi chạy trong một phiên Excel mới.
+Với nén tiến độ, mở add-in Solver và bấm Solve trên sheet `C3_NenTienDo` (mô hình đã lưu trong sheet).
+
+Với Monte Carlo, cài add-in XLRisk (miễn phí, mã nguồn mở: https://github.com/pyscripter/XLRisk), thiết lập ở sheet `XLRisk`, kết quả 20.000 lần lặp đã lưu ở `C4_MC_KetQua` và `C4_MC_TongHop`. Kết quả lặp lại được khi chạy trong một phiên Excel mới.
 
 ## Biên dịch báo cáo
 
