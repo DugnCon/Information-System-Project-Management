@@ -25,6 +25,10 @@
 \renewcommand\tabularxcolumn[1]{>{\raggedright\arraybackslash}p{#1}}  % chữ trong bảng căn trái, không giãn
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}            % cột rộng cố định, căn trái
 \usepackage{float}
+\renewcommand{\topfraction}{0.9}       % cho phép hình, bảng lớn đặt ở đầu trang
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
 \usepackage{etoolbox}
 \AtBeginEnvironment{table}{\setstretch{1.05}}     % bảng giãn dòng đơn, thân bài vẫn 1,38
 \AtBeginEnvironment{longtable}{\setstretch{1.05}}

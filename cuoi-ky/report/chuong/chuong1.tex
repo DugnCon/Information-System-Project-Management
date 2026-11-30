@@ -1,26 +1,26 @@
 \chapter{Bối cảnh dự án và nền tảng phương pháp}
 \label{chuong:tong-quan}
 
-Chương này giới thiệu dự án HealthCare.gov, các tiêu chí đánh giá thành công và các kỹ thuật định lượng được dùng ở các chương sau. Nguồn chính là báo cáo tình huống của Văn phòng Tổng Thanh tra Bộ Y tế Mỹ (OIG)~\cite{oig2016}; số trang ghi theo số in ở chân trang của báo cáo này (``OIG tr.''). Số người đăng ký lấy từ các báo cáo của ASPE~\cite{aspe2013nov,aspe2013dec,aspe2014jan,aspe2014feb,aspe2014mar,aspe2014may}.
+Nguồn chính là báo cáo tình huống của Văn phòng Tổng Thanh tra Bộ Y tế Mỹ (OIG)~\cite{oig2016}, số trang ghi theo số in ở chân trang (``OIG tr.''); số người đăng ký lấy từ ASPE~\cite{aspe2013nov,aspe2013dec,aspe2014jan,aspe2014feb,aspe2014mar,aspe2014may}.
 
 \section{Giới thiệu dự án HealthCare.gov}
 \label{sec:gioi-thieu}
 
 \subsection{Bối cảnh và mục tiêu}
 
-Luật Chăm sóc sức khỏe hợp túi tiền (ACA) được ký ngày 23/3/2010. Luật yêu cầu mỗi bang có một sàn bảo hiểm y tế hoạt động ``vào hoặc trước ngày 1/1/2014''; bang nào không tự lập sàn thì Chính phủ liên bang vận hành thay (OIG tr.~1). Website HealthCare.gov của sàn liên bang phải là \emph{đầu mối duy nhất} để người dân xem các gói bảo hiểm, được xác định điều kiện hưởng Medicaid và tín dụng thuế, rồi mua bảo hiểm (OIG tr.~1). Kỳ đăng ký đầu tiên do quy định ấn định từ 1/10/2013 đến 31/3/2014.
+Luật Chăm sóc sức khỏe hợp túi tiền (ACA) ký ngày 23/3/2010 yêu cầu mỗi bang có một sàn bảo hiểm y tế hoạt động ``vào hoặc trước ngày 1/1/2014''; bang nào không tự lập sàn thì liên bang vận hành thay. Website HealthCare.gov của sàn liên bang là \emph{đầu mối duy nhất} để người dân xem gói bảo hiểm, được xác định điều kiện hưởng Medicaid và tín dụng thuế, rồi mua bảo hiểm (OIG tr.~1). Kỳ đăng ký đầu tiên kéo dài từ 1/10/2013 đến 31/3/2014.
 
-Từ 1/2011, Trung tâm Dịch vụ Medicare và Medicaid (CMS) chịu trách nhiệm xây dựng sàn (OIG tr.~1, 67). Năm 2010, trong lãnh đạo Bộ Y tế (HHS) có ý kiến cho rằng có thể chỉ khoảng 8 bang dùng sàn liên bang; các quan chức HHS có những dự đoán khác nhau. Thực tế ở kỳ đăng ký 1 có 36 bang (OIG tr.~6, 27). Nhìn lại, OIG (2016) nhận định việc phát triển HealthCare.gov đã đối mặt với ``rủi ro thất bại cao, do yêu cầu kỹ thuật phức tạp, thời hạn cố định và mức độ bất định cao về sứ mệnh, phạm vi và kinh phí'' (OIG tr.~i).
+Từ 1/2011, Trung tâm Dịch vụ Medicare và Medicaid (CMS) chịu trách nhiệm xây dựng sàn (OIG tr.~1, 67). Năm 2010, lãnh đạo Bộ Y tế (HHS) có ý kiến cho rằng chỉ khoảng 8 bang dùng sàn liên bang; thực tế ở kỳ đăng ký 1 là 36 bang (OIG tr.~6, 27). OIG nhận định việc phát triển HealthCare.gov đã đối mặt với ``rủi ro thất bại cao, do yêu cầu kỹ thuật phức tạp, thời hạn cố định và mức độ bất định cao về sứ mệnh, phạm vi và kinh phí'' (OIG tr.~i).
 
 \subsection{Kiến trúc và phạm vi hệ thống}
 
-Hệ thống gồm ba khối chính, mỗi khối do một nhà thầu xây (Bảng~\ref{tab:thanh-phan}). Terremark cung cấp hạ tầng tính toán từ 11/2012 (OIG tr.~67). Phía chủ đầu tư có nhiều đơn vị cùng tham gia: CCIIO (chính sách, yêu cầu nghiệp vụ), OIS (kỹ thuật), OAGM (hợp đồng), OFM (ngân sách), OC (truyền thông) và CMCS (Medicaid) (OIG tr.~7--8). Nhà Trắng định hướng chính sách (OIG tr.~11). CMS ``chưa bao giờ công bố rõ một `chủ nghiệp vụ'\,''; khi được hỏi bộ phận nào dẫn dự án, nhân viên kể ra bốn bộ phận khác nhau (OIG tr.~10).
+Hệ thống gồm ba khối chính, mỗi khối do một nhà thầu xây (Bảng~\ref{tab:thanh-phan}); Terremark cung cấp hạ tầng từ 11/2012 (OIG tr.~67). Phía chủ đầu tư có CCIIO (chính sách, yêu cầu nghiệp vụ), OIS (kỹ thuật), OAGM (hợp đồng), OFM (ngân sách), OC (truyền thông) và CMCS (Medicaid) (OIG tr.~7--8); Nhà Trắng định hướng chính sách (OIG tr.~11). CMS ``chưa bao giờ công bố rõ một `chủ nghiệp vụ'\,''; nhân viên kể ra bốn bộ phận khác nhau khi được hỏi ai dẫn dự án (OIG tr.~10).
 
-\begin{table}[H]
+\begin{table}[!htb]
 \centering
 \caption{Các thành phần chính của hệ thống HealthCare.gov}
 \label{tab:thanh-phan}
-\small
+\footnotesize
 \begin{tabularx}{\textwidth}{@{}L{3.2cm}XL{2.6cm}@{}}
 \toprule
 \textbf{Thành phần} & \textbf{Chức năng} & \textbf{Nhà thầu (năm ký)} \\
@@ -33,17 +33,17 @@ Data Services Hub & Chuyển dữ liệu giữa sàn liên bang, sàn bang, cơ 
 \par\smallskip{\footnotesize Nguồn: OIG tr.~2, 13, 67, 71.}
 \end{table}
 
-Về thực chất, HealthCare.gov là một chương trình gồm nhiều dự án hơn là một dự án đơn lẻ. Ngoài phần xây hệ thống, chương trình còn gồm việc soạn chính sách và quy định, 60 hợp đồng (55 hợp đồng giao qua các hợp đồng có sẵn, OIG tr.~13), dịch vụ dùng chung EIDM phục vụ nhiều chương trình của CMS (OIG tr.~13), và việc kết nối với IRS, SSA, 36 bang và các nhà bảo hiểm. OIG coi việc dùng nhiều nhà thầu và nhà thầu phụ là một yếu tố làm dự án phức tạp thêm (OIG tr.~63). Phần phân tích định lượng của báo cáo (EVM, CPM, Monte Carlo) chỉ bao quát sáu hợp đồng chính và mạng 9 hoạt động gộp; các phần khác của chương trình được xét định tính.
+HealthCare.gov thực chất là một chương trình gồm 60 hợp đồng (OIG tr.~13); phân tích định lượng chỉ bao quát sáu hợp đồng chính và mạng 9 hoạt động gộp, các phần khác được xét định tính.
 
 \subsection{Các mốc phát triển chính}
 
-Bảng~\ref{tab:dong-thoi-gian} tóm tắt các mốc lớn trong 70 mốc báo cáo thu thập được; lịch chi tiết ở Mục~\ref{sec:gantt}.
+Bảng~\ref{tab:dong-thoi-gian} tóm tắt các mốc lớn trong 70 mốc thu thập được; lịch chi tiết ở Mục~\ref{sec:gantt}.
 
-\begin{table}[H]
+\begin{table}[!htb]
 \centering
 \caption{Các mốc chính của dự án HealthCare.gov}
 \label{tab:dong-thoi-gian}
-\small
+\footnotesize
 \begin{tabularx}{\textwidth}{@{}L{2.6cm}XL{1.8cm}@{}}
 \toprule
 \textbf{Thời điểm} & \textbf{Sự kiện} & \textbf{OIG tr.} \\
@@ -68,7 +68,7 @@ Khoảng 8/7/2013 & Account Lite không kịp ngày dự kiến 1/7/2013; một 
 \section{Khung đánh giá thành công}
 \label{sec:thanh-cong}
 
-Schwalbe~\cite{schwalbe2019} nêu ba cách định nghĩa thành công: (i) dự án đáp ứng mục tiêu về phạm vi, thời gian và chi phí; (ii) dự án làm hài lòng khách hàng hoặc nhà tài trợ; (iii) kết quả dự án đạt mục tiêu chính. Báo cáo đo (i) bằng độ trễ các mốc, SPI($t$), mức tăng giá trị hợp đồng và CPI; đo (ii) bằng các phản ánh của bang, nhà bảo hiểm và Quốc hội trong OIG; đo (iii) bằng đánh giá của OIG về các mục tiêu đăng ký và số người chọn gói, có đối chiếu gần đúng với dự báo 7 triệu của CBO.
+Schwalbe~\cite{schwalbe2019} nêu ba cách định nghĩa thành công: (i) đáp ứng mục tiêu về phạm vi, thời gian và chi phí; (ii) làm hài lòng khách hàng hoặc nhà tài trợ; (iii) kết quả dự án đạt mục tiêu chính. Báo cáo đo (i) bằng độ trễ mốc, SPI($t$), mức tăng giá trị hợp đồng và CPI; (ii) bằng phản ánh của bang, nhà bảo hiểm và Quốc hội trong OIG; (iii) bằng đánh giá của OIG về mục tiêu đăng ký và số người chọn gói so với dự báo 7 triệu của CBO.
 
 \section{Bộ công cụ phân tích định lượng}
 \label{sec:ky-thuat}
@@ -82,7 +82,7 @@ ES_j = \max_{i \in \mathrm{Pred}(j)} EF_i, \qquad EF_j = ES_j + d_j,
 LF_j = \min_{k \in \mathrm{Succ}(j)} LS_k, \qquad LS_j = LF_j - d_j, \qquad TF_j = LS_j - ES_j.
 \label{eq:cpm-nguoc}
 \end{equation}
-Các công việc có $TF_j = 0$ tạo thành đường găng~\cite{pmbok6}. Công việc có ngày bắt đầu cố định theo hợp đồng lấy $ES_j$ bằng ngày đó.
+Các công việc có $TF_j = 0$ tạo thành đường găng~\cite{pmbok6}; công việc có ngày bắt đầu cố định theo hợp đồng lấy $ES_j$ bằng ngày đó.
 
 \textbf{Quản lý giá trị thu được (EVM).} Với giá trị kế hoạch $PV$, giá trị thu được $EV$, chi phí thực tế $AC$ và ngân sách khi hoàn thành $BAC$~\cite{pmbok6,schwalbe2019}:
 \begin{equation}
@@ -93,12 +93,12 @@ CV = EV - AC, \qquad SV = EV - PV, \qquad CPI = \frac{EV}{AC}, \qquad SPI = \fra
 EAC_1 = \frac{BAC}{CPI}, \qquad EAC_2 = AC + (BAC - EV), \qquad EAC_3 = AC + \frac{BAC - EV}{CPI \cdot SPI}.
 \label{eq:eac}
 \end{equation}
-Khi chỉ biết $BAC$ và một giá trị $EAC$ đã cập nhật, giả định $EAC$ tính theo $EAC_1$ cho \emph{CPI hàm ý}
+Khi chỉ biết $BAC$ và một $EAC$ đã cập nhật, giả định $EAC = EAC_1$ cho \emph{CPI hàm ý}
 \begin{equation}
 CPI_{\text{hàm ý}} = \frac{BAC}{EAC}.
 \label{eq:cpi-ham-y}
 \end{equation}
-$SPI$ tính theo tiền luôn về 1 khi dự án kết thúc, kể cả khi dự án trễ. Phương pháp lịch trình thu được đo theo thời gian: với $ES$ là thời điểm theo kế hoạch lẽ ra đạt được khối lượng hiện có và $AT$ là thời gian thực tế đã trôi qua,
+$SPI$ tính theo tiền luôn về 1 khi dự án kết thúc, kể cả khi trễ, nên báo cáo dùng lịch trình thu được: với $ES$ là thời điểm theo kế hoạch lẽ ra đạt được khối lượng hiện có và $AT$ là thời gian thực tế đã trôi qua,
 \begin{equation}
 SPI(t) = \frac{ES}{AT}.
 \label{eq:spi-t}
@@ -109,17 +109,17 @@ SPI(t) = \frac{ES}{AT}.
 S = P \times I
 \label{eq:pim}
 \end{equation}
-chia ba mức: cao ($S \ge 15$), trung bình ($8 \le S < 15$), thấp ($S < 8$)~\cite{pmbok6}. Mỗi rủi ro có một chiến lược ứng phó: né tránh, chuyển giao, giảm thiểu hoặc chấp nhận~\cite{schwalbe2019}.
+chia ba mức: cao ($S \ge 15$), trung bình ($8 \le S < 15$), thấp ($S < 8$)~\cite{pmbok6}; chiến lược ứng phó là né tránh, chuyển giao, giảm thiểu hoặc chấp nhận~\cite{schwalbe2019}.
 
-\textbf{PERT và mô phỏng Monte Carlo.} Thời lượng bất định được mô tả bằng ba ước lượng: lạc quan $a$, khả dĩ nhất $m$, bi quan $b$. Phân phối Beta-PERT được lấy mẫu qua $X \sim \mathrm{Beta}(\alpha, \beta)$ với
+\textbf{PERT và mô phỏng Monte Carlo.} Với ba ước lượng lạc quan $a$, khả dĩ nhất $m$, bi quan $b$, thời lượng theo Beta-PERT được lấy mẫu qua $X \sim \mathrm{Beta}(\alpha, \beta)$ với
 \begin{equation}
 \alpha = 1 + 4\,\frac{m - a}{b - a}, \qquad \beta = 1 + 4\,\frac{b - m}{b - a}, \qquad d = a + (b - a)X.
 \label{eq:beta-pert}
 \end{equation}
-Sự kiện rủi ro rời rạc $r$ xảy ra với xác suất $p_r$ và cộng thêm một khoảng thời gian $\Delta_r$ vào công việc mà nó ảnh hưởng. Mỗi lần lặp, mạng công việc được tính lại theo~\eqref{eq:cpm-xuoi} để có thời điểm hoàn thành $T^{(s)}$. Với $N$ lần lặp, xác suất kịp hạn $d^*$ và sai số chuẩn là
+Sự kiện rủi ro $r$ xảy ra với xác suất $p_r$ và cộng thêm $\Delta_r$ vào công việc nó ảnh hưởng. Mỗi lần lặp, mạng công việc được tính lại theo~\eqref{eq:cpm-xuoi} để có thời điểm hoàn thành $T^{(s)}$. Với $N$ lần lặp, xác suất kịp hạn $d^*$ và sai số chuẩn là
 \begin{equation}
 \hat{P}(T \le d^*) = \frac{1}{N}\sum_{s=1}^{N} \mathbf{1}\left[T^{(s)} \le d^*\right], \qquad SE = \sqrt{\frac{\hat{P}(1 - \hat{P})}{N}}.
 \label{eq:mc}
 \end{equation}
-Với $N = 20.000$, sai số chuẩn lớn nhất là 0,35 điểm phần trăm. Khi nhiều nhánh song song cùng gần găng, thời điểm hội tụ $\max_i EF_i$ có kỳ vọng lớn hơn $\max_i \mathbb{E}[EF_i]$ (hiệu ứng hội tụ), nên CPM với thời lượng khả dĩ nhất thường cho ngày hoàn thành quá lạc quan. Từ kết quả mô phỏng tính thêm \emph{chỉ số găng} (tỷ lệ số lần lặp mà công việc nằm trên đường găng) và \emph{tương quan hạng Spearman} $\rho_j$ giữa thời lượng công việc và thời điểm hoàn thành.
+Với $N = 20.000$, sai số chuẩn lớn nhất là 0,35 điểm phần trăm. Khi nhiều nhánh song song cùng gần găng, $\mathbb{E}[\max_i EF_i] > \max_i \mathbb{E}[EF_i]$ (hiệu ứng hội tụ), nên CPM tất định cho ngày hoàn thành quá sớm. Mô phỏng cũng cho \emph{chỉ số găng} (tỷ lệ số lần lặp công việc nằm trên đường găng) và tương quan hạng Spearman $\rho_j$.
 
