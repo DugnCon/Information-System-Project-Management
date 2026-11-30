@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Project xmlns="http://schemas.microsoft.com/project">
 	<SaveVersion>14</SaveVersion>
-	<BuildNumber>16.0.20625.20108</BuildNumber>
+	<BuildNumber>16.0.20625.20142</BuildNumber>
 	<Name>healthcare_gov.xml</Name>
 	<GUID>9055E715-26E8-F111-A099-3448ED057134</GUID>
 	<Title>HealthCare.gov (Federal Marketplace) 2010-2015</Title>
 	<CreationDate>2026-11-24T08:00:00</CreationDate>
-	<LastSaved>2026-11-25T00:09:00</LastSaved>
+	<LastSaved>2026-11-30T14:27:00</LastSaved>
 	<ScheduleFromStart>1</ScheduleFromStart>
 	<StartDate>2010-03-23T08:00:00</StartDate>
 	<FinishDate>2015-02-15T17:00:00</FinishDate>
@@ -46,7 +46,7 @@
 	<MoveCompletedEndsForward>0</MoveCompletedEndsForward>
 	<BaselineForEarnedValue>0</BaselineForEarnedValue>
 	<AutoAddNewResourcesAndTasks>1</AutoAddNewResourcesAndTasks>
-	<CurrentDate>2026-11-25T08:00:00</CurrentDate>
+	<CurrentDate>2026-11-30T08:00:00</CurrentDate>
 	<MicrosoftProjectServerURL>1</MicrosoftProjectServerURL>
 	<Autolink>0</Autolink>
 	<NewTaskStartDate>0</NewTaskStartDate>
@@ -1841,7 +1841,7 @@
 			<UID>8</UID>
 			<GUID>3E187636-26E8-F111-A099-3448ED057134</GUID>
 			<ID>8</ID>
-			<Name>Chỉ định MarkLogic bằng Technical Direction Letter</Name>
+			<Name>Chỉ định MarkLogic bằng thư chỉ đạo kỹ thuật</Name>
 			<Active>1</Active>
 			<Manual>0</Manual>
 			<Type>0</Type>
@@ -16882,7 +16882,7 @@
 			<UID>22</UID>
 			<GUID>4C187636-26E8-F111-A099-3448ED057134</GUID>
 			<ID>22</ID>
-			<Name>Kiểm thử end-to-end trước ra mắt</Name>
+			<Name>Kiểm thử đầu cuối trước ra mắt</Name>
 			<Active>1</Active>
 			<Manual>0</Manual>
 			<Type>0</Type>
@@ -19811,7 +19811,7 @@
 			<UID>34</UID>
 			<GUID>58187636-26E8-F111-A099-3448ED057134</GUID>
 			<ID>34</ID>
-			<Name>Tech surge: đội công nghệ ad hoc sửa website</Name>
+			<Name>Đợt tăng cường công nghệ: đội đặc nhiệm sửa website</Name>
 			<Active>1</Active>
 			<Manual>0</Manual>
 			<Type>0</Type>
@@ -21339,7 +21339,7 @@
 			<UID>39</UID>
 			<GUID>5D187636-26E8-F111-A099-3448ED057134</GUID>
 			<ID>39</ID>
-			<Name>Soft launch App 2.0 (đơn từ 72 xuống 16 trang)</Name>
+			<Name>Ra mắt thử nghiệm App 2.0 (đơn từ 72 xuống 16 trang)</Name>
 			<Active>1</Active>
 			<Manual>0</Manual>
 			<Type>0</Type>
@@ -21573,7 +21573,7 @@
 			<UID>41</UID>
 			<GUID>5F187636-26E8-F111-A099-3448ED057134</GUID>
 			<ID>41</ID>
-			<Name>Pens Down và kiểm thử end-to-end FFM</Name>
+			<Name>Ngừng phát triển (khóa mã) và kiểm thử đầu cuối FFM</Name>
 			<Active>1</Active>
 			<Manual>0</Manual>
 			<Type>0</Type>
