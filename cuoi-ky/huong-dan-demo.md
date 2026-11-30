@@ -56,7 +56,7 @@ Quy ước màu trong các workbook: ô vàng (hoặc xanh lá nhạt ở TDCP, 
 | Hình 3.2 Xương cá | RRQD, `Xương cá` (Shapes, nhãn liên kết `Nguyên nhân OIG`) | Đổi nhóm của một phát hiện ở `Nguyên nhân OIG`, số trên xương đổi |
 | Hình 3.3 Pareto | RRQD, `Pareto` (COUNTIF, sắp xếp, lũy kế; I16 = 6 lĩnh vực để đủ 80%) | Đổi ngưỡng B3 từ 80 sang 60 |
 | Bảng 3.6 Nén tiến độ | TDCP, `NenTienDo` (Solver, bảng kết quả A22:L25; Brooks A48:Q53, ngày muộn nhất C56 = 22/2/2013) | Đặt B20 = 1, 2 hoặc 3, Data > Solver > Solve, xem B14 và B15. Dòng 3 của bảng ghi "nén tối đa 87,5; kịp hạn với 46,5 triệu USD": 87,5 là chi phí nén tối đa (K25, kết thúc 22,8), 46,5 là chi phí nhỏ nhất để kịp hạn 24,05 (L25) |
-| Bảng 3.7 Số kênh | TDCP, `KenhTruyenThong` (K(n) = n(n−1)/2) | Đổi số người điều thêm B13, xem 6.105 kênh đổi |
+| Bảng 3.7 Số kênh | TDCP, `KenhTruyenThong` (K(n) = n(n−1)/2) | Đổi số người điều thêm B13, xem 6.105 kênh đổi. Dòng "6 đơn vị CMS + 60 hợp đồng (cận trên)" không còn trong báo cáo, chỉ còn trong sheet |
 | Hình 3.4 Cây quyết định | RRQD, `Sơ đồ cây` (Shapes liên kết `Cây quyết định`) | Đổi p ở `Cây quyết định` B14, nhãn trên cây đổi |
 | Bảng 3.8 EMV, p* | RRQD, `Cây quyết định` (G13:G17 EMV; G21:H23 p*; K35:Q44 kịch bản độ nhạy; S:V Data Table). Dòng cơ sở cũng ở KHDX `Quyet dinh Cong 3` | Đổi K (B13) từ 100 sang 300 |
 | Bảng 3.9 Số người chọn gói | DKTL, `DangKy` A10:K17; tốc độ A23:F27 | Chỉ D27 = 3,7 lần |
@@ -67,7 +67,7 @@ Quy ước màu trong các workbook: ô vàng (hoặc xanh lá nhạt ở TDCP, 
 | Bảng / Hình | Tệp, sheet / view | Thao tác demo |
 |---|---|---|
 | Bảng 4.1 Cơ cấu điều hành | KHDX, `Dieu hanh` | Khối "Quy tắc kiểm soát thay đổi": đổi ngày đề xuất C22 sang 15/6/2012 (trước Cổng 1) và chi phí C24 = 6: kết quả chuyển sang "Trình Ban chỉ đạo" |
-| Bảng 4.2 RACI | KHDX, `RACI` | Đổi C6 từ A sang R: dòng 6 và ô Kết luận B19 chuyển "Lỗi" |
+| Bảng 4.2 RACI | KHDX, `RACI` | Đổi C6 từ A sang R: dòng 6 và ô Kết luận B19 chuyển "Lỗi". Hai dòng "Lập, cập nhật lịch và EVM" và "Báo cáo rủi ro mức cao" không còn trong bảng của báo cáo, chỉ còn trong sheet |
 | Bảng 4.3 Phạm vi hai đợt | KHDX, `Pham vi 2 dot` | Chỉ D22 (CMS hoãn 42 ngày = 6 tuần trước ra mắt) và D25 (đề xuất chốt trước 12 tháng) |
 | Bảng 4.4 Sáu biện pháp | MC, `Bien phap` (tham số G11), `Kich ban` (cờ C1–C6) | Đổi hiệu quả q trong `Kich ban` |
 | Bảng 4.5 Kết quả Monte Carlo, Hình 4.1 | MC, `Ket qua` (công thức trên từng lần lặp), `Tong hop` A5:K20, `Bieu do` | Xem mục 2 về chạy XLRisk |
@@ -79,23 +79,23 @@ Quy ước màu trong các workbook: ô vàng (hoặc xanh lá nhạt ở TDCP, 
 | Bảng 4.10 Ba cổng | KHDX, `Cong go-no-go` | Trạng thái mặc định là thực tế 9/2013, Cổng 3 = NO-GO. Đổi D11:D15 sang "Đạt": E21 chuyển GO. Ngày cổng theo MS Project: Cổng 1 = 29/9/2012, Cổng 2 = 30/5/2013, Cổng 3 = 3/9/2013 |
 | Bảng 4.11 Ứng phó 5 rủi ro | KHDX, `Rui ro top 5` | Đặt C12 và D12 (R04) bằng 5: R04 lên hạng 4, R07 rời top 5, C32 báo khác, ô ứng phó R04 hiện "(chưa lập kế hoạch ứng phó)" |
 | Quy tắc Cổng 3 (p* ≈ 7%) | KHDX, `Quyet dinh Cong 3` | Đổi p (B14) sang 0,05: phương án chọn G17 thành (a). Data > What-If Analysis > Goal Seek: Set cell G27, To value 0, By changing B14 → p ≈ 0,066 |
-| Bảng 4.12 Bảng điều khiển đề xuất | KHDX, `Dashboard de xuat` | Đổi ngày trạng thái B4 sang 21/2/2013: SPI(t) và tỷ lệ yêu cầu chuyển đỏ. Nhập B46:E46 = 20, 25, 30, 35: chỉ số lỗi chuyển đỏ |
-| Bảng 4.17 Đối chiếu mười lĩnh vực | Văn bản tổng hợp | Không cần demo |
-| Bảng 4.18 So sánh | KHDX, `So sanh` (mỗi ô liên kết sheet tính ra nó; cột E, F ghi nguồn) | Chọn ô C13, bấm Formulas > Trace Precedents |
+| Bảng 4.12 Bảng điều khiển đề xuất | KHDX, `Dashboard de xuat` | Đổi ngày trạng thái B4 sang 21/2/2013: SPI(t) và tỷ lệ yêu cầu chuyển đỏ. Nhập B46:E46 = 20, 25, 30, 35: chỉ số lỗi chuyển đỏ. Chỉ số "Rủi ro mức cao chưa có người phụ trách" không còn trong bảng của báo cáo, chỉ còn trong sheet |
+| Bảng 4.16 Đối chiếu mười lĩnh vực | Văn bản tổng hợp | Không cần demo |
+| Bảng 4.17 So sánh | KHDX, `So sanh` (mỗi ô liên kết sheet tính ra nó; cột E, F ghi nguồn) | Chọn ô C13, bấm Formulas > Trace Precedents |
 
 ### Chương 4, Mục 4.7 (phân tích tài liệu)
 
 | Bảng / Hình | Tệp, sheet / view | Thao tác demo |
 |---|---|---|
 | Bảng 4.13 Đối chiếu OIG | Văn bản | Không cần demo |
-| Hình 4.3 Tài liệu tham chiếu | DKTL, `ThamChieu` (O8:O16: 79 mục, trung vị 2008, tuổi 7,5, chỉ số Price 38,2%), `BieuDo` | Chỉ các ô thống kê |
+| Hình 4.3 Tài liệu tham chiếu | DKTL, `ThamChieu` (O8:O16: 79 mục, trung vị 2008; tuổi 7,5 và chỉ số Price 38,2% chỉ còn trong sheet, không còn trong báo cáo), `BieuDo` | Chỉ các ô thống kê |
 | Bảng 4.14 Bảy tài liệu | Văn bản | Không cần demo |
 | Hình 4.4 Bài trích dẫn | DKTL, `TrichDan` (409 bài, cột T, AA), `BieuDo` | Chỉ đếm theo năm |
-| Luật Bradford | DKTL, `Bradford` | Chỉ ba vùng 27 / 109 / 130 nơi đăng |
-| Bảng 4.15 Hướng × giai đoạn, χ² | DKTL, `HuongGiaiDoan` (B14 χ² = 18,99; B16 p = 0,004; B19 V = 0,22) | Chỉ CHISQ.TEST |
+| Luật Bradford (không còn trong báo cáo, chỉ còn trong sheet) | DKTL, `Bradford` | Chỉ ba vùng 27 / 109 / 130 nơi đăng, nếu được hỏi |
+| Kiểm định χ² hướng × giai đoạn (báo cáo chỉ còn một câu kết quả ở Mục 4.7.3, bảng và công thức không còn trong báo cáo, chỉ còn trong sheet) | DKTL, `HuongGiaiDoan` (B14 χ² = 18,99; B16 p = 0,004; B19 V = 0,22) | Chỉ CHISQ.TEST |
 | Hình 4.5 Bản đồ đồng xuất hiện | VOS: `chu_de_map.txt` + `chu_de_network.txt` | Xem mục 2 |
 | Hình 4.6 Mạng ghép cặp | VOS: `ghep_cap_map.txt` + `ghep_cap_network.txt` | Xem mục 2 |
-| Bảng 4.16 Bảy bài tiêu biểu | DKTL, `TrichDan` (số lần được trích) | Lọc theo tên tác giả |
+| Bảng 4.15 Bảy bài tiêu biểu | DKTL, `TrichDan` (số lần được trích) | Lọc theo tên tác giả |
 
 ## 2. Thao tác với công cụ chuyên dụng
 

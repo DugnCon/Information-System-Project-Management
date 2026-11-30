@@ -111,12 +111,7 @@ S = P \times I
 \end{equation}
 chia ba mức: cao ($S \ge 15$), trung bình ($8 \le S < 15$), thấp ($S < 8$)~\cite{pmbok6}. Mỗi rủi ro có một chiến lược ứng phó: né tránh, chuyển giao, giảm thiểu hoặc chấp nhận~\cite{schwalbe2019}.
 
-\textbf{PERT và mô phỏng Monte Carlo.} Thời lượng bất định được mô tả bằng ba ước lượng: lạc quan $a$, khả dĩ nhất $m$, bi quan $b$. Phân phối Beta-PERT có
-\begin{equation}
-\mu = \frac{a + 4m + b}{6}, \qquad \sigma = \frac{b - a}{6},
-\label{eq:pert}
-\end{equation}
-và được lấy mẫu qua $X \sim \mathrm{Beta}(\alpha, \beta)$ với
+\textbf{PERT và mô phỏng Monte Carlo.} Thời lượng bất định được mô tả bằng ba ước lượng: lạc quan $a$, khả dĩ nhất $m$, bi quan $b$. Phân phối Beta-PERT được lấy mẫu qua $X \sim \mathrm{Beta}(\alpha, \beta)$ với
 \begin{equation}
 \alpha = 1 + 4\,\frac{m - a}{b - a}, \qquad \beta = 1 + 4\,\frac{b - m}{b - a}, \qquad d = a + (b - a)X.
 \label{eq:beta-pert}
