@@ -24,18 +24,19 @@ Luồng dữ liệu: bảng DB → kết nối `Access_<Bảng>` → bảng ở 
 | Bảng 2.7 | `A12_TruyenThong` | - | |
 | Hình 2.6 | `A13_Dashboard` | qua các sheet tính | Cột "Lấy từ ô" chỉ ô nguồn |
 | Bảng 3.1 | `A14_GiaDinh` | `GiaDinh` | |
-| Bảng 3.2 | `A16_SPIt` | `CongViecWBS` | Xem mục 2 |
-| Bảng 3.3 | `B5_MC_DauVao`, `A17_CPM` | `HoatDongPERT` | Đổi `m` của F từ 10,5 xuống 9 |
-| Bảng 3.4 | `B5_MC_DauVao` | `SuKienRuiRo` | |
-| Hình 3.1 | `A18_MonteCarloGoc` | - (kết quả XLRisk) | |
-| Bảng 3.5 | `A19_EVM` | `ThamSo`, `HopDong` | Đổi `ThamSo.ACpt` |
-| Hình 3.2 | `A23_XuongCa` (dữ liệu `A22_NguyenNhanOIG`) | `PhatHienOIG` | |
-| Hình 3.3 | `A24_Pareto` | `PhatHienOIG`, `ThamSo` | Đổi `ThamSo.NguongPareto` |
-| Bảng 3.6 | `A25_NenTienDo` | `NenTienDo`, `ThamSo` | Đặt B20 = 1, 2, 3, chạy Solver |
-| Bảng 3.7 | `A26_KenhTruyenThong` | `ThamSo` | Đổi `ThamSo.DieuThem_OIS` |
-| Bảng 3.8, Hình 3.4 | `A27_CayQuyetDinh`, `A28_SoDoCay` | `CayQuyetDinh`, `HopDong` | Đổi `CayQuyetDinh.K` |
-| Bảng 3.9 | `A29_DangKy` | `DangKy`, `ThamSo` | |
-| Bảng 3.10 | `A33_TongHopLinhVuc` | qua sheet tính | |
+| Hình 3.1 | `A16_SPIt` | `CongViecWBS` | Xem mục 2 |
+| Bảng 3.2 | `B5_MC_DauVao`, `A17_CPM` | `HoatDongPERT` | Đổi `m` của F từ 10,5 xuống 9 |
+| Bảng 3.3 | `B5_MC_DauVao` | `SuKienRuiRo` | |
+| Hình 3.2 | `A18_MonteCarloGoc` | - (kết quả XLRisk) | |
+| Hình 3.3 | `A8_ChiPhi` | `HopDong` | |
+| Bảng 3.4 | `A19_EVM` | `ThamSo`, `HopDong` | Đổi `ThamSo.ACpt` |
+| Hình 3.4 | `A23_XuongCa` (dữ liệu `A22_NguyenNhanOIG`) | `PhatHienOIG` | |
+| Hình 3.5 | `A24_Pareto` | `PhatHienOIG`, `ThamSo` | Đổi `ThamSo.NguongPareto` |
+| Bảng 3.5 | `A25_NenTienDo` | `NenTienDo`, `ThamSo` | Đặt B20 = 1, 2, 3, chạy Solver |
+| Hình 3.6 | `A26_KenhTruyenThong` | `ThamSo` | Đổi `ThamSo.DieuThem_OIS` |
+| Bảng 3.6, Hình 3.7 | `A27_CayQuyetDinh`, `A28_SoDoCay` | `CayQuyetDinh`, `HopDong` | Đổi `CayQuyetDinh.K` |
+| Hình 3.8, Bảng 3.7 | `A29_DangKy` | `DangKy`, `ThamSo` | |
+| Bảng 3.8 | `A33_TongHopLinhVuc` | qua sheet tính | |
 | Bảng 4.1 | `B2_DieuHanh` | - | |
 | Bảng 4.2 | `B3_RACI` | - | Đổi C6 từ A sang R: ô kết luận báo Lỗi |
 | Bảng 4.3 | `B4_PhamVi2Dot` | - | |
@@ -47,11 +48,11 @@ Luồng dữ liệu: bảng DB → kết nối `Access_<Bảng>` → bảng ở 
 | Bảng 4.10 | `B18_CongGoNoGo` | - | Đổi D11:D15 sang "Đạt" |
 | Bảng 4.11 | `B19_RuiRoTop5` | `RuiRo` | Đặt P, I của R04 bằng 5 |
 | Bảng 4.12 | `B21_DashboardDeXuat` | `ThamSo` | Đổi ngày trạng thái B4 sang 21/2/2013 |
-| Bảng 4.17 | `B22_SoSanh` | qua sheet tính | Formulas > Trace Precedents |
+| Bảng 4.15 | `B22_SoSanh` | qua sheet tính | Formulas > Trace Precedents |
 | Hình 4.3 | `C3_ThamChieu`, `C7_BieuDoTaiLieu` | `TaiLieuThamChieu` | |
-| Hình 4.4, Bảng 4.15 | `C4_TrichDan`, `C7_BieuDoTaiLieu` | `BaiTrichDan` | |
+| Hình 4.4 | `C4_TrichDan`, `C7_BieuDoTaiLieu` | `BaiTrichDan` | |
 
-Bảng 1.1, 4.13, 4.14, 4.16 là văn bản, không có sheet.
+Bảng 1.1, 4.13, 4.14 là văn bản, không có sheet. Hình 3.1--3.3, 3.5, 3.6, 3.8 là biểu đồ vẽ trong sheet tương ứng.
 
 ## 2. Công cụ
 
