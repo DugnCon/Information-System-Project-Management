@@ -2,7 +2,7 @@
 
 Access lưu dữ liệu, Excel tính. Đường dẫn tính từ `cuoi-ky/`.
 
-- DB: `du-lieu/healthcare_gov.accdb` (22 bảng).
+- DB: `du-lieu/healthcare_gov.accdb` (18 bảng).
 - PT: `excel/phan-tich.xlsx` (sheet `Muc luc` liệt kê mọi sheet).
 - MPP gốc: `quan-ly-du-an/healthcare_gov.mpp`. MPP đề xuất: `quan-ly-du-an/ke_hoach_de_xuat.mpp`.
 
@@ -19,7 +19,7 @@ Luồng dữ liệu: bảng DB → kết nối `Access_<Bảng>` → bảng ở 
 | Hình 2.3 | MPP gốc, Tracking Gantt | - | |
 | Bảng 2.3 | `A7_DoTreMoc` | `CongViecWBS` | Đổi ngày thực tế một mốc, Refresh All |
 | Bảng 2.4, Hình 2.4 | `A8_ChiPhi`, `A19_EVM` | `HopDong`, `ThamSo` | Đổi `ThamSo.EVpt`, xem điểm EV |
-| Bảng 2.5 | `A9_NguonLuc` | `NguonLuc`, `NhanSu` | |
+| Bảng 2.5 | `A9_NguonLuc` | `NguonLuc`, `ThamSo` | |
 | Bảng 2.6, Hình 2.5 | `A10_SoRuiRo` | `RuiRo`, `ThamSo` | Đổi `P` của R16 từ 2 lên 4 |
 | Bảng 2.7 | `A12_TruyenThong` | - | |
 | Hình 2.6 | `A13_Dashboard` | qua các sheet tính | Cột "Lấy từ ô" chỉ ô nguồn |
@@ -32,7 +32,7 @@ Luồng dữ liệu: bảng DB → kết nối `Access_<Bảng>` → bảng ở 
 | Hình 3.2 | `A23_XuongCa` (dữ liệu `A22_NguyenNhanOIG`) | `PhatHienOIG` | |
 | Hình 3.3 | `A24_Pareto` | `PhatHienOIG`, `ThamSo` | Đổi `ThamSo.NguongPareto` |
 | Bảng 3.6 | `A25_NenTienDo` | `NenTienDo`, `ThamSo` | Đặt B20 = 1, 2, 3, chạy Solver |
-| Bảng 3.7 | `A26_KenhTruyenThong` | `NhanSu`, `KenhTruyenThong` | Đổi `NhanSu.SoNguoi` của DieuThem_OIS |
+| Bảng 3.7 | `A26_KenhTruyenThong` | `ThamSo` | Đổi `ThamSo.DieuThem_OIS` |
 | Bảng 3.8, Hình 3.4 | `A27_CayQuyetDinh`, `A28_SoDoCay` | `CayQuyetDinh`, `HopDong` | Đổi `CayQuyetDinh.K` |
 | Bảng 3.9 | `A29_DangKy` | `DangKy`, `ThamSo` | |
 | Bảng 3.10 | `A33_TongHopLinhVuc` | qua sheet tính | |
@@ -46,7 +46,7 @@ Luồng dữ liệu: bảng DB → kết nối `Access_<Bảng>` → bảng ở 
 | Bảng 4.9 | `B17_NguongEVM` | `ThamSo`, `CongViecWBS` | Đổi `ThamSo.NguongDo` |
 | Bảng 4.10 | `B18_CongGoNoGo` | - | Đổi D11:D15 sang "Đạt" |
 | Bảng 4.11 | `B19_RuiRoTop5` | `RuiRo` | Đặt P, I của R04 bằng 5 |
-| Bảng 4.12 | `B21_DashboardDeXuat` | `ThamSo`, `NguoiDungDongThoi` | Đổi ngày trạng thái B4 sang 21/2/2013 |
+| Bảng 4.12 | `B21_DashboardDeXuat` | `ThamSo` | Đổi ngày trạng thái B4 sang 21/2/2013 |
 | Bảng 4.17 | `B22_SoSanh` | qua sheet tính | Formulas > Trace Precedents |
 | Hình 4.3 | `C3_ThamChieu`, `C7_BieuDoTaiLieu` | `TaiLieuThamChieu` | |
 | Hình 4.4, Bảng 4.15 | `C4_TrichDan`, `C7_BieuDoTaiLieu` | `BaiTrichDan` | |
@@ -63,7 +63,7 @@ Bảng 1.1, 4.13, 4.14, 4.16 là văn bản, không có sheet.
 
 ## 3. Kịch bản 5–7 phút
 
-1. Mở DB (22 bảng, cột nguồn) và PT (`Muc luc`).
+1. Mở DB (18 bảng, cột `Nguon`) và PT (`Muc luc`).
 2. MPP gốc, Tracking Gantt: ra mắt đúng ngày nhưng các mốc trễ.
 3. Sửa DB: bảng `CongViecWBS`, WBS 6.2, `BatDauThucTe` 01/12/2013 → 15/01/2014. PT: Refresh All, `A16_SPIt` H4 từ 0,92 xuống 0,87, `A13_Dashboard` đổi theo, `Kiem tra` báo LỆCH. Trả lại ngày cũ, Refresh All.
 4. `A18_MonteCarloGoc`: P(kịp hạn) < 0,01%, P80 20/5/2014.

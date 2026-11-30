@@ -12,8 +12,8 @@
 
 ## Access
 
-22 bảng, mỗi bảng có khóa chính và cột nguồn (trang OIG, báo cáo ASPE hoặc mã giả định G):
-`MocThoiGian`, `HopDong`, `DangKy`, `RuiRo`, `BenLienQuan`, `CongViecWBS`, `PhatHienOIG`, `HoatDongPERT`, `SuKienRuiRo`, `BienPhap`, `GiaDinh`, `ThamSo`, `CayQuyetDinh`, `NenTienDo`, `NguonLuc`, `NhanSu`, `KenhTruyenThong`, `NguoiDungDongThoi`, `LichDeXuat`, `TaiLieuThamChieu`, `ThamChieuOpenAlex`, `BaiTrichDan`. Ba truy vấn `q_...` chỉ lọc. Bảng `ThamChieuOpenAlex` không còn dùng trong Excel.
+18 bảng, mỗi bảng có khóa chính và cột `Nguon` (ví dụ `OIG tr.42`, `ASPE 3/2014 tr.3`, `G9`):
+`MocThoiGian`, `HopDong`, `DangKy`, `RuiRo`, `BenLienQuan`, `CongViecWBS`, `PhatHienOIG`, `HoatDongPERT`, `SuKienRuiRo`, `BienPhap`, `GiaDinh`, `ThamSo`, `CayQuyetDinh`, `NenTienDo`, `NguonLuc`, `LichDeXuat`, `TaiLieuThamChieu`, `BaiTrichDan`.
 
 ## Excel
 
