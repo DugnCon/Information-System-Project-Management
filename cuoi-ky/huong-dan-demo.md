@@ -29,19 +29,19 @@ Quy ước màu trong các workbook: ô vàng (hoặc xanh lá nhạt ở TDCP, 
 
 | Bảng / Hình | Tệp, sheet / view | Thao tác demo |
 |---|---|---|
-| Bảng 2.1 Project Charter | QLDA, `Project Charter` | Mở sheet |
-| Bảng 2.2 Stakeholder Register | QLDA, `Stakeholder Register` (cột K: ô ma trận bằng công thức; U9: 10 bên "Quản lý chặt") | Đổi Q của một bên từ 2 lên 4, xem ô ma trận và U9 đổi |
+| Bảng 2.1 Điều lệ dự án | QLDA, `Project Charter` | Mở sheet |
+| Bảng 2.2 Danh mục các bên liên quan | QLDA, `Stakeholder Register` (cột K: ô ma trận bằng công thức; U9: 10 bên "Quản lý chặt") | Đổi Q của một bên từ 2 lên 4, xem ô ma trận và U9 đổi |
 | Hình 2.1 Ma trận quyền lực – quan tâm | QLDA, `Stakeholder Register` (biểu đồ) | Biểu đồ cập nhật theo thao tác trên |
 | Hình 2.2 WBS | TDCP, `WBS` (sơ đồ vẽ bằng Shapes); QLDA, `WBS` (8 nhóm, 34 gói) | Cuộn sơ đồ; cột cấp WBS |
-| Hình 2.3 Tracking Gantt | MPP gốc, view **Tracking Gantt** | Mở tệp, View > Tracking Gantt; chỉ thanh thực tế (trên) và baseline (dưới); Project > Set Baseline cho thấy Baseline và Baseline1 |
-| Bảng 2.3 Độ trễ các mốc | TDCP, `DoTreMoc` (cột F = thực tế − kế hoạch) | Đổi ngày thực tế một mốc, xem cột Trễ |
+| Hình 2.3 Lịch dự án (Gantt theo dõi) | MPP gốc, view **Tracking Gantt** | Mở tệp, View > Tracking Gantt; chỉ thanh thực tế (trên) và baseline (dưới); Project > Set Baseline cho thấy Baseline và Baseline1 |
+| Bảng 2.3 Độ trễ các mốc | TDCP, `DoTreMoc` (cột F = thực tế − kế hoạch) | Đổi ngày thực tế một mốc, xem cột Trễ. Bảng trong báo cáo đã bỏ dòng 3.2 (Các bang chốt mô hình sàn) vì 14/12/2012 và 1/1/2013 là hai hạn khác nhau; nếu sheet còn dòng này thì không dùng khi demo |
 | Bảng 2.4 Giá trị 6 hợp đồng | TDCP, `ChiPhi` (A3:L7) | Chỉ công thức tính hiệu 4 hợp đồng còn lại, cột % khoản tăng |
 | Hình 2.4 Đường S chi phí, EVM | TDCP, `EVM` (biểu đồ), `ChiPhi` A17:E28 (PV theo quý) | Đổi EV % (ThamSo), xem điểm EV trên biểu đồ |
-| Bảng 2.5 Resource Plan | QLDA, `Resource Plan` | Mở sheet |
-| Bảng 2.6 Risk Register | RRQD, `Rủi ro` (L = P×I, M = mức); cũng có ở QLDA `Risk Register` và KHDX `Rui ro top 5` | Đổi P của R16 từ 2 lên 4: S, mức, ma trận P-I đổi |
+| Bảng 2.5 Kế hoạch nguồn lực | QLDA, `Resource Plan` | Mở sheet |
+| Bảng 2.6 Sổ đăng ký rủi ro | RRQD, `Rủi ro` (L = P×I, M = mức); cũng có ở QLDA `Risk Register` và KHDX `Rui ro top 5` | Đổi P của R16 từ 2 lên 4: S, mức, ma trận P-I đổi |
 | Hình 2.5 Ma trận P – I | RRQD, `Rủi ro` S24:Y33 (TEXTJOIN + định dạng có điều kiện) | Tiếp thao tác trên, mã rủi ro chuyển ô |
-| Bảng 2.7 Communication Matrix | QLDA, `Communication Matrix` | Mở sheet |
-| Hình 2.6 Dashboard | QLDA, `Dashboard` (số liệu ở cột AA trở đi) | Chỉ từng ô KPI liên kết tới sheet nguồn |
+| Bảng 2.7 Ma trận truyền thông | QLDA, `Communication Matrix` | Mở sheet |
+| Hình 2.6 Bảng điều khiển dự án | QLDA, `Dashboard` (số liệu ở cột AA trở đi) | Chỉ từng ô KPI liên kết tới sheet nguồn |
 
 ### Chương 3
 
@@ -51,7 +51,7 @@ Quy ước màu trong các workbook: ô vàng (hoặc xanh lá nhạt ở TDCP, 
 | Bảng 3.2 SPI(t) | TDCP, `SPIt` (F = ES, G = AT, H = F/G) | Đổi ngày thực tế website ổn định, xem SPI(t) |
 | Bảng 3.3 Mạng công việc, PERT, CPM gốc | MC, `Dau vao` (a; m; b); TDCP, `CPM` A3:L17 (ES, EF, LS, LF, TF, đường găng) | Đổi m của F từ 10,5 xuống 9: kết thúc và đường găng (G17) đổi |
 | Bảng 3.4 Sự kiện rủi ro | MC, `Dau vao` A15:J18 | Mở sheet |
-| Hình 3.1 Tornado | MC, `Tong hop` A24:F33 (chỉ số găng, Spearman), `Bieu do` | Chỉ ρ của G = 0,71 |
+| Hình 3.1 Độ nhạy theo hoạt động | MC, `Tong hop` A24:F33 (chỉ số găng, Spearman), `Bieu do` | Chỉ ρ của G = 0,71 |
 | Bảng 3.5 EVM | TDCP, `EVM` A3:D19; độ nhạy 18 tổ hợp A21:H41 | Đổi AC % trong `ThamSo`, xem CPI, EAC |
 | Hình 3.2 Xương cá | RRQD, `Xương cá` (Shapes, nhãn liên kết `Nguyên nhân OIG`) | Đổi nhóm của một phát hiện ở `Nguyên nhân OIG`, số trên xương đổi |
 | Hình 3.3 Pareto | RRQD, `Pareto` (COUNTIF, sắp xếp, lũy kế; I16 = 6 lĩnh vực để đủ 80%) | Đổi ngưỡng B3 từ 80 sang 60 |
@@ -79,7 +79,7 @@ Quy ước màu trong các workbook: ô vàng (hoặc xanh lá nhạt ở TDCP, 
 | Bảng 4.10 Ba cổng | KHDX, `Cong go-no-go` | Trạng thái mặc định là thực tế 9/2013, Cổng 3 = NO-GO. Đổi D11:D15 sang "Đạt": E21 chuyển GO. Ngày cổng theo MS Project: Cổng 1 = 29/9/2012, Cổng 2 = 30/5/2013, Cổng 3 = 3/9/2013 |
 | Bảng 4.11 Ứng phó 5 rủi ro | KHDX, `Rui ro top 5` | Đặt C12 và D12 (R04) bằng 5: R04 lên hạng 4, R07 rời top 5, C32 báo khác, ô ứng phó R04 hiện "(chưa lập kế hoạch ứng phó)" |
 | Quy tắc Cổng 3 (p* ≈ 7%) | KHDX, `Quyet dinh Cong 3` | Đổi p (B14) sang 0,05: phương án chọn G17 thành (a). Data > What-If Analysis > Goal Seek: Set cell G27, To value 0, By changing B14 → p ≈ 0,066 |
-| Bảng 4.12 Dashboard đề xuất | KHDX, `Dashboard de xuat` | Đổi ngày trạng thái B4 sang 21/2/2013: SPI(t) và tỷ lệ yêu cầu chuyển đỏ. Nhập B46:E46 = 20, 25, 30, 35: chỉ số lỗi chuyển đỏ |
+| Bảng 4.12 Bảng điều khiển đề xuất | KHDX, `Dashboard de xuat` | Đổi ngày trạng thái B4 sang 21/2/2013: SPI(t) và tỷ lệ yêu cầu chuyển đỏ. Nhập B46:E46 = 20, 25, 30, 35: chỉ số lỗi chuyển đỏ |
 | Bảng 4.17 Đối chiếu mười lĩnh vực | Văn bản tổng hợp | Không cần demo |
 | Bảng 4.18 So sánh | KHDX, `So sanh` (mỗi ô liên kết sheet tính ra nó; cột E, F ghi nguồn) | Chọn ô C13, bấm Formulas > Trace Precedents |
 

@@ -159,7 +159,7 @@ URL tải PDF ASPE (tải bằng curl ngày 18/11/2026):
 - 29–30/9/2013: báo cáo rằng năng lực tải "no longer a critical problem" (tr. 29).
 
 **Từ ra mắt đến hết kỳ đăng ký 1**
-- 22/10/2013: HHS công bố lãnh đạo mới cho việc sửa website. CTO Mỹ lập đội công nghệ ad hoc (tr. 34–35). Tên "tech surge" xuất hiện trong tiêu đề nguồn của EN 74: HHS, "A Technology Surge for HealthCare.gov", 22/10/2013 (tr. 81).
+- 22/10/2013: HHS công bố lãnh đạo mới cho việc sửa website. CTO Mỹ lập đội công nghệ ad hoc (tr. 34–35). Tên "tech surge" xuất hiện trong tiêu đề nguồn của EN 74: HHS, "A Technology Surge for HealthCare.gov", 22/10/2013 (tr. 80).
 - Cuối 10/2013: hai lần sập thiết bị Terremark, website ngừng 24 giờ và 36 giờ (tr. 38).
 - Cuối 10/2013: dời trung tâm chỉ huy về cơ sở QSSI ở Columbia, MD, sau này gọi là XOC (tr. 35).
 - Đến cuối 11/2013: đã có 10 phiên điều trần trước Quốc hội (tr. 37).
@@ -244,7 +244,7 @@ URL tải PDF ASPE (tải bằng curl ngày 18/11/2026):
   - Accenture làm FFM từ 1/2014.
   - QSSI làm EIDM và Hub từ 9/2011; làm tích hợp hệ thống từ 10/2013 đến 10/2015.
   - Terremark lo năng lực tính toán và hạ tầng từ 11/2012.
-- Đội công nghệ ad hoc phần lớn làm tình nguyện nhưng được QSSI trả lương theo giờ (OIG EN 75, tr. 81).
+- Đội công nghệ ad hoc phần lớn làm tình nguyện nhưng được QSSI trả lương theo giờ (OIG EN 75, tr. 80).
 - Sau sự cố:
   - 4/2014: HHS ra hướng dẫn lập kế hoạch mua sắm mới và đang sửa HHSAR (OIG tr. 53).
   - CMS chuyển sang mô hình "program management" cho các khoản đầu tư CNTT (OIG tr. 53).

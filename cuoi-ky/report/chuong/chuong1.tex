@@ -8,13 +8,13 @@ Chương này giới thiệu dự án HealthCare.gov, các tiêu chí đánh gi�
 
 \subsection{Bối cảnh và mục tiêu}
 
-Luật Chăm sóc sức khỏe hợp túi tiền (Affordable Care Act -- ACA) được ký ngày 23/3/2010. Luật yêu cầu mỗi bang có một sàn bảo hiểm y tế hoạt động ``on or before January 1, 2014''; bang nào không tự lập sàn thì Chính phủ liên bang vận hành thay (OIG tr.~1). Website HealthCare.gov của sàn liên bang phải là \emph{đầu mối duy nhất} để người dân xem các gói bảo hiểm, được xác định điều kiện hưởng Medicaid và tín dụng thuế, rồi mua bảo hiểm (OIG tr.~1). Kỳ đăng ký đầu tiên do quy định ấn định từ 1/10/2013 đến 31/3/2014.
+Luật Chăm sóc sức khỏe hợp túi tiền (ACA) được ký ngày 23/3/2010. Luật yêu cầu mỗi bang có một sàn bảo hiểm y tế hoạt động ``vào hoặc trước ngày 1/1/2014''; bang nào không tự lập sàn thì Chính phủ liên bang vận hành thay (OIG tr.~1). Website HealthCare.gov của sàn liên bang phải là \emph{đầu mối duy nhất} để người dân xem các gói bảo hiểm, được xác định điều kiện hưởng Medicaid và tín dụng thuế, rồi mua bảo hiểm (OIG tr.~1). Kỳ đăng ký đầu tiên do quy định ấn định từ 1/10/2013 đến 31/3/2014.
 
-Từ 1/2011, Trung tâm Dịch vụ Medicare và Medicaid (CMS) chịu trách nhiệm xây dựng sàn (OIG tr.~1, 67). Năm 2010, Bộ Y tế (HHS) dự tính chỉ khoảng 8 bang dùng sàn liên bang; thực tế ở kỳ đăng ký 1 có 36 bang (OIG tr.~6, 27). Ngay từ đầu OIG đã đánh giá dự án có ``a high risk of failure, given the technical complexity required, the fixed deadline, and a high degree of uncertainty about mission, scope, and funding'' (OIG tr.~i).
+Từ 1/2011, Trung tâm Dịch vụ Medicare và Medicaid (CMS) chịu trách nhiệm xây dựng sàn (OIG tr.~1, 67). Năm 2010, trong lãnh đạo Bộ Y tế (HHS) có ý kiến cho rằng có thể chỉ khoảng 8 bang dùng sàn liên bang; các quan chức HHS có những dự đoán khác nhau. Thực tế ở kỳ đăng ký 1 có 36 bang (OIG tr.~6, 27). Nhìn lại, OIG (2016) nhận định việc phát triển HealthCare.gov đã đối mặt với ``rủi ro thất bại cao, do yêu cầu kỹ thuật phức tạp, thời hạn cố định và mức độ bất định cao về sứ mệnh, phạm vi và kinh phí'' (OIG tr.~i).
 
 \subsection{Kiến trúc và phạm vi hệ thống}
 
-Hệ thống gồm ba khối chính, mỗi khối do một nhà thầu xây (Bảng~\ref{tab:thanh-phan}). Terremark cung cấp hạ tầng tính toán từ 11/2012 (OIG tr.~67). Phía chủ đầu tư có nhiều đơn vị cùng tham gia: CCIIO (chính sách, yêu cầu nghiệp vụ), OIS (kỹ thuật), OAGM (hợp đồng), OFM (ngân sách), OC (truyền thông) và CMCS (Medicaid) (OIG tr.~7--8). Nhà Trắng định hướng chính sách (OIG tr.~11). CMS ``never declared a clear `business owner'\,''; khi được hỏi bộ phận nào dẫn dự án, nhân viên kể ra bốn bộ phận khác nhau (OIG tr.~10).
+Hệ thống gồm ba khối chính, mỗi khối do một nhà thầu xây (Bảng~\ref{tab:thanh-phan}). Terremark cung cấp hạ tầng tính toán từ 11/2012 (OIG tr.~67). Phía chủ đầu tư có nhiều đơn vị cùng tham gia: CCIIO (chính sách, yêu cầu nghiệp vụ), OIS (kỹ thuật), OAGM (hợp đồng), OFM (ngân sách), OC (truyền thông) và CMCS (Medicaid) (OIG tr.~7--8). Nhà Trắng định hướng chính sách (OIG tr.~11). CMS ``chưa bao giờ công bố rõ một `chủ nghiệp vụ'\,''; khi được hỏi bộ phận nào dẫn dự án, nhân viên kể ra bốn bộ phận khác nhau (OIG tr.~10).
 
 \begin{table}[H]
 \centering
@@ -33,6 +33,8 @@ Data Services Hub & Chuyển dữ liệu giữa sàn liên bang, sàn bang, cơ 
 \par\smallskip{\footnotesize Nguồn: OIG tr.~2, 13, 67, 71.}
 \end{table}
 
+Về thực chất, HealthCare.gov là một chương trình gồm nhiều dự án hơn là một dự án đơn lẻ. Ngoài phần xây hệ thống, chương trình còn gồm việc soạn chính sách và quy định, 60 hợp đồng (55 hợp đồng giao qua các hợp đồng có sẵn, OIG tr.~13), dịch vụ dùng chung EIDM phục vụ nhiều chương trình của CMS (OIG tr.~13), và việc kết nối với IRS, SSA, 36 bang và các nhà bảo hiểm. OIG coi việc dùng nhiều nhà thầu và nhà thầu phụ là một yếu tố làm dự án phức tạp thêm (OIG tr.~63). Phần phân tích định lượng của báo cáo (EVM, CPM, Monte Carlo) chỉ bao quát sáu hợp đồng chính và mạng 9 hoạt động gộp; các phần khác của chương trình được xét định tính.
+
 \subsection{Các mốc phát triển chính}
 
 Bảng~\ref{tab:dong-thoi-gian} tóm tắt các mốc lớn trong 70 mốc báo cáo thu thập được; lịch chi tiết ở Mục~\ref{sec:gantt}.
@@ -48,13 +50,14 @@ Bảng~\ref{tab:dong-thoi-gian} tóm tắt các mốc lớn trong 70 mốc báo 
 \midrule
 23/3/2010 & ACA được ký & 1, 68 \\
 30/9/2011 & Ký hợp đồng FFM với CGI Federal và Hub với QSSI & 13, 68 \\
-Giữa 2012 & Ngày ra mắt dời từ 1/7/2013 sang 1/10/2013 & 80 (EN 67) \\
+Giữa 2012 & Ngày ra mắt dời từ 1/7/2013 sang 1/10/2013 & 80 (chú thích 67) \\
 2/2013, 6/2013 & Mới chốt chính sách quyền lợi gói và đơn Medicaid hợp nhất & 21 \\
-30/7/2013 & Account Lite ra mắt thất bại (kế hoạch 1/7/2013; 105 lỗi) & 24, 68 \\
+Khoảng 8/7/2013 & Account Lite không kịp ngày dự kiến 1/7/2013; một tuần sau, OIS tìm thấy 105 lỗi & 24 \\
+30/7/2013 & Account Lite ra mắt thất bại & 68 \\
 20/8--26/9/2013 & Cắt phạm vi: hoãn bản tiếng Tây Ban Nha, hoãn SHOP & 26--27, 68 \\
 27/9/2013 & ATO tạm 6 tháng cho FFM & 29, 68 \\
-1/10/2013 & Ra mắt; 250.000 người dùng đồng thời, sập trong 2 giờ, 6 người chọn được gói & 32 \\
-22/10/2013 & Lãnh đạo mới, đội công nghệ ``tech surge''; 24/10 thuê QSSI làm tích hợp & 34--36 \\
+1/10/2013 & Ra mắt; 250.000 người dùng đồng thời, bắt đầu gián đoạn trong vòng 2 giờ, 6 người chọn được gói & 32 \\
+22/10/2013 & Lãnh đạo mới, đợt tăng cường kỹ thuật; 24/10 thuê QSSI làm tích hợp & 34--36 \\
 1/12/2013 & Website ổn định: hơn 90\% thời gian hoạt động & 39 \\
 31/3/2014 & Kết thúc kỳ đăng ký 1 & 42, 69 \\
 15/11/2014 & Kỳ đăng ký 2 bắt đầu, không sập & 51--52 \\
@@ -65,7 +68,7 @@ Giữa 2012 & Ngày ra mắt dời từ 1/7/2013 sang 1/10/2013 & 80 (EN 67) \\
 \section{Khung đánh giá thành công}
 \label{sec:thanh-cong}
 
-Schwalbe~\cite{schwalbe2019} nêu ba cách định nghĩa thành công: (i) dự án đáp ứng mục tiêu về phạm vi, thời gian và chi phí; (ii) dự án làm hài lòng khách hàng hoặc nhà tài trợ; (iii) kết quả dự án đạt mục tiêu chính. Báo cáo đo (i) bằng độ trễ các mốc, SPI($t$), mức tăng giá trị hợp đồng và CPI; đo (ii) bằng các phản ánh của bang, nhà bảo hiểm và Quốc hội trong OIG; đo (iii) bằng số người chọn gói so với dự báo 7 triệu của CBO.
+Schwalbe~\cite{schwalbe2019} nêu ba cách định nghĩa thành công: (i) dự án đáp ứng mục tiêu về phạm vi, thời gian và chi phí; (ii) dự án làm hài lòng khách hàng hoặc nhà tài trợ; (iii) kết quả dự án đạt mục tiêu chính. Báo cáo đo (i) bằng độ trễ các mốc, SPI($t$), mức tăng giá trị hợp đồng và CPI; đo (ii) bằng các phản ánh của bang, nhà bảo hiểm và Quốc hội trong OIG; đo (iii) bằng đánh giá của OIG về các mục tiêu đăng ký và số người chọn gói, có đối chiếu gần đúng với dự báo 7 triệu của CBO.
 
 \section{Bộ công cụ phân tích định lượng}
 \label{sec:ky-thuat}
@@ -95,7 +98,7 @@ Khi chỉ biết $BAC$ và một giá trị $EAC$ đã cập nhật, giả đị
 CPI_{\text{hàm ý}} = \frac{BAC}{EAC}.
 \label{eq:cpi-ham-y}
 \end{equation}
-$SPI$ tính theo tiền luôn về 1 khi dự án kết thúc, kể cả khi dự án trễ. Phương pháp lịch trình thu được (earned schedule) đo theo thời gian: với $ES$ là thời điểm theo kế hoạch lẽ ra đạt được khối lượng hiện có và $AT$ là thời gian thực tế đã trôi qua,
+$SPI$ tính theo tiền luôn về 1 khi dự án kết thúc, kể cả khi dự án trễ. Phương pháp lịch trình thu được đo theo thời gian: với $ES$ là thời điểm theo kế hoạch lẽ ra đạt được khối lượng hiện có và $AT$ là thời gian thực tế đã trôi qua,
 \begin{equation}
 SPI(t) = \frac{ES}{AT}.
 \label{eq:spi-t}
