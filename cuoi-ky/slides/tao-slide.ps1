@@ -308,18 +308,9 @@ Demo: excel\1-du-an-cua-ho.xlsx, sheet A19_EVM."
 
 # ===== 10. Xương cá =====
 $s = New-Content "Nguyên nhân sự cố: biểu đồ xương cá"
-Add-Pic $s "xuong_ca.png" 32 98 360 410 | Out-Null
-Add-Head $s 412 104 516 "50 phát hiện của OIG, 6 nhóm" | Out-Null
-Add-Bul $s 412 136 516 270 @(
-  "Kỹ thuật, kiểm thử (12):| không kiểm thử đầu cuối, ATO tạm",
-  "Lãnh đạo, tổ chức (9):| không chủ dự án, không đơn vị tích hợp",
-  "Chính sách, phạm vi (9):| chính sách chốt muộn, cắt phút cuối",
-  "Nhà thầu, mua sắm (9):| không chiến lược, chỉ định nền tảng",
-  "Truyền thông (7):| 18 cảnh báo không chia sẻ",
-  "Nguồn lực (4):| 30/45 vị trí trống, thêm người muộn") 16 | Out-Null
-Add-Concl $s 412 414 516 88 "lỗi kỹ thuật là nguyên nhân gần (2–9/2013); lãnh đạo, chính sách, mua sắm có từ 2010–2012" | Out-Null
-Set-Notes $s "Em mã hóa 50 phát hiện của OIG thành sáu nhóm nguyên nhân; số trong ngoặc trên hình là trang OIG. Kỹ thuật và kiểm thử có nhiều phát hiện nhất. Nhưng hai nhóm đầu không cùng tầng: lỗi kỹ thuật xảy ra trong 2–9/2013, còn các vấn đề lãnh đạo, chính sách và mua sắm có từ 2010–2012 và tạo điều kiện cho lỗi kỹ thuật.
-Demo: excel\1-du-an-cua-ho.xlsx, sheet A23_XuongCa."
+Add-Pic $s "xuong_ca_ngang.png" 40 90 880 418 | Out-Null
+Set-Notes $s "Em mã hóa 50 phát hiện của OIG thành sáu nhóm nguyên nhân; số trong ngoặc trên hình là trang OIG. Kỹ thuật và kiểm thử có nhiều phát hiện nhất (12), sau đó là lãnh đạo, chính sách và nhà thầu (mỗi nhóm 9), truyền thông (7), nguồn lực (4). Nhưng các nhóm không cùng tầng: lỗi kỹ thuật là nguyên nhân gần, xảy ra trong 2–9/2013, còn các vấn đề lãnh đạo, chính sách và mua sắm có từ 2010–2012 và tạo điều kiện cho lỗi kỹ thuật.
+Demo: excel\1-du-an-cua-ho.xlsx, sheet A23b_XuongCaNgang (bản dọc: A23_XuongCa)."
 
 # ===== 11. Pareto + 5 lần tại sao =====
 $s = New-Content "Pareto và chuỗi 5 lần hỏi tại sao"
