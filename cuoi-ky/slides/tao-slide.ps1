@@ -139,7 +139,7 @@ $keep = 'Shape 0', 'Text 1', 'Shape 2', 'Shape 3', 'Text 4'
 for ($i = $frame.Shapes.Count; $i -ge 1; $i--) { if ($keep -notcontains $frame.Shapes($i).Name) { $frame.Shapes($i).Delete() } }
 
 
-$TOTAL = 27
+$TOTAL = 25
 $script:n = 0
 function New-Content([string]$title) {
   $s = $frame.Duplicate().Item(1)
@@ -229,44 +229,6 @@ Add-Concl $s 32 440 896 60 "số nguồn và số giả định tách riêng; k�
 Set-Notes $s "Em đặt ba câu hỏi: dự án lệch kế hoạch bao nhiêu, lĩnh vực kiến thức nào góp nhiều nhất vào thất bại, và nếu quản lý lại từ 2011 thì khả năng kịp hạn tăng bao nhiêu. Số liệu lấy từ OIG và ASPE, lưu trong Access, mỗi dòng ghi trang nguồn; Excel kết nối Access để tính, MS Project giữ lịch thực tế và lịch đề xuất. Chỗ nguồn không có số thì đặt giả định G1–G22 và kiểm tra độ nhạy.
 Demo: mở Access du-lieu\healthcare_gov.accdb, rồi excel\1-du-an-cua-ho.xlsx (sheet A14_GiaDinh); sửa một ngày trong Access và bấm Data > Refresh All."
 
-# ===== I.4 Các đại lượng =====
-$s = New-Content "Các đại lượng dùng trong phân tích"
-$d = @(@("Ký hiệu", "Cách tính", "Đọc thế nào"),
-  @("SPI(t)", "ES / AT", "< 1 là chậm; 0,63 → cần 1,6 lần thời gian"),
-  @("CPI", "EV / AC", "< 1 là vượt chi; 0,48 → 1 USD thu 0,48 USD"),
-  @("PV · EV · AC", "triệu USD", "kế hoạch · giá trị đạt được · chi thực tế"),
-  @("BAC · EAC", "triệu USD", "ngân sách · dự báo khi làm xong"),
-  @("CPM: ES, EF, TF", "TF = LS − ES", "TF (dự trữ) = 0 là đường găng"),
-  @("PERT (a; m; b)", "ba ước lượng", "lạc quan · khả dĩ nhất · bi quan"),
-  @("P50 · P80", "từ Monte Carlo", "50% · 80% khả năng xong trước ngày này"),
-  @("EMV", "Σ xác suất × kết quả", "chọn phương án có EMV lớn nhất"),
-  @("S", "P × I (thang 1–5)", "điểm rủi ro; từ 15 trở lên là cao"),
-  @("K(n)", "n(n − 1) / 2", "số kênh trao đổi giữa n đầu mối"),
-  @("ρ (Spearman)", "tương quan hạng", "hoạt động ảnh hưởng mạnh tới ngày xong"))
-Add-Tbl $s 32 104 @(190, 230, 476) 33 $d 16 @() @{ boldCol=1 } | Out-Null
-Set-Notes $s "Trước khi vào phân tích, em tóm tắt các đại lượng sẽ dùng. SPI(t) và CPI nhỏ hơn 1 nghĩa là chậm tiến độ và vượt chi; P50, P80 là ngày mà dự án có 50% và 80% khả năng xong trước đó. EMV dùng để chọn phương án ra mắt, S = P × I để xếp mức rủi ro, còn K(n) cho số kênh trao đổi khi số người tăng."
-
-# ===== I.5 Từ viết tắt =====
-$s = New-Content "Từ viết tắt"
-$ab = @(
-  @("ACA", "Luật Chăm sóc sức khỏe hợp túi tiền"), @("CMS", "Trung tâm Medicare và Medicaid"),
-  @("HHS", "Bộ Y tế và Dịch vụ Nhân sinh"), @("OIG", "Văn phòng Tổng Thanh tra Bộ Y tế"),
-  @("ASPE", "Văn phòng kế hoạch và đánh giá"), @("CBO", "Văn phòng Ngân sách Quốc hội"),
-  @("CCIIO", "Bộ phận chính sách sàn bảo hiểm"), @("OIS", "Văn phòng hệ thống thông tin"),
-  @("FFM", "Sàn bảo hiểm liên bang"), @("SBM", "Sàn do bang vận hành"),
-  @("EIDM", "Tài khoản, xác minh danh tính"), @("Hub", "Trung chuyển dữ liệu liên cơ quan"),
-  @("SHOP", "Sàn cho doanh nghiệp nhỏ"), @("ATO", "Giấy phép vận hành (bảo mật)"),
-  @("WBS", "Cấu trúc phân rã công việc"), @("RACI", "Ma trận phân trách nhiệm"),
-  @("CCB", "Hội đồng kiểm soát thay đổi"), @("PMO", "Văn phòng quản lý dự án"),
-  @("COR", "Người đại diện chỉ đạo hợp đồng"), @("CPM", "Phương pháp đường găng"),
-  @("PERT", "Ước lượng ba điểm"), @("EVM", "Quản lý giá trị thu được"),
-  @("EMV", "Giá trị tiền tệ kỳ vọng"))
-$t1 = @(,@("Viết tắt", "Nghĩa")) + $ab[0..11]
-$t2 = @(,@("Viết tắt", "Nghĩa")) + $ab[12..22]
-Add-Tbl $s 32 104 @(100, 340) 30 $t1 16 @() @{ boldCol=1 } | Out-Null
-Add-Tbl $s 488 104 @(100, 340) 30 $t2 16 @() @{ boldCol=1 } | Out-Null
-Set-Notes $s "Đây là các từ viết tắt xuất hiện trong slide. Nhóm đầu là các cơ quan và thành phần hệ thống: CMS là đơn vị thực hiện, OIG là nơi viết báo cáo tình huống, FFM, EIDM và Hub là ba khối chính. Nhóm sau là các công cụ quản lý dự án sẽ dùng trong phân tích và phương án."
-
 $script:sec = "II. Phân tích dự án của họ"
 
 # ===== 3. Điều lệ + các bên =====
@@ -344,8 +306,8 @@ $s = New-Content "Monte Carlo kế hoạch gốc: gần như không thể kịp 
 Add-Pic $s "mc_goc_phan_bo.png" 32 100 440 236 | Out-Null
 Add-Pic $s "mc_do_nhay_tornado.png" 488 100 440 236 | Out-Null
 $st = @(@("< 0,01%", "kịp hạn 1/10/2013"), @("6/4/2014", "P50 sẵn sàng"), @("20/5/2014", "P80 sẵn sàng"), @("ρ = 0,71", "kiểm thử G nhạy nhất"))
-for ($i = 0; $i -lt 4; $i++) { Add-Stat $s (32 + $i * 228) 348 212 92 $st[$i][0] $st[$i][1] 24 | Out-Null }
-Add-Box $s 32 452 896 50 @{ size=16; text="CPM cho 14/1/2014, sớm hơn P50 gần 3 tháng:| năm nhánh cùng dồn vào kiểm thử G, rút ngắn một nhánh thì nhánh khác thế chỗ" } | Out-Null
+for ($i = 0; $i -lt 4; $i++) { Add-Stat $s (32 + $i * 228) 344 212 84 $st[$i][0] $st[$i][1] 24 | Out-Null }
+Add-Box $s 32 438 896 26 @{ size=16; text="CPM cho 14/1/2014, sớm hơn P50 gần 3 tháng:| năm nhánh cùng dồn vào kiểm thử G" } | Out-Null
 Set-Notes $s "Em gộp giai đoạn xây dựng thành 9 hoạt động, ước lượng ba điểm và thêm 3 sự kiện rủi ro từ sổ đăng ký, chạy 20.000 lần. Không lần nào kịp 1/10/2013; P50 là 6/4/2014, gần ngày FFM có ATO đầy đủ trên thực tế. CPM tất định lạc quan hơn gần 3 tháng vì nhiều nhánh song song cùng gần găng.
 Demo: excel\1-du-an-cua-ho.xlsx, sheet A18_MonteCarloGoc."
 
@@ -378,7 +340,7 @@ $d = @(@("Chỉ số", "Triệu USD"),
   @("CV", "−298,4"), @("SV", "−137,3"), @("CPI / SPI", "0,48 / 0,67"),
   @("EAC = BAC/CPI", "961,3"), @("EAC theo CPI × SPI", "1.151,0"), @("EAC báo cáo đầu 2014", "824,0"))
 Add-Tbl $s 572 104 @(226, 130) 34 $d 16 @(7) @{ center=@(2) } | Out-Null
-Add-Concl $s 572 450 356 52 "vượt chi và chậm tiến độ ở mọi giả định" | Out-Null
+Add-Concl $s 572 450 356 52 "vượt chi, chậm ở mọi giả định" | Out-Null
 Set-Notes $s "Đường cơ sở chi phí giả định 464 triệu USD chi theo đường S trong 30 tháng. Tại ngày ra mắt PV là 415,7; EV và AC theo giả định là 278,4 và 576,8 triệu USD, cho CPI 0,48 và SPI 0,67. Thử 18 tổ hợp giả định, CPI vẫn dưới 0,66 và SPI dưới 0,88, nên kết luận vượt chi và chậm tiến độ không phụ thuộc giả định.
 Demo: excel\1-du-an-cua-ho.xlsx, sheet A19_EVM."
 
@@ -497,7 +459,7 @@ $d = @(@("Hạng", "Lĩnh vực", "Điểm", "Vai trò"),
   @("8", "Tiến độ", "0,14", "Nơi thất bại lộ ra"),
   @("9", "Chi phí", "0,12", "Nơi thất bại lộ ra"),
   @("10", "Các bên liên quan", "0,06", "Đạt một phần"))
-Add-Tbl $s 32 106 @(62, 200, 80, 218) 36 $d 16 @(2, 3, 4) @{ center=@(1, 3) } | Out-Null
+Add-Tbl $s 32 106 @(62, 200, 80, 218) 34 $d 16 @(2, 3, 4) @{ center=@(1, 3) } | Out-Null
 Add-Stat $s 620 106 308 92 "9/10" "lĩnh vực không đạt" 30 | Out-Null
 Add-Bul $s 620 212 308 190 @(
   "Điểm| = trung bình 3 chỉ số: phát hiện OIG, điểm rủi ro, mức giảm P(kịp hạn)",
@@ -533,8 +495,7 @@ $d = @(@("RACI", "BCĐ", "Chủ DA", "PMO", "Tích hợp", "CCIIO", "OIS", "Nhà
   @("Chốt phạm vi đợt 1", "I", "A", "C", "C", "R", "C", "C", "I"),
   @("Kiểm thử đầu cuối", "I", "C", "I", "A/R", "C", "C", "R", "C"),
   @("Ra mắt hay dừng", "A", "R", "C", "C", "C", "C", "I", "C"))
-Add-Tbl $s 32 340 @(208, 86, 86, 86, 86, 86, 86, 86, 86) 36 $d 16 @() @{ boldCol=1; center=@(2, 3, 4, 5, 6, 7, 8, 9) } | Out-Null
-Add-Box $s 32 488 896 18 @{ italic=$true; color=$GRAY; size=12; text="R thực hiện · A chịu trách nhiệm cuối cùng (mỗi dòng đúng một A) · C tham vấn · I thông báo" } | Out-Null
+Add-Tbl $s 32 334 @(208, 86, 86, 86, 86, 86, 86, 86, 86) 35 $d 16 @() @{ boldCol=1; center=@(2, 3, 4, 5, 6, 7, 8, 9) } | Out-Null
 Set-Notes $s "Em đặt mình vào vị trí chủ dự án ngày 30/9/2011, cùng hạn và cùng ngân sách ban đầu. Chuỗi hỏi tại sao dừng ở chỗ không có chủ dự án, nên quyết định đầu tiên là cơ cấu điều hành: mỗi vai trò lấp một chỗ trống mà OIG đã ghi nhận. Ma trận RACI bảo đảm mỗi quyết định chỉ có một người chịu trách nhiệm cuối cùng.
 Demo: excel\2-phuong-an-cua-minh.xlsx, sheet B3_RACI (đổi một A thành R, ô kết luận báo lỗi)."
 
@@ -617,7 +578,7 @@ $d = @(@("Chỉ số dẫn trước", "Ngưỡng đỏ", "Lĩnh vực"),
   @("Mức dùng đệm tiến độ", "Quá nửa trước Cổng 2", "Tiến độ"),
   @("Lỗi nghiêm trọng đang mở", "Tăng 3 tuần liên tiếp", "Chất lượng"),
   @("Tải kiểm thử / tải mục tiêu", "Dưới 100% sau Cổng 2", "Chất lượng"))
-Add-Tbl $s 32 338 @(400, 300, 196) 33 $d 16 @() @{} | Out-Null
+Add-Tbl $s 32 334 @(400, 300, 196) 31 $d 16 @() @{} | Out-Null
 Set-Notes $s "PMO theo dõi SPI(t) từng mốc và CPI với ba mức: xanh, vàng thì chủ dự án xử lý, đỏ thì báo Ban chỉ đạo trong tuần. Áp lên số liệu thật, mốc khóa yêu cầu lẽ ra đã báo đỏ từ 19/2/2013, 223 ngày trước ra mắt, đủ sớm để giảm phạm vi hoặc lùi hạn; mốc kiểm thử đầu cuối chỉ báo sau ngày ra mắt, nên Cổng 1 đặt ở mốc khóa yêu cầu. Bảng điều khiển thêm các chỉ số dẫn trước, đo được trước khi sự cố xảy ra.
 Demo: excel\2-phuong-an-cua-minh.xlsx, sheet B17_NguongEVM, rồi B21_DashboardDeXuat (đổi ngày trạng thái sang 21/2/2013)."
 
@@ -631,7 +592,7 @@ Add-Line $s 32 113 928 113 $ARROW 2 | Out-Null
 for ($i = 0; $i -lt 3; $i++) {
   $x = 32 + $i * 308
   $dm = $s.Shapes.AddShape(4, $x + 131, 104, 18, 18); $dm.Fill.ForeColor.RGB = (C $NAVY); $dm.Line.Visible = 0
-  Add-Box $s $x 128 280 96 @{ shape='round'; fill=$LIGHT; line=$BORDER; anchor='m'; align='c'; margin=6; text=@(@{t=$g[$i][0]; bold=$true; color=$NAVY; size=17}, @{t=$g[$i][1]; size=16}, @{t=$g[$i][2]; size=16; italic=$true; color=$GRAY}) } | Out-Null
+  Add-Box $s $x 126 280 88 @{ shape='round'; fill=$LIGHT; line=$BORDER; anchor='m'; align='c'; margin=6; text=@(@{t=$g[$i][0]; bold=$true; color=$NAVY; size=17}, @{t=$g[$i][1]; size=16}, @{t=$g[$i][2]; size=16; italic=$true; color=$GRAY}) } | Out-Null
 }
 $d = @(@("Rủi ro (điểm)", "Ứng phó", "Kích hoạt khi", "Phụ trách"),
   @("R01 Yêu cầu chậm chốt (25)", "Khóa qua CCB (C1)", "Yêu cầu chưa sẵn sàng 2 kỳ", "Chủ dự án"),
@@ -639,8 +600,8 @@ $d = @(@("Rủi ro (điểm)", "Ứng phó", "Kích hoạt khi", "Phụ trách")
   @("R06 Thiếu kiểm thử (25)", "Kiểm thử liên tục (C3)", "Trễ Cổng 2 quá 2 tuần", "Tích hợp"),
   @("R05 Không tích hợp (20)", "Thuê từ đầu (C2)", "–", "Chủ dự án"),
   @("R07 Thiếu năng lực tải (20)", "Hạ tầng sớm (C6)", "Tải dưới mục tiêu", "OIS"))
-Add-Tbl $s 32 236 @(270, 220, 266, 140) 36 $d 16 @() @{ boldCol=1 } | Out-Null
-Add-Concl $s 32 456 896 46 "quy tắc Cổng 3 viết sẵn, cảnh báo buộc phải dẫn tới quyết định" | Out-Null
+Add-Tbl $s 32 226 @(270, 220, 266, 140) 34 $d 16 @() @{ boldCol=1 } | Out-Null
+Add-Concl $s 32 438 896 38 "quy tắc Cổng 3 viết sẵn, cảnh báo buộc phải dẫn tới quyết định" | Out-Null
 Set-Notes $s "Chất lượng đứng đầu vì kiểm thử bị dồn về cuối rồi bị bỏ, nên em đặt ba cổng với tiêu chí đo được; không qua cổng thì không sang giai đoạn sau. Ở Cổng 3, nếu xác suất sập ước lượng từ kiểm thử tải và lỗi còn mở vượt khoảng 7% thì ra mắt theo giai đoạn, quy tắc này viết sẵn để cảnh báo buộc phải dẫn tới quyết định. Năm rủi ro điểm cao nhất có chỉ số kích hoạt dẫn trước và người phụ trách.
 Demo: excel\2-phuong-an-cua-minh.xlsx, sheet B18_CongGoNoGo, rồi B20_QuyetDinhCong3: Goal Seek G27 = 0 bằng cách đổi B14 (p* ≈ 0,066)."
 
@@ -659,7 +620,6 @@ $d = @(@("Lĩnh vực", "CMS đã làm", "Phương án đề xuất"),
   @("Mua sắm", "Không chiến lược; chỉ định nền tảng", "Thử nghiệm; hạ tầng 6/2012"),
   @("Các bên", "Nhà bảo hiểm thiếu môi trường thử", "Môi trường thử từ Cổng 2"))
 Add-Tbl $s 32 104 @(140, 378, 378) 34 $d 16 @() @{ boldCol=1 } | Out-Null
-Add-Box $s 32 484 896 20 @{ italic=$true; color=$GRAY; size=12; text="Phương án lập khi đã biết kết quả; chi phí các biện pháp chưa tính, đáng làm nếu tổng nhỏ hơn 294,1 triệu USD" } | Out-Null
 Set-Notes $s "Bảng đặt cách CMS đã làm cạnh phương án đề xuất cho từng lĩnh vực, mỗi dòng gắn với một con số đã phân tích ở trên. Khác biệt lớn nhất là xác suất kịp hạn từ gần 0 lên 73,4%, và cảnh báo đỏ từ 19/2/2013. Con số 73,4% phụ thuộc giả định hiệu quả biện pháp, nên điều chắc chắn hơn là thứ tự giữa hai kế hoạch.
 Demo: excel\2-phuong-an-cua-minh.xlsx, sheet B22_SoSanh và sheet Kiem tra."
 
@@ -686,6 +646,83 @@ Set-Notes $s "Trả lời ba câu hỏi: dự án lệch kế hoạch lớn dù 
 
 # ---------- slide cảm ơn ----------
 $frame.Delete()
+
+# ---------- chú thích ký hiệu ở đáy từng slide ----------
+$LEG = @{
+  1 = "ACA: Luật Chăm sóc sức khỏe hợp túi tiền · HHS: Bộ Y tế · CMS: Trung tâm Medicare và Medicaid · OIG: Văn phòng Tổng Thanh tra Bộ Y tế · EIDM: tài khoản, xác minh danh tính · FFM: sàn liên bang · Hub: trung chuyển dữ liệu · IRS, SSA: cơ quan thuế, an sinh xã hội"
+  2 = "ACA: Luật Chăm sóc sức khỏe hợp túi tiền · FFM: sàn liên bang · Hub: trung chuyển dữ liệu · ATO: giấy phép vận hành (bảo mật) · Account Lite: bản tạo tài khoản sớm"
+  3 = "OIG: Văn phòng Tổng Thanh tra Bộ Y tế · ASPE: Văn phòng kế hoạch và đánh giá · PV, EV, AC: giá trị kế hoạch, giá trị đạt được, chi thực tế · PERT: ước lượng ba điểm · C1–C6: sáu biện pháp đề xuất · K: chi phí uy tín một lần sập"
+  4 = "ACA: Luật Chăm sóc sức khỏe hợp túi tiền · EIDM: tài khoản, xác minh danh tính · FFM: sàn liên bang · Hub: trung chuyển dữ liệu · SHOP: sàn cho doanh nghiệp nhỏ · CEO: giám đốc điều hành dự án"
+  5 = "WBS: cấu trúc phân rã công việc · MSP: MS Project · SHOP: sàn cho doanh nghiệp nhỏ"
+  6 = "S = P × I (thang 1–5): điểm rủi ro, từ 15 trở lên là cao · CCB: hội đồng kiểm soát thay đổi"
+  7 = "SPI(t) = ES/AT, < 1 là chậm (0,63 → cần 1,6 lần thời gian) · ATO: giấy phép vận hành · SHOP: sàn cho doanh nghiệp nhỏ · G1–G4: giả định ngày kế hoạch"
+  8 = "P50, P80: 50%, 80% khả năng xong trước ngày này · ρ: tương quan hạng Spearman · CPM: phương pháp đường găng · G: kiểm thử đầu cuối"
+  9 = "CPI hàm ý = giá trị ban đầu / giá trị cập nhật, < 1 là vượt chi · FFM: sàn liên bang · Hub: trung chuyển dữ liệu"
+  10 = "PV, EV, AC: giá trị kế hoạch, giá trị đạt được, chi thực tế · CV = EV − AC · SV = EV − PV · CPI = EV/AC, SPI = EV/PV (< 1 là xấu) · BAC: ngân sách · EAC: dự báo khi làm xong"
+  11 = "ATO: giấy phép vận hành · CCB: hội đồng kiểm soát thay đổi · IDIQ: hợp đồng khung · SOW: mô tả công việc · TDL: thư chỉ đạo kỹ thuật · OCIIO: tiền thân của CCIIO · CTO, CIO: lãnh đạo công nghệ"
+  13 = "K(n) = n(n − 1)/2: số kênh giữa n đầu mối · Brooks: thêm người vào dự án đang trễ làm trễ thêm · C6: ký hợp đồng hạ tầng sớm 4 tháng"
+  14 = "EMV = Σ xác suất × kết quả, chọn phương án EMV lớn nhất · G13–G16: giả định về chi phí và xác suất sập"
+  15 = "CBO: Văn phòng Ngân sách Quốc hội · OIG: Văn phòng Tổng Thanh tra Bộ Y tế · FFM: sàn liên bang · SBM: sàn do bang vận hành"
+  16 = "GIQ: tạp chí Government Information Quarterly · OIG: Văn phòng Tổng Thanh tra Bộ Y tế"
+  17 = "Điểm: trung bình 3 chỉ số đã chuẩn hóa về 0–1 · OIG: Văn phòng Tổng Thanh tra · P(kịp hạn): xác suất xong trước 1/10/2013"
+  18 = "RACI: R thực hiện · A chịu trách nhiệm cuối cùng (mỗi dòng một A) · C tham vấn · I thông báo · BCĐ: Ban chỉ đạo · PMO: văn phòng quản lý dự án · CCB: hội đồng kiểm soát thay đổi · CCIIO, OIS: bộ phận chính sách, hệ thống thông tin của CMS"
+  19 = "EIDM: tài khoản, xác minh danh tính · Hub: trung chuyển dữ liệu · IRS, SSA: cơ quan thuế, an sinh xã hội · SHOP: sàn cho doanh nghiệp nhỏ · WBS: cấu trúc phân rã công việc · CMS: Trung tâm Medicare và Medicaid"
+  20 = "C1–C6: sáu biện pháp đề xuất · Nếu bỏ: xác suất kịp hạn khi bỏ riêng biện pháp đó · P50, P80: 50%, 80% khả năng xong trước ngày này"
+  21 = "CPM: phương pháp đường găng · P73, P80: 73%, 80% khả năng xong trước ngày này · BAC: ngân sách cơ sở · A, D, G, H: chọn nền tảng, xây Hub, kiểm thử đầu cuối, bảo mật"
+  22 = "SPI(t) = ES/AT, < 1 là chậm · CPI = EV/AC, < 1 là vượt chi · FFM: sàn liên bang"
+  23 = "ATO: giấy phép vận hành · EIDM: tài khoản, xác minh danh tính · CCB: hội đồng kiểm soát thay đổi · OIS: văn phòng hệ thống thông tin · R01–R07: mã trong sổ rủi ro, số trong ngoặc là điểm S = P × I"
+  24 = "EMV: giá trị tiền tệ kỳ vọng · CPI = EV/AC, < 1 là vượt chi · ATO: giấy phép vận hành · CMS: Trung tâm Medicare và Medicaid"
+  25 = "SPI(t) = ES/AT, CPI = EV/AC: < 1 là chậm, vượt chi · G1–G22: giả định của báo cáo"
+}
+$frameNames = 'Shape 0', 'Text 1', 'Shape 2', 'Shape 3', 'Text 4'
+$script:legLog = @()
+for ($si = 2; $si -le $p.Slides.Count - 1; $si++) {
+  $k = $si - 1
+  if (-not $LEG.ContainsKey($k)) { continue }
+  $s = $p.Slides($si)
+  $lg = $s.Shapes.AddTextbox(1, 32, 480, 896, 20)
+  $lg.Name = 'ChuThich'
+  $tf = $lg.TextFrame; $tf.WordWrap = -1; $tf.MarginLeft = 0; $tf.MarginRight = 0; $tf.MarginTop = 0; $tf.MarginBottom = 0
+  $tr = $tf.TextRange; $tr.Text = "Chú thích: " + $LEG[$k]
+  $tr.Font.Name = $FONT; $tr.Font.Size = 11; $tr.Font.Italic = 0; $tr.Font.Color.RGB = (C '404040')
+  $tr.Characters(1, 10).Font.Bold = -1
+  $tf.AutoSize = 1
+  $legTop = 510 - $lg.Height
+  $lg.Top = [single]$legTop
+  $limit = $legTop - 3
+  $others = @(); foreach ($sh in $s.Shapes) { if ($frameNames -notcontains $sh.Name -and $sh.Name -ne 'ChuThich' -and $sh.Name -notlike 'Text 4*' -and $sh.Top -lt 500) { $others += $sh } }
+  # nhãn phần ở chân trang là bản sao của 'Text 4' (Top = 516) nên đã bị loại vì Top >= 500
+  # 1) chữ nhỏ (chú thích hình, dòng ghi chú) chạm vùng chú thích: đẩy lên
+  $moved = @()
+  foreach ($sh in $others) {
+    if ($sh.Type -ne 13 -and -not $sh.HasTable -and $sh.Height -le 50 -and ($sh.Top + $sh.Height) -gt $limit) {
+      $sh.Top = [single]($limit - $sh.Height); $moved += $sh; $script:legLog += "s$k move '$($sh.Name)'"
+    }
+  }
+  # 2) hình chạm: thu nhỏ giữ tỷ lệ
+  foreach ($sh in $others) {
+    if ($sh.Type -eq 13) {
+      $lim = $limit
+      foreach ($m in $moved) { if ($m.Top -gt $sh.Top -and ($m.Left -lt $sh.Left + $sh.Width) -and ($m.Left + $m.Width -gt $sh.Left)) { $lim = [Math]::Min($lim, $m.Top - 2) } }
+      if ($sh.Top + $sh.Height -gt $lim) {
+        $cx = $sh.Left + $sh.Width / 2
+        $sh.LockAspectRatio = -1; $sh.Height = [single]($lim - $sh.Top); $sh.Left = [single]($cx - $sh.Width / 2)
+        $script:legLog += "s$k shrink pic h=$([int]$sh.Height)"
+      }
+    }
+  }
+  # 3) khối lớn (ô chữ, bảng) chạm: ô chữ thu chiều cao, bảng chỉ ghi lại để kiểm tra
+  foreach ($sh in $others) {
+    if ($sh.Type -eq 13 -or $moved -contains $sh -or $sh.Type -eq 9) { continue }
+    if ($sh.Top + $sh.Height -gt $limit) {
+      if ($sh.HasTable) { $script:legLog += "s$k TABLE overlap bottom=$([int]($sh.Top + $sh.Height)) limit=$([int]$limit)" }
+      elseif ($sh.Top -lt $limit - 24) { $sh.Height = [single]($limit - $sh.Top); $script:legLog += "s$k shrink box '$($sh.Name)'" }
+      else { $sh.Top = [single]($limit - $sh.Height); $script:legLog += "s$k move box '$($sh.Name)'" }
+    }
+  }
+}
+$script:legLog | ForEach-Object { "LEG: $_" }
+
 $last = $p.Slides($p.Slides.Count)
 $last.Shapes('Text 4').TextFrame.TextRange.Text = "Hà Nội, 12/2026"
 Set-Notes $last "Em xin cảm ơn cô và các bạn. Mời cô và các bạn đặt câu hỏi."
