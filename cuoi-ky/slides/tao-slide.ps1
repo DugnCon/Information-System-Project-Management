@@ -195,22 +195,20 @@ Set-Notes $s "HealthCare.gov là cổng của sàn bảo hiểm liên bang Mỹ,
 
 # ===== 2 =====
 $s = New-Content "Dòng thời gian và sự cố ra mắt"
-$d = @(@("Thời điểm", "Sự kiện"),
+Add-Pic $s "oig_hinh2.png" 32 104 600 203 | Out-Null
+Add-Cap $s 32 308 600 "Nguồn: OIG (2016), Figure 2 – đếm ngược đến ngày ra mắt, 7–10/2013" | Out-Null
+$d = @(@("Thời điểm", "Mốc trước và sau giai đoạn trong hình"),
   @("23/3/2010", "ACA được ký"),
   @("30/9/2011", "Ký hợp đồng FFM và Hub"),
-  @("Giữa 2012", "Dời hạn 1/7 sang 1/10/2013"),
-  @("30/7/2013", "Account Lite thất bại"),
-  @("27/9/2013", "ATO tạm cho FFM"),
-  @("1/10/2013", "Sập sau 2 giờ, 6 người chọn gói"),
-  @("1/12/2013", "Ổn định trên 90% thời gian"),
-  @("15/11/2014", "Kỳ 2 bắt đầu, không sập"))
-Add-Tbl $s 32 106 @(120, 348) 38 $d 16 @(7) @{ boldCol=1 } | Out-Null
+  @("Giữa 2012", "Dời hạn từ 1/7 sang 1/10/2013"),
+  @("1/12/2013", "Website ổn định trên 90% thời gian"))
+Add-Tbl $s 32 334 @(110, 490) 24 $d 14 @() @{ boldCol=1 } | Out-Null
 Add-Txt $s @(
-  "Từ lúc ký hợp đồng chính (9/2011) đến ngày ra mắt có 24 tháng; hạn đã được dời một lần vào giữa 2012.",
-  "Mùa hè 2013 đã có dấu hiệu: Account Lite thất bại, OIS tìm thấy 105 lỗi; FFM chỉ có ATO tạm 4 ngày trước ra mắt.",
+  "Hình của OIG cho thấy hai tháng cuối: Account Lite thất bại 30/7, CGI không demo được 20/8, ATO tạm 27/9, EIDM sập 29/9.",
+  "Phạm vi bị cắt ngay trong giai đoạn này: cuộc họp 20–23/8 bỏ bản tiếng Tây Ban Nha.",
   "Ngày 1/10/2013 có 250.000 người truy cập cùng lúc, gấp 5 lần dự kiến; cả ngày chỉ 6 người chọn được gói.",
-  "Hai tháng sau website mới ổn định; kỳ 2 (11/2014) không sập.") | Out-Null
-Set-Notes $s "Hợp đồng chính ký cuối 9/2011, hạn ra mắt dời một lần sang 1/10/2013. Mùa hè 2013 đã có dấu hiệu rõ: Account Lite thất bại với 105 lỗi, FFM chỉ có giấy phép vận hành tạm. Ngày ra mắt hệ thống sập sau 2 giờ, đến 1/12 mới ổn định. Phần sau trả lời vì sao các cảnh báo đó không làm thay đổi kế hoạch.
+  "Hai tháng sau website mới ổn định; kỳ 2 (11/2014) không sập.") 652 106 276 370 | Out-Null
+Set-Notes $s "Hình này lấy từ báo cáo OIG: hai tháng đếm ngược đến ngày ra mắt. Gần như mỗi tuần đều có một dấu hiệu xấu: Account Lite thất bại, nhà thầu không demo được, lo ngại về bảo mật, EIDM sập hai ngày trước ra mắt. Vậy mà ngày 29/9 Giám đốc CMS vẫn báo website sẵn sàng; ngày 1/10 hệ thống sập sau 2 giờ, đến 1/12 mới ổn định.
 Demo: mở quan-ly-du-an\healthcare_gov.mpp, View > Tracking Gantt."
 
 # ===== 3 =====
@@ -347,11 +345,13 @@ $d = @(@("Kịch bản (Solver)", "Kết quả"),
   @("Brooks + gối đầu", "Trễ 45 ngày"),
   @("Nén từ đầu + hạ tầng sớm", "Kịp: 24/8/2013"))
 Add-Tbl $s 32 314 @(318, 150) 32 $d 15 @(5) @{ center=@(2) } | Out-Null
+Add-Pic $s "oig_hinh1.png" 520 104 408 136 | Out-Null
+Add-Cap $s 520 242 408 "Nguồn: OIG (2016), Figure 1 – nhân sự CMS cho sàn liên bang, 7–8/2013" | Out-Null
 Add-Txt $s @(
-  "Cuối 7/2013 CMS thêm 60 người (51 → 111); số kênh trao đổi tăng 4,8 lần, từ 1.275 lên 6.105.",
-  "Bảng Solver: thêm người ở thời điểm đó vẫn trễ 15 ngày nếu người mới làm việc ngay, 58 ngày nếu tính hiệu ứng Brooks.",
-  "Chỉ nén từ đầu kèm ký hạ tầng sớm mới kịp hạn; lần thêm người muộn nhất còn kịp là khoảng 22/2/2013.") | Out-Null
-Set-Notes $s "Hai tháng trước ra mắt, CMS điều thêm 60 người. Số người tăng 117% nhưng số kênh trao đổi tăng gần 5 lần, đúng điều Brooks cảnh báo; những người giỏi kỹ thuật nhất như CTO, CIO lại không được huy động. Bảng Solver cho thấy kể cả coi người mới làm việc ngay vẫn trễ 15 ngày, tính đường cong học tập thì trễ 58 ngày.
+  "Hình của OIG: đội CMS tăng từ 51 lên 111 người trong 7–8/2013; số kênh trao đổi vì thế tăng 4,8 lần (1.275 → 6.105).",
+  "Bảng Solver: thêm người lúc đó vẫn trễ 15 ngày nếu người mới làm việc ngay, 58 ngày nếu tính hiệu ứng Brooks.",
+  "Lần thêm người muộn nhất còn kịp hạn là khoảng 22/2/2013.") 520 268 408 208 | Out-Null
+Set-Notes $s "Hình của OIG cho thấy hai tháng trước ra mắt, CMS điều thêm 39 người từ OIS và 21 người nơi khác, đội tăng từ 51 lên 111. Số người tăng 117% nhưng số kênh trao đổi tăng gần 5 lần, đúng điều Brooks cảnh báo; những người giỏi kỹ thuật nhất như CTO, CIO lại không được huy động. Bảng Solver cho thấy kể cả coi người mới làm việc ngay vẫn trễ 15 ngày, tính đường cong học tập thì trễ 58 ngày.
 Demo: excel\1-du-an-cua-ho.xlsx, sheet A26_KenhTruyenThong, rồi A25_NenTienDo: Data > Solver > Solve."
 
 # ===== 14 =====
@@ -368,14 +368,15 @@ Demo: excel\1-du-an-cua-ho.xlsx, sheet A27_CayQuyetDinh (đổi K để thử đ
 
 # ===== 15 =====
 $s = New-Content "Kết quả cho người dùng: sự cố dồn vào 2 tháng đầu"
-Add-Pic $s "dang_ky_theo_thoi_gian.png" 32 104 468 260 | Out-Null
-Add-Stat $s 32 372 228 66 "×17,1" "tốc độ sau 1/12" 22 | Out-Null
-Add-Stat $s 272 372 228 66 "5,4 triệu" "người, sàn liên bang" 22 | Out-Null
+Add-Pic $s "dang_ky_theo_thoi_gian.png" 32 104 468 226 | Out-Null
+Add-Pic $s "oig_hinh3.png" 32 340 468 91 | Out-Null
+Add-Cap $s 32 434 468 "Nguồn: OIG (2016), Figure 3 – % thời gian website hoạt động, 11/2013" | Out-Null
+Add-Pic $s "oig_hinh5.png" 520 104 408 157 | Out-Null
+Add-Cap $s 520 262 408 "Nguồn: OIG (2016), Figure 5 – so sánh kỳ đăng ký 1 và 2" | Out-Null
 Add-Txt $s @(
-  "Hai tháng đầu sàn liên bang chậm hơn sàn bang; sau khi sửa xong 1/12/2013, tốc độ chọn gói tăng 17,1 lần.",
-  "Đến 31/3/2014 có hơn 7,1 triệu người chọn gói trên mọi sàn, xấp xỉ dự báo 7 triệu của CBO.",
-  "Theo OIG, kỳ 1 đạt mục tiêu với 5,4 triệu người qua sàn liên bang; kỳ đăng ký 6 tháng là khoảng đệm mà ngày ra mắt không có.") | Out-Null
-Set-Notes $s "Nhìn số người chọn gói, sự cố dồn vào hai tháng đầu: sau khi website được sửa xong, tốc độ trên sàn liên bang tăng 17 lần. Kỳ đăng ký kéo dài 6 tháng chính là khoảng đệm mà ngày ra mắt không có. Theo OIG, kỳ 1 đạt mục tiêu; như vậy dự án thành công về kết quả nhưng không đạt về phạm vi, thời gian và chi phí.
+  "Website chạy 42% thời gian đầu 11/2013, lên 90% cuối tháng; sau đó tốc độ chọn gói trên sàn liên bang tăng 17,1 lần.",
+  "Kỳ 1 vẫn đạt mục tiêu với 5,4 triệu người; kỳ 2 ngày đầu có khoảng 60.000 đơn thành công, so với 6 ở kỳ 1.") 520 288 408 188 | Out-Null
+Set-Notes $s "Biểu đồ số người chọn gói cho thấy sự cố dồn vào hai tháng đầu. Hình 3 của OIG: đầu tháng 11/2013 website chỉ chạy 42% thời gian, cuối tháng lên 90%; sau khi sửa xong, tốc độ chọn gói trên sàn liên bang tăng 17 lần. Hình 5 so hai kỳ đăng ký: ngày đầu kỳ 2 có khoảng 60.000 đơn thành công thay vì 6. Theo OIG, kỳ 1 đạt mục tiêu; dự án thành công về kết quả nhưng không đạt về phạm vi, thời gian và chi phí.
 Demo: excel\1-du-an-cua-ho.xlsx, sheet A29_DangKy."
 
 # ===== 16 =====
@@ -434,12 +435,12 @@ $d = @(@("Quyết định", "Chịu trách nhiệm cuối (A)"),
   @("Kiểm thử đầu cuối", "Đơn vị tích hợp"),
   @("Ra mắt hay dừng", "Ban chỉ đạo"))
 Add-Tbl $s 32 276 @(220, 248) 36 $d 16 @() @{ boldCol=1 } | Out-Null
+Add-Pic $s "oig_hinh4.png" 520 104 408 202 | Out-Null
+Add-Cap $s 520 308 408 "Nguồn: OIG (2016), Figure 4 – trung tâm điều phối OECC, lập 9/2014" | Out-Null
 Add-Txt $s @(
-  "Sơ đồ là cơ cấu đề xuất từ 30/9/2011: Ban chỉ đạo, một chủ dự án, rồi PMO, đơn vị tích hợp và CCB họp 2 tuần/lần.",
-  "Mỗi vai trò lấp một chỗ trống OIG đã ghi: thực tế không có chủ dự án, đơn vị tích hợp chỉ được thuê ngày 24/10/2013.",
-  "Bảng RACI rút gọn cho thấy mỗi quyết định có đúng một người chịu trách nhiệm cuối cùng.",
-  "Trong mô hình, bỏ chủ dự án thì khả năng kịp hạn giảm từ 73,4% xuống 29,2%.") | Out-Null
-Set-Notes $s "Em đặt mình vào vị trí chủ dự án ngày 30/9/2011, cùng hạn và cùng ngân sách. Việc đầu tiên là lấp chỗ trống lớn nhất: có một chủ dự án được công bố, một đơn vị tích hợp ký cùng ngày với FFM và Hub, và CCB họp đều. Ma trận RACI bảo đảm mỗi quyết định có đúng một người chịu trách nhiệm cuối cùng.
+  "Cơ cấu đề xuất từ 30/9/2011: một chủ dự án, đơn vị tích hợp ký cùng FFM và Hub; mỗi quyết định có đúng một người chịu trách nhiệm.",
+  "Hình của OIG: sau sự cố CMS mới lập OECC làm đầu mối điều phối chung, đúng vai trò mà phương án đặt từ đầu.") 520 334 408 142 | Out-Null
+Set-Notes $s "Em đặt mình vào vị trí chủ dự án ngày 30/9/2011, cùng hạn và cùng ngân sách. Việc đầu tiên là lấp chỗ trống lớn nhất: có một chủ dự án được công bố, một đơn vị tích hợp ký cùng ngày với FFM và Hub, và CCB họp đều; RACI bảo đảm mỗi quyết định có đúng một người chịu trách nhiệm. Hình bên phải lấy từ OIG: đến 9/2014 CMS mới lập Trung tâm điều phối OECC để gom mọi luồng thông tin về một chỗ, tức là chính họ đã đi đến cách làm này sau sự cố. Trong mô hình, bỏ chủ dự án thì khả năng kịp hạn giảm từ 73,4% xuống 29,2%.
 Demo: excel\2-phuong-an-cua-minh.xlsx, sheet B2_DieuHanh và B3_RACI."
 
 # ===== 19 =====
@@ -569,7 +570,7 @@ $frame.Delete()
 # ---------- chú thích ký hiệu ở đáy từng slide ----------
 $LEG = @{
   1 = "EIDM: tài khoản, xác minh danh tính · FFM: sàn liên bang · Hub: trung chuyển dữ liệu · IRS, SSA: cơ quan thuế, an sinh xã hội"
-  2 = "ACA: Luật Chăm sóc sức khỏe hợp túi tiền · FFM: sàn liên bang · ATO: giấy phép vận hành (bảo mật) · OIS: văn phòng hệ thống thông tin của CMS · Account Lite: bản tạo tài khoản sớm"
+  2 = "ACA: Luật Chăm sóc sức khỏe hợp túi tiền · FFM: sàn liên bang · ATO: giấy phép vận hành · EIDM: tài khoản, xác minh danh tính · CuidadoDeSalud.gov: bản tiếng Tây Ban Nha · Account Lite: bản tạo tài khoản sớm"
   3 = "OIG: Văn phòng Tổng Thanh tra Bộ Y tế · ASPE: Văn phòng kế hoạch và đánh giá (Bộ Y tế) · PERT: ước lượng ba điểm · G1–G22: giả định của báo cáo · SPI(t) = ES/AT"
   4 = "CMS: Trung tâm Medicare và Medicaid · CEO: giám đốc điều hành dự án"
   5 = "WBS: cấu trúc phân rã công việc · FFM: sàn liên bang · SHOP: sàn cho doanh nghiệp nhỏ"
@@ -579,12 +580,12 @@ $LEG = @{
   9 = "FFM: sàn liên bang · CGI: nhà thầu FFM · MarkLogic: nền tảng cơ sở dữ liệu"
   10 = "CPI = EV/AC, SPI = EV/PV, < 1 là xấu · PV, EV, AC: giá trị kế hoạch, giá trị đạt được, chi thực tế"
   11 = "ATO: giấy phép vận hành · CCB: hội đồng kiểm soát thay đổi · IDIQ: hợp đồng khung · SOW: mô tả công việc · TDL: thư chỉ đạo kỹ thuật · OCIIO: tiền thân của CCIIO · CTO, CIO: lãnh đạo công nghệ"
-  13 = "Số kênh giữa n đầu mối = n(n − 1)/2 · Brooks: thêm người vào dự án đang trễ làm trễ thêm · gối đầu: làm song song các việc vốn tuần tự"
+  13 = "OIS: văn phòng hệ thống thông tin của CMS · Số kênh giữa n đầu mối = n(n − 1)/2 · Brooks: thêm người vào dự án đang trễ làm trễ thêm · gối đầu: làm song song các việc vốn tuần tự"
   14 = "EMV = Σ xác suất × kết quả, chọn phương án EMV lớn nhất"
   15 = "OIG: Văn phòng Tổng Thanh tra Bộ Y tế · QSSI: nhà thầu xây Hub, EIDM"
   16 = "OIG: Văn phòng Tổng Thanh tra Bộ Y tế"
   17 = "Điểm: trung bình 3 chỉ số đã chuẩn hóa về 0–1"
-  18 = "PMO: văn phòng quản lý dự án · CCB: hội đồng kiểm soát thay đổi · RACI: ma trận phân trách nhiệm, A là người chịu trách nhiệm cuối cùng"
+  18 = "OECC: trung tâm điều phối kỳ đăng ký · XOC: trung tâm vận hành kỹ thuật · PMO: văn phòng quản lý dự án · CCB: hội đồng kiểm soát thay đổi · RACI: ma trận phân trách nhiệm, A là người chịu trách nhiệm cuối cùng"
   19 = "SHOP: sàn cho doanh nghiệp nhỏ · Hub: trung chuyển dữ liệu · IRS, SSA: cơ quan thuế, an sinh xã hội · C4: biện pháp ra mắt hai đợt"
   20 = "C1–C6: sáu biện pháp đề xuất · Nếu bỏ: khả năng kịp hạn khi bỏ riêng biện pháp đó · P50: 50% khả năng xong trước ngày này"
   21 = "CPM: phương pháp đường găng · P73, P80: 73%, 80% khả năng xong trước ngày này"
