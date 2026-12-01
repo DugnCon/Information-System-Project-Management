@@ -188,8 +188,9 @@ Add-Stat $s 352 340 148 96 "36 bang" "dùng sàn" 22 | Out-Null
 Add-Txt $s @(
   "Hệ thống có ba khối: EIDM tạo tài khoản, FFM là lõi của sàn, Hub nối dữ liệu với IRS, SSA và cơ quan Medicaid bang.",
   "Sáu hợp đồng chính ước tính 464 triệu USD; hạn ra mắt 1/10/2013, ban đầu là 1/7/2013.",
-  "36 bang dùng sàn liên bang, trong khi năm 2010 lãnh đạo dự tính chỉ khoảng 8 bang.",
-  "OIG đánh giá dự án có rủi ro thất bại cao ngay từ đầu vì hạn cố định và phạm vi chưa rõ.") | Out-Null
+  "36 bang dùng sàn liên bang, trong khi năm 2010 lãnh đạo dự tính chỉ khoảng 8 bang.") 520 106 408 200 | Out-Null
+Add-Head $s 520 314 408 "Câu hỏi nghiên cứu" | Out-Null
+Add-Box $s 520 344 408 120 @{ size=16; space=6; text=@("1. Dự án lệch kế hoạch bao nhiêu?", "2. Lĩnh vực nào gây ra thất bại?", "3. Quản lý lại từ 2011 thì kịp hạn đến đâu?") } | Out-Null
 Set-Notes $s "HealthCare.gov là cổng của sàn bảo hiểm liên bang Mỹ, nơi người dân xem gói, được xét trợ cấp và mua bảo hiểm. Hệ thống có ba khối do CGI Federal và QSSI xây, phải nối với cơ quan thuế, an sinh xã hội và 36 bang, nhiều hơn hẳn con số khoảng 8 bang mà lãnh đạo nghĩ năm 2010. Vì vậy đây trước hết là một dự án tích hợp với hạn cố định."
 
 # ===== 2 =====
@@ -213,17 +214,17 @@ Set-Notes $s "Hợp đồng chính ký cuối 9/2011, hạn ra mắt dời một
 Demo: mở quan-ly-du-an\healthcare_gov.mpp, View > Tracking Gantt."
 
 # ===== 3 =====
-$s = New-Content "Câu hỏi nghiên cứu, dữ liệu và giả định"
-$qs = @("Câu hỏi 1:| dự án lệch kế hoạch bao nhiêu?", "Câu hỏi 2:| lĩnh vực nào gây ra thất bại?", "Câu hỏi 3:| quản lý lại từ 2011 thì kịp hạn bao nhiêu?")
-for ($i = 0; $i -lt 3; $i++) { Add-Box $s 32 (106 + $i * 60) 468 52 @{ shape='round'; fill=$LIGHT; line=$BORDER; anchor='m'; size=16; margin=8; text=$qs[$i] } | Out-Null }
-$chips = "Nguồn: OIG, ASPE", "Access: 18 bảng", "Excel: Solver, XLRisk", "MS Project: 2 lịch"
-for ($i = 0; $i -lt 4; $i++) { Add-Box $s (32 + ($i % 2) * 240) (300 + [Math]::Floor($i / 2) * 56) 228 46 @{ shape='round'; fill=$NAVY; anchor='m'; align='c'; bold=$true; color='FFFFFF'; size=16; margin=4; text=$chips[$i] } | Out-Null }
+$s = New-Content "Dữ liệu dự án"
 Add-Txt $s @(
-  "Dữ liệu chính là báo cáo OIG, dựa trên phỏng vấn 86 người và khoảng 2,5 triệu tài liệu nội bộ, cùng số liệu đăng ký của ASPE.",
-  "Số liệu lưu trong Access, mỗi dòng ghi trang nguồn; Excel tính toán, MS Project giữ lịch thực tế và lịch đề xuất.",
-  "OIG không công bố lịch chi tiết và chi tiêu theo tháng, nên 22 chỗ thiếu được đặt giả định G1–G22 và thử độ nhạy.") | Out-Null
-Set-Notes $s "Em đặt ba câu hỏi: lệch bao nhiêu, vì sao, và nếu làm lại thì được bao nhiêu. Dữ liệu chính là báo cáo của OIG, dựa trên phỏng vấn 86 người và khoảng 2,5 triệu tài liệu nội bộ; chỗ nào OIG không có số thì em đặt giả định và thử độ nhạy. Toàn bộ số liệu nằm trong Access, Excel tính, MS Project giữ lịch.
-Demo: mở Access du-lieu\healthcare_gov.accdb, rồi excel\1-du-an-cua-ho.xlsx (sheet A14_GiaDinh); sửa một ngày trong Access và bấm Data > Refresh All."
+  "Nguồn: báo cáo OIG 2016 của Tổng Thanh tra Bộ Y tế Mỹ (phỏng vấn 86 người) và báo cáo đăng ký của ASPE 11/2013–5/2014.",
+  "Gồm 70 mốc thời gian, 42 công việc, 6 hợp đồng, 7 kỳ số đăng ký, 16 rủi ro, 50 phát hiện OIG và tham số PERT; chỗ nguồn không có dùng giả định G1–G22.",
+  "Access lưu 18 bảng, mỗi dòng ghi trang nguồn; Excel kết nối để tính; MS Project lập lịch.") 32 106 286 372 | Out-Null
+Add-Pic $s "chup_access.png" 332 120 596 120 | Out-Null
+Add-Cap $s 332 214 596 "(a) Access: vài dòng đầu bảng MocThoiGian, mỗi dòng có nguồn và trang OIG" | Out-Null
+Add-Pic $s "chup_excel.png" 332 262 596 140 | Out-Null
+Add-Cap $s 332 382 596 "(b) Excel: vài dòng đầu sheet A16_SPIt, SPI(t) = ES/AT" | Out-Null
+Set-Notes $s "Dữ liệu của dự án lấy từ báo cáo tình huống của OIG, dựa trên phỏng vấn 86 người và khoảng 2,5 triệu tài liệu nội bộ, cùng các báo cáo đăng ký của ASPE. Mọi con số được nhập vào Access, mỗi dòng ghi trang nguồn, như bảng mốc thời gian trong hình. Excel kết nối với Access để tính; ví dụ sheet SPI(t) lấy ngày kế hoạch và ngày thực tế từ bảng công việc. Chỗ OIG không có số thì em đặt giả định G1–G22 và thử độ nhạy.
+Demo: mở Access du-lieu\healthcare_gov.accdb, mở bảng MocThoiGian; rồi excel\1-du-an-cua-ho.xlsx, sửa một ngày trong Access và bấm Data > Refresh All."
 
 $script:sec = "II. Phân tích dự án của họ"
 # ===== 4 =====
@@ -569,7 +570,7 @@ $frame.Delete()
 $LEG = @{
   1 = "EIDM: tài khoản, xác minh danh tính · FFM: sàn liên bang · Hub: trung chuyển dữ liệu · IRS, SSA: cơ quan thuế, an sinh xã hội"
   2 = "ACA: Luật Chăm sóc sức khỏe hợp túi tiền · FFM: sàn liên bang · ATO: giấy phép vận hành (bảo mật) · OIS: văn phòng hệ thống thông tin của CMS · Account Lite: bản tạo tài khoản sớm"
-  3 = "OIG: Văn phòng Tổng Thanh tra Bộ Y tế · ASPE: Văn phòng kế hoạch và đánh giá · G1–G22: giả định của báo cáo"
+  3 = "OIG: Văn phòng Tổng Thanh tra Bộ Y tế · ASPE: Văn phòng kế hoạch và đánh giá (Bộ Y tế) · PERT: ước lượng ba điểm · G1–G22: giả định của báo cáo · SPI(t) = ES/AT"
   4 = "CMS: Trung tâm Medicare và Medicaid · CEO: giám đốc điều hành dự án"
   5 = "WBS: cấu trúc phân rã công việc · FFM: sàn liên bang · SHOP: sàn cho doanh nghiệp nhỏ"
   6 = "Điểm rủi ro S = P × I (thang 1–5), từ 15 trở lên là cao"
