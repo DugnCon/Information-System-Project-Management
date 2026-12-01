@@ -12,8 +12,10 @@
 
 ## Access
 
-18 bảng, mỗi bảng có khóa chính và cột `Nguon` (ví dụ `OIG tr.42`, `ASPE 3/2014 tr.3`, `G9`):
-`MocThoiGian`, `HopDong`, `DangKy`, `RuiRo`, `BenLienQuan`, `CongViecWBS`, `PhatHienOIG`, `HoatDongPERT`, `SuKienRuiRo`, `BienPhap`, `GiaDinh`, `ThamSo`, `CayQuyetDinh`, `NenTienDo`, `NguonLuc`, `LichDeXuat`, `TaiLieuThamChieu`, `BaiTrichDan`.
+10 bảng, chỉ chứa dữ liệu dự án lấy từ nguồn (OIG, ASPE, Crossref/OpenAlex) và đánh giá của báo cáo; mỗi bảng có khóa chính và một cột `Nguon` (ví dụ `OIG tr.42`, `ASPE 3/2014 tr.3`):
+`MocThoiGian`, `HopDong`, `DangKy`, `RuiRo`, `BenLienQuan`, `CongViecWBS`, `PhatHienOIG`, `NguonLuc`, `TaiLieuThamChieu`, `BaiTrichDan`.
+
+Tham số mô hình (`GiaDinh`, `ThamSo`, `HoatDongPERT`, `SuKienRuiRo`, `BienPhap`, `CayQuyetDinh`, `NenTienDo`, `LichDeXuat`) không phải dữ liệu dự án nên không lưu ở Access mà nhập tay ở các sheet `TS_` trong Excel.
 
 ## Excel
 
@@ -29,6 +31,7 @@ Mỗi tệp có:
 - `Huong dan`: các bước dùng tệp.
 - `Kiem tra`: số của báo cáo trong tệp đó so với số tính được.
 - `DL_`: bảng nạp từ Access qua kết nối `Access_<Bảng>` của chính tệp đó.
+- `TS_`: bảng tham số mô hình nhập tay (ô vàng), tên bảng `tbl<Bảng>` giữ như cũ. Tệp 1: `TS_GiaDinh`, `TS_HoatDongPERT`, `TS_SuKienRuiRo`, `TS_BienPhap`, `TS_ThamSo`, `TS_CayQuyetDinh`, `TS_NenTienDo`; tệp 2: `TS_HoatDongPERT`, `TS_SuKienRuiRo`, `TS_BienPhap`, `TS_ThamSo`, `TS_CayQuyetDinh`, `TS_LichDeXuat`; tệp 3: `TS_ThamSo`. Mỗi tệp giữ bản riêng, sửa tham số thì sửa ở từng tệp.
 
 Không tệp nào liên kết công thức sang tệp khác. Dòng 1–2 của mỗi sheet tính ghi "Dữ liệu: ..." và "Dùng cho: Bảng/Hình ...". Ô vàng nhạt là số nhập tay.
 

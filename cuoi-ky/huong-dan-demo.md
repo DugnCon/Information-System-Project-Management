@@ -2,18 +2,18 @@
 
 Access lưu dữ liệu, Excel tính. Đường dẫn tính từ `cuoi-ky/`.
 
-- DB: `du-lieu/healthcare_gov.accdb` (18 bảng).
+- DB: `du-lieu/healthcare_gov.accdb` (10 bảng dữ liệu dự án: `MocThoiGian`, `HopDong`, `DangKy`, `RuiRo`, `BenLienQuan`, `CongViecWBS`, `PhatHienOIG`, `NguonLuc`, `TaiLieuThamChieu`, `BaiTrichDan`).
 - T1: `excel/1-du-an-cua-ho.xlsx` (dự án của họ, sheet `A…`, chương 1–3).
 - T2: `excel/2-phuong-an-cua-minh.xlsx` (phương án đề xuất, sheet `B…`, Monte Carlo, XLRisk, chương 4).
 - T3: `excel/3-tai-lieu.xlsx` (tài liệu, sheet `C…`).
 - Mỗi tệp có `Muc luc`, `Huong dan`, `Kiem tra` riêng và kết nối riêng tới DB; không tệp nào liên kết sang tệp khác.
 - MPP gốc: `quan-ly-du-an/healthcare_gov.mpp`. MPP đề xuất: `quan-ly-du-an/ke_hoach_de_xuat.mpp`.
 
-Luồng dữ liệu: bảng DB → kết nối `Access_<Bảng>` → bảng ở sheet `DL_<Bảng>` → sheet tính. Sửa số trong DB, về tệp Excel bấm Data > Refresh All. Ô vàng là số nhập tay. Sau khi thử, trả lại số cũ và đóng tệp bằng "Don't Save".
+Luồng dữ liệu: bảng DB → kết nối `Access_<Bảng>` → bảng ở sheet `DL_<Bảng>` → sheet tính. Sửa số trong DB, về tệp Excel bấm Data > Refresh All. Tham số mô hình (`GiaDinh`, `ThamSo`, `HoatDongPERT`, `SuKienRuiRo`, `BienPhap`, `CayQuyetDinh`, `NenTienDo`, `LichDeXuat`) không ở DB mà ở sheet `TS_<Bảng>` của từng tệp Excel: "Đổi `ThamSo.EVpt`" nghĩa là sửa cột `GiaTri` dòng `EVpt` ở sheet `TS_ThamSo`, không cần Refresh. Ô vàng là số nhập tay. Sau khi thử, trả lại số cũ và đóng tệp bằng "Don't Save".
 
 ## 1. Bảng, hình và sheet
 
-| Bảng / Hình | Sheet (A: T1, B: T2, C: T3) | Bảng DB | Thử khi demo |
+| Bảng / Hình | Sheet (A: T1, B: T2, C: T3) | Bảng DB hoặc `TS_` | Thử khi demo |
 |---|---|---|---|
 | Bảng 1.2 | `A1_MocThoiGian` | `MocThoiGian` | |
 | Bảng 2.1 | `A2_DieuLe` | - | |
@@ -68,7 +68,7 @@ Bảng 1.1, 4.13, 4.14 là văn bản, không có sheet. Hình 3.1--3.3, 3.5, 3.
 
 ## 3. Kịch bản 5–7 phút
 
-1. Mở DB (18 bảng, cột `Nguon`) và T1 (`Muc luc`).
+1. Mở DB (10 bảng, cột `Nguon`) và T1 (`Muc luc`).
 2. MPP gốc, Tracking Gantt: ra mắt đúng ngày nhưng các mốc trễ.
 3. Sửa DB: bảng `CongViecWBS`, WBS 6.2, `BatDauThucTe` 01/12/2013 → 15/01/2014. T1: Refresh All, `A16_SPIt` H4 từ 0,92 xuống 0,87, `A13_Dashboard` đổi theo, `Kiem tra` báo LỆCH. Trả lại ngày cũ, Refresh All.
 4. `A18_MonteCarloGoc`: P(kịp hạn) < 0,01%, P80 20/5/2014.
