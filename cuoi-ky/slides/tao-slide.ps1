@@ -139,7 +139,7 @@ $keep = 'Shape 0', 'Text 1', 'Shape 2', 'Shape 3', 'Text 4'
 for ($i = $frame.Shapes.Count; $i -ge 1; $i--) { if ($keep -notcontains $frame.Shapes($i).Name) { $frame.Shapes($i).Delete() } }
 
 
-$TOTAL = 25
+$TOTAL = 27
 $script:n = 0
 function New-Content([string]$title) {
   $s = $frame.Duplicate().Item(1)
@@ -228,6 +228,44 @@ Add-Tbl $s 32 236 @(100, 500, 296) 38 $d 16 @() @{ boldCol=1 } | Out-Null
 Add-Concl $s 32 440 896 60 "số nguồn và số giả định tách riêng; kết luận chính giữ nguyên khi đổi giả định" | Out-Null
 Set-Notes $s "Em đặt ba câu hỏi: dự án lệch kế hoạch bao nhiêu, lĩnh vực kiến thức nào góp nhiều nhất vào thất bại, và nếu quản lý lại từ 2011 thì khả năng kịp hạn tăng bao nhiêu. Số liệu lấy từ OIG và ASPE, lưu trong Access, mỗi dòng ghi trang nguồn; Excel kết nối Access để tính, MS Project giữ lịch thực tế và lịch đề xuất. Chỗ nguồn không có số thì đặt giả định G1–G22 và kiểm tra độ nhạy.
 Demo: mở Access du-lieu\healthcare_gov.accdb, rồi excel\1-du-an-cua-ho.xlsx (sheet A14_GiaDinh); sửa một ngày trong Access và bấm Data > Refresh All."
+
+# ===== I.4 Các đại lượng =====
+$s = New-Content "Các đại lượng dùng trong phân tích"
+$d = @(@("Ký hiệu", "Cách tính", "Đọc thế nào"),
+  @("SPI(t)", "ES / AT", "< 1 là chậm; 0,63 → cần 1,6 lần thời gian"),
+  @("CPI", "EV / AC", "< 1 là vượt chi; 0,48 → 1 USD thu 0,48 USD"),
+  @("PV · EV · AC", "triệu USD", "kế hoạch · giá trị đạt được · chi thực tế"),
+  @("BAC · EAC", "triệu USD", "ngân sách · dự báo khi làm xong"),
+  @("CPM: ES, EF, TF", "TF = LS − ES", "TF (dự trữ) = 0 là đường găng"),
+  @("PERT (a; m; b)", "ba ước lượng", "lạc quan · khả dĩ nhất · bi quan"),
+  @("P50 · P80", "từ Monte Carlo", "50% · 80% khả năng xong trước ngày này"),
+  @("EMV", "Σ xác suất × kết quả", "chọn phương án có EMV lớn nhất"),
+  @("S", "P × I (thang 1–5)", "điểm rủi ro; từ 15 trở lên là cao"),
+  @("K(n)", "n(n − 1) / 2", "số kênh trao đổi giữa n đầu mối"),
+  @("ρ (Spearman)", "tương quan hạng", "hoạt động ảnh hưởng mạnh tới ngày xong"))
+Add-Tbl $s 32 104 @(190, 230, 476) 33 $d 16 @() @{ boldCol=1 } | Out-Null
+Set-Notes $s "Trước khi vào phân tích, em tóm tắt các đại lượng sẽ dùng. SPI(t) và CPI nhỏ hơn 1 nghĩa là chậm tiến độ và vượt chi; P50, P80 là ngày mà dự án có 50% và 80% khả năng xong trước đó. EMV dùng để chọn phương án ra mắt, S = P × I để xếp mức rủi ro, còn K(n) cho số kênh trao đổi khi số người tăng."
+
+# ===== I.5 Từ viết tắt =====
+$s = New-Content "Từ viết tắt"
+$ab = @(
+  @("ACA", "Luật Chăm sóc sức khỏe hợp túi tiền"), @("CMS", "Trung tâm Medicare và Medicaid"),
+  @("HHS", "Bộ Y tế và Dịch vụ Nhân sinh"), @("OIG", "Văn phòng Tổng Thanh tra Bộ Y tế"),
+  @("ASPE", "Văn phòng kế hoạch và đánh giá"), @("CBO", "Văn phòng Ngân sách Quốc hội"),
+  @("CCIIO", "Bộ phận chính sách sàn bảo hiểm"), @("OIS", "Văn phòng hệ thống thông tin"),
+  @("FFM", "Sàn bảo hiểm liên bang"), @("SBM", "Sàn do bang vận hành"),
+  @("EIDM", "Tài khoản, xác minh danh tính"), @("Hub", "Trung chuyển dữ liệu liên cơ quan"),
+  @("SHOP", "Sàn cho doanh nghiệp nhỏ"), @("ATO", "Giấy phép vận hành (bảo mật)"),
+  @("WBS", "Cấu trúc phân rã công việc"), @("RACI", "Ma trận phân trách nhiệm"),
+  @("CCB", "Hội đồng kiểm soát thay đổi"), @("PMO", "Văn phòng quản lý dự án"),
+  @("COR", "Người đại diện chỉ đạo hợp đồng"), @("CPM", "Phương pháp đường găng"),
+  @("PERT", "Ước lượng ba điểm"), @("EVM", "Quản lý giá trị thu được"),
+  @("EMV", "Giá trị tiền tệ kỳ vọng"))
+$t1 = @(,@("Viết tắt", "Nghĩa")) + $ab[0..11]
+$t2 = @(,@("Viết tắt", "Nghĩa")) + $ab[12..22]
+Add-Tbl $s 32 104 @(100, 340) 30 $t1 16 @() @{ boldCol=1 } | Out-Null
+Add-Tbl $s 488 104 @(100, 340) 30 $t2 16 @() @{ boldCol=1 } | Out-Null
+Set-Notes $s "Đây là các từ viết tắt xuất hiện trong slide. Nhóm đầu là các cơ quan và thành phần hệ thống: CMS là đơn vị thực hiện, OIG là nơi viết báo cáo tình huống, FFM, EIDM và Hub là ba khối chính. Nhóm sau là các công cụ quản lý dự án sẽ dùng trong phân tích và phương án."
 
 $script:sec = "II. Phân tích dự án của họ"
 
