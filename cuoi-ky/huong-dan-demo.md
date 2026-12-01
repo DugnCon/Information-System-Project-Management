@@ -27,7 +27,7 @@ Luồng dữ liệu: bảng DB → kết nối `Access_<Bảng>` → bảng ở 
 | Hình 3.1 | `A16_SPIt` | `CongViecWBS` | Xem mục 2 |
 | Bảng 3.2 | `B5_MC_DauVao`, `A17_CPM` | `HoatDongPERT` | Đổi `m` của F từ 10,5 xuống 9 |
 | Bảng 3.3 | `B5_MC_DauVao` | `SuKienRuiRo` | |
-| Hình 3.2 | `A18_MonteCarloGoc` | - (kết quả XLRisk) | |
+| Hình 3.2 | `A18_MonteCarloGoc`, `B5_XLRisk_DonGian` | - (kết quả XLRisk) | |
 | Hình 3.3 | `A8_ChiPhi` | `HopDong` | |
 | Bảng 3.4 | `A19_EVM` | `ThamSo`, `HopDong` | Đổi `ThamSo.ACpt` |
 | Hình 3.4 | `A23_XuongCa` (dữ liệu `A22_NguyenNhanOIG`) | `PhatHienOIG` | |
@@ -41,7 +41,8 @@ Luồng dữ liệu: bảng DB → kết nối `Access_<Bảng>` → bảng ở 
 | Bảng 4.2 | `B3_RACI` | - | Đổi C6 từ A sang R: ô kết luận báo Lỗi |
 | Bảng 4.3 | `B4_PhamVi2Dot` | - | |
 | Bảng 4.4 | `B6_MC_BienPhap`, `B7_MC_KichBan` | `BienPhap` | |
-| Bảng 4.5, 4.6, Hình 4.1 | `B10_MC_KetQua`, `B11_MC_TongHop`, `B12_MC_BieuDo` | qua mô hình | Chạy XLRisk |
+| Bảng 4.5, Hình 4.1 | `B5_XLRisk_DonGian`, `B5b_KetQua_XLRisk` | `HoatDongPERT`, `SuKienRuiRo`, `BienPhap` | Chạy XLRisk (mục 2) |
+| Bảng 4.5, 4.6, Hình 4.1 | `B10_MC_KetQua`, `B11_MC_TongHop`, `B12_MC_BieuDo` | qua mô hình | |
 | Bảng 4.7, Hình 4.2 | `A17_CPM`, `B15_Lich`; MPP đề xuất | `BienPhap`, `LichDeXuat` | |
 | Bảng 4.8 | `B16_DuPhong` | `HopDong`, `ThamSo` | Đổi `ThamSo.DuPhongQL` |
 | Bảng 4.9 | `B17_NguongEVM` | `ThamSo`, `CongViecWBS` | Đổi `ThamSo.NguongDo` |
@@ -57,7 +58,7 @@ Bảng 1.1, 4.13, 4.14 là văn bản, không có sheet. Hình 3.1--3.3, 3.5, 3.
 ## 2. Công cụ
 
 - **Refresh All:** PT, Data > Refresh All (Ctrl+Alt+F5).
-- **XLRisk:** tab XLRisk > Simulate. Khi demo đặt Iterations = 1.000 ở sheet `XLRisk`; kết quả chính thức 20.000 lần ở `B10_MC_KetQua`, `B11_MC_TongHop`. Không lưu tệp sau khi chạy thử.
+- **XLRisk:** mô hình chạy bằng Simulate là sheet `B5_XLRisk_DonGian` (ô cam = hàm Risk, ô xanh = 4 đầu ra). Khi demo đặt Iterations = 1.000 (ô trên ribbon XLRisk); bản lưu 2.000 lần ở `B5b_KetQua_XLRisk` (số báo cáo 20.000 lần ở `B10_MC_KetQua`). `B8`/`B9` là mô hình cũ đã tắt XLRisk, số liệu độ nhạy (Bảng 4.6) lưu ở `B11_MC_TongHop`. Không lưu tệp sau khi chạy thử.
 - **Solver:** sheet `A25_NenTienDo`, Data > Solver > Solve (Simplex LP).
 - **Goal Seek:** sheet `B20_QuyetDinhCong3`, Set cell G27 = 0, By changing B14 (p* ≈ 0,066).
 - **MS Project:** MPP gốc: View > Tracking Gantt. MPP đề xuất: view "Gantt đề xuất", Format > Critical Tasks.
@@ -69,7 +70,7 @@ Bảng 1.1, 4.13, 4.14 là văn bản, không có sheet. Hình 3.1--3.3, 3.5, 3.
 3. Sửa DB: bảng `CongViecWBS`, WBS 6.2, `BatDauThucTe` 01/12/2013 → 15/01/2014. PT: Refresh All, `A16_SPIt` H4 từ 0,92 xuống 0,87, `A13_Dashboard` đổi theo, `Kiem tra` báo LỆCH. Trả lại ngày cũ, Refresh All.
 4. `A18_MonteCarloGoc`: P(kịp hạn) < 0,01%, P80 20/5/2014.
 5. `A25_NenTienDo` (Solver), `A26_KenhTruyenThong`, `A27_CayQuyetDinh`.
-6. Phần B: `B2_DieuHanh`, `B3_RACI`, `B4_PhamVi2Dot`, `B7_MC_KichBan`; `B11_MC_TongHop`: P(kịp hạn) đề xuất 73,4%.
+6. Phần B: `B2_DieuHanh`, `B3_RACI`, `B4_PhamVi2Dot`. Monte Carlo: mở `B5_XLRisk_DonGian`, chỉ ô cam (vd. B28 `=RiskPert(E9,F9,G9)`, B39 `=RiskBernoulli(D21)`), đặt Iterations = 1000 trên ribbon XLRisk, bấm Simulate (khoảng 30 giây). Sheet `Risk Results n` mới mở ra: xem histogram "Output Distributions" và bảng Simulation Statistics, Mean của "Kịp hạn gốc" ≈ 0, của "Kịp hạn đề xuất" ≈ 0,73 = P(kịp hạn). So với mục 5 của `B5_XLRisk_DonGian` (bản lưu 2.000 lần: 73,6%; báo cáo 20.000 lần: 73,4%). Xóa sheet `Risk Results n` hoặc đóng không lưu.
 7. MPP đề xuất: đường găng, đệm 73 ngày, ba cổng. `B16_DuPhong`: 529,9 triệu USD.
 8. `B18_CongGoNoGo`, `B20_QuyetDinhCong3` (Goal Seek), `B21_DashboardDeXuat` (đổi ngày trạng thái).
 9. `B22_SoSanh` và `Kiem tra` (B3 = 59/59).
