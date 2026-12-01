@@ -6,6 +6,7 @@
 - `data/`: dữ liệu gõ lại từ nguồn (CSV).
 - `du-lieu/healthcare_gov.accdb`: Access, nơi lưu dữ liệu.
 - `excel/`: Excel, nơi tính toán, ba tệp (xem mục Excel).
+- `excel/google-sheets/`: bản để đăng Google Sheets của ba tệp trên; số liệu đã chuyển thành giá trị, mô phỏng và Solver chạy ở bản Excel.
 - `quan-ly-du-an/`: lịch MS Project `healthcare_gov.mpp` (thực tế) và `ke_hoach_de_xuat.mpp` (đề xuất).
 - `ket-qua/hinh/`: hình trong báo cáo.
 - `report/`: mã LaTeX của báo cáo.

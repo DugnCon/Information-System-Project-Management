@@ -216,12 +216,12 @@ $s = New-Content "Dữ liệu dự án"
 Add-Txt $s @(
   "Nguồn: báo cáo OIG 2016 của Tổng Thanh tra Bộ Y tế Mỹ (phỏng vấn 86 người) và báo cáo đăng ký của ASPE 11/2013–5/2014.",
   "Gồm 70 mốc thời gian, 42 công việc, 6 hợp đồng, 7 kỳ số đăng ký, 16 rủi ro, 50 phát hiện OIG và tham số PERT; chỗ nguồn không có dùng giả định G1–G22.",
-  "Access lưu 18 bảng, mỗi dòng ghi trang nguồn; Excel kết nối để tính; MS Project lập lịch.") 32 106 286 372 | Out-Null
+  "Access lưu 10 bảng dữ liệu dự án, mỗi dòng ghi trang nguồn; tham số mô hình và giả định nằm ở các sheet TS_ trong Excel; MS Project lập lịch.") 32 106 286 372 | Out-Null
 Add-Pic $s "chup_access.png" 332 120 596 120 | Out-Null
-Add-Cap $s 332 214 596 "(a) Access: vài dòng đầu bảng MocThoiGian, mỗi dòng có nguồn và trang OIG" | Out-Null
-Add-Pic $s "chup_excel.png" 332 262 596 140 | Out-Null
-Add-Cap $s 332 382 596 "(b) Excel: vài dòng đầu sheet A16_SPIt, SPI(t) = ES/AT" | Out-Null
-Set-Notes $s "Dữ liệu của dự án lấy từ báo cáo tình huống của OIG, dựa trên phỏng vấn 86 người và khoảng 2,5 triệu tài liệu nội bộ, cùng các báo cáo đăng ký của ASPE. Mọi con số được nhập vào Access, mỗi dòng ghi trang nguồn, như bảng mốc thời gian trong hình. Excel kết nối với Access để tính; ví dụ sheet SPI(t) lấy ngày kế hoạch và ngày thực tế từ bảng công việc. Chỗ OIG không có số thì em đặt giả định G1–G22 và thử độ nhạy.
+Add-Cap $s 332 234 596 "(a) Access: vài dòng đầu bảng MocThoiGian (ngày, sự kiện, nguồn – trang OIG)" | Out-Null
+Add-Pic $s "chup_excel.png" 332 274 596 140 | Out-Null
+Add-Cap $s 332 394 596 "(b) Excel: vài dòng đầu sheet A16_SPIt, SPI(t) = ES/AT" | Out-Null
+Set-Notes $s "Dữ liệu của dự án lấy từ báo cáo tình huống của OIG, dựa trên phỏng vấn 86 người và khoảng 2,5 triệu tài liệu nội bộ, cùng các báo cáo đăng ký của ASPE. Dữ liệu dự án nằm trong 10 bảng Access, mỗi dòng ghi trang nguồn, như bảng mốc thời gian trong hình; tham số mô hình và giả định để riêng ở các sheet TS_ trong Excel. Excel kết nối với Access để tính; ví dụ sheet SPI(t) lấy ngày kế hoạch và ngày thực tế từ bảng công việc. Chỗ OIG không có số thì em đặt giả định G1–G22 và thử độ nhạy.
 Demo: mở Access du-lieu\healthcare_gov.accdb, mở bảng MocThoiGian; rồi excel\1-du-an-cua-ho.xlsx, sửa một ngày trong Access và bấm Data > Refresh All."
 
 $script:sec = "II. Phân tích dự án của họ"
