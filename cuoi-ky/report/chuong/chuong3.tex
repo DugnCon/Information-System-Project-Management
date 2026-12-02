@@ -19,7 +19,7 @@ Dữ liệu gồm 70 mốc thời gian 2010--2015 từ OIG~\cite{oig2016}, giá 
 \textbf{Mã} & \textbf{Giả định} & \textbf{Lý do} & \textbf{Kiểm tra độ nhạy} \\
 \midrule
 \endhead
-G1--G3 & Kế hoạch: chốt yêu cầu 31/12/2012; xong FFM 30/6/2013; kiểm thử đầu cuối 1/7--20/9/2013 & Nguồn không ghi; để lại khoảng 3 tháng kiểm thử (OIG tr.~27) & Chỉ dùng cho độ trễ, SPI($t$) \\
+G1--G3 & Kế hoạch: chốt yêu cầu 31/12/2012; xong FFM 30/6/2013; kiểm thử đầu cuối 1/7--20/9/2013 & OIG không ghi; để lại khoảng 3 tháng kiểm thử (OIG tr.~27). Kế hoạch gốc 9/2011 theo GAO còn sớm hơn: thiết kế chi tiết xong 6/2012, sẵn sàng vận hành 3/2013~\cite{gao14694} & Chỉ dùng cho độ trễ, SPI($t$); độ trễ tính theo G1--G3 là ước lượng thận trọng \\
 G4 & ATO đầy đủ cho FFM trước ra mắt & EIDM, Hub đều có ATO 3 năm (tr.~29) & SPI($t$) mốc ATO \\
 G5 & PV: 464 triệu USD chi theo đường S Beta(2,2) trong 10/2011--3/2014 & Nguồn chỉ có tổng ước tính & Đường tuyến tính \\
 G6, G7 & EV tại 1/10/2013 = 60\% phạm vi; AC = 70\% của 824 triệu USD & Ra mắt với phạm vi tối thiểu; phần còn lại chi cho sửa lỗi (tr.~26--27, 43) & EV 50--70\%; AC 60--80\% \\
@@ -28,11 +28,11 @@ G10 & Xác suất, tác động 3 sự kiện rủi ro & Theo cảnh báo trong 
 G11 & Hiệu quả 6 biện pháp C1--C6 & Suy từ bài học OIG & Hiệu quả 75\%, 50\% \\
 G12 & Điểm $P$, $I$ của rủi ro; quyền lực, quan tâm & Đánh giá định tính từ mô tả OIG & Không định lượng \\
 G13 & $R = 207 - 58 - 28 = 121$ triệu USD; $B = 824/30 \approx 27{,}5$ triệu USD/tháng & Suy từ số nguồn (tr.~42, 79) & $\times 0{,}5$; $\times 1{,}5$ \\
-G14 & Chi phí uy tín của một lần sập $K = 100$ triệu USD; lùi hạn tốn $0{,}5K$ & Không đo được; đặt cùng bậc với $R$ & $K = 0$; $K = 300$ \\
+G14 & Chi phí uy tín của một lần sập $K = 100$ triệu USD; lùi hạn tốn $0{,}5K$ & Không đo được; đặt cùng bậc với $R$ và hợp đồng thay thế của Accenture (91 triệu USD, 1/2014)~\cite{gao14694} & $K = 0$; $K = 300$ \\
 G15, G16 & P(sập $|$ ra mắt đầy đủ) $= 0{,}8$; ra mắt theo giai đoạn: $p_b = 0{,}5p$, hậu quả 50\%, chắc chắn mất $0{,}5B$; lùi 2 tháng: $p_c = 0{,}5p$, nếu vẫn sập thì $R$ và $T$ tính 50\% & Chưa kiểm thử đầu cuối, kiểm thử tải không đạt (tr.~27, 29) & Quét $p$; $p_b = p$ \\
-G17, G18 & Nén tối đa 25\% và chi phí nén; người mới đạt 50\% năng suất, tháng đầu năng lực 0,8; chồng lấn G tối đa 1 tháng, làm lại 0,3 tháng/tháng & Schwalbe chương 6, 10; ``đường cong học tập'' (tr.~25) & Kịch bản lý tưởng; có/không thực hiện gối đầu \\
+G17, G18 & Nén tối đa 25\% và chi phí nén; người mới đạt 50\% năng suất, tháng đầu năng lực 0,8; chồng lấn G tối đa 1 tháng, làm lại 0,3 tháng/tháng & Nén không quá 25\% theo mức thấp nhất 75\% lịch danh định của COCOMO~II~\cite{boehm2000}; luật Brooks (Schwalbe chương 10); ``đường cong học tập'' (tr.~25); mức 50\%, 0,8 và 0,3 là giả định của báo cáo & Kịch bản lý tưởng; có/không thực hiện gối đầu \\
 G19, G20 & Mã hóa 50 phát hiện OIG theo nhóm, lĩnh vực; điểm tổng hợp 3 chỉ số, trọng số bằng nhau & Đánh giá của báo cáo & Borda; bỏ từng chỉ số \\
-G21, G22 & Dự phòng quản lý 5\% BAC; ngưỡng SPI($t$) vàng 0,95, đỏ 0,90; mục tiêu, ngưỡng của bảng điều khiển (Hình~\ref{fig:dashboard}) & Thông lệ, không có số của CMS & Không \\
+G21, G22 & Dự phòng quản lý 5\% BAC; ngưỡng SPI($t$) vàng 0,95, đỏ 0,90; mục tiêu, ngưỡng của bảng điều khiển (Hình~\ref{fig:dashboard}) & GAO: dự phòng quản lý thường 5--10\%~\cite{gao2020cost}; dự phòng tiến độ lấy từ P80 trừ ngày kết thúc tất định~\cite{gao2016lich}; dải $\pm 10\%$ cho SPI~\cite{gao2020cost} & Không \\
 \bottomrule
 \end{longtable}}
 
