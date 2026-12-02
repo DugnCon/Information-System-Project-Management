@@ -3,7 +3,6 @@
 ## Thư mục
 
 - `nguon/`: tài liệu gốc (OIG OEI-06-14-00350, báo cáo ASPE) và `du_kien.md`.
-- `data/`: dữ liệu gõ lại từ nguồn (CSV).
 - `du-lieu/healthcare_gov.accdb`: Access, nơi lưu dữ liệu.
 - `excel/`: Excel, nơi tính toán, ba tệp (xem mục Excel).
 - `excel/google-sheets/`: bản để đăng Google Sheets của ba tệp trên; số liệu đã chuyển thành giá trị, mô phỏng và Solver chạy ở bản Excel.
