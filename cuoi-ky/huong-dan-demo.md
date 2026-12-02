@@ -61,7 +61,8 @@ Bảng 1.1, 3.6, 3.7, 4.1, 4.14, 4.16 là văn bản, không có sheet. Hình 1.
 ## 2. Công cụ
 
 - **Refresh All:** trong từng tệp, Data > Refresh All (Ctrl+Alt+F5).
-- **XLRisk (T2):** mô hình chạy bằng Simulate là sheet `B5_XLRisk_DonGian` (ô cam = hàm Risk, ô xanh = 4 đầu ra). Khi demo đặt Iterations = 1.000 (ô trên ribbon XLRisk); bản lưu 2.000 lần ở `B5b_KetQua_XLRisk` (số báo cáo 20.000 lần ở `B10_MC_KetQua`). `B8`/`B9` là mô hình cũ đã tắt XLRisk, số liệu độ nhạy (Bảng 4.7) lưu ở `B11_MC_TongHop`. Không lưu tệp sau khi chạy thử.
+- **XLRisk (T2):** mô hình chạy bằng Simulate là sheet `B5_XLRisk_DonGian` (ô cam = hàm Risk, ô xanh = 4 đầu ra). Khi demo đặt Iterations = 1.000 (ô trên ribbon XLRisk); bản lưu 2.000 lần ở `B5b_KetQua_XLRisk` (số báo cáo 20.000 lần ở `B10_MC_KetQua`). Số liệu độ nhạy (Bảng 4.7) lưu ở `B11_MC_TongHop`. Không lưu tệp sau khi chạy thử.
+- Trước khi demo XLRisk: mở Excel, kiểm tra tab XLRisk đã hiện (nếu không, File > Options > Add-ins), rồi mới tính lại file 2.
 - **Solver (T1):** sheet `A25_NenTienDo`, Data > Solver > Solve (Simplex LP).
 - **Goal Seek (T2):** sheet `B20_QuyetDinhCong3`, Set cell G27 = 0, By changing B14 (p* ≈ 0,066).
 - **MS Project:** MPP gốc: View > Tracking Gantt. MPP đề xuất: view "Gantt đề xuất", Format > Critical Tasks.
@@ -76,4 +77,4 @@ Bảng 1.1, 3.6, 3.7, 4.1, 4.14, 4.16 là văn bản, không có sheet. Hình 1.
 6. T2: `B2_DieuHanh`, `B3_RACI`, `B4_PhamVi2Dot`. Monte Carlo: mở `B5_XLRisk_DonGian`, chỉ ô cam (vd. B28 `=RiskPert(E9,F9,G9)`, B39 `=RiskBernoulli(D21)`), đặt Iterations = 1000 trên ribbon XLRisk, bấm Simulate (khoảng 30 giây). Sheet `Risk Results n` mới mở ra: xem histogram "Output Distributions" và bảng Simulation Statistics, Mean của "Kịp hạn gốc" ≈ 0, của "Kịp hạn đề xuất" ≈ 0,73 = P(kịp hạn). So với mục 5 của `B5_XLRisk_DonGian` (bản lưu 2.000 lần: 73,6%; báo cáo 20.000 lần: 73,4%). Xóa sheet `Risk Results n` hoặc đóng không lưu.
 7. MPP đề xuất: đường găng, đệm 73 ngày, ba cổng. `B16_DuPhong`: 529,9 triệu USD. `B17_NguongEVM`: mốc khóa yêu cầu báo đỏ 19/2/2013; bảng độ nhạy theo G1 (A20:F25) cho thấy báo đỏ vẫn đến trước ngày chốt thực tế 30/6/2013.
 8. `B18_CongGoNoGo`, `B20_QuyetDinhCong3` (Goal Seek), `B21_DashboardDeXuat` (đổi ngày trạng thái).
-9. `B22_SoSanh` và `Kiem tra` của từng tệp (B3: T1 47/47, T2 14/14, T3 3/3).
+9. `B22_SoSanh` và `Kiem tra` của từng tệp (B3: T1 48/48, T2 14/14, T3 3/3).

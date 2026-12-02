@@ -190,8 +190,8 @@ Add-Box $s 520 106 408 372 @{ bullet=$true; size=16; space=6; text=@(
   "CMS (Bộ Y tế Mỹ) làm chủ đầu tư; sàn phục vụ 36 bang không tự lập sàn.",
   "Ba khối EIDM, FFM, Hub cùng hạ tầng Terremark; 6 hợp đồng chính ước tính 464 triệu USD, nhà thầu chính CGI Federal và QSSI.",
   "Hạn ra mắt 1/10/2013 (ban đầu 1/7/2013); kỳ đăng ký đầu 1/10/2013–31/3/2014.",
-  "Ra mắt sập trong 2 giờ, ngày đầu 6 người chọn được gói; ổn định từ 1/12/2013, cuối kỳ vẫn có 7,1 triệu lượt chọn gói.") } | Out-Null
-Set-Notes $s "HealthCare.gov là cổng đăng ký bảo hiểm y tế của sàn liên bang Mỹ, xây để thực thi luật ACA ký ngày 23/3/2010: người dân vào một nơi để xem gói, được xét trợ cấp và mua bảo hiểm. CMS thuộc Bộ Y tế làm chủ đầu tư, phục vụ 36 bang không tự lập sàn; hệ thống có ba khối EIDM, FFM, Hub do CGI Federal và QSSI xây, sáu hợp đồng chính ước tính 464 triệu USD. Hạn ra mắt 1/10/2013; ngày đó hệ thống sập trong 2 giờ, chỉ 6 người chọn được gói, đến 1/12 mới ổn định, nhưng cuối kỳ vẫn có 7,1 triệu lượt chọn gói. Từ đó em đặt ba câu hỏi: lệch kế hoạch bao nhiêu, lĩnh vực nào gây ra, và nếu quản lý lại thì kịp hạn đến đâu."
+  "Ra mắt sập trong 2 giờ, ngày đầu 6 người chọn được gói; ổn định từ 1/12/2013; đến 31/3/2014 có 4,8 triệu lượt chọn gói qua HealthCare.gov (7,1 triệu trên mọi sàn).") } | Out-Null
+Set-Notes $s "HealthCare.gov là cổng đăng ký bảo hiểm y tế của sàn liên bang Mỹ, xây để thực thi luật ACA ký ngày 23/3/2010: người dân vào một nơi để xem gói, được xét trợ cấp và mua bảo hiểm. CMS thuộc Bộ Y tế làm chủ đầu tư, phục vụ 36 bang không tự lập sàn; hệ thống có ba khối EIDM, FFM, Hub do CGI Federal và QSSI xây, sáu hợp đồng chính ước tính 464 triệu USD. Hạn ra mắt 1/10/2013; ngày đó hệ thống sập trong 2 giờ, chỉ 6 người chọn được gói, đến 1/12 mới ổn định; đến 31/3/2014 có 4,8 triệu lượt chọn gói qua HealthCare.gov, 7,1 triệu trên mọi sàn. Từ đó em đặt ba câu hỏi: lệch kế hoạch bao nhiêu, lĩnh vực nào gây ra, và nếu quản lý lại thì kịp hạn đến đâu."
 
 # ===== 2 =====
 $s = New-Content "Dòng thời gian và sự cố ra mắt"
@@ -204,11 +204,11 @@ $d = @(@("Thời điểm", "Mốc trước và sau giai đoạn trong hình"),
   @("1/12/2013", "Website ổn định trên 90% thời gian"))
 Add-Tbl $s 32 334 @(110, 490) 24 $d 14 @() @{ boldCol=1 } | Out-Null
 Add-Txt $s @(
-  "Hình của OIG cho thấy hai tháng cuối: Account Lite thất bại 30/7, CGI không demo được 20/8, ATO tạm 27/9, EIDM sập 29/9.",
+  "Hình của OIG cho thấy hai tháng cuối: Account Lite thất bại 30/7, CGI không trình diễn được website 20/8, ATO tạm 27/9, EIDM sập 29/9.",
   "Phạm vi bị cắt ngay trong giai đoạn này: cuộc họp 20–23/8 bỏ bản tiếng Tây Ban Nha.",
   "Ngày 1/10/2013 có 250.000 người truy cập cùng lúc, gấp 5 lần dự kiến; cả ngày chỉ 6 người chọn được gói.",
   "Hai tháng sau website mới ổn định; kỳ 2 (11/2014) không sập.") 652 106 276 370 | Out-Null
-Set-Notes $s "Hình này lấy từ báo cáo OIG: hai tháng đếm ngược đến ngày ra mắt. Gần như mỗi tuần đều có một dấu hiệu xấu: Account Lite thất bại, nhà thầu không demo được, lo ngại về bảo mật, EIDM sập hai ngày trước ra mắt. Vậy mà ngày 29/9 Giám đốc CMS vẫn báo website sẵn sàng; ngày 1/10 hệ thống sập sau 2 giờ, đến 1/12 mới ổn định.
+Set-Notes $s "Hình này lấy từ báo cáo OIG: hai tháng đếm ngược đến ngày ra mắt. Gần như mỗi tuần đều có một dấu hiệu xấu: Account Lite thất bại, nhà thầu không trình diễn được website, lo ngại về bảo mật, EIDM sập hai ngày trước ra mắt. Vậy mà ngày 29/9 Giám đốc CMS vẫn báo website sẵn sàng; ngày 1/10 hệ thống sập sau 2 giờ, đến 1/12 mới ổn định.
 Demo: mở quan-ly-du-an\healthcare_gov.mpp, View > Tracking Gantt."
 
 # ===== 3 =====
@@ -227,13 +227,13 @@ Demo: mở Access du-lieu\healthcare_gov.accdb, mở bảng MocThoiGian; rồi e
 $script:sec = "II. Phân tích dự án của họ"
 # ===== 4 =====
 $s = New-Content "Hồ sơ (1): điều lệ dự án và các bên liên quan"
-Add-Pic $s "ma_tran_cac_ben.png" 32 104 468 330 | Out-Null
-Add-Cap $s 32 410 468 "Ma trận quyền lực – quan tâm của 16 bên liên quan" | Out-Null
-Add-Txt $s @(
+Add-Pic $s "ma_tran_cac_ben.png" 32 104 540 346 | Out-Null
+Add-Cap $s 32 454 540 "Ma trận quyền lực – quan tâm của 16 bên liên quan; màu là mức tham gia hiện tại" | Out-Null
+Add-Box $s 590 106 338 370 @{ bullet=$true; size=16; space=10; text=@(
   "Ma trận xếp 16 bên theo quyền lực và mức quan tâm; 10 bên rơi vào ô quản lý chặt.",
   "Bốn khoảng cách tham gia lớn: bang kháng cự, Quốc hội kháng cự, nhà bảo hiểm thiếu môi trường thử, không đơn vị nội bộ nào dẫn dắt.",
   "Dựng lại điều lệ thì ô chủ dự án để trống: hỏi ai dẫn dự án, nhân viên CMS kể ra bốn bộ phận.",
-  "CEO dự án được khuyến nghị từ cuối 2011, đến 8/2014 mới thuê.") | Out-Null
+  "CEO dự án được khuyến nghị từ cuối 2011, đến 8/2014 mới thuê.") } | Out-Null
 Set-Notes $s "Khi dựng lại điều lệ dự án từ OIG, ô quan trọng nhất là chủ dự án lại để trống. Hỏi ai dẫn dự án, nhân viên CMS kể ra bốn bộ phận khác nhau; CEO dự án được khuyến nghị từ cuối 2011 nhưng đến 8/2014 mới thuê. Trong khi đó 10 trên 16 bên liên quan có quyền lớn và quan tâm cao, với yêu cầu trái nhau, mà không ai đứng ra cân. So mức tham gia hiện tại với mức cần có thì thấy bốn khoảng cách: các bang và Quốc hội đang kháng cự, nhà bảo hiểm thiếu môi trường kiểm thử, còn các đơn vị nội bộ chỉ hỗ trợ chứ không ai dẫn dắt. Vì vậy lĩnh vực Các bên liên quan cũng không đạt."
 
 # ===== 5 =====
@@ -247,13 +247,13 @@ Set-Notes $s "WBS được dựng từ các mốc trong OIG: 8 nhóm, 34 gói vi
 
 # ===== 6 =====
 $s = New-Content "Hồ sơ (3): sổ rủi ro và ma trận truyền thông"
-Add-Pic $s "pim_rui_ro.png" 32 104 468 330 | Out-Null
-Add-Cap $s 32 352 468 "Ma trận xác suất – tác động của 16 rủi ro (góc nhìn đầu 2012)" | Out-Null
+Add-Pic $s "pim_rui_ro.png" 32 104 606 312 | Out-Null
+Add-Box $s 32 420 606 34 @{ italic=$true; color=$GRAY; size=12; align='c'; text="Ma trận xác suất – tác động của 16 rủi ro; điểm P, I chấm tại thời điểm dấu hiệu đầu tiên xuất hiện" } | Out-Null
 Add-Txt $s @(
   "Ma trận có 16 rủi ro, 9 nằm ở vùng đỏ; ba rủi ro điểm 25 là yêu cầu chậm chốt, không có chủ dự án, thiếu thời gian kiểm thử.",
   "Cả 16 rủi ro đều đã xảy ra, 14 rủi ro có dấu hiệu trước ngày ra mắt.",
-  "Ma trận truyền thông dựng lại cho thấy 18 cảnh báo (7/2011–7/2013) có đến lãnh đạo, nhưng mỗi bên chỉ nhận một phần và không ai tổng hợp.") | Out-Null
-Set-Notes $s "Sổ đăng ký có 16 rủi ro, chấm theo những gì đã biết đầu 2012: 9 rủi ro mức cao, và cả 16 đều đã xảy ra. Điều đáng chú ý là 14 rủi ro có dấu hiệu trước ngày ra mắt: 18 cảnh báo đã gửi lên lãnh đạo, nhưng TurningPoint chỉ báo tới nhân viên kỹ thuật, McKinsey chỉ báo tới lãnh đạo cấp cao, không ai ghép lại. Ma trận truyền thông em đề xuất được thiết kế theo đúng các luồng bị đứt này."
+  "Ma trận truyền thông dựng lại cho thấy 18 cảnh báo (7/2011–7/2013) có đến lãnh đạo, nhưng mỗi bên chỉ nhận một phần và không ai tổng hợp.") 656 106 272 370 16 | Out-Null
+Set-Notes $s "Sổ đăng ký có 16 rủi ro; điểm P, I chấm tại thời điểm dấu hiệu đầu tiên của từng rủi ro xuất hiện: 9 rủi ro mức cao, và cả 16 đều đã xảy ra. 14 rủi ro có dấu hiệu trước ngày ra mắt: 18 cảnh báo đã gửi lên lãnh đạo, nhưng TurningPoint chỉ báo tới nhân viên kỹ thuật, McKinsey chỉ báo tới lãnh đạo cấp cao, không ai ghép lại. Ma trận truyền thông em đề xuất được thiết kế theo đúng các luồng bị đứt này."
 
 # ===== 7 =====
 $s = New-Content "Tiến độ: ra mắt đúng ngày, mốc thực chất trễ"
@@ -278,7 +278,7 @@ Demo: excel\1-du-an-cua-ho.xlsx, sheet A7_DoTreMoc và A16_SPIt."
 # ===== 8 =====
 $s = New-Content "Monte Carlo kế hoạch gốc: gần như không thể kịp hạn"
 Add-Pic $s "mc_goc_phan_bo.png" 32 104 468 200 | Out-Null
-Add-Pic $s "mc_do_nhay_tornado.png" 32 312 468 166 | Out-Null
+Add-Pic $s "mc_do_nhay_tornado.png" 32 310 468 150 | Out-Null
 Add-Txt $s @(
   "Biểu đồ trên: 20.000 lần mô phỏng với thời lượng đã hiệu chỉnh theo thực tế; không lần nào kịp 1/10/2013, P50 là 6/4/2014, P80 là 20/5/2014.",
   "CPM tất định cho 14/1/2014, sớm hơn P50 gần 3 tháng, vì năm nhánh cùng dồn vào kiểm thử đầu cuối.",
@@ -307,7 +307,7 @@ Add-Txt $s @(
   "Đường S là giá trị kế hoạch của 464 triệu USD chi trong 30 tháng; tại 1/10/2013 PV là 415,7.",
   "Với giả định EV 278,4 và AC 576,8 triệu USD, CPI là 0,48 và SPI là 0,67: chi nhiều mà phần giao được ít.",
   "Thử 18 tổ hợp giả định, CPI vẫn trong khoảng 0,35–0,66, nên kết luận không phụ thuộc giả định.") | Out-Null
-Set-Notes $s "OIG không công bố chi tiêu theo tháng, nên em giả định đường chi theo hình chữ S và ước lượng giá trị đạt được tại ngày ra mắt. Kết quả là CPI 0,48, SPI 0,67: tiền chi nhiều, phần giao được ít, vì phần lớn tiền đổ vào làm lại và sửa lỗi. Thử 18 tổ hợp giả định, kết luận vẫn giữ nguyên.
+Set-Notes $s "OIG không công bố chi tiêu theo tháng, nên em giả định đường chi theo hình chữ S và ước lượng giá trị đạt được tại ngày ra mắt. Kết quả là CPI 0,48, SPI 0,67: tiền chi nhiều, phần giao được ít, theo giả định G6, G7 về EV và AC. Thử 18 tổ hợp giả định, kết luận vẫn giữ nguyên.
 Demo: excel\1-du-an-cua-ho.xlsx, sheet A19_EVM (đổi EV, AC để thử độ nhạy)."
 
 # ===== 11 =====
@@ -361,7 +361,7 @@ Add-Cap $s 32 410 468 "Triệu USD; xác suất sập khi ra mắt đầy đủ 
 Add-Txt $s @(
   "Cây so ba lựa chọn tháng 8–9/2013: ra mắt đầy đủ, mở dần theo nhóm người dùng, hoặc lùi 2 tháng.",
   "Với khả năng sập 0,8, EMV lần lượt là −221, −69 và −180 triệu USD; mở dần là tốt nhất.",
-  "Ra mắt đầy đủ chỉ tốt hơn khi khả năng sập dưới khoảng 7%, trong khi kiểm thử tải 5 ngày trước đó không đạt.",
+  "Ra mắt đầy đủ chỉ tốt hơn khi khả năng sập dưới khoảng 7%, trong khi kiểm thử tải 4,5 ngày trước đó không đạt.",
   "Ngày 1/10 là cam kết công khai nên câu hỏi ra mắt hay lùi không được đặt ra chính thức.") | Out-Null
 Set-Notes $s "Tháng 8–9/2013 CMS có ba lựa chọn: ra mắt đầy đủ, mở dần theo nhóm người dùng, hoặc lùi 2 tháng vì luật chỉ cần bảo hiểm có hiệu lực từ 1/1/2014. Với khả năng sập cao như kết quả kiểm thử tải cho thấy, ra mắt đầy đủ có giá trị kỳ vọng kém nhất. Nhưng ngày 1/10 là cam kết công khai, nên câu hỏi này chưa bao giờ được đặt ra chính thức.
 Demo: excel\1-du-an-cua-ho.xlsx, sheet A27_CayQuyetDinh (đổi K để thử độ nhạy)."
@@ -374,10 +374,10 @@ Add-Cap $s 32 434 468 "Nguồn: OIG (2016), hình 3 – % thời gian website ho
 Add-Pic $s "oig_hinh5.png" 520 104 408 157 | Out-Null
 Add-Cap $s 520 262 408 "Nguồn: OIG (2016), hình 5 – so sánh kỳ đăng ký 1 và 2" | Out-Null
 Add-Txt $s @(
-  "Website chạy 42% thời gian đầu 11/2013, lên 90% cuối tháng; sau đó tốc độ chọn gói trên sàn liên bang tăng 17,1 lần.",
+  "Website chạy 42% thời gian đầu 11/2013, lên trên 90% cuối tháng 11; sau đó tốc độ chọn gói trên sàn liên bang tăng 17,1 lần.",
   "Kỳ 1 đạt mục tiêu đăng ký với 5,4 triệu người; kỳ 2 ngày đầu có khoảng 60.000 đơn thành công, so với 6 ở kỳ 1.",
   "Nhưng tiêu chí hài lòng các bên kỳ 1 không đạt: bang, nhà bảo hiểm phàn nàn, Quốc hội 10 phiên điều trần.") 520 288 408 188 | Out-Null
-Set-Notes $s "Biểu đồ số người chọn gói cho thấy sự cố dồn vào hai tháng đầu. Hình 3 của OIG: đầu tháng 11/2013 website chỉ chạy 42% thời gian, cuối tháng lên 90%; sau khi sửa xong, tốc độ chọn gói trên sàn liên bang tăng 17 lần. Hình 5 so hai kỳ đăng ký: ngày đầu kỳ 2 có khoảng 60.000 đơn thành công thay vì 6. Theo OIG, kỳ 1 đạt mục tiêu đăng ký, nên dự án thành công về kết quả. Nhưng xét sự hài lòng của các bên và nhà tài trợ thì kỳ 1 không đạt: các bang và nhà bảo hiểm phàn nàn, Quốc hội tổ chức 10 phiên điều trần trước cuối 11/2013, Nhà Trắng phải tự đặt mốc ra mắt lại. Phạm vi, thời gian và chi phí cũng không đạt.
+Set-Notes $s "Biểu đồ số người chọn gói cho thấy sự cố dồn vào hai tháng đầu. Hình 3 của OIG: đầu tháng 11/2013 website chỉ chạy 42% thời gian, cuối tháng 11 lên trên 90%; sau khi sửa xong, tốc độ chọn gói trên sàn liên bang tăng 17 lần. Hình 5 so hai kỳ đăng ký: ngày đầu kỳ 2 có khoảng 60.000 đơn thành công thay vì 6. Theo OIG, kỳ 1 đạt mục tiêu đăng ký, nên dự án thành công về kết quả. Nhưng xét sự hài lòng của các bên và nhà tài trợ thì kỳ 1 không đạt: các bang và nhà bảo hiểm phàn nàn, Quốc hội tổ chức 10 phiên điều trần trước cuối 11/2013, Nhà Trắng phải tự đặt mốc ra mắt lại. Phạm vi, thời gian và chi phí cũng không đạt.
 Demo: excel\1-du-an-cua-ho.xlsx, sheet A29_DangKy."
 
 # ===== 16 =====
@@ -412,9 +412,9 @@ $d = @(@("#", "Lĩnh vực", "Điểm", "Vai trò"),
 Add-Tbl $s 32 104 @(44, 184, 70, 170) 33 $d 16 @(2, 3, 4) @{ center=@(1, 3) } | Out-Null
 Add-Txt $s @(
   "Bảng xếp 10 lĩnh vực theo điểm gộp từ số phát hiện OIG, điểm rủi ro và tác động lên khả năng kịp hạn.",
-  "Cả 10 lĩnh vực đều không đạt; Chất lượng, Tích hợp, Phạm vi đứng đầu và giữ nguyên thứ hạng khi đổi cách tính.",
+  "Cả 10 lĩnh vực đều không đạt; ba lĩnh vực đầu vẫn là Chất lượng, Tích hợp, Phạm vi khi xếp theo Borda (Tích hợp và Chất lượng đồng hạng) hoặc bỏ một chỉ số; từ hạng 4 trở xuống thứ tự thay đổi.",
   "Tiến độ và Chi phí xếp thấp vì đó là nơi thất bại lộ ra, không phải nguyên nhân; phương án vì vậy bắt đầu từ Tích hợp và Phạm vi.") | Out-Null
-Set-Notes $s "Gộp các phân tích lại, cả mười lĩnh vực đều không đạt; Các bên liên quan điểm thấp nhất nhưng vẫn không đạt vì bốn khoảng cách tham gia đều có hậu quả ghi trong OIG. Điểm của mỗi lĩnh vực lấy trung bình ba nguồn: số phát hiện OIG, điểm rủi ro và mức ảnh hưởng tới khả năng kịp hạn; thứ hạng ba lĩnh vực đầu không đổi khi đổi cách tính. Kết luận của phần phân tích: Tiến độ và Chi phí là hậu quả, gốc ở Tích hợp và Phạm vi, nên phương án bắt đầu từ đó.
+Set-Notes $s "Gộp các phân tích lại, cả mười lĩnh vực đều không đạt; Các bên liên quan điểm thấp nhất nhưng vẫn không đạt vì bốn khoảng cách tham gia đều có hậu quả ghi trong OIG. Điểm của mỗi lĩnh vực lấy trung bình ba nguồn: số phát hiện OIG, điểm rủi ro và mức ảnh hưởng tới khả năng kịp hạn; xếp theo Borda hay bỏ lần lượt từng chỉ số thì ba lĩnh vực đầu vẫn là Chất lượng, Tích hợp, Phạm vi, trong đó theo Borda Tích hợp và Chất lượng đồng hạng; từ hạng 4 trở xuống thứ tự thay đổi. Kết luận của phần phân tích: Tiến độ và Chi phí là hậu quả, gốc ở Tích hợp và Phạm vi, nên phương án bắt đầu từ đó.
 Demo: excel\1-du-an-cua-ho.xlsx, sheet A33_TongHopLinhVuc."
 
 $script:sec = "III. Phương án của mình"
@@ -561,10 +561,10 @@ for ($i = 0; $i -lt 3; $i++) {
   Add-Box $s 152 $y 776 74 @{ shape='round'; fill=$LIGHT; line=$BORDER; anchor='m'; size=16; margin=10; text=$ans[$i] } | Out-Null
 }
 Add-Box $s 32 360 896 46 @{ shape='round'; fill=$GFILL; line=$GLINE; anchor='m'; size=17; color=$GTEXT; margin=8; text="Bài học:| đo tiến độ bằng mốc thực chất; chỉ định người chịu trách nhiệm tích hợp ngay từ đầu" } | Out-Null
-Add-Bul $s 32 414 896 64 @(
-  "Hạn chế:| không có tài liệu nội bộ (giả định G1–G22); lập khi đã biết kết quả; chưa tính chi phí biện pháp",
-  "Hướng phát triển:| mô phỏng trên lịch MS Project chi tiết; áp dụng cho dự án công ở Việt Nam") 16 | Out-Null
-Set-Notes $s "Tóm lại: dự án lệch kế hoạch lớn dù ra mắt đúng ngày đã dời; gốc của thất bại nằm ở Tích hợp và Phạm vi chứ không ở mã nguồn; và nếu có chủ dự án, đơn vị tích hợp, phạm vi hai đợt và các cổng quyết định từ đầu thì khả năng kịp hạn tăng từ gần 0 lên khoảng 73%. Bài học chính là đo tiến độ bằng mốc thực chất và có người chịu trách nhiệm tích hợp. Hạn chế lớn nhất là không có tài liệu nội bộ, nên nhiều số là giả định đã ghi rõ và kiểm tra độ nhạy."
+Add-Bul $s 32 412 896 72 @(
+  "Hạn chế:| thời lượng và hiệu quả biện pháp là giả định (G1–G22), lập khi đã biết kết quả; mã hóa 50 phát hiện do một người; Beta-PERT đuôi mỏng; chỉ 6/60 hợp đồng có số liệu",
+  "Hướng phát triển:| thử phân phối đuôi dày; áp dụng khung phân tích cho một dự án công ở Việt Nam") 16 | Out-Null
+Set-Notes $s "Tóm lại: dự án lệch kế hoạch lớn dù ra mắt đúng ngày đã dời; gốc của thất bại nằm ở Tích hợp và Phạm vi chứ không ở mã nguồn; và nếu có chủ dự án, đơn vị tích hợp, phạm vi hai đợt và các cổng quyết định từ đầu thì khả năng kịp hạn tăng từ gần 0 lên khoảng 73%. Bài học chính là đo tiến độ bằng mốc thực chất và có người chịu trách nhiệm tích hợp. Về hạn chế: thời lượng và hiệu quả các biện pháp là giả định do thiếu tài liệu nội bộ, em đã ghi rõ và thử độ nhạy, và kế hoạch lập khi đã biết kết quả; việc mã hóa 50 phát hiện do một người làm; phân phối Beta-PERT có đuôi mỏng; và chỉ 6 trên 60 hợp đồng có số liệu giá trị. Hướng tiếp theo là thử phân phối đuôi dày và áp dụng khung phân tích cho một dự án công ở Việt Nam."
 
 
 # ---------- slide cảm ơn ----------
