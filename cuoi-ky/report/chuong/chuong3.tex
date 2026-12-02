@@ -39,16 +39,31 @@ G21, G22 & Dự phòng quản lý 5\% BAC; ngưỡng SPI($t$) vàng 0,95, đỏ 
 \section{Hiệu quả tiến độ}
 \label{sec:pt-tien-do}
 
-\textbf{Lịch trình thu được.} SPI($t$) theo~\eqref{eq:spi-t} được tính cho các mốc có ngày kế hoạch và ngày thực tế, thời gian đo bằng tháng từ ngày ký hợp đồng 30/9/2011 (Hình~\ref{fig:spi-t}).
+\textbf{Lịch trình thu được.} SPI($t$) theo~\eqref{eq:spi-t} được tính cho các mốc có ngày kế hoạch và ngày thực tế, thời gian đo bằng tháng từ ngày ký hợp đồng 30/9/2011 (Bảng~\ref{tab:spi-t}). Lịch trình thu được ký hiệu là $T_{ES}$ để không nhầm với thời điểm bắt đầu sớm $ES$ của CPM. Khi một mốc đã đạt, $T_{ES}$ của mốc đó là thời điểm theo kế hoạch.
 
-\begin{figure}[!htb]
+\begin{table}[!htb]
 \centering
-\includegraphics[width=0.72\textwidth]{spi_t_moc.png}
-\caption{SPI($t$) của các mốc chính (kế hoạch của mốc ATO và kiểm thử đầu cuối theo G3, G4)}
-\label{fig:spi-t}
-\end{figure}
+\caption{SPI($t$) của các mốc chính}
+\label{tab:spi-t}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}Xccccc@{}}
+\toprule
+\textbf{Mốc} & \textbf{Kế hoạch} & \textbf{Thực tế} & \textbf{$T_{ES}$ (tháng)} & \textbf{$AT$ (tháng)} & \textbf{SPI($t$)} \\
+\midrule
+Ra mắt (kế hoạch sau khi dời) & 1/10/2013 & 1/10/2013 & 24,0 & 24,0 & 1,00 \\
+Website ổn định, so với hạn 1/10/2013 & 1/10/2013 & 1/12/2013 & 24,0 & 26,1 & 0,92 \\
+Website ổn định, so với hạn ban đầu & 1/7/2013 & 1/12/2013 & 21,0 & 26,1 & 0,81 \\
+ATO đầy đủ cho FFM (G4) & 27/9/2013 & 12/3/2014 & 23,9 & 29,4 & 0,81 \\
+Đủ phạm vi (SHOP) & 1/10/2013 & 15/11/2014 & 24,0 & 37,5 & 0,64 \\
+Kiểm thử đầu cuối FFM (G3)$^{*}$ & 20/9/2013 & 14/11/2014 & 23,7 & 37,5 & 0,63 \\
+\bottomrule
+\end{tabularx}
+\par\smallskip{\footnotesize Kế hoạch của mốc ATO và kiểm thử đầu cuối theo G3, G4. $^{*}$ Trước ra mắt không làm (Bảng~\ref{tab:do-tre}). $AT$ lấy ngày 14/11/2014, ngày cuối của đợt kiểm thử đầu cuối FFM đầu tiên; đợt này bắt đầu khi khóa mã 7/10/2014 và kết thúc trước ngày mở kỳ 2 (OIG tr.~47, 69).}
+\end{table}
 
-Nếu chỉ xét ngày ra mắt, SPI($t$) bằng 1,0. Mốc website ổn định đạt 0,92 so với hạn 1/10/2013 và 0,81 so với hạn ban đầu 1/7/2013. Với mốc đủ phạm vi (SHOP) và kiểm thử đầu cuối, SPI($t$) chỉ còn 0,64 và 0,63: dự án cần khoảng 1,6 lần thời gian kế hoạch để giao đủ phần đã cam kết (OIG tr.~27, 39). Các phân tích sau vì vậy dùng mốc \emph{sẵn sàng ra mắt}, tức đã kiểm thử đầu cuối và có ATO đầy đủ.
+Nếu chỉ xét ngày ra mắt, SPI($t$) bằng 1,0. Mốc website ổn định đạt 0,92 so với hạn 1/10/2013 và 0,81 so với hạn ban đầu 1/7/2013. Với mốc đủ phạm vi (SHOP) và kiểm thử đầu cuối, SPI($t$) chỉ còn 0,64 và 0,63: dự án cần khoảng 1,6 lần thời gian kế hoạch để giao đủ phần đã cam kết (OIG tr.~27, 39). Ở Bảng~\ref{tab:do-tre}, độ trễ 181 ngày của mốc chốt yêu cầu cũng tính so với ngày kế hoạch do báo cáo đặt (G1), vì OIG không nêu một kế hoạch của CMS cho mốc này. Các phân tích sau dùng một mốc thống nhất:
+
+\smallskip\noindent\textbf{Sẵn sàng ra mắt: FFM đã qua kiểm thử đầu cuối và có ATO đầy đủ.}\smallskip
 
 \textbf{Mạng công việc và CPM.} Giai đoạn xây dựng 10/2011--10/2013 được gộp thành 9 hoạt động ở mức đợt phát hành (Bảng~\ref{tab:mc-dau-vao}); hạn 1/10/2013 ứng với tháng 24,05. Ước lượng PERT (G9) được hiệu chỉnh để $m$ gần thời lượng quan sát trong OIG.
 
@@ -73,6 +88,7 @@ G & Kiểm thử đầu cuối, hiệu năng & C, D, E1, E2, F & (2; 3; 4) & 23,
 H & Kiểm thử bảo mật, ATO đầy đủ & G & (0,5; 1; 2) & 26,5 & 27,5 & 0,0 & ATO đầy đủ 12/3/2014 (29) \\
 \bottomrule
 \end{tabularx}
+\par\smallskip{\footnotesize ES, EF, TF: bắt đầu sớm, kết thúc sớm, thời gian dự trữ của CPM. C và F không có công việc trước nhưng bắt đầu cố định tại ngày ký hợp đồng: EIDM ký 18/6/2012 (tháng 8,6), hạ tầng Terremark từ 11/2012 (tháng 13,0) (OIG tr.~67--68).}
 \end{table}
 
 Với thời lượng khả dĩ nhất, kế hoạch gốc kết thúc ở tháng 27,5 (khoảng 14/1/2014), trễ 3,5 tháng. Đường găng là F $\to$ G $\to$ H, nhưng A, B, D, E2 chỉ dư 0,5 tháng và E1 dư 1,5 tháng: năm nhánh hội tụ vào kiểm thử G gần như cùng lúc, đúng với nhận xét của OIG rằng các thành phần ``đến quá muộn'' để kiểm thử đầu cuối (OIG tr.~27).
@@ -81,16 +97,16 @@ Với thời lượng khả dĩ nhất, kế hoạch gốc kết thúc ở thán
 
 \begin{table}[!htb]
 \centering
-\caption{Sự kiện rủi ro trong mô hình (giả định G10)}
+\caption{Sự kiện rủi ro trong mô hình (mã theo sổ đăng ký rủi ro; giả định G10)}
 \label{tab:su-kien}
 \footnotesize
 \begin{tabularx}{\textwidth}{@{}lXccl@{}}
 \toprule
-\textbf{Mã} & \textbf{Sự kiện (mã trong sổ rủi ro)} & \textbf{Ảnh hưởng} & \textbf{$p$ gốc} & \textbf{Tác động (tháng)} \\
+\textbf{Mã} &\textbf{Sự kiện} & \textbf{Ảnh hưởng} & \textbf{$p$ gốc} & \textbf{Tác động (tháng)} \\
 \midrule
-R1 & Nhà thầu thiếu kinh nghiệm nền tảng NoSQL (R03) & E1 & 0,6 & tam giác (1; 2; 3) \\
-R3 & Lỗi mã nguồn, phải làm lại sau kiểm thử tích hợp (R04) & G & 0,5 & tam giác (1; 2; 3) \\
-R4 & Năng lực tải thiếu, phát hiện muộn (R07) & F & 0,5 & tam giác (0,5; 1; 2) \\
+R03 & Nhà thầu thiếu kinh nghiệm nền tảng NoSQL & E1 & 0,6 & tam giác (1; 2; 3) \\
+R04 & Lỗi mã nguồn, phải làm lại sau kiểm thử tích hợp & G & 0,5 & tam giác (1; 2; 3) \\
+R07 & Năng lực tải thiếu, phát hiện muộn & F & 0,5 & tam giác (0,5; 1; 2) \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -103,7 +119,9 @@ R4 & Năng lực tải thiếu, phát hiện muộn (R07) & F & 0,5 & tam giác 
 \label{fig:mc-goc}
 \end{figure}
 
-Không lần lặp nào kịp hạn 1/10/2013 (tháng 24,05); P50 của thời điểm sẵn sàng là 6/4/2014, P80 là 20/5/2014, trễ trung bình 6,2 tháng (Hình~\ref{fig:mc-goc}a). P50 lệch khoảng 4 tuần so với ngày FFM có ATO đầy đủ trên thực tế (12/3/2014); vì G9 đã hiệu chỉnh theo OIG, điều này chỉ cho thấy mô hình đúng về độ lớn. CPM sớm hơn P50 gần 3 tháng do hiệu ứng hội tụ cộng với các sự kiện rủi ro. Kiểm thử G có tương quan hạng lớn nhất ($\rho = 0{,}71$, Hình~\ref{fig:mc-goc}b) vì luôn găng và chịu sự kiện R3. Trước G không nhánh nào trội (chỉ số găng A 48\%, F 34\%, E1 31\%): rút ngắn một nhánh thì nhánh khác thế chỗ.
+Với thời lượng đã hiệu chỉnh theo thực tế, không lần lặp nào kịp hạn 1/10/2013 (tháng 24,05); P50 của thời điểm sẵn sàng là 6/4/2014, P80 là 20/5/2014, trễ trung bình 6,2 tháng (Hình~\ref{fig:mc-goc}a). P50 lệch khoảng 4 tuần so với ngày FFM có ATO đầy đủ trên thực tế (12/3/2014); vì G9 đã hiệu chỉnh theo OIG, điều này chỉ cho thấy mô hình đúng về độ lớn. CPM sớm hơn P50 gần 3 tháng do hiệu ứng hội tụ cộng với các sự kiện rủi ro. Kiểm thử G có tương quan hạng lớn nhất ($\rho = 0{,}71$, Hình~\ref{fig:mc-goc}b) vì luôn găng và chịu sự kiện R04. Trước G không nhánh nào trội (chỉ số găng A 48\%, F 34\%, E1 31\%): rút ngắn một nhánh thì nhánh khác thế chỗ.
+
+Thời lượng PERT (G9) được hiệu chỉnh theo thời lượng thực tế, nên kết quả ``không lần lặp nào kịp hạn'' gần như đã chứa sẵn trong dữ liệu vào, không phải một dự báo độc lập. Điều mô phỏng cho thấy là: \emph{với thời lượng đã hiệu chỉnh theo thực tế}, cấu trúc mạng gồm năm nhánh hội tụ vào kiểm thử G, không có khoảng đệm, không thể đạt mốc sẵn sàng vào 1/10/2013. Câu hỏi thật là người lập kế hoạch năm 2011 có ước lượng được các thời lượng này hay không. Dấu hiệu đã có: 18 cảnh báo bằng văn bản từ 7/2011 đến 7/2013, sáu báo cáo của cố vấn kỹ thuật trong 6--10/2012, các báo cáo của TurningPoint với danh sách 10 rủi ro hàng đầu, trong đó có năng lực tải (OIG tr.~21--22). Vì vậy, kết luận đúng là kế hoạch gốc không có chỗ cho những thời lượng mà các cảnh báo đã nêu, chứ không phải ``chắc chắn trễ'' ngay từ năm 2011.
 
 \begin{figure}[!htb]
 \centering
@@ -153,9 +171,31 @@ EAC báo cáo đầu 2014 (nguồn) & 824,0 & OIG tr.~42 \\
 \end{tabular}
 \end{table}
 
+EV ở đây đo theo phạm vi: 60\% là phần chức năng đã giao tại ngày ra mắt sau khi cắt bản tiếng Tây Ban Nha, SHOP và công cụ xem gói không cần tài khoản (OIG tr.~26--27), không phải 60\% số tiền đã chi. Con số thực tế 824 triệu USD nằm giữa $EAC_2$ và $EAC_1$. Nó cao hơn $EAC_2$ vì phần việc còn lại không làm đúng dự toán: CMS phải trả cả giờ sửa lỗi theo hợp đồng chi phí cộng phí (OIG tr.~43). Nó thấp hơn $EAC_1$ vì hiệu suất chi phí không giữ mức 0,48 đến cuối; một phần CPI thấp đến từ dự toán ban đầu quá thấp chứ không phải từ hiệu suất kém (OIG tr.~42).
+
 Trong cả 18 tổ hợp độ nhạy của G5--G7, CPI nằm trong khoảng 0,35--0,66 và SPI trong khoảng 0,56--0,88: kết luận vượt chi và chậm tiến độ tại ngày ra mắt không phụ thuộc giả định cụ thể.
 
-\textbf{Mua sắm.} OIG nêu các nguồn làm giá trị hợp đồng tăng nhưng không tách mức đóng góp: thêm việc vào hợp đồng, thay đổi yêu cầu sau khi ký, trả phí sửa lỗi và loại hợp đồng chi phí cộng phí cố định (OIG tr.~42--43). CMS không lập chiến lược mua sắm; FFM chỉ có một đề xuất đạt yêu cầu kỹ thuật (OIG tr.~13). MarkLogic được chỉ định bằng thư chỉ đạo kỹ thuật dù CGI đã cảnh báo (OIG tr.~16--17), và nhân viên không có thẩm quyền đã thêm việc vào hợp đồng CGI, làm vượt 28 triệu USD (OIG tr.~18, 79).
+\textbf{Mua sắm.} Cách mua được xét qua năm khía cạnh: hình thức mua, mức cạnh tranh, loại hợp đồng, kiểm soát thay đổi và mức tăng giá trị (Bảng~\ref{tab:mua-sam}).
+
+\begin{table}[!htb]
+\centering
+\caption{Các hợp đồng chính: cách mua và kết quả}
+\label{tab:mua-sam}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{3.0cm}XL{4.6cm}@{}}
+\toprule
+\textbf{Khía cạnh} & \textbf{Thực tế (OIG tr.)} & \textbf{Hệ quả} \\
+\midrule
+Hình thức mua & 55/60 hợp đồng giao qua hợp đồng khung có sẵn; FFM, Hub ký 2011, EIDM ký 2012 theo hình thức này; chỉ 16 công ty được dự thầu; không có chiến lược mua sắm (13) & Nhanh, nhưng không phải lập kế hoạch mua sắm và không đánh giá kỹ năng lực nhà thầu \\
+Cạnh tranh cho FFM & 4 đề xuất, chỉ đề xuất của CGI đạt yêu cầu kỹ thuật (13) & Không có phương án thay thế; đến 1/2014 mới đổi sang Accenture (41) \\
+Loại hợp đồng FFM & Chi phí cộng phí cố định; bản mô tả công việc chỉ có yêu cầu chung, rất rộng (14) & CMS chịu rủi ro tăng chi phí, kể cả giờ sửa lỗi 10/2013--2/2014 (43) \\
+Kiểm soát thay đổi & MarkLogic chỉ định bằng thư chỉ đạo kỹ thuật dù CGI cảnh báo (16--17); nhân viên không có thẩm quyền thêm việc vào hợp đồng CGI 3--12/2012 (18) & Vượt 28 triệu USD, vi phạm quy định mua sắm liên bang, phải sửa hợp đồng để hợp thức (18--19, 79) \\
+Tăng giá trị & FFM +256,9\%, Hub +160,9\%, 4 hợp đồng còn lại +29,7\% (Bảng~\ref{tab:hop-dong}) & FFM, hợp đồng chi phí cộng phí và chỉ có một đề xuất đạt, tăng nhiều nhất \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Loại hợp đồng quyết định bên nào chịu rủi ro chi phí. Với hợp đồng trọn gói, nhà thầu chịu phần vượt nhưng bên mua phải mô tả phạm vi rõ. Với hợp đồng chi phí cộng phí cố định, bên mua trả mọi chi phí hợp lệ, còn phí của nhà thầu không đổi, nên nhà thầu ít động lực kiểm soát chi phí và chất lượng (OIG tr.~14). Khi yêu cầu chưa chốt, CMS khó có lựa chọn khác; nhưng đã nhận rủi ro thì phải bù bằng giám sát chặt. CMS lại không chỉ định COR bằng văn bản, không lưu đủ hồ sơ hợp đồng (OIG tr.~14) và không ra kế hoạch hành động khắc phục khi CGI không đạt cam kết (OIG tr.~23). OIG nêu các nguồn làm giá trị hợp đồng tăng nhưng không tách mức đóng góp: thêm việc, đổi yêu cầu sau khi ký, trả phí sửa lỗi (OIG tr.~42--43).
 
 \textbf{Đánh giá.} Chi phí và Mua sắm \emph{không đạt}: cách mua sắm góp phần vào khoản vượt, nhưng nguồn không cho phép tách mức đóng góp của nó.
 
@@ -182,10 +222,37 @@ Theo nhóm (Hình~\ref{fig:xuong-ca}), kỹ thuật -- kiểm thử có nhiều 
 
 Hai nhóm đầu không cùng tầng nhân quả. Lỗi kỹ thuật là nguyên nhân gần, xảy ra trong 2--9/2013; các phát hiện về lãnh đạo, chính sách và mua sắm có từ 2010--2012 và tạo điều kiện cho lỗi kỹ thuật. Áp dụng ``5 lần hỏi tại sao'' cho việc không kiểm thử đầu cuối: thành phần đến muộn (OIG tr.~27) $\to$ yêu cầu chốt đến 6/2013 (tr.~21) $\to$ chính sách thay đổi liên tục, không ai ký duyệt yêu cầu (tr.~15--16) $\to$ không có chủ dự án (tr.~10). Chuỗi này trùng với kết luận chính của OIG về sự thiếu vắng một vai trò lãnh đạo rõ ràng (tr.~i).
 
-\textbf{Đánh giá.} Chất lượng \emph{không đạt} và là nơi lỗi biểu hiện. Tích hợp \emph{không đạt} và là nguyên nhân gốc: không có chủ dự án, không có đơn vị tích hợp, hội đồng kiểm soát thay đổi không được quản lý hiệu quả (OIG tr.~18). Phạm vi \emph{không đạt}: yêu cầu chốt muộn 6 tháng so với G1, phạm vi chỉ bị cắt trong 6 tuần cuối.
+\textbf{Chỉ số chất lượng.} Bảng~\ref{tab:chat-luong} so mục tiêu với thực tế ở các chỉ số chất lượng mà OIG có ghi. Mục tiêu lấy từ kế hoạch nêu trong OIG hoặc từ giả định G3, G4.
+
+\begin{table}[!htb]
+\centering
+\caption{Chỉ số chất lượng: mục tiêu -- thực tế}
+\label{tab:chat-luong}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{3.3cm}L{3.6cm}Xc@{}}
+\toprule
+\textbf{Chỉ số} & \textbf{Mục tiêu} & \textbf{Thực tế} & \textbf{OIG tr.} \\
+\midrule
+Account Lite & Chạy từ 1/7/2013 & 105 lỗi khi kiểm tra một tuần sau ngày dự kiến & 24 \\
+Số lần truy cập cơ sở dữ liệu FFM cho một thao tác & 1--2 lần & Hơn 100 lần; dữ liệu trả về lớn gấp 10 lần mức lý tưởng & 23 \\
+Kiểm thử đầu cuối & Xong trước ra mắt (G3) & Không hoàn tất; thành phần đến quá muộn & 27 \\
+Kiểm thử hiệu năng & Đủ số người dùng đồng thời theo kế hoạch & Ngày 26/9/2013: website chịu được ít người dùng đồng thời hơn nhiều so với kế hoạch; phải gấp đôi năng lực trong 3 ngày & 29 \\
+Tải ngày ra mắt & Mức tải dự kiến & 250.000 người dùng đồng thời, gấp 5 lần dự kiến; sự cố bắt đầu trong 2 giờ đầu & 32 \\
+Cấp phép vận hành & ATO đầy đủ 1--3 năm (G4) & ATO tạm 6 tháng ngày 27/9/2013; ATO đầy đủ 12/3/2014 & 29 \\
+Tỷ lệ thời gian hoạt động & -- & 42\% đầu 11/2013; trên 90\% cuối 11/2013 & 39 \\
+Người dùng đồng thời sau sửa & -- & Hơn 35.000 (1/12/2013); 49.156 ngày 24/12/2013 & 39--40 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Không chỉ số nào đạt mục tiêu trước ra mắt. OIG không mô tả một kế hoạch quản lý chất lượng hay kế hoạch kiểm thử tổng thể của CMS. Kiểm soát chất lượng dựa vào kiểm định độc lập: TurningPoint phát hiện nhiều lỗi mã nguồn từ 2/2013 (OIG tr.~22), nhưng CMS không ra kế hoạch hành động khắc phục khi CGI không đạt cam kết (OIG tr.~23). Nhà thầu và nhà bảo hiểm thiếu môi trường kiểm thử, nên cả phát triển linh hoạt, vốn dựa vào kiểm thử từng phần, cũng bị ảnh hưởng (OIG tr.~27). Nhóm kỹ thuật coi ra mắt đúng hạn quan trọng hơn kiểm thử và coi chính ngày ra mắt là một phép thử (OIG tr.~27). Như vậy chất lượng không được lập kế hoạch, chỉ được kiểm tra khi đã muộn.
+
+\textbf{Đánh giá.} Chất lượng \emph{không đạt} và là nơi lỗi biểu hiện. Tích hợp \emph{không đạt} và là nguyên nhân gốc: không có chủ dự án, không có đơn vị tích hợp, hội đồng kiểm soát thay đổi không được quản lý hiệu quả (OIG tr.~18). Phạm vi \emph{không đạt}: yêu cầu chốt muộn 6 tháng so với ngày kế hoạch do báo cáo đặt (G1), phạm vi chỉ bị cắt trong 6 tuần cuối.
 
 \section{Năng lực đội ngũ và luồng thông tin}
 \label{sec:nen-tien-do}
+
+\textbf{Nhân sự chủ chốt.} Trước khi xét số người, cần xét các vị trí quản lý. Trong 2011--2015, 30/45 vị trí giám đốc và phó giám đốc ở CCIIO từng bị trống, nhiều vị trí trống lâu; một vị trí giám đốc lần lượt do 7 người đảm nhận; vị trí phụ trách xác định mức phí bảo hiểm trống tổng cộng 24 tháng (OIG tr.~12). Người tạm giữ thường kiêm hai, ba vị trí. Phó giám đốc vận hành CMS trống đến 11/2013, trong khi người giữ vai trò dẫn dự án là giám đốc vận hành (OIG tr.~22). Toàn CMS giảm khoảng 20\% nhân sự trong 2011--2014, phần lớn do ngừng tuyển dụng (OIG tr.~43). Đến mùa hè 2013, những người có chuyên môn kỹ thuật cao nhất vẫn chưa được huy động: CTO, CIO của CMS và phần lớn OIS không tham gia (OIG tr.~25). Nguyên nhân là không có kế hoạch nhân sự gắn với tiến độ; người chỉ được thêm khi dự án đã trễ.
 
 \textbf{Nén tiến độ và việc điều thêm người.} Cuối 7/2013 (tháng 22), CMS điều thêm 60 người vào đội 51 người: 39 người của OIS vào trước, 21 người từ các đơn vị khác vào trong 8/2013, nâng đội lên 111 người, tăng 117\% chỉ hai tháng trước ra mắt (Hình~\ref{fig:oig-nhan-su}; OIG tr.~25). Quyết định này được so với hai cách rút ngắn lịch: \emph{tăng nguồn lực} cho công việc găng và \emph{thực hiện gối đầu} các việc vốn tuần tự~\cite[chương~6]{schwalbe2019}.
 
@@ -231,7 +298,7 @@ Brooks + gối đầu & 25,5 & 15/11/2013 & 60 & Trễ 45 ngày \\
 \par\smallskip{\footnotesize $^{*}$ So với kết thúc tháng 27,5 (14/1/2014) của kế hoạch gốc không nén.}
 \end{table}
 
-Theo Bảng~\ref{tab:nen-tien-do}, nén từ lúc lập kế hoạch vẫn thiếu khoảng 8 ngày, vì hạ tầng F bắt đầu cố định ở tháng 13; chỉ khi ký hợp đồng hạ tầng sớm 4 tháng (C6) thì mới kịp hạn. Tuy vậy, năng lực tải thấp phần lớn do mã nguồn: có thao tác truy vấn cơ sở dữ liệu FFM hơn 100 lần thay vì 1--2 lần (OIG tr.~23, 29), nên hạ tầng sớm chỉ có tác dụng khi đi cùng kiểm thử hiệu năng sớm (C3). Điều 60 người ở tháng 22 không đủ kể cả khi coi người là hoán đổi được; có hiệu ứng Brooks thì chỉ rút được 47--60 ngày. Lần điều người muộn nhất còn kịp hạn là khoảng 22/2/2013, sớm hơn thực tế khoảng 5 tháng.
+Theo Bảng~\ref{tab:nen-tien-do}, nén từ lúc lập kế hoạch vẫn thiếu khoảng 8 ngày, vì hạ tầng F bắt đầu cố định ở tháng 13; chỉ khi ký hợp đồng hạ tầng sớm 4 tháng (C6) thì mới kịp hạn. Tuy vậy, năng lực tải thấp phần lớn do mã nguồn: có thao tác truy vấn cơ sở dữ liệu FFM hơn 100 lần thay vì 1--2 lần (OIG tr.~23, 29), nên hạ tầng sớm chỉ có tác dụng khi đi cùng kiểm thử hiệu năng sớm (C3). Điều 60 người ở tháng 22 không đủ kể cả khi coi người là hoán đổi được; có hiệu ứng Brooks thì chỉ rút được 47--60 ngày. Lần điều người muộn nhất còn kịp hạn là khoảng 22/2/2013, sớm hơn thực tế khoảng 5 tháng. OIG ghi đúng cơ chế này: nhiều người được đưa vào tháng 9/2013 chưa biết gì về dự án nên không thể đóng góp ngay (OIG tr.~28).
 
 \textbf{Số kênh truyền thông.} Với $n$ đầu mối trao đổi trực tiếp với nhau, số kênh là $K(n) = n(n-1)/2$; khi mọi đầu mối chỉ trao đổi qua một trung tâm thì số kênh là $n$~\cite[chương~10]{schwalbe2019}. Số đầu mối lấy từ OIG (tr.~7--8, 13, 14, 25, 42), cách nối là mô hình của báo cáo (Hình~\ref{fig:kenh}).
 
@@ -242,9 +309,9 @@ Theo Bảng~\ref{tab:nen-tien-do}, nén từ lúc lập kế hoạch vẫn thi�
 \label{fig:kenh}
 \end{figure}
 
-Thêm 60 người làm số người tăng 117\% nhưng số kênh tăng gần 4,8 lần, từ 1.275 lên 6.105, đúng cơ chế Brooks. Mỗi hợp đồng nhận chỉ đạo từ GTL, CO và COR (OIG tr.~14); dồn về một COR thì 6 kênh còn 1. Khi QSSI làm đơn vị tích hợp (24/10/2013) và báo cáo lên lãnh đạo (OIG tr.~55), mạng 12 đầu mối chính giảm từ 66 xuống 12 kênh, hoặc 22 nếu các đơn vị CMS vẫn trao đổi trực tiếp. Trước đó không kênh nào có trách nhiệm tổng hợp, nên cảnh báo đến lãnh đạo bị phân mảnh (Mục~\ref{sec:truyen-thong}).
+Nếu mọi người trong đội đều trao đổi trực tiếp với nhau, thêm 60 người làm số người tăng 117\% nhưng số kênh tăng gần 4,8 lần, từ $K(51) = 1.275$ lên $K(111) = 6.105$. Đây là giới hạn trên, chỉ minh họa cơ chế Brooks; thực tế không ai trao đổi với tất cả. Phép so sánh chính của báo cáo là mạng 12 đầu mối dưới đây. Mỗi hợp đồng nhận chỉ đạo từ GTL, CO và COR (OIG tr.~14); dồn về một COR thì 6 kênh còn 1. Khi QSSI làm đơn vị tích hợp (24/10/2013) và báo cáo lên lãnh đạo (OIG tr.~55), mạng 12 đầu mối chính giảm từ 66 xuống 12 kênh, hoặc 22 nếu các đơn vị CMS vẫn trao đổi trực tiếp. Trước đó không kênh nào có trách nhiệm tổng hợp, nên cảnh báo đến lãnh đạo bị phân mảnh (Mục~\ref{sec:truyen-thong}).
 
-\textbf{Đánh giá.} Nguồn lực \emph{không đạt}: thiếu vai trò tích hợp, người được điều vào quá muộn. Truyền thông \emph{không đạt}: thông tin có đến lãnh đạo nhưng không có đầu mối tổng hợp; lãnh đạo ``trở nên chai sạn trước tin xấu'' (OIG tr.~31, 64).
+\textbf{Đánh giá.} Nguồn lực \emph{không đạt}: vị trí chủ chốt trống hoặc thay người liên tục, thiếu vai trò tích hợp, người giỏi nhất không được huy động và người được điều vào quá muộn. Truyền thông \emph{không đạt}: thông tin có đến lãnh đạo nhưng không có đầu mối tổng hợp; lãnh đạo ``trở nên chai sạn trước tin xấu'' (OIG tr.~31, 64).
 
 \section{Rủi ro, quyết định ra mắt và các bên liên quan}
 \label{sec:cay-quyet-dinh}
@@ -279,7 +346,16 @@ $p_b = p$, hậu quả (b) như (a) & $-221$ & $-235$ & $\mathbf{-180}$ & -- & 0
 
 Ra mắt đầy đủ có EMV kém nhất ở mọi kịch bản tại $p = 0{,}8$; nó chỉ tốt hơn ra mắt theo giai đoạn khi xác suất sập dưới khoảng 7\% (4--10\% trong các kịch bản độ nhạy), trong khi kiểm thử tải 5 ngày trước ra mắt không đạt (OIG tr.~27, 29). Nếu mở dần không giảm được hậu quả (dòng cuối) thì lùi hạn là tốt nhất. $K$ và tham số của (b), (c) không đo được từ nguồn, nên kết luận chỉ đúng trong mô hình; tuy vậy, ở kỳ 2 CMS đã chạy thử App 2.0 với một nhóm người dùng trước khi mở cho mọi người (OIG tr.~49, 60).
 
-\textbf{Đánh giá.} Rủi ro \emph{không đạt}: rủi ro được nhận diện đủ nhưng không có quy trình biến cảnh báo thành quyết định, và quyết định ra mắt đầy đủ có EMV kém nhất. Các bên liên quan \emph{đạt một phần}: các bên được tham vấn, nhưng cam kết công khai của Nhà Trắng, bên duy nhất ``dẫn dắt'' (Bảng~\ref{tab:stakeholder}), lấn át ý kiến của các bên nắm thông tin kỹ thuật; nhà bảo hiểm và các bang thiếu môi trường kiểm thử và hướng dẫn (OIG tr.~11, 27, 28).
+\textbf{Khoảng cách tham gia của các bên.} Cột ``hiện tại $\to$ mong muốn'' của Bảng~\ref{tab:stakeholder} cho bốn khoảng cách lớn, mỗi khoảng cách có hậu quả ghi trong OIG:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \emph{Các bang} (kháng cự $\to$ hỗ trợ, cách hai bậc): hướng dẫn cho bang chậm nhiều lần; quy định giám sát sàn bang đến 10/2013 mới chốt, sau hạn nộp kế hoạch của bang 10 tháng; một thống đốc viết rằng thiếu hướng dẫn góp phần khiến bang chuyển sang dùng sàn liên bang (OIG tr.~11). Đến 1/2013 CMS mới biết số bang dùng sàn liên bang (OIG tr.~11, 21).
+\item \emph{Quốc hội} (kháng cự $\to$ trung lập): không rõ Quốc hội sẽ cấp bao nhiêu vốn cho các năm sau, điều này làm chậm việc ký hợp đồng (OIG tr.~12); nỗi lo ra mắt chậm sẽ thúc đẩy việc bãi bỏ luật khiến không ai đề xuất lùi hạn (OIG tr.~28).
+\item \emph{Nhà bảo hiểm} (trung lập $\to$ hỗ trợ): tài liệu ``khái niệm vận hành'' năm 2011 cho bang và nhà bảo hiểm không được phát hành như dự kiến (OIG tr.~12); nhà bảo hiểm phàn nàn vì thiếu môi trường kiểm thử (OIG tr.~27).
+\item \emph{Các đơn vị nội bộ} (Bộ trưởng HHS, Giám đốc CMS, CCIIO, OIS: hỗ trợ $\to$ dẫn dắt): không đơn vị nào dẫn dắt với tư cách chủ dự án. Bên duy nhất ``dẫn dắt'' là Nhà Trắng, và cam kết công khai về ngày 1/10/2013 khiến CGI không xin thêm thời gian (OIG tr.~28).
+\end{itemize}
+Người dân và nhân viên hướng dẫn cũng ở mức ``không biết'': 62\% người Mỹ không biết sàn mở ngày 1/10/2013 (OIG tr.~27). Nguyên nhân chung là không có kế hoạch tham gia của các bên: CMS phản ứng với từng bên khi có phản đối, như sửa chính sách khi bang phản đối (OIG tr.~11), thay vì quản lý theo mức tham gia cần đạt.
+
+\textbf{Đánh giá.} Rủi ro \emph{không đạt}: rủi ro được nhận diện đủ nhưng không có quy trình biến cảnh báo thành quyết định, và quyết định ra mắt đầy đủ có EMV kém nhất. Các bên liên quan \emph{không đạt}: các bên được tham vấn, nhưng không bên nội bộ nào dẫn dắt, cam kết chính trị lấn át ý kiến của các bên nắm thông tin kỹ thuật, còn bang và nhà bảo hiểm thiếu hướng dẫn và môi trường kiểm thử.
 
 \section{Giá trị mang lại cho người dùng}
 \label{sec:pt-dang-ky}
@@ -309,7 +385,7 @@ Tổng & 5.978 & 55.740 & 9,3 \\
 \end{tabular}
 \end{table}
 
-Trong hai tháng đầu, sàn liên bang chậm hơn các sàn bang; sau khi sửa, tốc độ trên FFM tăng 17,1 lần, nhanh hơn khoảng 3,7 lần so với mức tăng của các sàn bang. Tác động của sự cố vì vậy dồn vào hai tháng đầu. Đến 31/3/2014 có 7.109.268 người chọn gói trên mọi sàn, trong đó 4.797.210 qua sàn liên bang. Số tổng xấp xỉ dự báo 7 triệu của CBO (ASPE~\cite{aspe2013nov} tr.~2), nhưng phép so chỉ gần đúng: số của CBO là bình quân năm, và chọn gói chưa phải đã đóng phí (ASPE~\cite{aspe2014may} tr.~6).
+Trong hai tháng đầu, sàn liên bang chậm hơn các sàn bang. Sau khi sửa, tốc độ trên sàn liên bang tăng 17,1 lần, còn trên các sàn bang chỉ tăng 4,6 lần. Các sàn bang không dùng HealthCare.gov, nên khoảng cách giữa hai bội số cho thấy sự chậm ban đầu ở sàn liên bang chủ yếu do website. Tác động của sự cố vì vậy dồn vào hai tháng đầu. Đến 31/3/2014 có 7.109.268 người chọn gói trên mọi sàn, trong đó 4.797.210 qua sàn liên bang. Số tổng xấp xỉ dự báo 7 triệu của CBO (ASPE~\cite{aspe2013nov} tr.~2), nhưng phép so chỉ gần đúng: số của CBO là bình quân năm, và chọn gói chưa phải đã đóng phí (ASPE~\cite{aspe2014may} tr.~6).
 
 \begin{figure}[!htb]
 \centering
@@ -319,7 +395,7 @@ Trong hai tháng đầu, sàn liên bang chậm hơn các sàn bang; sau khi s�
 \label{fig:oig-hoat-dong}
 \end{figure}
 
-Mốc 1/12/2013 trong Bảng~\ref{tab:dang-ky} khớp với số liệu CMS mà OIG dẫn lại: tỷ lệ thời gian website hoạt động tăng từ 42\% đầu 11/2013 lên 90\% cuối 11/2013 (Hình~\ref{fig:oig-hoat-dong}a; OIG tr.~39). OIG tách 61 ngày đầu của kỳ 1 thành ``giai đoạn sửa lỗi'' (Hình~\ref{fig:oig-hoat-dong}b; OIG tr.~59), đúng bằng độ trễ của mốc website ổn định ở Bảng~\ref{tab:do-tre}. Kỳ 1 dài 182 ngày nên sau khi sửa lỗi vẫn còn 121 ngày, dài hơn cả kỳ 2 (93 ngày) và kỳ 3 (92 ngày).
+Mốc 1/12/2013 trong Bảng~\ref{tab:dang-ky} khớp với số liệu CMS mà OIG dẫn lại: tỷ lệ thời gian website hoạt động tăng từ 42\% đầu 11/2013 lên trên 90\% cuối 11/2013 (Hình~\ref{fig:oig-hoat-dong}a; OIG tr.~39). OIG tách 61 ngày đầu của kỳ 1 thành ``giai đoạn sửa lỗi'' (Hình~\ref{fig:oig-hoat-dong}b; OIG tr.~59), đúng bằng độ trễ của mốc website ổn định ở Bảng~\ref{tab:do-tre}. Kỳ 1 dài 182 ngày nên sau khi sửa lỗi vẫn còn 121 ngày, dài hơn cả kỳ 2 (93 ngày) và kỳ 3 (92 ngày).
 
 \begin{figure}[!htb]
 \centering
@@ -329,6 +405,8 @@ Mốc 1/12/2013 trong Bảng~\ref{tab:dang-ky} khớp với số liệu CMS mà 
 \end{figure}
 
 \textbf{Đánh giá.} Theo tiêu chí (iii), dự án \emph{đạt}: OIG kết luận CMS đạt các mục tiêu đăng ký chính của kỳ 1, với 5,4 triệu người chọn gói qua sàn liên bang nếu tính cả đợt đăng ký đặc biệt đến 19/4/2014 (OIG tr.~42). Kỳ đăng ký 6 tháng là khoảng đệm mà ngày ra mắt không có. Ở kỳ 2, với số bang gần như không đổi (36 và 37), số đơn thành công ngày đầu tăng từ 6 lên khoảng 60.000 và hệ thống chịu được 250.000 người dùng đồng thời, đúng mức tải đã làm sập website ngày 1/10/2013 (Hình~\ref{fig:oig-so-sanh}; OIG tr.~32, 52). Kỳ 2 có khoảng 9,9 triệu người đăng ký và đóng phí, thấp hơn dự báo 13 triệu của CBO (OIG tr.~52).
+
+Theo tiêu chí (ii), sự hài lòng của các bên liên quan và nhà tài trợ, kỳ 1 \emph{không đạt}. OIG không đo mức hài lòng, nhưng có bốn loại bằng chứng. Các bang đã phàn nàn về hướng dẫn chậm từ 2012 (OIG tr.~11) và nhà bảo hiểm phàn nàn về kiểm thử trước ra mắt (OIG tr.~27). Quốc hội tổ chức 10 phiên điều trần trước cuối 11/2013 (OIG tr.~37). Nhân viên hướng dẫn cho biết lỗi website và thời gian chờ tổng đài kéo dài thời gian cho mỗi người; khoảng 25\% người hỗ trợ mất trung bình hơn 2 giờ cho một người (OIG tr.~37). Nhà tài trợ là Nhà Trắng và HHS phải xử lý phản ứng của công chúng và tự đặt mốc ``ra mắt lại'' cuối 11/2013 (OIG tr.~37). Ở kỳ 2, sự chú ý của công chúng giảm và website được xem là chạy tốt, nhưng chỉ trích về đợt ra mắt và chi phí khắc phục vẫn còn (OIG tr.~57). Vì vậy kỳ 2 chỉ cho thấy cải thiện, chưa đủ để kết luận tiêu chí (ii) đạt.
 
 \section{Tổng hợp theo lĩnh vực kiến thức}
 \label{sec:dong-gop-mien}
@@ -358,9 +436,13 @@ Nguồn lực & 30/45 vị trí từng trống; tăng 117\% người trong 2 th�
 Rủi ro & Dự phòng ``gần như không tồn tại'' (36, 65) & PIM, cây quyết định & 0,15 & 7 \\
 Tiến độ (biểu hiện) & Hệ thống ổn định trễ 61 ngày, SHOP trễ 410 ngày (39, 80) & SPI($t$), CPM, Monte Carlo & 0,14 & 8 \\
 Chi phí (biểu hiện) & 6 hợp đồng tăng 77,6\% (42--43) & EVM & 0,12 & 9 \\
-Các bên liên quan & Nhà Trắng dẫn chính sách; bang, nhà bảo hiểm thiếu hướng dẫn (11, 27) & Ma trận quyền lực -- quan tâm & 0,06 & 10 \\
+Các bên liên quan & Nhà Trắng dẫn chính sách; không bên nội bộ nào dẫn dắt; bang, nhà bảo hiểm thiếu hướng dẫn (11, 27, 28) & Ma trận quyền lực -- quan tâm & 0,06 & 10 \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Ba lĩnh vực đầu giữ nguyên thứ hạng khi xếp theo Borda và khi bỏ lần lượt từng chỉ số; Mua sắm đứng thứ 4 hoặc 5. Phần dưới bảng kém vững hơn: Truyền thông, Nguồn lực và Rủi ro không có biện pháp nào trong mô hình Monte Carlo nên chỉ số (iii) bằng 0, còn Tiến độ và Chi phí là nơi thất bại biểu hiện. Cùng với chuỗi ``5 lần hỏi tại sao'', bảng cho thấy Tích hợp và Phạm vi là nguyên nhân gốc.
+Ba lĩnh vực đầu giữ nguyên thứ hạng khi xếp theo Borda và khi bỏ lần lượt từng chỉ số; Mua sắm đứng thứ 4 hoặc 5. Chỉ số (iii) dùng hiệu quả của các biện pháp ở Chương~\ref{chuong:de-xuat}, vốn là giả định G11, và lĩnh vực không có biện pháp nào nhận giá trị 0. Khi bỏ hẳn chỉ số (iii), ba hạng đầu vẫn không đổi; chỉ Mua sắm và Truyền thông đổi chỗ ở hạng 4--5. Phần dưới bảng kém vững hơn; Tiến độ và Chi phí là nơi thất bại biểu hiện.
+
+\textbf{$S_m$ đo mức có mặt, không đo thứ tự nhân quả.} $S_m$ cho biết lỗi của mỗi lĩnh vực xuất hiện nhiều đến đâu trong bằng chứng. Thứ tự nhân quả lấy từ chuỗi ``5 lần hỏi tại sao'' ở Mục~\ref{sec:nguyen-nhan-goc}: Tích hợp và Phạm vi là nguyên nhân gốc, Chất lượng là nơi lỗi lộ ra. Chất lượng đứng đầu một phần vì các lỗi phát sinh trước đó đều lộ ra ở kiểm thử. Vì vậy Chương~\ref{chuong:de-xuat} bắt đầu từ Tích hợp và Phạm vi dù Chất lượng xếp hạng 1.
+
+Các bên liên quan xếp cuối dù cam kết chính trị là một nguyên nhân rõ. Lý do nằm ở cách mã hóa: mỗi phát hiện chỉ có một lĩnh vực chính, và các phát hiện về Nhà Trắng hay hướng dẫn cho bang được xếp vào Tích hợp hoặc Phạm vi, nơi hậu quả của chúng xảy ra. Các bên liên quan là lĩnh vực chính của 2 phát hiện và lĩnh vực phụ của 3 phát hiện khác; sổ rủi ro không có rủi ro nào thuộc lĩnh vực này. Hạng thấp không có nghĩa là khoảng cách tham gia nhỏ (Mục~\ref{sec:cay-quyet-dinh}).

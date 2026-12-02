@@ -1,7 +1,27 @@
 \chapter{Tái thiết kế phương án quản lý dự án}
 \label{chuong:de-xuat}
 
-Kế hoạch dưới đây đặt người lập vào vị trí chủ dự án ngày 30/9/2011, khi hợp đồng FFM và Hub vừa được ký, với cùng hạn 1/10/2013, cùng mục tiêu và cùng ngân sách ban đầu. Thứ tự ưu tiên theo Bảng~\ref{tab:tong-hop-mien}, bắt đầu từ Tích hợp và Phạm vi; mỗi quyết định dựa trên một kết quả ở Chương~\ref{chuong:ap-dung} hoặc một bài học của OIG (tr.~61--66).
+Kế hoạch dưới đây đặt người lập vào vị trí chủ dự án ngày 30/9/2011, khi hợp đồng FFM và Hub vừa được ký, với cùng hạn 1/10/2013, cùng mục tiêu và cùng ngân sách ban đầu. Thứ tự ưu tiên theo chuỗi ``5 lần hỏi tại sao'' ở Mục~\ref{sec:nguyen-nhan-goc}: xử lý trước Tích hợp và Phạm vi, hai nguyên nhân gốc, rồi đến Chất lượng, nơi lỗi biểu hiện. Điểm $S_m$ ở Bảng~\ref{tab:tong-hop-mien} cho biết lĩnh vực nào có mặt nhiều trong thất bại, không cho biết lĩnh vực nào cần sửa trước; vì vậy Chất lượng đứng hạng 1 nhưng không được xử lý đầu tiên. Mỗi quyết định dựa trên một kết quả ở Chương~\ref{chuong:ap-dung} hoặc một bài học của OIG (tr.~61--66). Bảng~\ref{tab:anh-xa} nối từng vấn đề đã chẩn đoán với biện pháp và mục trình bày.
+
+\begin{table}[!htb]
+\centering
+\caption{Vấn đề đã chẩn đoán và biện pháp tương ứng}
+\label{tab:anh-xa}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}XL{2.0cm}L{5.0cm}L{1.6cm}@{}}
+\toprule
+\textbf{Vấn đề (mục chẩn đoán)} & \textbf{Lĩnh vực} & \textbf{Biện pháp} & \textbf{Mục} \\
+\midrule
+Không có chủ dự án, không có đơn vị tích hợp; CCB hay hủy họp (\ref{sec:nguyen-nhan-goc}) & Tích hợp & Chủ dự án từ 30/9/2011 (C1); đơn vị tích hợp từ đầu (C2); CCB có quy tắc theo mốc & \ref{sec:de-xuat-tich-hop} \\
+Yêu cầu chốt 6/2013; phạm vi chỉ cắt trong 6 tuần cuối (\ref{sec:nguyen-nhan-goc}) & Phạm vi & Phạm vi hai đợt chốt tại Cổng 1 (C4) & \ref{sec:de-xuat-pham-vi} \\
+Không kiểm thử đầu cuối; ATO tạm; tải thấp (\ref{sec:nguyen-nhan-goc}) & Chất lượng & Kiểm thử liên tục (C3); ba cổng quyết định & \ref{sec:de-xuat-rui-ro} \\
+SPI($t$) 0,63--0,92; xác suất kịp hạn gần 0 (\ref{sec:pt-tien-do}) & Tiến độ & Sáu biện pháp C1--C6; lịch có đệm 73 ngày; ngưỡng SPI($t$) & \ref{sec:monte-carlo}, \ref{sec:de-xuat-chi-phi} \\
+Hợp đồng tăng 77,6\%; không có chiến lược mua sắm; chỉ định nền tảng (\ref{sec:pt-chi-phi}) & Chi phí, Mua sắm & Dự phòng tính từ P80; thử nghiệm khái niệm (C5); hạ tầng sớm (C6); một COR mỗi hợp đồng & \ref{sec:de-xuat-chi-phi} \\
+Không có dự phòng; ra mắt đầy đủ dù rủi ro cao (\ref{sec:cay-quyet-dinh}) & Rủi ro, Các bên liên quan & Quy tắc ra mắt ở Cổng 3; ứng phó 5 rủi ro hàng đầu & \ref{sec:de-xuat-rui-ro} \\
+Thêm 60 người quá muộn; 66 kênh, cảnh báo bị phân mảnh (\ref{sec:nen-tien-do}) & Nguồn lực, Truyền thông & Hạn cuối tăng người 22/2/2013; đầu mối qua đơn vị tích hợp; bảng điều khiển chỉ số dẫn trước & \ref{sec:de-xuat-truyen-thong} \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \section{Mô hình quản trị và phân quyền}
 \label{sec:de-xuat-tich-hop}
@@ -87,15 +107,15 @@ Sáu biện pháp lấy từ bài học của OIG được chuyển thành thay 
 \caption{Sáu biện pháp cải tiến và cách đưa vào mô hình}
 \label{tab:bien-phap}
 \footnotesize
-\begin{tabularx}{\textwidth}{@{}L{0.6cm}L{3.9cm}L{1.6cm}XL{3.3cm}@{}}
+\begin{tabularx}{\textwidth}{@{}L{0.7cm}L{3.8cm}L{1.6cm}XL{3.3cm}@{}}
 \toprule
 \textbf{Mã} & \textbf{Biện pháp} & \textbf{Lĩnh vực} & \textbf{Căn cứ trong OIG} & \textbf{Thay đổi tham số} \\
 \midrule
 C1 & Chủ dự án duy nhất, khóa yêu cầu sớm qua CCB & Tích hợp & ``một đơn vị dẫn dắt duy nhất'' (tr.~21) & B: (9; 12; 15) \\
-C2 & Đơn vị tích hợp hệ thống từ đầu & Tích hợp & Cố vấn khuyến nghị (tr.~22) & G $\times 0{,}75$; $p(R3) = 0{,}3$ \\
-C3 & Kiểm thử đầu cuối, hiệu năng, bảo mật liên tục & Chất lượng & ``Không làm việc đó thì chẳng khác gì tự sát'' (tr.~27) & G $\times 0{,}5$; H $\times 0{,}6$; F $\times 0{,}85$; $p(R4) = 0{,}15$ \\
+C2 & Đơn vị tích hợp hệ thống từ đầu & Tích hợp & Cố vấn khuyến nghị (tr.~22) & G $\times 0{,}75$; $p$(R04) $= 0{,}3$ \\
+C3 & Kiểm thử đầu cuối, hiệu năng, bảo mật liên tục & Chất lượng & ``Không làm việc đó thì chẳng khác gì tự sát'' (tr.~27) & G $\times 0{,}5$; H $\times 0{,}6$; F $\times 0{,}85$; $p$(R07) $= 0{,}15$ \\
 C4 & Ra mắt theo hai đợt, phạm vi tối thiểu trước & Phạm vi & Kỳ 2 cắt khoảng một nửa danh sách chức năng bổ sung được đề nghị (tr.~46) & D, E1, E2 $\times 0{,}85$ \\
-C5 & Thử nghiệm khái niệm trước khi chọn nền tảng & Mua sắm & CGI cảnh báo về MarkLogic (tr.~16--17) & A: (2; 3; 4); $p(R1) = 0{,}2$ \\
+C5 & Thử nghiệm khái niệm trước khi chọn nền tảng & Mua sắm & CGI cảnh báo về MarkLogic (tr.~16--17) & A: (2; 3; 4); $p$(R03) $= 0{,}2$ \\
 C6 & Ký hợp đồng hạ tầng sớm 4 tháng & Mua sắm & Bài học 2: CMS không bảo đảm được công nghệ có khả năng tăng năng lực website (tr.~62) & F bắt đầu tháng 9 \\
 \bottomrule
 \end{tabularx}
@@ -247,10 +267,10 @@ Account Lite & 1/7/2013 & 30/7/2013 & không & không & -- \\
 Kiểm thử đầu cuối (G3) & 20/9/2013 & không làm & 27/10/2013 & 9/12/2013 & sau ra mắt \\
 \bottomrule
 \end{tabularx}
-\par\smallskip{\footnotesize Ngày báo động $= 30/9/2011 + ES/\text{ngưỡng}$, với $ES$ tính bằng tháng; chỉ báo động nếu mốc chưa đạt tại ngày đó.}
+\par\smallskip{\footnotesize Ngày báo động $= 30/9/2011 + T_{ES}/\text{ngưỡng}$, với $T_{ES}$ là thời điểm mốc phải đạt theo kế hoạch, tính bằng tháng từ 30/9/2011; chỉ báo động nếu mốc chưa đạt tại ngày đó.}
 \end{table}
 
-Mốc khóa yêu cầu lẽ ra đã chuyển đỏ từ 19/2/2013, đủ sớm để giảm phạm vi hoặc lùi hạn, trong khi mốc kiểm thử đầu cuối chỉ báo động sau ngày ra mắt; vì vậy Cổng 1 được đặt ở mốc khóa yêu cầu.
+Mốc khóa yêu cầu lẽ ra đã chuyển đỏ từ 19/2/2013, đủ sớm để giảm phạm vi hoặc lùi hạn, trong khi mốc kiểm thử đầu cuối chỉ báo động sau ngày ra mắt; vì vậy Cổng 1 được đặt ở mốc khóa yêu cầu. Kết quả này phụ thuộc vào ngày khóa yêu cầu theo kế hoạch, là giả định G1 (31/12/2012). Nếu G1 sớm hơn 3 tháng (30/9/2012), mốc chuyển đỏ ngày 9/11/2012, trước ra mắt 325 ngày; nếu G1 muộn hơn 3 tháng (31/3/2013), mốc chuyển đỏ ngày 30/5/2013, trước ra mắt 123 ngày. Trong cả ba trường hợp, báo động vẫn đến trước khi yêu cầu thực sự được chốt (30/6/2013).
 
 \section{Cổng chất lượng và kế hoạch ứng phó rủi ro}
 \label{sec:de-xuat-rui-ro}
@@ -351,7 +371,7 @@ Tải đạt được trong kiểm thử / tải mục tiêu (gồm cả EIDM) &
 \midrule
 Khoảng cách chính trị -- kế hoạch & Nhà Trắng dẫn dắt chính sách (tr.~11); ngày 1/10/2013 được cam kết công khai, không có thảo luận chính thức về lùi hạn (tr.~28) & Các bên liên quan; Tích hợp \\
 Lập kế hoạch phi thực tế & Chính sách chốt 2/2013 và 6/2013 (tr.~21); dự kiến khoảng 8 bang dùng sàn liên bang, thực tế 34/36 bang (tr.~6, 21) & Phạm vi; Tiến độ \\
-Khoảng cách thiết kế -- thực tế & 250.000 người dùng đồng thời, gấp 5 lần dự kiến; 6 người chọn được gói trong ngày đầu (tr.~32) & Chất lượng; Rủi ro \\
+Khoảng cách thiết kế -- thực tế & Ngày đầu có 250.000 người dùng đồng thời; CTO Mỹ công bố tải gấp 5 lần dự kiến, nhưng OIG ghi rằng sự cố không chỉ do lượng truy cập mà còn do lỗi hiệu năng cốt lõi; 6 người chọn được gói trong ngày đầu (tr.~32) & Chất lượng; Rủi ro \\
 Quản lý dự án kém & Không có chủ nghiệp vụ (tr.~10); không kiểm thử đầu cuối (tr.~27); FFM tăng từ 58 lên 207 triệu USD (tr.~42) & Tích hợp; Chất lượng; Mua sắm \\
 \emph{OIG nêu thêm:} cảnh báo, nhân sự & 18 cảnh báo bị phân mảnh, không dẫn tới hành động (tr.~21--22, 64); 30/45 vị trí lãnh đạo CCIIO từng trống (tr.~12) & Rủi ro; Truyền thông; Nguồn lực \\
 \bottomrule
@@ -369,7 +389,7 @@ Hai nguồn khớp ở chẩn đoán chính: hạn chót chính trị lấn át 
 \label{fig:tham-chieu}
 \end{figure}
 
-\textbf{Bài trích dẫn bài báo.} OpenAlex~\cite{openalex} ghi nhận 409 bài trích dẫn, đỉnh năm 2020 với 60 bài, 65\% thuộc khoa học xã hội (Hình~\ref{fig:trich-dan}). Ba hướng làm căn cứ cho phương án. Mergel~\cite{mergel2016,mergel2019} đề xuất mua sắm theo mô-đun, phát triển linh hoạt và đội dịch vụ số; phát triển linh hoạt cần người chốt yêu cầu kịp thời, tức vai trò chủ dự án ở Mục~\ref{sec:de-xuat-tich-hop}. Flyvbjerg và cộng sự~\cite{flyvbjerg2022} cho thấy vượt chi phí CNTT có đuôi dày, như FFM tăng 3,6 lần, nên dự phòng 9,2\% ở Bảng~\ref{tab:du-phong} chỉ là mức tối thiểu. Gil-Garc\'{i}a và Flores-Z\'{u}\~{n}iga~\cite{gilgarcia2020} gộp triển khai với sự chấp nhận của người dân, ủng hộ tiêu chí (iii) và việc mở dần theo nhóm người dùng. Các bài khác~\cite{toots2019,choi2020,hafseld2021} nhấn mạnh yếu tố tổ chức và quá trình học hỏi trong dự án số khu vực công.
+\textbf{Bài trích dẫn bài báo.} OpenAlex~\cite{openalex} ghi nhận 409 bài trích dẫn, đỉnh năm 2020 với 60 bài, 65\% thuộc khoa học xã hội (Hình~\ref{fig:trich-dan}). Các bài đọc kỹ được chọn theo hai tiêu chí: (1) có từ 50 lượt trích dẫn trở lên theo OpenAlex (48 trên 409 bài); (2) bàn trực tiếp về quản lý hoặc triển khai dự án hệ thống thông tin, ưu tiên dự án khu vực công. Bài nhiều trích dẫn nhưng lệch chủ đề, như quản trị thích ứng hay lãnh đạo điện tử, không được chọn. Bảy bài được chọn có từ 55 đến 347 lượt trích dẫn. Ba hướng làm căn cứ cho phương án. Mergel~\cite{mergel2016,mergel2019} đề xuất mua sắm theo mô-đun, phát triển linh hoạt và đội dịch vụ số; phát triển linh hoạt cần người chốt yêu cầu kịp thời, tức vai trò chủ dự án ở Mục~\ref{sec:de-xuat-tich-hop}. Flyvbjerg và cộng sự~\cite{flyvbjerg2022} cho thấy vượt chi phí CNTT có đuôi dày, như FFM tăng 3,6 lần, nên dự phòng 9,2\% ở Bảng~\ref{tab:du-phong} chỉ là mức tối thiểu. Gil-Garc\'{i}a và Flores-Z\'{u}\~{n}iga~\cite{gilgarcia2020} gộp triển khai với sự chấp nhận của người dân, ủng hộ tiêu chí (iii) và việc mở dần theo nhóm người dùng. Các bài khác~\cite{toots2019,choi2020,hafseld2021} nhấn mạnh yếu tố tổ chức và quá trình học hỏi trong dự án số khu vực công.
 
 \begin{figure}[!htb]
 \centering
@@ -381,31 +401,7 @@ Hai nguồn khớp ở chẩn đoán chính: hạn chót chính trị lấn át 
 \section{Đánh giá hiệu quả phương án}
 \label{sec:so-sanh}
 
-Bảng~\ref{tab:doi-chieu-10} đặt cách CMS đã quản lý cạnh cách quản lý đề xuất cho từng lĩnh vực kiến thức; Bảng~\ref{tab:so-sanh} so sánh hai cách theo các chỉ số định lượng.
-
-{\footnotesize
-\begin{longtable}{@{}L{2.0cm}L{4.9cm}L{5.0cm}L{2.3cm}@{}}
-\caption{Cách CMS quản lý và cách quản lý đề xuất theo mười lĩnh vực kiến thức}\label{tab:doi-chieu-10}\\
-\toprule
-\textbf{Lĩnh vực} & \textbf{CMS đã làm (OIG tr.)} & \textbf{Phương án đề xuất} & \textbf{Công cụ, kỹ thuật} \\
-\midrule
-\endfirsthead
-\toprule
-\textbf{Lĩnh vực} & \textbf{CMS đã làm} & \textbf{Phương án đề xuất} & \textbf{Công cụ} \\
-\midrule
-\endhead
-Tích hợp & Không có chủ dự án, không có đơn vị tích hợp đến 10/2013; CCB hay hủy họp (10, 18, 22) & Chủ dự án từ 30/9/2011; đơn vị tích hợp ký cùng FFM, Hub; CCB có quy tắc theo mốc & Điều lệ dự án, RACI \\
-Phạm vi & Yêu cầu chốt 6/2013; cắt phạm vi trong 6 tuần cuối (21, 26--27) & Phạm vi hai đợt, khóa yêu cầu đợt 1 tại Cổng 1 (9/2012) & WBS, cổng quyết định \\
-Tiến độ & Lãnh đạo được báo dự án chậm nhưng không thảo luận lùi hạn (18, 28); không có đệm; theo mô hình, xác suất kịp hạn dưới 0,01\% & Sáu biện pháp; lịch có đệm tiến độ trước ngày ra mắt & CPM, Monte Carlo, MS Project \\
-Chi phí & Ước tính 464 triệu USD, OIG không đề cập khoản dự phòng; thực tế 824 triệu USD (42) & 529,9 triệu USD gồm dự phòng rủi ro và dự phòng quản lý; ngưỡng CPI & EVM, dự phòng từ P80 \\
-Chất lượng & Bỏ kiểm thử đầu cuối; ATO tạm (27, 29) & Kiểm thử liên tục; ba cổng với tiêu chí đo được & Cổng quyết định ra mắt \\
-Nguồn lực & Thêm 60 người cuối 7/2013 (25--26) & Huy động chuyên gia sớm; hạn cuối tăng người 22/2/2013 & Nén tiến độ, Brooks \\
-Truyền thông & Cảnh báo bị phân mảnh (21--22, 64); 66 kênh giữa 12 đầu mối, không ai tổng hợp & Đơn vị tích hợp làm đầu mối (22 kênh); bảng điều khiển chỉ số dẫn trước & Số kênh, bảng điều khiển \\
-Rủi ro & 18 cảnh báo không dẫn tới hành động (21--22); ra mắt đầy đủ, EMV $-221$ & Kế hoạch ứng phó 5 rủi ro hàng đầu; quy tắc Cổng 3, EMV $-69$ & PIM, cây quyết định \\
-Mua sắm & Không có chiến lược; hợp đồng chi phí cộng phí; chỉ định nền tảng; Terremark phụ trách hạ tầng từ 11/2012 (13--17, 67) & Thử nghiệm khái niệm; hạ tầng từ 6/2012; một COR mỗi hợp đồng; thưởng phạt theo kiểm thử & Phân tích hợp đồng, quy hoạch tuyến tính nén tiến độ \\
-Các bên liên quan & Nhà Trắng dẫn chính sách; nhà bảo hiểm thiếu môi trường kiểm thử (11, 27) & Ban chỉ đạo quyết định ra mắt hay dừng; hướng dẫn hằng tháng; môi trường kiểm thử từ Cổng 2 & Ma trận quyền lực -- quan tâm \\
-\bottomrule
-\end{longtable}}
+Cách xử lý từng lĩnh vực đã nêu ở Bảng~\ref{tab:anh-xa}. Bảng~\ref{tab:so-sanh} so sánh hai kế hoạch theo các chỉ số định lượng.
 
 \begin{table}[!htb]
 \centering
@@ -421,9 +417,31 @@ P50 / P80 thời điểm sẵn sàng & 6/4/2014 / 20/5/2014 & 31/8/2013 / 12/10/
 Kết thúc theo CPM & 14/1/2014, không có đệm & 20/7/2013, đệm 73 ngày \\
 Phạm vi ngày ra mắt & Cắt trong 6 tuần cuối & Chốt hai đợt từ 9/2012 \\
 Ngân sách 6 hợp đồng & 464, OIG không đề cập dự phòng; thực tế 824 & 529,9 gồm dự phòng \\
-Báo động tiến độ sớm nhất & Có báo cáo chậm tiến độ nhưng không có ngưỡng báo động chính thức & 19/2/2013 (mốc khóa yêu cầu) \\
+Báo động tiến độ sớm nhất & Có báo cáo chậm tiến độ nhưng không có ngưỡng báo động chính thức & 19/2/2013 (mốc khóa yêu cầu, với G1 = 31/12/2012) \\
 Kênh giữa 12 đầu mối chính & 66, không đầu mối tổng hợp & 22, qua đơn vị tích hợp \\
 Quyết định ra mắt & Ra mắt đầy đủ, EMV $-221$ & Theo Cổng 3; ra mắt theo giai đoạn, EMV $-69$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Tính khả thi.} Phần lớn biện pháp trong kế hoạch không phải ý tưởng mới: CMS đã tự làm chúng sau sự cố (Bảng~\ref{tab:cms-sau-su-co}). Như vậy các biện pháp làm được trong điều kiện của CMS; điểm khác của kế hoạch là làm chúng từ 2011 thay vì sau khi website đã sập.
+
+\begin{table}[!htb]
+\centering
+\caption{Việc CMS đã làm sau sự cố, bài học OIG và biện pháp tương ứng trong kế hoạch}
+\label{tab:cms-sau-su-co}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}XL{4.2cm}L{4.2cm}@{}}
+\toprule
+\textbf{CMS đã làm sau sự cố (OIG tr.)} & \textbf{Bài học OIG} & \textbf{Phương án đề xuất} \\
+\midrule
+Thuê QSSI làm đơn vị tích hợp hệ thống ngày 24/10/2013 (36, 68) & Bài học 7: nhiều bên đã khuyên dùng đơn vị tích hợp nhưng CMS tự làm (tr.~64--65) & Đơn vị tích hợp ký cùng FFM, Hub (C2) \\
+Lập đội chuyên gia công nghệ do CTO Mỹ mời về; giao một người điều hành hằng ngày (34--35) & Bài học 2: khớp kế hoạch với nguồn lực và chuyên môn sẵn có (tr.~62) & Huy động chuyên gia sớm, trước 22/2/2013 \\
+Cắt khoảng một nửa danh sách chức năng bổ sung cho kỳ 2 (46) & Bài học 2: ưu tiên chặt theo nguồn lực có hạn (tr.~62) & Phạm vi hai đợt chốt tại Cổng 1 (C4) \\
+Đặt ngày dừng phát triển 7/10/2014, sau đó chỉ sửa lỗi phát hiện khi kiểm thử (47) & Bài học 7: thực thi có kỷ luật, đo tiến độ liên tục (tr.~64) & Cổng 2, Cổng 3; kiểm thử liên tục (C3) \\
+Cho App 2.0 chạy thử với người dùng của đợt đăng ký đặc biệt từ 9/2014, rồi mới dùng cho mọi người (49) & Bài học 4: đơn giản hóa quy trình ở dự án rủi ro cao (tr.~63) & Mở dần theo nhóm người dùng ở Cổng 3 \\
+Lập XOC (cuối 10/2013) và OECC (9/2014) làm đầu mối điều phối (35, 48) & Bài học 5: gắn công việc chính sách với kỹ thuật (tr.~64) & Đơn vị tích hợp và PMO làm đầu mối; bảng điều khiển chung \\
+Thuê CEO của sàn liên bang 8/2014 (52) & Bài học 1: giao rõ người lãnh đạo dự án (tr.~61--62) & Chủ dự án duy nhất từ 30/9/2011 (C1) \\
 \bottomrule
 \end{tabularx}
 \end{table}
