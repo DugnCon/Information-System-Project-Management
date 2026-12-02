@@ -177,21 +177,21 @@ $script:sec = "I. Tổng quan dự án"
 # ===== 1 =====
 $s = New-Content "Tổng quan dự án HealthCare.gov"
 $d = @(@("Thành phần", "Chức năng", "Nhà thầu"),
-  @("EIDM", "Tài khoản, xác minh danh tính", "QSSI (2012)"),
+  @("EIDM", "Tài khoản, định danh", "QSSI (2012)"),
   @("FFM", "Lõi sàn: điều kiện, đăng ký, gói", "CGI Federal (2011)"),
-  @("Hub", "Kết nối IRS, SSA, Medicaid", "QSSI (2011)"),
+  @("Hub", "Kết nối IRS, SSA, các bang", "QSSI (2011)"),
   @("Hạ tầng", "Năng lực tính toán", "Terremark (2012)"))
-Add-Tbl $s 32 106 @(96, 232, 140) 44 $d 15 @() @{ boldCol=1 } | Out-Null
-Add-Stat $s 32 340 148 96 "464" "triệu USD" 24 | Out-Null
-Add-Stat $s 192 340 148 96 "1/10/2013" "hạn ra mắt" 20 | Out-Null
-Add-Stat $s 352 340 148 96 "36 bang" "dùng sàn" 22 | Out-Null
-Add-Txt $s @(
-  "Hệ thống có ba khối: EIDM tạo tài khoản, FFM là lõi của sàn, Hub nối dữ liệu với IRS, SSA và cơ quan Medicaid bang.",
-  "Sáu hợp đồng chính ước tính 464 triệu USD; hạn ra mắt 1/10/2013, ban đầu là 1/7/2013.",
-  "36 bang dùng sàn liên bang, trong khi năm 2010 lãnh đạo dự tính chỉ khoảng 8 bang.") 520 106 408 200 | Out-Null
-Add-Head $s 520 314 408 "Câu hỏi nghiên cứu" | Out-Null
-Add-Box $s 520 344 408 120 @{ size=16; space=6; text=@("1. Dự án lệch kế hoạch bao nhiêu?", "2. Lĩnh vực nào gây ra thất bại?", "3. Quản lý lại từ 2011 thì kịp hạn đến đâu?") } | Out-Null
-Set-Notes $s "HealthCare.gov là cổng của sàn bảo hiểm liên bang Mỹ, nơi người dân xem gói, được xét trợ cấp và mua bảo hiểm. Hệ thống có ba khối do CGI Federal và QSSI xây, phải nối với cơ quan thuế, an sinh xã hội và 36 bang, nhiều hơn hẳn con số khoảng 8 bang mà lãnh đạo nghĩ năm 2010. Vì vậy đây trước hết là một dự án tích hợp với hạn cố định."
+Add-Tbl $s 32 106 @(108, 220, 140) 34 $d 15 @() @{ boldCol=1 } | Out-Null
+Add-Head $s 32 292 468 "Câu hỏi nghiên cứu" | Out-Null
+Add-Box $s 32 322 468 110 @{ shape='round'; fill=$LIGHT; line=$BORDER; size=16; space=4; margin=10; anchor='m'; text=@("1. Dự án lệch kế hoạch bao nhiêu?", "2. Lĩnh vực nào gây ra thất bại?", "3. Quản lý lại từ 2011 thì kịp hạn đến đâu?") } | Out-Null
+Add-Box $s 520 106 408 372 @{ bullet=$true; size=16; space=6; text=@(
+  "Cổng đăng ký bảo hiểm y tế của sàn liên bang Mỹ, xây để thực thi luật ACA (ký 23/3/2010).",
+  "Người dân vào một nơi để xem gói, được xác định điều kiện hưởng trợ cấp, rồi mua bảo hiểm.",
+  "CMS (Bộ Y tế Mỹ) làm chủ đầu tư; sàn phục vụ 36 bang không tự lập sàn.",
+  "Ba khối EIDM, FFM, Hub cùng hạ tầng Terremark; 6 hợp đồng chính ước tính 464 triệu USD, nhà thầu chính CGI Federal và QSSI.",
+  "Hạn ra mắt 1/10/2013 (ban đầu 1/7/2013); kỳ đăng ký đầu 1/10/2013–31/3/2014.",
+  "Ra mắt sập trong 2 giờ, ngày đầu 6 người chọn được gói; ổn định từ 1/12/2013, cuối kỳ vẫn có 7,1 triệu lượt chọn gói.") } | Out-Null
+Set-Notes $s "HealthCare.gov là cổng đăng ký bảo hiểm y tế của sàn liên bang Mỹ, xây để thực thi luật ACA ký ngày 23/3/2010: người dân vào một nơi để xem gói, được xét trợ cấp và mua bảo hiểm. CMS thuộc Bộ Y tế làm chủ đầu tư, phục vụ 36 bang không tự lập sàn; hệ thống có ba khối EIDM, FFM, Hub do CGI Federal và QSSI xây, sáu hợp đồng chính ước tính 464 triệu USD. Hạn ra mắt 1/10/2013; ngày đó hệ thống sập trong 2 giờ, chỉ 6 người chọn được gói, đến 1/12 mới ổn định, nhưng cuối kỳ vẫn có 7,1 triệu lượt chọn gói. Từ đó em đặt ba câu hỏi: lệch kế hoạch bao nhiêu, lĩnh vực nào gây ra, và nếu quản lý lại thì kịp hạn đến đâu."
 
 # ===== 2 =====
 $s = New-Content "Dòng thời gian và sự cố ra mắt"
@@ -569,7 +569,7 @@ $frame.Delete()
 
 # ---------- chú thích ký hiệu ở đáy từng slide ----------
 $LEG = @{
-  1 = "EIDM: tài khoản, xác minh danh tính · FFM: sàn liên bang · Hub: trung chuyển dữ liệu · IRS, SSA: cơ quan thuế, an sinh xã hội"
+  1 = "ACA: Luật Chăm sóc sức khỏe hợp túi tiền · CMS: Trung tâm Medicare và Medicaid · EIDM: tài khoản, định danh · FFM: sàn liên bang · Hub: trung chuyển dữ liệu · IRS, SSA: cơ quan thuế, an sinh xã hội"
   2 = "ACA: Đạo luật Chăm sóc sức khỏe hợp túi tiền · FFM: sàn liên bang · ATO: giấy phép vận hành · EIDM: tài khoản, xác minh danh tính · CuidadoDeSalud.gov: bản tiếng Tây Ban Nha · Account Lite: bản tạo tài khoản sớm"
   3 = "OIG: Văn phòng Tổng thanh tra Bộ Y tế · ASPE: Văn phòng kế hoạch và đánh giá (Bộ Y tế) · PERT: ước lượng ba điểm · G1–G22: giả định của báo cáo · SPI(t) = ES/AT"
   4 = "CMS: Trung tâm Medicare và Medicaid · CEO: giám đốc điều hành dự án"
