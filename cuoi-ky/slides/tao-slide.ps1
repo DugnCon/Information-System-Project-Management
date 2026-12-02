@@ -169,7 +169,7 @@ function Add-Txt($s, $items, $x = 520, $y = 106, $w = 408, $h = 370, $size = 16)
 # ---------- slide bìa ----------
 $t0 = $p.Slides(1)
 $t0.Shapes('Text 5').TextFrame.TextRange.Text = "Phân tích dự án HealthCare.gov theo các lĩnh vực kiến thức quản lý dự án"
-$t0.Shapes('Text 6').TextFrame.TextRange.Text = "Báo cáo cuối kỳ môn Quản lý dự án hệ thống thông tin. Nguồn chính: báo cáo tình huống HealthCare.gov của Văn phòng Tổng Thanh tra Bộ Y tế Mỹ (OIG, 2016)"
+$t0.Shapes('Text 6').TextFrame.TextRange.Text = "Báo cáo cuối kỳ môn Quản lý dự án hệ thống thông tin. Nguồn chính: báo cáo tình huống HealthCare.gov của Văn phòng Tổng thanh tra Bộ Y tế Mỹ (OIG, 2016)"
 $t0.Shapes('Text 4').TextFrame.TextRange.Text = "Hà Nội, 12/2026"
 Set-Notes $t0 "Em xin giới thiệu đề tài cuối kỳ: phân tích dự án HealthCare.gov theo mười lĩnh vực kiến thức quản lý dự án. Phần đầu là chuyện gì đã xảy ra và vì sao, phần sau là nếu được quản lý lại từ năm 2011 thì em sẽ làm gì."
 
@@ -196,7 +196,7 @@ Set-Notes $s "HealthCare.gov là cổng của sàn bảo hiểm liên bang Mỹ,
 # ===== 2 =====
 $s = New-Content "Dòng thời gian và sự cố ra mắt"
 Add-Pic $s "oig_hinh2.png" 32 104 600 203 | Out-Null
-Add-Cap $s 32 308 600 "Nguồn: OIG (2016), Figure 2 – đếm ngược đến ngày ra mắt, 7–10/2013" | Out-Null
+Add-Cap $s 32 308 600 "Nguồn: OIG (2016), hình 2 – đếm ngược đến ngày ra mắt, 7–10/2013" | Out-Null
 $d = @(@("Thời điểm", "Mốc trước và sau giai đoạn trong hình"),
   @("23/3/2010", "ACA được ký"),
   @("30/9/2011", "Ký hợp đồng FFM và Hub"),
@@ -214,7 +214,7 @@ Demo: mở quan-ly-du-an\healthcare_gov.mpp, View > Tracking Gantt."
 # ===== 3 =====
 $s = New-Content "Dữ liệu dự án"
 Add-Txt $s @(
-  "Nguồn: báo cáo OIG 2016 của Tổng Thanh tra Bộ Y tế Mỹ (phỏng vấn 86 người) và báo cáo đăng ký của ASPE 11/2013–5/2014.",
+  "Nguồn: báo cáo OIG 2016 của Tổng thanh tra Bộ Y tế Mỹ (phỏng vấn 86 người) và báo cáo đăng ký của ASPE 11/2013–5/2014.",
   "Gồm 70 mốc thời gian, 42 công việc, 6 hợp đồng, 7 kỳ số đăng ký, 16 rủi ro, 50 phát hiện OIG và tham số PERT; chỗ nguồn không có dùng giả định G1–G22.",
   "Access lưu 10 bảng dữ liệu dự án, mỗi dòng ghi trang nguồn; tham số mô hình và giả định nằm ở các sheet TS_ trong Excel; MS Project lập lịch.") 32 106 286 372 | Out-Null
 Add-Pic $s "chup_access.png" 332 120 596 120 | Out-Null
@@ -228,7 +228,7 @@ $script:sec = "II. Phân tích dự án của họ"
 # ===== 4 =====
 $s = New-Content "Hồ sơ (1): điều lệ dự án và các bên liên quan"
 Add-Pic $s "ma_tran_cac_ben.png" 32 104 468 330 | Out-Null
-Add-Cap $s 32 440 468 "Ma trận quyền lực – quan tâm của 16 bên liên quan" | Out-Null
+Add-Cap $s 32 410 468 "Ma trận quyền lực – quan tâm của 16 bên liên quan" | Out-Null
 Add-Txt $s @(
   "Ma trận xếp 16 bên theo quyền lực và mức quan tâm; 10 bên rơi vào ô quản lý chặt.",
   "Trong ô đó có cả Nhà Trắng, muốn đúng hạn, và nhà bảo hiểm, muốn được kiểm thử trước.",
@@ -252,7 +252,7 @@ Add-Cap $s 32 352 468 "Ma trận xác suất – tác động của 16 rủi ro 
 Add-Txt $s @(
   "Ma trận có 16 rủi ro, 9 nằm ở vùng đỏ; ba rủi ro điểm 25 là yêu cầu chậm chốt, không có chủ dự án, thiếu thời gian kiểm thử.",
   "Cả 16 rủi ro đều đã xảy ra, 14 rủi ro có dấu hiệu trước ngày ra mắt.",
-  "Từ 7/2011 đến 7/2013 có 18 cảnh báo gửi lãnh đạo, nhưng mỗi bên chỉ nhận một phần và không ai tổng hợp.") | Out-Null
+  "Ma trận truyền thông dựng lại cho thấy 18 cảnh báo (7/2011–7/2013) có đến lãnh đạo, nhưng mỗi bên chỉ nhận một phần và không ai tổng hợp.") | Out-Null
 Set-Notes $s "Sổ đăng ký có 16 rủi ro, chấm theo những gì đã biết đầu 2012: 9 rủi ro mức cao, và cả 16 đều đã xảy ra. Điều đáng chú ý là 14 rủi ro có dấu hiệu trước ngày ra mắt: 18 cảnh báo đã gửi lên lãnh đạo, nhưng TurningPoint chỉ báo tới nhân viên kỹ thuật, McKinsey chỉ báo tới lãnh đạo cấp cao, không ai ghép lại. Ma trận truyền thông em đề xuất được thiết kế theo đúng các luồng bị đứt này."
 
 # ===== 7 =====
@@ -291,11 +291,11 @@ $s = New-Content "Chi phí và mua sắm: 6 hợp đồng tăng 77,6%"
 Add-Pic $s "chi_phi_hop_dong.png" 32 104 468 330 | Out-Null
 Add-Cap $s 32 376 468 "Giá trị 6 hợp đồng chính: ban đầu và đầu 2014 (triệu USD)" | Out-Null
 Add-Txt $s @(
-  "Tổng 6 hợp đồng tăng từ 464 lên 824 triệu USD.",
+  "Tổng 6 hợp đồng tăng từ 464 lên 824 triệu USD; CPI hàm ý là 464/824 = 0,56.",
   "FFM tăng từ 58 lên 207, Hub từ 69 lên 180: hai hợp đồng này chỉ chiếm 27% ngân sách ban đầu nhưng 72% khoản tăng.",
   "OIG ghi nhận không có chiến lược mua sắm, FFM chỉ một đề xuất đạt, MarkLogic bị chỉ định dù CGI cảnh báo.",
-  "Ngân sách không có dự phòng nên mọi phát sinh đều thành vượt chi.") | Out-Null
-Set-Notes $s "Sáu hợp đồng chính tăng 77,6%, nhưng không đều: FFM và Hub chỉ chiếm 27% ngân sách ban đầu mà gánh 72% khoản tăng. Nguyên nhân nằm ở mua sắm: không có chiến lược, nền tảng bị chỉ định dù nhà thầu cảnh báo, và có người không thẩm quyền thêm việc vào hợp đồng, vượt 28 triệu USD. Ngân sách lại không có dự phòng, nên phát sinh nào cũng thành vượt chi.
+  "OIG không đề cập khoản dự phòng nào trong ngân sách 464 triệu USD.") | Out-Null
+Set-Notes $s "Sáu hợp đồng chính tăng 77,6%, tức CPI hàm ý 0,56, nhưng không đều: FFM và Hub chỉ chiếm 27% ngân sách ban đầu mà gánh 72% khoản tăng. Mua sắm góp phần vào khoản vượt: không có chiến lược, nền tảng bị chỉ định dù nhà thầu cảnh báo, và có người không thẩm quyền thêm việc vào hợp đồng, vượt 28 triệu USD; tuy vậy nguồn không cho phép tách mức đóng góp của từng nguyên nhân. OIG cũng không nhắc tới khoản dự phòng nào trong ngân sách.
 Demo: excel\1-du-an-cua-ho.xlsx, sheet A8_ChiPhi."
 
 # ===== 10 =====
@@ -344,9 +344,9 @@ $d = @(@("Kịch bản (Solver)", "Kết quả"),
   @("Thêm 60 người, hiệu ứng Brooks", "Trễ 58 ngày"),
   @("Brooks + gối đầu", "Trễ 45 ngày"),
   @("Nén từ đầu + hạ tầng sớm", "Kịp: 24/8/2013"))
-Add-Tbl $s 32 314 @(318, 150) 32 $d 15 @(5) @{ center=@(2) } | Out-Null
+Add-Tbl $s 32 314 @(318, 150) 30 $d 15 @(5) @{ center=@(2) } | Out-Null
 Add-Pic $s "oig_hinh1.png" 520 104 408 136 | Out-Null
-Add-Cap $s 520 242 408 "Nguồn: OIG (2016), Figure 1 – nhân sự CMS cho sàn liên bang, 7–8/2013" | Out-Null
+Add-Cap $s 520 242 408 "Nguồn: OIG (2016), hình 1 – nhân sự CMS cho sàn liên bang, 7–8/2013" | Out-Null
 Add-Txt $s @(
   "Hình của OIG: đội CMS tăng từ 51 lên 111 người trong 7–8/2013; số kênh trao đổi vì thế tăng 4,8 lần (1.275 → 6.105).",
   "Bảng Solver: thêm người lúc đó vẫn trễ 15 ngày nếu người mới làm việc ngay, 58 ngày nếu tính hiệu ứng Brooks.",
@@ -370,9 +370,9 @@ Demo: excel\1-du-an-cua-ho.xlsx, sheet A27_CayQuyetDinh (đổi K để thử đ
 $s = New-Content "Kết quả cho người dùng: sự cố dồn vào 2 tháng đầu"
 Add-Pic $s "dang_ky_theo_thoi_gian.png" 32 104 468 226 | Out-Null
 Add-Pic $s "oig_hinh3.png" 32 340 468 91 | Out-Null
-Add-Cap $s 32 434 468 "Nguồn: OIG (2016), Figure 3 – % thời gian website hoạt động, 11/2013" | Out-Null
+Add-Cap $s 32 434 468 "Nguồn: OIG (2016), hình 3 – % thời gian website hoạt động, 11/2013" | Out-Null
 Add-Pic $s "oig_hinh5.png" 520 104 408 157 | Out-Null
-Add-Cap $s 520 262 408 "Nguồn: OIG (2016), Figure 5 – so sánh kỳ đăng ký 1 và 2" | Out-Null
+Add-Cap $s 520 262 408 "Nguồn: OIG (2016), hình 5 – so sánh kỳ đăng ký 1 và 2" | Out-Null
 Add-Txt $s @(
   "Website chạy 42% thời gian đầu 11/2013, lên 90% cuối tháng; sau đó tốc độ chọn gói trên sàn liên bang tăng 17,1 lần.",
   "Kỳ 1 vẫn đạt mục tiêu với 5,4 triệu người; kỳ 2 ngày đầu có khoảng 60.000 đơn thành công, so với 6 ở kỳ 1.") 520 288 408 188 | Out-Null
@@ -392,7 +392,7 @@ Add-Txt $s @(
   "Bảng đối chiếu bốn nhóm nguyên nhân Anthopoulos và cộng sự rút từ báo chí với bằng chứng trong OIG; cả bốn đều khớp.",
   "Điểm chung lớn nhất: hạn chót chính trị lấn át kế hoạch kỹ thuật.",
   "Hình dưới: 79 tài liệu bài báo dẫn, năm trung vị khoảng 2008, nên các nguyên nhân này đã được mô tả trước 2013.") | Out-Null
-Set-Notes $s "Bài báo trục của Anthopoulos và cộng sự phân loại nguyên nhân thất bại từ nguồn báo chí; em đối chiếu với OIG và thấy hai nguồn khớp nhau ở điểm chính: hạn chót chính trị lấn át kế hoạch kỹ thuật. Tài liệu tham chiếu của bài báo cho thấy các nguyên nhân này đã được mô tả trước 2013. Trong các bài trích dẫn, Mergel nói về vai trò người chốt yêu cầu trong agile, Flyvbjerg về mức dự phòng, là căn cứ cho phần phương án.
+Set-Notes $s "Bài báo trục của Anthopoulos và cộng sự phân loại nguyên nhân thất bại từ nguồn báo chí; em đối chiếu với OIG và thấy hai nguồn khớp nhau ở điểm chính: hạn chót chính trị lấn át kế hoạch kỹ thuật. Tài liệu tham chiếu của bài báo cho thấy các nguyên nhân này đã được mô tả trước 2013. Trong các bài trích dẫn, Mergel nói về vai trò người chốt yêu cầu trong phát triển linh hoạt, Flyvbjerg về mức dự phòng, là căn cứ cho phần phương án.
 Demo: excel\3-tai-lieu.xlsx, sheet C7_BieuDoTaiLieu."
 
 # ===== 17 =====
@@ -436,7 +436,7 @@ $d = @(@("Quyết định", "Chịu trách nhiệm cuối (A)"),
   @("Ra mắt hay dừng", "Ban chỉ đạo"))
 Add-Tbl $s 32 276 @(220, 248) 36 $d 16 @() @{ boldCol=1 } | Out-Null
 Add-Pic $s "oig_hinh4.png" 520 104 408 202 | Out-Null
-Add-Cap $s 520 308 408 "Nguồn: OIG (2016), Figure 4 – trung tâm điều phối OECC, lập 9/2014" | Out-Null
+Add-Cap $s 520 308 408 "Nguồn: OIG (2016), hình 4 – trung tâm điều phối OECC, lập 9/2014" | Out-Null
 Add-Txt $s @(
   "Cơ cấu đề xuất từ 30/9/2011: một chủ dự án, đơn vị tích hợp ký cùng FFM và Hub; mỗi quyết định có đúng một người chịu trách nhiệm.",
   "Hình của OIG: sau sự cố CMS mới lập OECC làm đầu mối điều phối chung, đúng vai trò mà phương án đặt từ đầu.") 520 334 408 142 | Out-Null
@@ -467,11 +467,11 @@ $d = @(@("Mã", "Biện pháp", "Nếu bỏ"),
   @("C5", "Thử nghiệm nền tảng", "58,6%"),
   @("C6", "Hạ tầng sớm 4 tháng", "37,1%"),
   @("C1–C6", "Cả sáu biện pháp", "73,4%"))
-Add-Tbl $s 32 106 @(76, 272, 120) 38 $d 16 @(5, 8) @{ boldCol=1; center=@(3) } | Out-Null
-Add-Pic $s "monte_carlo_tien_do.png" 520 104 408 184 | Out-Null
+Add-Tbl $s 32 106 @(76, 272, 120) 30 $d 16 @(5, 8) @{ boldCol=1; center=@(3) } | Out-Null
+Add-Pic $s "monte_carlo_tien_do.png" 520 104 408 366 0.5 0 | Out-Null
 Add-Txt $s @(
   "Kết hợp sáu biện pháp, khả năng sẵn sàng trước 1/10/2013 tăng từ dưới 0,01% lên 73,4%; P50 là 31/8/2013.",
-  "Cột Nếu bỏ: bỏ C4 giảm mạnh nhất, còn 9,1%; áp riêng từng biện pháp vào kế hoạch gốc thì vẫn dưới 1%.") 520 298 408 180 | Out-Null
+  "Cột Nếu bỏ: bỏ C4 giảm mạnh nhất, còn 9,1%; áp riêng từng biện pháp vào kế hoạch gốc thì vẫn dưới 1%.") 32 356 468 120 | Out-Null
 Set-Notes $s "Sáu biện pháp lấy từ bài học của OIG được đưa vào cùng mô hình Monte Carlo. Kết hợp cả sáu thì khả năng kịp hạn lên 73,4%; cột bên phải cho thấy bỏ biện pháp nào thì mất bao nhiêu, mạnh nhất là ra mắt hai đợt. Áp riêng từng biện pháp vào kế hoạch gốc thì vẫn dưới 1%, vì đường găng chỉ chuyển sang nhánh khác.
 Demo: excel\2-phuong-an-cua-minh.xlsx, sheet B5_XLRisk_DonGian: đặt 1.000 lần lặp trên ribbon XLRisk, bấm Simulate, xem Mean của Kịp hạn gốc (≈ 0) và Kịp hạn đề xuất (≈ 0,73)."
 
@@ -533,7 +533,7 @@ $d = @(@("Lĩnh vực", "CMS đã làm", "Phương án đề xuất"),
   @("Tích hợp", "Không chủ dự án, tích hợp từ 10/2013", "Chủ dự án, tích hợp từ 30/9/2011"),
   @("Phạm vi", "Yêu cầu chốt 6/2013, cắt phút cuối", "Hai đợt, khóa đợt 1 từ 9/2012"),
   @("Tiến độ", "Không đệm; kịp hạn < 0,01%", "Đệm 73 ngày; kịp hạn 73,4%"),
-  @("Chi phí", "464, không dự phòng; thực tế 824", "529,9 có dự phòng; ngưỡng CPI"),
+  @("Chi phí", "464, OIG không nêu dự phòng; thực tế 824", "529,9 có dự phòng; ngưỡng CPI"),
   @("Chất lượng", "Bỏ kiểm thử đầu cuối; ATO tạm", "Kiểm thử liên tục; 3 cổng"),
   @("Nguồn lực", "Thêm 60 người cuối 7/2013", "Chuyên gia sớm; hạn 22/2/2013"),
   @("Truyền thông", "66 kênh, cảnh báo phân mảnh", "22 kênh; chỉ số dẫn trước"),
@@ -560,7 +560,7 @@ for ($i = 0; $i -lt 3; $i++) {
 Add-Box $s 32 360 896 46 @{ shape='round'; fill=$GFILL; line=$GLINE; anchor='m'; size=17; color=$GTEXT; margin=8; text="Bài học:| đo tiến độ bằng mốc thực chất; chỉ định người chịu trách nhiệm tích hợp ngay từ đầu" } | Out-Null
 Add-Bul $s 32 414 896 64 @(
   "Hạn chế:| không có tài liệu nội bộ (giả định G1–G22); lập khi đã biết kết quả; chưa tính chi phí biện pháp",
-  "Hướng tiếp:| mô phỏng trên lịch MS Project chi tiết; áp dụng cho dự án công ở Việt Nam") 16 | Out-Null
+  "Hướng phát triển:| mô phỏng trên lịch MS Project chi tiết; áp dụng cho dự án công ở Việt Nam") 16 | Out-Null
 Set-Notes $s "Tóm lại: dự án lệch kế hoạch lớn dù ra mắt đúng ngày đã dời; gốc của thất bại nằm ở Tích hợp và Phạm vi chứ không ở mã nguồn; và nếu có chủ dự án, đơn vị tích hợp, phạm vi hai đợt và các cổng quyết định từ đầu thì khả năng kịp hạn tăng từ gần 0 lên khoảng 73%. Bài học chính là đo tiến độ bằng mốc thực chất và có người chịu trách nhiệm tích hợp. Hạn chế lớn nhất là không có tài liệu nội bộ, nên nhiều số là giả định đã ghi rõ và kiểm tra độ nhạy."
 
 
@@ -570,29 +570,30 @@ $frame.Delete()
 # ---------- chú thích ký hiệu ở đáy từng slide ----------
 $LEG = @{
   1 = "EIDM: tài khoản, xác minh danh tính · FFM: sàn liên bang · Hub: trung chuyển dữ liệu · IRS, SSA: cơ quan thuế, an sinh xã hội"
-  2 = "ACA: Luật Chăm sóc sức khỏe hợp túi tiền · FFM: sàn liên bang · ATO: giấy phép vận hành · EIDM: tài khoản, xác minh danh tính · CuidadoDeSalud.gov: bản tiếng Tây Ban Nha · Account Lite: bản tạo tài khoản sớm"
-  3 = "OIG: Văn phòng Tổng Thanh tra Bộ Y tế · ASPE: Văn phòng kế hoạch và đánh giá (Bộ Y tế) · PERT: ước lượng ba điểm · G1–G22: giả định của báo cáo · SPI(t) = ES/AT"
+  2 = "ACA: Đạo luật Chăm sóc sức khỏe hợp túi tiền · FFM: sàn liên bang · ATO: giấy phép vận hành · EIDM: tài khoản, xác minh danh tính · CuidadoDeSalud.gov: bản tiếng Tây Ban Nha · Account Lite: bản tạo tài khoản sớm"
+  3 = "OIG: Văn phòng Tổng thanh tra Bộ Y tế · ASPE: Văn phòng kế hoạch và đánh giá (Bộ Y tế) · PERT: ước lượng ba điểm · G1–G22: giả định của báo cáo · SPI(t) = ES/AT"
   4 = "CMS: Trung tâm Medicare và Medicaid · CEO: giám đốc điều hành dự án"
   5 = "WBS: cấu trúc phân rã công việc · FFM: sàn liên bang · SHOP: sàn cho doanh nghiệp nhỏ"
   6 = "Điểm rủi ro S = P × I (thang 1–5), từ 15 trở lên là cao"
   7 = "SPI(t) = ES/AT, < 1 là chậm (0,63 → cần 1,6 lần thời gian) · ATO: giấy phép vận hành · SHOP: sàn cho doanh nghiệp nhỏ"
   8 = "P50, P80: 50%, 80% khả năng xong trước ngày này · CPM: phương pháp đường găng · ρ: tương quan hạng Spearman · G: kiểm thử đầu cuối"
-  9 = "FFM: sàn liên bang · CGI: nhà thầu FFM · MarkLogic: nền tảng cơ sở dữ liệu"
+  9 = "FFM: sàn liên bang · CGI: nhà thầu FFM · MarkLogic: nền tảng cơ sở dữ liệu · CPI hàm ý = giá trị ban đầu / giá trị cập nhật, < 1 là vượt chi"
   10 = "CPI = EV/AC, SPI = EV/PV, < 1 là xấu · PV, EV, AC: giá trị kế hoạch, giá trị đạt được, chi thực tế"
-  11 = "ATO: giấy phép vận hành · CCB: hội đồng kiểm soát thay đổi · IDIQ: hợp đồng khung · SOW: mô tả công việc · TDL: thư chỉ đạo kỹ thuật · OCIIO: tiền thân của CCIIO · CTO, CIO: lãnh đạo công nghệ"
-  13 = "OIS: văn phòng hệ thống thông tin của CMS · Số kênh giữa n đầu mối = n(n − 1)/2 · Brooks: thêm người vào dự án đang trễ làm trễ thêm · gối đầu: làm song song các việc vốn tuần tự"
-  14 = "EMV = Σ xác suất × kết quả, chọn phương án EMV lớn nhất"
-  15 = "OIG: Văn phòng Tổng Thanh tra Bộ Y tế · QSSI: nhà thầu xây Hub, EIDM"
-  16 = "OIG: Văn phòng Tổng Thanh tra Bộ Y tế"
+  11 = "ATO: giấy phép vận hành · CCB: hội đồng kiểm soát thay đổi · IDIQ: hợp đồng khung · SOW: mô tả công việc · TDL: thư chỉ đạo kỹ thuật · OCIIO: tiền thân của CCIIO · COO: giám đốc vận hành · CTO, CIO: lãnh đạo công nghệ"
+  12 = "Lũy kế: tỷ lệ phát hiện cộng dồn · Ngưỡng 80%: mức của quy tắc Pareto 80/20"
+  13 = "OIS: văn phòng hệ thống thông tin của CMS · Số kênh = n(n − 1)/2, n là số đầu mối · Brooks: thêm người vào dự án trễ làm trễ thêm · gối đầu: làm song song việc vốn tuần tự"
+  14 = "p: xác suất của nhánh · EMV = Σ xác suất × kết quả, chọn phương án EMV lớn nhất"
+  15 = "OIG: Văn phòng Tổng thanh tra Bộ Y tế · FFM: sàn liên bang · SBM: sàn do bang vận hành"
+  16 = "OIG: Văn phòng Tổng thanh tra Bộ Y tế · Crossref: cơ sở dữ liệu thông tin bài báo, nguồn của hình dưới"
   17 = "Điểm: trung bình 3 chỉ số đã chuẩn hóa về 0–1"
   18 = "OECC: trung tâm điều phối kỳ đăng ký · XOC: trung tâm vận hành kỹ thuật · PMO: văn phòng quản lý dự án · CCB: hội đồng kiểm soát thay đổi · RACI: ma trận phân trách nhiệm, A là người chịu trách nhiệm cuối cùng"
   19 = "SHOP: sàn cho doanh nghiệp nhỏ · Hub: trung chuyển dữ liệu · IRS, SSA: cơ quan thuế, an sinh xã hội · C4: biện pháp ra mắt hai đợt"
-  20 = "C1–C6: sáu biện pháp đề xuất · Nếu bỏ: khả năng kịp hạn khi bỏ riêng biện pháp đó · P50: 50% khả năng xong trước ngày này"
+  20 = "C1–C6: sáu biện pháp đề xuất · Nếu bỏ: khả năng kịp hạn khi bỏ riêng biện pháp đó · P50: 50% khả năng xong trước ngày này · EF(H): thời điểm sẵn sàng ra mắt"
   21 = "CPM: phương pháp đường găng · P73, P80: 73%, 80% khả năng xong trước ngày này"
   22 = "SPI(t) = ES/AT, < 1 là chậm · CPI = EV/AC, < 1 là vượt chi · PMO: văn phòng quản lý dự án · KH: kế hoạch"
-  23 = "EIDM: tài khoản, xác minh danh tính · EMV: giá trị tiền tệ kỳ vọng · CCB: hội đồng kiểm soát thay đổi · OIS: văn phòng hệ thống thông tin · số trong ngoặc: điểm S = P × I"
+  23 = "EIDM: tài khoản, xác minh danh tính · EMV: giá trị tiền tệ kỳ vọng · CCB: hội đồng kiểm soát thay đổi · OIS: văn phòng hệ thống thông tin · R01–R07: mã trong sổ rủi ro, số trong ngoặc là điểm S = P × I · C1–C6: biện pháp đề xuất"
   24 = "EMV: giá trị tiền tệ kỳ vọng · CPI = EV/AC, < 1 là vượt chi · ATO: giấy phép vận hành · CMS: Trung tâm Medicare và Medicaid"
-  25 = "SPI(t) = ES/AT, < 1 là chậm · CPI = EV/AC, < 1 là vượt chi · G1–G22: giả định của báo cáo"
+  25 = "G1–G22: giả định của báo cáo, đã kiểm tra độ nhạy"
 }
 $frameNames = 'Shape 0', 'Text 1', 'Shape 2', 'Shape 3', 'Text 4'
 $script:legLog = @()
@@ -604,7 +605,7 @@ for ($si = 2; $si -le $p.Slides.Count - 1; $si++) {
   $lg.Name = 'ChuThich'
   $tf = $lg.TextFrame; $tf.WordWrap = -1; $tf.MarginLeft = 0; $tf.MarginRight = 0; $tf.MarginTop = 0; $tf.MarginBottom = 0
   $tr = $tf.TextRange; $tr.Text = "Chú thích: " + $LEG[$k]
-  $tr.Font.Name = $FONT; $tr.Font.Size = 11; $tr.Font.Italic = 0; $tr.Font.Color.RGB = (C '404040')
+  $tr.Font.Name = $FONT; $tr.Font.Size = 12; $tr.Font.Italic = 0; $tr.Font.Color.RGB = (C '404040')
   $tr.Characters(1, 10).Font.Bold = -1
   $tf.AutoSize = 1
   $legTop = 510 - $lg.Height
