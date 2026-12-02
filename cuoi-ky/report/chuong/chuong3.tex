@@ -23,7 +23,7 @@ G1--G3 & Kế hoạch: chốt yêu cầu 31/12/2012; xong FFM 30/6/2013; kiểm 
 G4 & ATO đầy đủ cho FFM trước ra mắt & EIDM, Hub đều có ATO 3 năm (tr.~29) & SPI($t$) mốc ATO \\
 G5 & PV: 464 triệu USD chi theo đường S Beta(2,2) trong 10/2011--3/2014 & Nguồn chỉ có tổng ước tính & Đường tuyến tính \\
 G6, G7 & EV tại 1/10/2013 = 60\% phạm vi; AC = 70\% của 824 triệu USD & Ra mắt với phạm vi tối thiểu; phần còn lại chi cho sửa lỗi (tr.~26--27, 43) & EV 50--70\%; AC 60--80\% \\
-G9 & Thời lượng PERT của 9 hoạt động & Hiệu chỉnh theo thời lượng thực tế trong OIG & $\times 0{,}9$; $\times 1{,}1$; tam giác \\
+G9 & Thời lượng PERT của 9 hoạt động & Hiệu chỉnh theo thời lượng thực tế trong OIG. Beta-PERT có đuôi mỏng: trong 1.471 dự án CNTT, cứ 6 dự án có 1 dự án vượt chi khoảng 200\% và trễ khoảng 70\%~\cite{flyvbjerg2011} & $\times 0{,}9$; $\times 1{,}1$; tam giác \\
 G10 & Xác suất, tác động 3 sự kiện rủi ro & Theo cảnh báo trong OIG & $\times 0{,}5$; $\times 1{,}5$ \\
 G11 & Hiệu quả 6 biện pháp C1--C6 & Suy từ bài học OIG & Hiệu quả 75\%, 50\% \\
 G12 & Điểm $P$, $I$ của rủi ro; quyền lực, quan tâm & Đánh giá định tính từ mô tả OIG & Không định lượng \\
@@ -32,7 +32,7 @@ G14 & Chi phí uy tín của một lần sập $K = 100$ triệu USD; lùi hạn
 G15, G16 & P(sập $|$ ra mắt đầy đủ) $= 0{,}8$; ra mắt theo giai đoạn: $p_b = 0{,}5p$, hậu quả 50\%, chắc chắn mất $0{,}5B$; lùi 2 tháng: $p_c = 0{,}5p$, nếu vẫn sập thì $R$ và $T$ tính 50\% & Chưa kiểm thử đầu cuối, kiểm thử tải không đạt (tr.~27, 29) & Quét $p$; $p_b = p$ \\
 G17, G18 & Nén tối đa 25\% và chi phí nén; người mới đạt 50\% năng suất, tháng đầu năng lực 0,8; chồng lấn G tối đa 1 tháng, làm lại 0,3 tháng/tháng & Nén không quá 25\% theo mức thấp nhất 75\% lịch danh định của COCOMO~II~\cite{boehm2000}; luật Brooks (Schwalbe chương 10); ``đường cong học tập'' (tr.~25); mức 50\%, 0,8 và 0,3 là giả định của báo cáo & Kịch bản lý tưởng; có/không thực hiện gối đầu \\
 G19, G20 & Mã hóa 50 phát hiện OIG theo nhóm, lĩnh vực; điểm tổng hợp 3 chỉ số, trọng số bằng nhau & Đánh giá của báo cáo & Borda; bỏ từng chỉ số \\
-G21, G22 & Dự phòng quản lý 5\% BAC; ngưỡng SPI($t$) vàng 0,95, đỏ 0,90; mục tiêu, ngưỡng của bảng điều khiển (Hình~\ref{fig:dashboard}) & GAO: dự phòng quản lý thường 5--10\%~\cite{gao2020cost}; dự phòng tiến độ lấy từ P80 trừ ngày kết thúc tất định~\cite{gao2016lich}; dải $\pm 10\%$ cho SPI~\cite{gao2020cost} & Không \\
+G21, G22 & Dự phòng quản lý 5\% BAC; ngưỡng SPI($t$) vàng 0,95, đỏ 0,90; mục tiêu, ngưỡng của bảng điều khiển (Hình~\ref{fig:dashboard}) & Thuật ngữ theo PMBOK; GAO dùng ``dự phòng quản lý'' và ``dự phòng rủi ro'' theo nghĩa ngược lại. GAO: dự phòng quản lý thường 5--10\%~\cite{gao2020cost}; dự phòng tiến độ lấy từ P80 trừ ngày kết thúc tất định~\cite{gao2016lich}; dải $\pm 10\%$ cho SPI~\cite{gao2020cost} & Không \\
 \bottomrule
 \end{longtable}}
 
@@ -61,7 +61,29 @@ Kiểm thử đầu cuối FFM (G3)$^{*}$ & 20/9/2013 & 14/11/2014 & 23,7 & 37,5
 \par\smallskip{\footnotesize Kế hoạch của mốc ATO và kiểm thử đầu cuối theo G3, G4. $^{*}$ Trước ra mắt không làm (Bảng~\ref{tab:do-tre}). $AT$ lấy ngày 14/11/2014, ngày cuối của đợt kiểm thử đầu cuối FFM đầu tiên; đợt này bắt đầu khi khóa mã 7/10/2014 và kết thúc trước ngày mở kỳ 2 (OIG tr.~47, 69).}
 \end{table}
 
-Nếu chỉ xét ngày ra mắt, SPI($t$) bằng 1,0. Mốc website ổn định đạt 0,92 so với hạn 1/10/2013 và 0,81 so với hạn ban đầu 1/7/2013. Với mốc đủ phạm vi (SHOP) và kiểm thử đầu cuối, SPI($t$) chỉ còn 0,64 và 0,63: dự án cần khoảng 1,6 lần thời gian kế hoạch để giao đủ phần đã cam kết (OIG tr.~27, 39). Ở Bảng~\ref{tab:do-tre}, độ trễ 181 ngày của mốc chốt yêu cầu cũng tính so với ngày kế hoạch do báo cáo đặt (G1), vì OIG không nêu một kế hoạch của CMS cho mốc này. Các phân tích sau dùng một mốc thống nhất:
+Nếu chỉ xét ngày ra mắt, SPI($t$) bằng 1,0. Mốc website ổn định đạt 0,92 so với hạn 1/10/2013 và 0,81 so với hạn ban đầu 1/7/2013. Với mốc đủ phạm vi (SHOP) và kiểm thử đầu cuối, SPI($t$) chỉ còn 0,64 và 0,63: dự án cần khoảng 1,6 lần thời gian kế hoạch để giao đủ phần đã cam kết (OIG tr.~27, 39). Ở Bảng~\ref{tab:do-tre}, độ trễ 181 ngày của mốc chốt yêu cầu cũng tính so với ngày kế hoạch do báo cáo đặt (G1), vì OIG không nêu một kế hoạch của CMS cho mốc này.
+
+\textbf{Đối chiếu G1--G3 với GAO và các phiên điều trần.} Kế hoạch nội bộ của CMS không được công bố. GAO có trích lịch của hợp đồng FFM (GAO-14-694 tr.~24), và các phiên điều trần năm 2013 cho biết tình trạng kiểm thử. Bảng đối chiếu dưới đây đặt các nguồn này cạnh G1--G3.
+
+\begin{table}[!htb]
+\centering
+\caption*{Đối chiếu G1--G3: kế hoạch theo GAO, giả định của báo cáo và thực tế}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{2.4cm}L{2.1cm}L{1.8cm}L{2.0cm}X@{}}
+\toprule
+\textbf{Mốc} & \textbf{Kế hoạch gốc 9/2011} & \textbf{Kế hoạch sửa 4/2013} & \textbf{Báo cáo} & \textbf{Thực tế} \\
+\midrule
+Thiết kế chi tiết, chốt yêu cầu & 6/2012 & 3/2013 & 31/12/2012 (G1) & Giữa 2013 yêu cầu vẫn đang được xác định~\cite{gao15238}; chốt 6/2013 (OIG tr.~21) \\
+Sẵn sàng vận hành FFM & 3/2013 & 9/2013 & 30/6/2013 (G2) & Đến 9/2013 mới xong khoảng 65\% FFM và 75\% Hub~\cite{gao14694} \\
+Kiểm thử đầu cuối & -- & -- & 1/7--20/9/2013 (G3) & Ngày 1/8/2013 CMS nói sẽ xong cuối 8/2013~\cite{dieutran20130801}; QSSI dự kiến nhận mã để kiểm thử ngày 10/9/2013, CGI cho biết chỉ có khoảng 2 tuần~\cite{dieutran87484}; không thực hiện trước ra mắt~\cite{gao15238} \\
+\bottomrule
+\end{tabularx}
+\par\smallskip{\footnotesize Kế hoạch gốc và kế hoạch sửa theo GAO-14-694 tr.~23--24; kế hoạch gốc đặt mốc sẵn sàng vận hành ít nhất 6 tháng trước ra mắt. GAO không nêu ngày riêng cho kiểm thử đầu cuối. Với Hub, kế hoạch gốc là thiết kế xong 6/2012, sẵn sàng 9/2012.}
+\end{table}
+
+So với kế hoạch gốc của hợp đồng FFM, G1 muộn hơn khoảng 6 tháng và G2 muộn hơn khoảng 3 tháng. Hai giả định này chỉ sớm hơn kế hoạch đã sửa vào 4/2013, tức kế hoạch lập khi dự án đã trễ. Độ trễ và SPI($t$) tính theo G1--G3 vì vậy là ước lượng thận trọng: so với kế hoạch gốc, dự án trễ nhiều hơn. Lời khai về kiểm thử đầu cuối cho thấy G3 cũng không lạc quan hơn kế hoạch mà CMS nêu công khai.
+
+Các phân tích sau dùng một mốc thống nhất:
 
 \smallskip\noindent\textbf{Sẵn sàng ra mắt: FFM đã qua kiểm thử đầu cuối và có ATO đầy đủ.}\smallskip
 
@@ -173,6 +195,8 @@ EAC báo cáo đầu 2014 (nguồn) & 824,0 & OIG tr.~42 \\
 
 EV đo theo phạm vi: 60\% là phần chức năng đã giao tại ngày ra mắt sau khi cắt bản tiếng Tây Ban Nha, SHOP và công cụ xem gói không cần tài khoản (OIG tr.~26--27). Con số thực tế 824 triệu USD nằm giữa $EAC_2$ và $EAC_1$: cao hơn $EAC_2$ vì CMS phải trả cả giờ sửa lỗi theo hợp đồng chi phí cộng phí (OIG tr.~43), thấp hơn $EAC_1$ vì một phần CPI thấp đến từ dự toán ban đầu quá thấp (OIG tr.~42). Trong cả 18 tổ hợp độ nhạy của G5--G7, CPI nằm trong khoảng 0,35--0,66 và SPI trong khoảng 0,56--0,88: kết luận vượt chi và chậm tiến độ tại ngày ra mắt không phụ thuộc giả định cụ thể.
 
+Số liệu cam kết chi của GAO là một phép kiểm tra độc lập cho G7. Giá trị cam kết của hợp đồng FFM tăng từ 55,7 triệu USD (9/2011) lên 196,0 triệu USD (9/2013) và 209,6 triệu USD (2/2014); của Hub tăng từ 29,9 lên 84,5 triệu USD (9/2013)~\cite{gao14694}. Như vậy phần lớn tiền của FFM đã được cam kết trước ngày ra mắt, phù hợp với G7. Hai bộ số không cùng phạm vi: GAO tính theo từng hợp đồng và theo cam kết chi, còn mức 464 và 824 triệu USD của OIG là giá trị của 6 hợp đồng chính.
+
 \textbf{Mua sắm.} Cách mua được xét qua năm khía cạnh: hình thức mua, mức cạnh tranh, loại hợp đồng, kiểm soát thay đổi và mức tăng giá trị (Bảng~\ref{tab:mua-sam}).
 
 \begin{table}[!htb]
@@ -220,32 +244,35 @@ Theo nhóm (Hình~\ref{fig:xuong-ca}), kỹ thuật -- kiểm thử có nhiều 
 
 Hai nhóm đầu không cùng tầng nhân quả. Lỗi kỹ thuật là nguyên nhân gần, xảy ra trong 2--9/2013; các phát hiện về lãnh đạo, chính sách và mua sắm có từ 2010--2012 và tạo điều kiện cho lỗi kỹ thuật. Áp dụng ``5 lần hỏi tại sao'' cho việc không kiểm thử đầu cuối: thành phần đến muộn (OIG tr.~27) $\to$ yêu cầu chốt đến 6/2013 (tr.~21) $\to$ chính sách thay đổi liên tục, không ai ký duyệt yêu cầu (tr.~15--16) $\to$ không có chủ dự án (tr.~10). Chuỗi này trùng với kết luận chính của OIG về sự thiếu vắng một vai trò lãnh đạo rõ ràng (tr.~i).
 
-\textbf{Chỉ số chất lượng.} Bảng~\ref{tab:chat-luong} so mục tiêu với thực tế ở các chỉ số chất lượng mà OIG có ghi. Mục tiêu lấy từ kế hoạch nêu trong OIG hoặc từ giả định G3, G4.
+\textbf{Chỉ số chất lượng.} Bảng~\ref{tab:chat-luong} so mục tiêu với thực tế ở các chỉ số chất lượng mà OIG, GAO và các phiên điều trần có ghi. Mục tiêu lấy từ kế hoạch nêu trong các nguồn này hoặc từ giả định G3, G4.
 
 \begin{table}[!htb]
 \centering
 \caption{Chỉ số chất lượng: mục tiêu -- thực tế}
 \label{tab:chat-luong}
 \footnotesize
-\begin{tabularx}{\textwidth}{@{}L{3.3cm}L{3.6cm}Xc@{}}
+\begin{tabularx}{\textwidth}{@{}L{2.8cm}L{3.0cm}XL{1.9cm}@{}}
 \toprule
-\textbf{Chỉ số} & \textbf{Mục tiêu} & \textbf{Thực tế} & \textbf{OIG tr.} \\
+\textbf{Chỉ số} & \textbf{Mục tiêu} & \textbf{Thực tế} & \textbf{Nguồn} \\
 \midrule
-Account Lite & Chạy từ 1/7/2013 & 105 lỗi khi kiểm tra một tuần sau ngày dự kiến & 24 \\
-Số lần truy cập cơ sở dữ liệu FFM cho một thao tác & 1--2 lần & Hơn 100 lần; dữ liệu trả về lớn gấp 10 lần mức lý tưởng & 23 \\
-Kiểm thử đầu cuối & Xong trước ra mắt (G3) & Không hoàn tất; thành phần đến quá muộn & 27 \\
-Kiểm thử hiệu năng & Đủ số người dùng đồng thời theo kế hoạch & Ngày 26/9/2013: website chịu được ít người dùng đồng thời hơn nhiều so với kế hoạch; phải gấp đôi năng lực trong 3 ngày & 29 \\
-Tải ngày ra mắt & Mức tải dự kiến & 250.000 người dùng đồng thời, gấp 5 lần dự kiến; sự cố bắt đầu trong 2 giờ đầu & 32 \\
-Cấp phép vận hành & ATO đầy đủ 1--3 năm (G4) & ATO tạm 6 tháng ngày 27/9/2013; ATO đầy đủ 12/3/2014 & 29 \\
-Tỷ lệ thời gian hoạt động & -- & 42\% đầu 11/2013; trên 90\% cuối 11/2013 & 39 \\
-Người dùng đồng thời sau sửa & -- & Hơn 35.000 (1/12/2013); 49.156 ngày 24/12/2013 & 39--40 \\
+Phê duyệt yêu cầu & Duyệt trước khi phát triển & Mẫu 37 yêu cầu FFM: 9 duyệt trước, 8 duyệt sau, 20 không được duyệt; không yêu cầu nào trong 67 yêu cầu Hub được duyệt & \cite{gao15238} \\
+Mức hoàn thành tại 9/2013 & Sẵn sàng vận hành & Khoảng 65\% FFM và 75\% Hub & \cite{gao14694} \\
+Account Lite & Chạy từ 1/7/2013 & 105 lỗi khi kiểm tra một tuần sau ngày dự kiến & OIG (24) \\
+Số lần truy cập cơ sở dữ liệu FFM cho một thao tác & 1--2 lần & Hơn 100 lần; dữ liệu trả về lớn gấp 10 lần mức lý tưởng & OIG (23) \\
+Lỗi mã nguồn & -- & Kiểm định độc lập 9/2013: 45 lỗi nghiêm trọng nhất và 324 lỗi nghiêm trọng & \cite{gao15238} \\
+Kiểm thử đầu cuối & Xong trước ra mắt (G3) & Không hoàn tất; thành phần đến quá muộn & OIG (27) \\
+Kiểm thử hiệu năng & Đủ số người dùng đồng thời theo thiết kế & Tài liệu kiểm thử: thời gian phản hồi quá cao từ 1.100 người dùng, trên môi trường bằng khoảng 10\% môi trường thật; ngày 26/9/2013 phải gấp đôi năng lực trong 3 ngày & \cite{dieutran87316}; OIG (29) \\
+Tải ngày ra mắt & Thiết kế cho 50.000--60.000 người dùng đồng thời & 250.000 người dùng đồng thời, gấp 5 lần dự kiến; sự cố bắt đầu trong 2 giờ đầu & \cite{dieutran87316}; OIG (32) \\
+Cấp phép vận hành & ATO đầy đủ 1--3 năm (G4) & ATO tạm 6 tháng ngày 27/9/2013; ATO đầy đủ 12/3/2014 & OIG (29) \\
+Tỷ lệ thời gian hoạt động & -- & 42\% đầu 11/2013; trên 90\% cuối 11/2013 & OIG (39) \\
+Người dùng đồng thời sau sửa & -- & Hơn 35.000 (1/12/2013); 49.156 ngày 24/12/2013 & OIG (39--40) \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Không chỉ số nào đạt mục tiêu trước ra mắt. OIG không mô tả kế hoạch quản lý chất lượng hay kế hoạch kiểm thử tổng thể nào của CMS; TurningPoint phát hiện nhiều lỗi mã nguồn từ 2/2013 (OIG tr.~22) nhưng CMS không ra kế hoạch hành động khắc phục (OIG tr.~23); nhà thầu và nhà bảo hiểm thiếu môi trường kiểm thử, và nhóm kỹ thuật coi chính ngày ra mắt là một phép thử (OIG tr.~27). Chất lượng không được lập kế hoạch, chỉ được kiểm tra khi đã muộn.
+Không chỉ số nào đạt mục tiêu trước ra mắt. OIG không mô tả kế hoạch quản lý chất lượng hay kế hoạch kiểm thử tổng thể nào của CMS; TurningPoint phát hiện nhiều lỗi mã nguồn từ 2/2013 (OIG tr.~22) nhưng CMS không ra kế hoạch hành động khắc phục (OIG tr.~23); nhà thầu và nhà bảo hiểm thiếu môi trường kiểm thử, và nhóm kỹ thuật coi chính ngày ra mắt là một phép thử (OIG tr.~27). GAO cũng ghi nhận yêu cầu phần lớn không được duyệt trước khi lập trình~\cite{gao15238}, nên không có chuẩn để kiểm thử đối chiếu. Mức tải thiết kế 50.000--60.000 người dùng đồng thời thấp hơn nhiều so với tải thực tế, và ngay mức đó cũng chưa được kiểm thử trên môi trường đủ lớn~\cite{dieutran87316}. Chất lượng không được lập kế hoạch, chỉ được kiểm tra khi đã muộn.
 
-\textbf{Đánh giá.} Chất lượng \emph{không đạt} và là nơi lỗi biểu hiện. Tích hợp \emph{không đạt} và là nguyên nhân gốc: không có chủ dự án, không có đơn vị tích hợp, hội đồng kiểm soát thay đổi không được quản lý hiệu quả (OIG tr.~18). Phạm vi \emph{không đạt}: yêu cầu chốt muộn 6 tháng so với ngày kế hoạch do báo cáo đặt (G1), phạm vi chỉ bị cắt trong 6 tuần cuối.
+\textbf{Đánh giá.} Chất lượng \emph{không đạt} và là nơi lỗi biểu hiện. Tích hợp \emph{không đạt} và là nguyên nhân gốc: không có chủ dự án, không có đơn vị tích hợp, hội đồng kiểm soát thay đổi không được quản lý hiệu quả (OIG tr.~18). Phạm vi \emph{không đạt}: yêu cầu chốt muộn 6 tháng so với ngày kế hoạch do báo cáo đặt (G1), phạm vi chỉ bị cắt trong 6 tuần cuối. Ngày 19/11/2013, CMS vẫn cho biết khoảng 30\% hệ thống, gồm phần thanh toán và kế toán, đang được phát triển~\cite{dieutran87764}.
 
 \section{Năng lực đội ngũ và luồng thông tin}
 \label{sec:nen-tien-do}

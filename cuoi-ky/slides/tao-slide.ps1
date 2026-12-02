@@ -214,14 +214,14 @@ Demo: mở quan-ly-du-an\healthcare_gov.mpp, View > Tracking Gantt."
 # ===== 3 =====
 $s = New-Content "Dữ liệu dự án"
 Add-Txt $s @(
-  "Nguồn: báo cáo OIG 2016 của Tổng thanh tra Bộ Y tế Mỹ (phỏng vấn 86 người) và báo cáo đăng ký của ASPE 11/2013–5/2014.",
-  "Gồm 70 mốc thời gian, 42 công việc, 6 hợp đồng, 7 kỳ số đăng ký, 16 rủi ro, 50 phát hiện OIG và tham số PERT; chỗ nguồn không có dùng giả định G1–G22.",
-  "Access lưu 10 bảng dữ liệu dự án, mỗi dòng ghi trang nguồn; tham số mô hình và giả định nằm ở các sheet TS_ trong Excel; MS Project lập lịch.") 32 106 286 372 | Out-Null
+  "Nguồn: báo cáo OIG 2016 (phỏng vấn 86 người), số đăng ký ASPE 11/2013–5/2014; đối chiếu thêm với báo cáo GAO (2014, 2015) và các phiên điều trần Quốc hội 2013.",
+  "Gồm 70 mốc, 42 công việc, 6 hợp đồng, 7 kỳ số đăng ký, 16 rủi ro, 50 phát hiện OIG, tham số PERT; chỗ nguồn không có dùng giả định G1–G22.",
+  "Access lưu 11 bảng, mỗi dòng ghi trang nguồn; tham số và giả định ở các sheet TS_ trong Excel; MS Project lập lịch.") 32 106 286 372 | Out-Null
 Add-Pic $s "chup_access.png" 332 120 596 120 | Out-Null
 Add-Cap $s 332 234 596 "(a) Access: vài dòng đầu bảng MocThoiGian (ngày, sự kiện, nguồn – trang OIG)" | Out-Null
 Add-Pic $s "chup_excel.png" 332 274 596 140 | Out-Null
 Add-Cap $s 332 394 596 "(b) Excel: vài dòng đầu sheet A16_SPIt, SPI(t) = T_ES/AT" | Out-Null
-Set-Notes $s "Dữ liệu của dự án lấy từ báo cáo tình huống của OIG, dựa trên phỏng vấn 86 người và khoảng 2,5 triệu tài liệu nội bộ, cùng các báo cáo đăng ký của ASPE. Dữ liệu dự án nằm trong 10 bảng Access, mỗi dòng ghi trang nguồn, như bảng mốc thời gian trong hình; tham số mô hình và giả định để riêng ở các sheet TS_ trong Excel. Excel kết nối với Access để tính; ví dụ sheet SPI(t) lấy ngày kế hoạch và ngày thực tế từ bảng công việc. Chỗ OIG không có số thì em đặt giả định G1–G22 và thử độ nhạy.
+Set-Notes $s "Dữ liệu của dự án lấy từ báo cáo tình huống của OIG, dựa trên phỏng vấn 86 người và khoảng 2,5 triệu tài liệu nội bộ, cùng các báo cáo đăng ký của ASPE. Em đối chiếu thêm với hai báo cáo của GAO năm 2014, 2015 và các phiên điều trần Quốc hội năm 2013; các số liệu này nằm trong bảng SoLieuGAO. Dữ liệu dự án nằm trong 11 bảng Access, mỗi dòng ghi trang nguồn, như bảng mốc thời gian trong hình; tham số mô hình và giả định để riêng ở các sheet TS_ trong Excel. Excel kết nối với Access để tính; ví dụ sheet SPI(t) lấy ngày kế hoạch và ngày thực tế từ bảng công việc. Chỗ OIG không có số thì em đặt giả định G1–G22 và thử độ nhạy.
 Demo: mở Access du-lieu\healthcare_gov.accdb, mở bảng MocThoiGian; rồi excel\1-du-an-cua-ho.xlsx, sửa một ngày trong Access và bấm Data > Refresh All."
 
 $script:sec = "II. Phân tích dự án của họ"
@@ -267,12 +267,12 @@ $d = @(@("Mốc", "Trễ (ngày)"),
   @("Xong FFM (G2)", "92"),
   @("ATO đầy đủ (G4)", "166"))
 Add-Tbl $s 32 106 @(330, 138) 36 $d 16 @(5) @{ center=@(2) } | Out-Null
-Add-Pic $s "spi_t_moc.png" 520 104 408 206 | Out-Null
+Add-Pic $s "spi_t_moc.png" 520 104 408 150 | Out-Null
 Add-Txt $s @(
-  "Ra mắt đúng ngày đã dời, nhưng các mốc khác đều trễ: website ổn định 61 ngày, SHOP 410 ngày.",
-  "SPI(t) của kiểm thử đầu cuối chỉ 0,63, tức cần khoảng 1,6 lần thời gian kế hoạch.",
-  "Để giữ ngày, CMS cắt phạm vi, bỏ kiểm thử đầu cuối và dùng ATO tạm.") 520 318 408 160 | Out-Null
-Set-Notes $s "Nếu chỉ nhìn ngày ra mắt thì dự án đúng hạn. Nhưng bảng độ trễ cho thấy các mốc làm hệ thống dùng được thì trễ từ 2 đến 13,5 tháng, và biểu đồ SPI(t) của kiểm thử đầu cuối chỉ 0,63. CMS giữ ngày bằng cách cắt phạm vi và bỏ kiểm thử, và suốt 2013 không có buổi họp chính thức nào bàn chuyện lùi hạn.
+  "Ra mắt đúng ngày đã dời, mốc khác đều trễ (SHOP 410 ngày); SPI(t) kiểm thử đầu cuối chỉ 0,63.",
+  "Kế hoạch gốc (GAO): thiết kế xong 6/2012, sẵn sàng vận hành 3/2013; đến 4/2013 dời thành 3/2013 và 9/2013.",
+  "Kiểm thử đầu cuối thực tế chỉ khoảng 2 tuần, không xong trước ra mắt; CMS cắt phạm vi, dùng ATO tạm để giữ ngày.") 520 262 408 214 | Out-Null
+Set-Notes $s "Nếu chỉ nhìn ngày ra mắt thì dự án đúng hạn. Nhưng bảng độ trễ cho thấy các mốc làm hệ thống dùng được thì trễ từ 2 đến 13,5 tháng, và biểu đồ SPI(t) của kiểm thử đầu cuối chỉ 0,63. Theo GAO, kế hoạch gốc là thiết kế xong 6/2012 và sẵn sàng vận hành 3/2013; đến 4/2013 hai mốc này dời thành 3/2013 và 9/2013 (GAO-14-694, tr. 24); kiểm thử đầu cuối thực tế chỉ khoảng 2 tuần và không hoàn tất trước ra mắt (điều trần 24/10/2013; GAO-15-238, tr. 30). Giả định G1–G3 của báo cáo muộn hơn kế hoạch gốc của GAO, nên độ trễ tính ra là ước lượng thận trọng, thực tế có thể còn lớn hơn. CMS giữ ngày bằng cách cắt phạm vi và bỏ kiểm thử, và suốt 2013 không có buổi họp chính thức nào bàn chuyện lùi hạn.
 Demo: excel\1-du-an-cua-ho.xlsx, sheet A7_DoTreMoc và A16_SPIt."
 
 # ===== 8 =====
@@ -330,10 +330,11 @@ for ($i = 0; $i -lt 5; $i++) {
   if ($i -lt 4) { Add-Arrow $s ($x + 87) 420 ($x + 95) 420 | Out-Null }
 }
 Add-Txt $s @(
-  "Chất lượng có nhiều phát hiện nhất (11/50); chỉ số: Account Lite 105 lỗi, hơn 100 truy vấn mỗi thao tác, chưa kiểm thử đầu cuối.",
-  "Phải gộp 6 trên 10 lĩnh vực mới đủ 80%, nên nguyên nhân dàn trải.",
-  "Hỏi tại sao 5 lần từ việc không kiểm thử đầu cuối thì dừng ở chỗ không có chủ dự án; Chất lượng chỉ là nơi lỗi lộ ra.") | Out-Null
-Set-Notes $s "Xếp theo lĩnh vực kiến thức, Chất lượng có nhiều phát hiện nhất, 11 trên 50, rồi đến Tích hợp và Truyền thông. Các chỉ số chất lượng cho thấy rõ: Account Lite có 105 lỗi khi kiểm tra, mỗi thao tác trên FFM truy cập cơ sở dữ liệu hơn 100 lần thay vì 1–2 lần, và kiểm thử đầu cuối không hoàn tất trước ra mắt. Tuy vậy phải gộp 6 trên 10 lĩnh vực mới đủ 80%, nên nguyên nhân dàn trải. Hỏi tại sao năm lần: không kiểm thử đầu cuối vì thành phần đến muộn, vì yêu cầu chốt đến 6/2013, vì không ai có quyền ký duyệt yêu cầu, vì không có chủ dự án. Chuỗi này trùng với kết luận chính của OIG.
+  "Chất lượng có nhiều phát hiện nhất (11/50): Account Lite 105 lỗi, hơn 100 truy vấn mỗi thao tác.",
+  "Thiết kế cho 50–60 nghìn người, ngày ra mắt ~250 nghìn; kiểm thử tải chỉ đạt 1.100 người, môi trường thử ~10%.",
+  "9/2013 FFM mới xong 65%, Hub 75%; kiểm định độc lập thấy 45 lỗi nghiêm trọng nhất, 324 lỗi nghiêm trọng.",
+  "Gộp 6/10 lĩnh vực mới đủ 80%; hỏi tại sao 5 lần thì dừng ở chỗ không có chủ dự án.") | Out-Null
+Set-Notes $s "Xếp theo lĩnh vực kiến thức, Chất lượng có nhiều phát hiện nhất, 11 trên 50, rồi đến Tích hợp và Truyền thông. Các chỉ số chất lượng cho thấy rõ: Account Lite có 105 lỗi khi kiểm tra, mỗi thao tác trên FFM truy cập cơ sở dữ liệu hơn 100 lần thay vì 1–2 lần, và kiểm thử đầu cuối không hoàn tất trước ra mắt. Hệ thống được thiết kế cho 50–60 nghìn người dùng cùng lúc, nhưng ngày ra mắt có khoảng 250 nghìn người; kiểm thử tải chỉ đạt 1.100 người trên môi trường thử chỉ bằng khoảng 10% môi trường thật (điều trần 13/11/2013). Đến 9/2013 FFM mới xong 65%, Hub 75% (GAO-14-694, tr. 26); kiểm định độc lập ghi nhận 45 lỗi nghiêm trọng nhất và 324 lỗi nghiêm trọng (GAO-15-238, tr. 15). Tuy vậy phải gộp 6 trên 10 lĩnh vực mới đủ 80%, nên nguyên nhân dàn trải. Hỏi tại sao năm lần: không kiểm thử đầu cuối vì thành phần đến muộn, vì yêu cầu chốt đến 6/2013, vì không ai có quyền ký duyệt yêu cầu, vì không có chủ dự án. Chuỗi này trùng với kết luận chính của OIG.
 Demo: excel\1-du-an-cua-ho.xlsx, sheet A24_Pareto."
 
 # ===== 13 =====
@@ -574,16 +575,16 @@ $frame.Delete()
 $LEG = @{
   1 = "ACA: Luật Chăm sóc sức khỏe hợp túi tiền · CMS: Trung tâm Medicare và Medicaid · EIDM: tài khoản, định danh · FFM: sàn liên bang · Hub: trung chuyển dữ liệu · IRS, SSA: cơ quan thuế, an sinh xã hội"
   2 = "ACA: Đạo luật Chăm sóc sức khỏe hợp túi tiền · FFM: sàn liên bang · ATO: giấy phép vận hành · EIDM: tài khoản, xác minh danh tính · CuidadoDeSalud.gov: bản tiếng Tây Ban Nha · Account Lite: bản tạo tài khoản sớm"
-  3 = "OIG: Văn phòng Tổng thanh tra Bộ Y tế · ASPE: Văn phòng kế hoạch và đánh giá (Bộ Y tế) · PERT: ước lượng ba điểm · G1–G22: giả định của báo cáo · SPI(t) = T_ES/AT"
+  3 = "OIG: Văn phòng Tổng thanh tra Bộ Y tế · ASPE: Văn phòng kế hoạch và đánh giá (Bộ Y tế) · GAO: Cơ quan Kiểm toán Chính phủ Mỹ · PERT: ước lượng ba điểm · G1–G22: giả định của báo cáo · SPI(t) = T_ES/AT"
   4 = "CMS: Trung tâm Medicare và Medicaid · CEO: giám đốc điều hành dự án"
   5 = "WBS: cấu trúc phân rã công việc · FFM: sàn liên bang · SHOP: sàn cho doanh nghiệp nhỏ"
   6 = "Điểm rủi ro S = P × I (thang 1–5), từ 15 trở lên là cao"
-  7 = "SPI(t) = T_ES/AT, < 1 là chậm (0,63 → cần 1,6 lần thời gian) · ATO: giấy phép vận hành · SHOP: sàn cho doanh nghiệp nhỏ"
+  7 = "SPI(t) = T_ES/AT, < 1 là chậm (0,63 → cần 1,6 lần thời gian) · ATO: giấy phép vận hành · SHOP: sàn cho doanh nghiệp nhỏ · GAO: Cơ quan Kiểm toán Chính phủ Mỹ"
   8 = "P50, P80: 50%, 80% khả năng xong trước ngày này · CPM: phương pháp đường găng · ρ: tương quan hạng Spearman · G: kiểm thử đầu cuối · R03, R04, R07: sự kiện rủi ro theo mã sổ rủi ro"
   9 = "FFM: sàn liên bang · CGI: nhà thầu FFM · MarkLogic: nền tảng cơ sở dữ liệu · CPI hàm ý = giá trị ban đầu / giá trị cập nhật, < 1 là vượt chi"
   10 = "CPI = EV/AC, SPI = EV/PV, < 1 là xấu · PV, EV, AC: giá trị kế hoạch, giá trị đạt được, chi thực tế"
   11 = "ATO: giấy phép vận hành · CCB: hội đồng kiểm soát thay đổi · IDIQ: hợp đồng khung · SOW: mô tả công việc · TDL: thư chỉ đạo kỹ thuật · OCIIO: tiền thân của CCIIO · COO: giám đốc vận hành · CTO, CIO: lãnh đạo công nghệ"
-  12 = "Lũy kế: tỷ lệ phát hiện cộng dồn · Ngưỡng 80%: mức của quy tắc Pareto 80/20"
+  12 = "Lũy kế: tỷ lệ phát hiện cộng dồn · Ngưỡng 80%: mức của quy tắc Pareto 80/20 · FFM: sàn liên bang · Hub: trung chuyển dữ liệu"
   13 = "OIS: văn phòng hệ thống thông tin của CMS · CCIIO: trung tâm phụ trách sàn của CMS · Số kênh = n(n − 1)/2, n là số đầu mối · Brooks: thêm người vào dự án trễ làm trễ thêm · gối đầu: làm song song việc vốn tuần tự"
   14 = "p: xác suất của nhánh · EMV = Σ xác suất × kết quả, chọn phương án EMV lớn nhất"
   15 = "OIG: Văn phòng Tổng thanh tra Bộ Y tế · FFM: sàn liên bang · SBM: sàn do bang vận hành"

@@ -14,8 +14,8 @@
 
 ## Access
 
-10 bảng, chỉ chứa dữ liệu dự án lấy từ nguồn (OIG, ASPE, Crossref/OpenAlex) và đánh giá của báo cáo; mỗi bảng có khóa chính và một cột `Nguon` (ví dụ `OIG tr.42`, `ASPE 3/2014 tr.3`):
-`MocThoiGian`, `HopDong`, `DangKy`, `RuiRo`, `BenLienQuan`, `CongViecWBS`, `PhatHienOIG`, `NguonLuc`, `TaiLieuThamChieu`, `BaiTrichDan`.
+11 bảng, chỉ chứa dữ liệu dự án lấy từ nguồn (OIG, ASPE, GAO, điều trần Quốc hội, Crossref/OpenAlex) và đánh giá của báo cáo; mỗi bảng có khóa chính và một cột `Nguon` (ví dụ `OIG tr.42`, `ASPE 3/2014 tr.3`):
+`MocThoiGian`, `HopDong`, `DangKy`, `RuiRo`, `BenLienQuan`, `CongViecWBS`, `PhatHienOIG`, `NguonLuc`, `TaiLieuThamChieu`, `BaiTrichDan`, `SoLieuGAO` (số liệu kế hoạch, chi phí, chất lượng từ GAO-14-694, GAO-15-238 và các phiên điều trần 2013).
 
 Tham số mô hình (`GiaDinh`, `ThamSo`, `HoatDongPERT`, `SuKienRuiRo`, `BienPhap`, `CayQuyetDinh`, `NenTienDo`, `LichDeXuat`) không phải dữ liệu dự án nên không lưu ở Access mà nhập tay ở các sheet `TS_` trong Excel.
 
@@ -23,7 +23,7 @@ Tham số mô hình (`GiaDinh`, `ThamSo`, `HoatDongPERT`, `SuKienRuiRo`, `BienPh
 
 | Tệp | Nội dung | Sheet |
 |---|---|---|
-| `1-du-an-cua-ho.xlsx` | dự án của họ, chương 1–3 | `A1_`–`A33_`; `A18a`–`A18c` là đầu vào và kết quả Monte Carlo của kế hoạch gốc |
+| `1-du-an-cua-ho.xlsx` | dự án của họ, chương 1–3 | `A1_`–`A34_`; `A18a`–`A18c` là đầu vào và kết quả Monte Carlo của kế hoạch gốc |
 | `2-phuong-an-cua-minh.xlsx` | phương án đề xuất, chương 4 | `B1_ThamSo`, `B2_`–`B22_` (gồm `B14_CPM`), `B5_XLRisk_DonGian`, `B5b_KetQua_XLRisk`, `XLRisk` |
 | `3-tai-lieu.xlsx` | tài liệu tham chiếu, bài trích dẫn | `C2_`–`C7_` |
 

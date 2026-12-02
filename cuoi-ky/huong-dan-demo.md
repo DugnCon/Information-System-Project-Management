@@ -2,7 +2,7 @@
 
 Access lưu dữ liệu, Excel tính. Đường dẫn tính từ `cuoi-ky/`.
 
-- DB: `du-lieu/healthcare_gov.accdb` (10 bảng dữ liệu dự án: `MocThoiGian`, `HopDong`, `DangKy`, `RuiRo`, `BenLienQuan`, `CongViecWBS`, `PhatHienOIG`, `NguonLuc`, `TaiLieuThamChieu`, `BaiTrichDan`).
+- DB: `du-lieu/healthcare_gov.accdb` (11 bảng dữ liệu dự án: `MocThoiGian`, `HopDong`, `DangKy`, `RuiRo`, `BenLienQuan`, `CongViecWBS`, `PhatHienOIG`, `NguonLuc`, `TaiLieuThamChieu`, `BaiTrichDan`, `SoLieuGAO`).
 - T1: `excel/1-du-an-cua-ho.xlsx` (dự án của họ, sheet `A…`, chương 1–3).
 - T2: `excel/2-phuong-an-cua-minh.xlsx` (phương án đề xuất, sheet `B…`, Monte Carlo, XLRisk, chương 4).
 - T3: `excel/3-tai-lieu.xlsx` (tài liệu, sheet `C…`).
@@ -40,6 +40,7 @@ Luồng dữ liệu: bảng DB → kết nối `Access_<Bảng>` → bảng ở 
 | Bảng 3.9, Hình 3.8 | `A27_CayQuyetDinh`, `A28_SoDoCay` | `CayQuyetDinh`, `HopDong` | Đổi `CayQuyetDinh.K` |
 | Hình 3.9, Bảng 3.10 | `A29_DangKy` | `DangKy`, `ThamSo` | |
 | Bảng 3.11 | `A33_TongHopLinhVuc` | qua sheet tính | |
+| - | `A34_DoiChieuGAO`: đối chiếu kế hoạch GAO với giả định báo cáo và thực tế; số liệu chất lượng, tải | `SoLieuGAO`, `CongViecWBS`, `ThamSo` | |
 | Bảng 4.2 | `B2_DieuHanh` | - | |
 | Bảng 4.3 | `B3_RACI` | - | Đổi C6 từ A sang R: ô kết luận báo Lỗi |
 | Bảng 4.4 | `B4_PhamVi2Dot` | - | |
@@ -69,7 +70,7 @@ Bảng 1.1, 3.6, 3.7, 4.1, 4.14, 4.16 là văn bản, không có sheet. Hình 1.
 
 ## 3. Kịch bản 5–7 phút
 
-1. Mở DB (10 bảng, cột `Nguon`) và T1 (`Muc luc`).
+1. Mở DB (11 bảng, cột `Nguon`) và T1 (`Muc luc`).
 2. MPP gốc, Tracking Gantt: ra mắt đúng ngày nhưng các mốc trễ.
 3. Sửa DB: bảng `CongViecWBS`, WBS 6.2, `BatDauThucTe` 01/12/2013 → 15/01/2014. T1: Refresh All, `A16_SPIt` H5 từ 0,92 xuống 0,87, `A13_Dashboard` (ngày dữ liệu 1/10/2013) dòng SPI(t) chuyển từ Vàng sang Đỏ, `Kiem tra` báo LỆCH. Trả lại ngày cũ, Refresh All.
 4. `A18_MonteCarloGoc`: P(kịp hạn) < 0,01%, P80 20/5/2014.
