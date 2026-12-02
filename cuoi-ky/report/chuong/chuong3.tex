@@ -29,10 +29,10 @@ G11 & Hiệu quả 6 biện pháp C1--C6 & Suy từ bài học OIG & Hiệu qu�
 G12 & Điểm $P$, $I$ của rủi ro; quyền lực, quan tâm & Đánh giá định tính từ mô tả OIG & Không định lượng \\
 G13 & $R = 207 - 58 - 28 = 121$ triệu USD; $B = 824/30 \approx 27{,}5$ triệu USD/tháng & Suy từ số nguồn (tr.~42, 79) & $\times 0{,}5$; $\times 1{,}5$ \\
 G14 & Chi phí uy tín của một lần sập $K = 100$ triệu USD; lùi hạn tốn $0{,}5K$ & Không đo được; đặt cùng bậc với $R$ & $K = 0$; $K = 300$ \\
-G15, G16 & P(sập $|$ ra mắt đầy đủ) $= 0{,}8$; ra mắt theo giai đoạn: $p_b = 0{,}5p$, hậu quả 50\%; lùi 2 tháng: $p_c = 0{,}5p$ & Chưa kiểm thử đầu cuối, kiểm thử tải không đạt (tr.~27, 29) & Quét $p$; $p_b = p$ \\
+G15, G16 & P(sập $|$ ra mắt đầy đủ) $= 0{,}8$; ra mắt theo giai đoạn: $p_b = 0{,}5p$, hậu quả 50\%, chắc chắn mất $0{,}5B$; lùi 2 tháng: $p_c = 0{,}5p$, nếu vẫn sập thì $R$ và $T$ tính 50\% & Chưa kiểm thử đầu cuối, kiểm thử tải không đạt (tr.~27, 29) & Quét $p$; $p_b = p$ \\
 G17, G18 & Nén tối đa 25\% và chi phí nén; người mới đạt 50\% năng suất, tháng đầu năng lực 0,8; chồng lấn G tối đa 1 tháng, làm lại 0,3 tháng/tháng & Schwalbe chương 6, 10; ``đường cong học tập'' (tr.~25) & Kịch bản lý tưởng; có/không thực hiện gối đầu \\
 G19, G20 & Mã hóa 50 phát hiện OIG theo nhóm, lĩnh vực; điểm tổng hợp 3 chỉ số, trọng số bằng nhau & Đánh giá của báo cáo & Borda; bỏ từng chỉ số \\
-G21, G22 & Dự phòng quản lý 5\% BAC; ngưỡng SPI($t$) vàng 0,95, đỏ 0,90 & Thông lệ, không có số của CMS & Chỉ dùng ở Chương~\ref{chuong:de-xuat} \\
+G21, G22 & Dự phòng quản lý 5\% BAC; ngưỡng SPI($t$) vàng 0,95, đỏ 0,90; mục tiêu, ngưỡng của bảng điều khiển (Hình~\ref{fig:dashboard}) & Thông lệ, không có số của CMS & Không \\
 \bottomrule
 \end{longtable}}
 
@@ -314,7 +314,7 @@ Nếu mọi người trong đội trao đổi trực tiếp với nhau, thêm 60
 \section{Rủi ro, quyết định ra mắt và các bên liên quan}
 \label{sec:cay-quyet-dinh}
 
-Từ 8/2013, CMS đã biết FFM chưa xong (OIG tr.~22--23) nhưng không thảo luận chính thức về việc lùi ngày (OIG tr.~28). Ba phương án được so bằng giá trị tiền tệ kỳ vọng $EMV = \sum_k p_k v_k$, với $p_k$, $v_k$ là xác suất và kết quả (chi phí mang dấu âm) của nhánh $k$~\cite[chương~11]{schwalbe2019}: (a) ra mắt đầy đủ 1/10/2013 như thực tế; (b) ra mắt theo giai đoạn, mở dần theo nhóm người dùng; (c) lùi 2 tháng, vì luật chỉ yêu cầu bảo hiểm có hiệu lực từ 1/1/2014. Tham số theo G13--G16 (Hình~\ref{fig:cay-quyet-dinh}, Bảng~\ref{tab:emv}).
+Từ 8/2013, CMS đã biết FFM chưa xong (OIG tr.~22--23) nhưng không thảo luận chính thức về việc lùi ngày (OIG tr.~28). Ba phương án được so bằng giá trị tiền tệ kỳ vọng $EMV = \sum_k p_k v_k$, với $p_k$, $v_k$ là xác suất và kết quả (chi phí mang dấu âm) của nhánh $k$~\cite[chương~11]{schwalbe2019}: (a) ra mắt đầy đủ 1/10/2013 như thực tế; (b) ra mắt theo giai đoạn, mở dần theo nhóm người dùng; (c) lùi 2 tháng, vì luật chỉ yêu cầu bảo hiểm có hiệu lực từ 1/1/2014. Tham số theo G13--G16 (Hình~\ref{fig:cay-quyet-dinh}, Bảng~\ref{tab:emv}): $R$ là chi phí khắc phục một lần sập, $B$ là chi phí một tháng dự án, $T = 2$ là số tháng website không dùng được (1/10--1/12/2013), $K$ là chi phí uy tín. Nhánh sập của (a) có kết quả $-(R + T B + K) \approx -276$; (b) $= -0{,}5B - 0{,}4 \times 0{,}5(R + TB + K)$; (c) $= -(2B + 0{,}5K) - 0{,}4\,[0{,}5(R + TB) + K]$.
 
 \begin{figure}[!htb]
 \centering
@@ -336,13 +336,13 @@ Từ 8/2013, CMS đã biết FFM chưa xong (OIG tr.~22--23) nhưng không thả
 Cơ sở & $-221$ & $\mathbf{-69}$ & $-180$ & 0,07 & 0,58 \\
 $R \times 0{,}5$ / $\times 1{,}5$ (G13) & $-172$/$-269$ & $\mathbf{-57}$/$\mathbf{-81}$ & $-168$/$-192$ & 0,09/0,05 & 0,77/0,46 \\
 $K = 0$ / $300$ (G14) & $-141$/$-381$ & $\mathbf{-49}$/$\mathbf{-109}$ & $-90$/$-360$ & 0,10/0,04 & 0,42/0,73 \\
-$p_b = p$, hậu quả (b) như (a) & $-221$ & $-235$ & $\mathbf{-180}$ & -- & 0,58 \\
+$p_b = p$, hậu quả (b) như (a) & $-221$ & $-234$ & $\mathbf{-180}$ & -- & 0,58 \\
 \bottomrule
 \end{tabular}
 \par\smallskip{\footnotesize Số đậm: EMV lớn nhất. $p^*$: xác suất sập mà tại đó hai phương án có EMV bằng nhau.}
 \end{table}
 
-Ra mắt đầy đủ có EMV kém nhất ở mọi kịch bản tại $p = 0{,}8$; nó chỉ tốt hơn ra mắt theo giai đoạn khi xác suất sập dưới khoảng 7\% (4--10\% trong các kịch bản độ nhạy), trong khi kiểm thử tải 5 ngày trước ra mắt không đạt (OIG tr.~27, 29). Nếu mở dần không giảm được hậu quả (dòng cuối) thì lùi hạn là tốt nhất. $K$ và tham số của (b), (c) không đo được từ nguồn, nên kết luận chỉ đúng trong mô hình; tuy vậy, ở kỳ 2 CMS đã chạy thử App 2.0 với một nhóm người dùng trước khi mở cho mọi người (OIG tr.~49, 60).
+Ra mắt đầy đủ có EMV kém nhất ở mọi kịch bản tại $p = 0{,}8$; nó chỉ tốt hơn ra mắt theo giai đoạn khi xác suất sập dưới khoảng 7\% (4--10\% trong các kịch bản độ nhạy), trong khi kiểm thử tải 4,5 ngày trước ra mắt không đạt (OIG tr.~27, 29). Nếu mở dần không giảm được hậu quả (dòng cuối) thì lùi hạn là tốt nhất. $K$ và tham số của (b), (c) không đo được từ nguồn, nên kết luận chỉ đúng trong mô hình; tuy vậy, ở kỳ 2 CMS đã chạy thử App 2.0 với một nhóm người dùng trước khi mở cho mọi người (OIG tr.~49, 60).
 
 \textbf{Khoảng cách tham gia của các bên.} Cột ``hiện tại $\to$ mong muốn'' của Bảng~\ref{tab:stakeholder} cho bốn khoảng cách lớn, mỗi khoảng cách có hậu quả ghi trong OIG:
 \begin{itemize}\setlength{\itemsep}{0pt}
@@ -432,13 +432,13 @@ Mua sắm & Không có chiến lược mua sắm; hợp đồng chi phí cộng 
 Truyền thông & 18 cảnh báo đến lãnh đạo nhưng bị phân mảnh, không dẫn tới hành động (21--22, 64) & Số kênh & 0,29 & 5 \\
 Nguồn lực & 30/45 vị trí từng trống; tăng 117\% người trong 2 tháng cuối (12, 25) & Nén tiến độ, Brooks & 0,16 & 6 \\
 Rủi ro & Dự phòng ``gần như không tồn tại'' (36, 65) & PIM, cây quyết định & 0,15 & 7 \\
-Tiến độ (biểu hiện) & Hệ thống ổn định trễ 61 ngày, SHOP trễ 410 ngày (39, 80) & SPI($t$), CPM, Monte Carlo & 0,14 & 8 \\
+Tiến độ (biểu hiện) & Hệ thống ổn định trễ 61 ngày, SHOP trễ 410 ngày (27, 39) & SPI($t$), CPM, Monte Carlo & 0,14 & 8 \\
 Chi phí (biểu hiện) & 6 hợp đồng tăng 77,6\% (42--43) & EVM & 0,12 & 9 \\
 Các bên liên quan & Nhà Trắng dẫn chính sách; không bên nội bộ nào dẫn dắt; bang, nhà bảo hiểm thiếu hướng dẫn (11, 27, 28) & Ma trận quyền lực -- quan tâm & 0,06 & 10 \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Ba lĩnh vực đầu giữ nguyên thứ hạng khi xếp theo Borda và khi bỏ lần lượt từng chỉ số, kể cả chỉ số (iii) vốn dựa vào giả định G11; chỉ Mua sắm và Truyền thông đổi chỗ ở hạng 4--5. Phần dưới bảng kém vững hơn.
+Ba lĩnh vực đầu vẫn là Chất lượng, Tích hợp, Phạm vi khi xếp theo Borda (Tích hợp và Chất lượng đồng hạng 1) hoặc khi bỏ từng chỉ số, kể cả (iii) vốn dựa vào G11; từ hạng 4 trở đi thứ tự thay đổi.
 
-\textbf{$S_m$ đo mức có mặt, không đo thứ tự nhân quả.} Thứ tự nhân quả lấy từ chuỗi ``5 lần hỏi tại sao'' ở Mục~\ref{sec:nguyen-nhan-goc}: Tích hợp và Phạm vi là nguyên nhân gốc; Chất lượng đứng đầu một phần vì các lỗi phát sinh trước đó đều lộ ra ở kiểm thử; Tiến độ và Chi phí là nơi thất bại biểu hiện. Các bên liên quan xếp cuối dù cam kết chính trị là một nguyên nhân rõ, vì mỗi phát hiện chỉ có một lĩnh vực chính và các phát hiện về Nhà Trắng hay hướng dẫn cho bang được xếp vào Tích hợp hoặc Phạm vi, nơi hậu quả xảy ra (lĩnh vực chính của 2 phát hiện, lĩnh vực phụ của 3 phát hiện). Hạng thấp vì vậy không có nghĩa là khoảng cách tham gia nhỏ (Mục~\ref{sec:cay-quyet-dinh}).
+\textbf{$S_m$ đo mức có mặt, không đo thứ tự nhân quả.} Thứ tự nhân quả lấy từ chuỗi ``5 lần hỏi tại sao'' ở Mục~\ref{sec:nguyen-nhan-goc}: Tích hợp và Phạm vi là nguyên nhân gốc; Chất lượng đứng đầu một phần vì các lỗi phát sinh trước đó đều lộ ra ở kiểm thử; Tiến độ và Chi phí là nơi thất bại biểu hiện. Các bên liên quan xếp cuối dù cam kết chính trị là một nguyên nhân rõ: nó chỉ là lĩnh vực chính của 2 phát hiện (N14, N18, Bảng~\ref{tab:pl-phat-hien}) và lĩnh vực phụ của 3, hệ quả của cam kết chính trị được xếp vào Tiến độ hoặc Truyền thông (N06, N17, N43), và nó không có điểm ở chỉ số (ii), (iii). Hạng thấp vì vậy không có nghĩa là khoảng cách tham gia nhỏ (Mục~\ref{sec:cay-quyet-dinh}).
