@@ -37,3 +37,6 @@ report/main.pdf
 
 # Tệp khóa của Office
 ~$*
+
+*.laccdb
+~$*
