@@ -10,6 +10,8 @@
 - `quan-ly-du-an/`: lịch MS Project `healthcare_gov.mpp` (thực tế) và `ke_hoach_de_xuat.mpp` (đề xuất).
 - `ket-qua/hinh/`: hình trong báo cáo.
 - `report/`: mã LaTeX của báo cáo.
+- `slides/`: slide thuyết trình (PPTX, PDF).
+- `huong-dan-demo.md`: các bước demo.
 
 ## Access
 

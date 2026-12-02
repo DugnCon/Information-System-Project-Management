@@ -27,18 +27,18 @@ Luồng dữ liệu: bảng DB → kết nối `Access_<Bảng>` → bảng ở 
 | Bảng 2.7 | `A12_TruyenThong` | - | |
 | Hình 2.6 | `A13_Dashboard` | qua các sheet tính | Cột "Lấy từ ô" chỉ ô nguồn |
 | Bảng 3.1 | `A14_GiaDinh` | `GiaDinh` | |
-| Hình 3.1 | `A16_SPIt` | `CongViecWBS` | Xem mục 2 |
+| Hình 3.1 | `A16_SPIt` | `CongViecWBS` | Xem mục 3, bước 3 |
 | Bảng 3.2 | `A18a_MC_DauVao`, `A17_CPM` | `HoatDongPERT` | Đổi `m` của F từ 10,5 xuống 9 |
 | Bảng 3.3 | `A18a_MC_DauVao` | `SuKienRuiRo` | |
 | Hình 3.2 | `A18_MonteCarloGoc` (dữ liệu `A18b_MC_TongHop`, `A18c_MC_LanLap`: kết quả XLRisk 20.000 lần, chép từ T2) | - | |
-| Hình 3.3 | `A8_ChiPhi` | `HopDong` | |
+| Hình 3.4 | `A8_ChiPhi` | `HopDong` | |
 | Bảng 3.4 | `A19_EVM` | `ThamSo`, `HopDong` | Đổi `ThamSo.ACpt` |
-| Hình 3.4 | `A23_XuongCa` (dữ liệu `A22_NguyenNhanOIG`) | `PhatHienOIG` | |
-| Hình 3.5 | `A24_Pareto` | `PhatHienOIG`, `ThamSo` | Đổi `ThamSo.NguongPareto` |
-| Bảng 3.5 | `A25_NenTienDo` | `NenTienDo`, `ThamSo` | Đặt B20 = 1, 2, 3, chạy Solver |
-| Hình 3.6 | `A26_KenhTruyenThong` | `ThamSo` | Đổi `ThamSo.DieuThem_OIS` |
-| Bảng 3.6, Hình 3.7 | `A27_CayQuyetDinh`, `A28_SoDoCay` | `CayQuyetDinh`, `HopDong` | Đổi `CayQuyetDinh.K` |
-| Hình 3.8, Bảng 3.7 | `A29_DangKy` | `DangKy`, `ThamSo` | |
+| Hình 3.5 | `A23_XuongCa` (dữ liệu `A22_NguyenNhanOIG`) | `PhatHienOIG` | |
+| Hình 3.6 | `A24_Pareto` | `PhatHienOIG`, `ThamSo` | Đổi `ThamSo.NguongPareto` |
+| Bảng 3.5 | `A25_NenTienDo` | `NenTienDo`, `ThamSo` | Đặt B21 = 1, 2, 3, chạy Solver |
+| Hình 3.8 | `A26_KenhTruyenThong` | `ThamSo` | Đổi `ThamSo.DieuThem_OIS` |
+| Bảng 3.6, Hình 3.9 | `A27_CayQuyetDinh`, `A28_SoDoCay` | `CayQuyetDinh`, `HopDong` | Đổi `CayQuyetDinh.K` |
+| Hình 3.10, Bảng 3.7 | `A29_DangKy` | `DangKy`, `ThamSo` | |
 | Bảng 3.8 | `A33_TongHopLinhVuc` | qua sheet tính | |
 | Bảng 4.1 | `B2_DieuHanh` | - | |
 | Bảng 4.2 | `B3_RACI` | - | Đổi C6 từ A sang R: ô kết luận báo Lỗi |
@@ -53,10 +53,10 @@ Luồng dữ liệu: bảng DB → kết nối `Access_<Bảng>` → bảng ở 
 | Bảng 4.11 | `B19_RuiRoTop5` | `RuiRo` | Đặt P, I của R04 bằng 5 |
 | Bảng 4.12 | `B21_DashboardDeXuat` | `ThamSo` | Đổi ngày trạng thái B4 sang 21/2/2013 |
 | Bảng 4.15 | `B22_SoSanh` | qua sheet tính | Formulas > Trace Precedents |
-| Hình 4.3 | `C3_ThamChieu`, `C7_BieuDoTaiLieu` | `TaiLieuThamChieu` | |
-| Hình 4.4 | `C4_TrichDan`, `C7_BieuDoTaiLieu` | `BaiTrichDan` | |
+| Hình 4.4 | `C3_ThamChieu`, `C7_BieuDoTaiLieu` | `TaiLieuThamChieu` | |
+| Hình 4.5 | `C4_TrichDan`, `C7_BieuDoTaiLieu` | `BaiTrichDan` | |
 
-Bảng 1.1, 4.13, 4.14 là văn bản, không có sheet. Hình 3.1--3.3, 3.5, 3.6, 3.8 là biểu đồ vẽ trong sheet tương ứng.
+Bảng 1.1, 4.13, 4.14 là văn bản, không có sheet. Hình 3.3, 3.7, 3.11, 3.12 và 4.3 là hình gốc của OIG, không có sheet.
 
 ## 2. Công cụ
 
@@ -70,7 +70,7 @@ Bảng 1.1, 4.13, 4.14 là văn bản, không có sheet. Hình 3.1--3.3, 3.5, 3.
 
 1. Mở DB (10 bảng, cột `Nguon`) và T1 (`Muc luc`).
 2. MPP gốc, Tracking Gantt: ra mắt đúng ngày nhưng các mốc trễ.
-3. Sửa DB: bảng `CongViecWBS`, WBS 6.2, `BatDauThucTe` 01/12/2013 → 15/01/2014. T1: Refresh All, `A16_SPIt` H4 từ 0,92 xuống 0,87, `A13_Dashboard` đổi theo, `Kiem tra` báo LỆCH. Trả lại ngày cũ, Refresh All.
+3. Sửa DB: bảng `CongViecWBS`, WBS 6.2, `BatDauThucTe` 01/12/2013 → 15/01/2014. T1: Refresh All, `A16_SPIt` H5 từ 0,92 xuống 0,87, `A13_Dashboard` đổi theo, `Kiem tra` báo LỆCH. Trả lại ngày cũ, Refresh All.
 4. `A18_MonteCarloGoc`: P(kịp hạn) < 0,01%, P80 20/5/2014.
 5. `A25_NenTienDo` (Solver), `A26_KenhTruyenThong`, `A27_CayQuyetDinh`.
 6. T2: `B2_DieuHanh`, `B3_RACI`, `B4_PhamVi2Dot`. Monte Carlo: mở `B5_XLRisk_DonGian`, chỉ ô cam (vd. B28 `=RiskPert(E9,F9,G9)`, B39 `=RiskBernoulli(D21)`), đặt Iterations = 1000 trên ribbon XLRisk, bấm Simulate (khoảng 30 giây). Sheet `Risk Results n` mới mở ra: xem histogram "Output Distributions" và bảng Simulation Statistics, Mean của "Kịp hạn gốc" ≈ 0, của "Kịp hạn đề xuất" ≈ 0,73 = P(kịp hạn). So với mục 5 của `B5_XLRisk_DonGian` (bản lưu 2.000 lần: 73,6%; báo cáo 20.000 lần: 73,4%). Xóa sheet `Risk Results n` hoặc đóng không lưu.
