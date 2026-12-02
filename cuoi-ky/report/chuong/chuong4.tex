@@ -103,12 +103,12 @@ C6 & Ký hợp đồng hạ tầng sớm 4 tháng & Mua sắm & Bài học 2: CM
 
 \begin{table}[!htb]
 \centering
-\caption{Kết quả Monte Carlo (20.000 lần lặp mỗi phương án)}
+\caption{Kết quả Monte Carlo (20.000 lần lặp mỗi phương án; trễ trung bình tính bằng tháng)}
 \label{tab:mc-ket-qua}
 \footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
-\textbf{Phương án} & \textbf{P(kịp hạn)} & \textbf{P50} & \textbf{P80} & \textbf{Trễ TB (tháng)} \\
+\textbf{Phương án} & \textbf{P(kịp hạn)} & \textbf{P50} & \textbf{P80} & \textbf{Trễ TB} \\
 \midrule
 Kế hoạch gốc & $<$0,01\% & 6/4/2014 & 20/5/2014 & 6,2 \\
 Gốc + một biện pháp (tốt nhất: C3) & 0,3\% & 27/1/2014 & 14/3/2014 & 3,9 \\
@@ -138,7 +138,7 @@ Không biện pháp đơn lẻ nào đủ: áp từng biện pháp vào kế ho�
 \centering
 \caption{Độ nhạy của xác suất kịp hạn theo các giả định G9--G11}
 \label{tab:mc-do-nhay}
-\footnotesize\setlength{\tabcolsep}{4pt}
+\footnotesize\setlength{\tabcolsep}{6pt}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
 & \multicolumn{2}{c}{\textbf{P(kịp 1/10/2013)}} & \multicolumn{2}{c}{\textbf{P50 (tháng)}} \\
@@ -146,10 +146,13 @@ Không biện pháp đơn lẻ nào đủ: áp từng biện pháp vào kế ho�
 \textbf{Kịch bản} & \textbf{Gốc} & \textbf{Đề xuất} & \textbf{Gốc} & \textbf{Đề xuất} \\
 \midrule
 Cơ sở & 0,0\% & 73,4\% & 30,2 & 23,0 \\
-Thời lượng $\times 0{,}9$ / $\times 1{,}1$ (G9) & 0,04\% / 0,0\% & 97,6\% / 22,0\% & 28,0 / 32,8 & 20,9 / 25,3 \\
+Thời lượng $\times 0{,}9$ (G9) & 0,04\% & 97,6\% & 28,0 & 20,9 \\
+Thời lượng $\times 1{,}1$ (G9) & 0,0\% & 22,0\% & 32,8 & 25,3 \\
 Phân phối tam giác thay Beta-PERT (G9) & 0,0\% & 65,8\% & 30,7 & 23,4 \\
-Xác suất rủi ro $\times 0{,}5$ / $\times 1{,}5$ (G10) & 0,0\% & 83,7\% / 62,5\% & 29,4 / 31,1 & 22,6 / 23,5 \\
-Hiệu quả biện pháp 75\% / 50\% (G11) & 0,0\% & 36,0\% / 5,5\% & 30,3 & 24,6 / 26,3 \\
+Xác suất rủi ro $\times 0{,}5$ (G10) & 0,0\% & 83,7\% & 29,4 & 22,6 \\
+Xác suất rủi ro $\times 1{,}5$ (G10) & 0,0\% & 62,5\% & 31,1 & 23,5 \\
+Hiệu quả biện pháp 75\% (G11) & 0,0\% & 36,0\% & 30,3 & 24,6 \\
+Hiệu quả biện pháp 50\% (G11) & 0,0\% & 5,5\% & 30,3 & 26,3 \\
 Lần chạy độc lập thứ hai & 0,0\% & 73,6\% & 30,3 & 23,1 \\
 \bottomrule
 \end{tabular}
@@ -183,7 +186,7 @@ F & 10,5 & 0,0 & 8,9 & 9,0 & 17,9 & 2,1 \\
 G & 3,0 & 0,0 & 1,1 & 20,0 & 21,1 & 0,0 \\
 H & 1,0 & 0,0 & 0,6 & 21,1 & 21,7 & 0,0 \\
 \midrule
-Kết thúc & \multicolumn{2}{c}{27,5 (14/1/2014)} & \multicolumn{4}{c}{21,7 (22/7/2013)} \\
+Kết thúc & \multicolumn{2}{c}{27,5 (14/1/2014)} & \multicolumn{4}{c}{21,65 (20/7/2013)} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -263,14 +266,14 @@ Mốc khóa yêu cầu lẽ ra đã chuyển đỏ từ 19/2/2013, đủ sớm �
 \toprule
 \textbf{Cổng (ngày)} & \textbf{Tiêu chí phải đạt} & \textbf{Nếu không đạt} \\
 \midrule
-Cổng 1: chốt phạm vi đợt 1 (cuối 9/2012) & Phạm vi và thứ tự ưu tiên của đợt 1 đã chốt (danh sách hạng mục được chủ dự án duyệt); yêu cầu chi tiết của mỗi hạng mục sẵn sàng trước sprint xây dựng nó; mọi thay đổi sau đó qua CCB; chính sách quyền lợi gói đã công bố hoặc có giả định thay thế; số bang dùng sàn liên bang đã ước lượng lại & Chuyển hạng mục chưa duyệt sang đợt 2 \\
+Cổng 1: chốt phạm vi đợt 1 (cuối 9/2012) & Phạm vi và thứ tự ưu tiên của đợt 1 đã chốt (danh sách hạng mục được chủ dự án duyệt); yêu cầu chi tiết của mỗi hạng mục sẵn sàng trước vòng lặp xây dựng nó; mọi thay đổi sau đó qua CCB; chính sách quyền lợi gói đã công bố hoặc có giả định thay thế; số bang dùng sàn liên bang đã ước lượng lại & Chuyển hạng mục chưa duyệt sang đợt 2 \\
 Cổng 2: đủ thành phần (theo lịch, 30/5/2013) & EIDM, Hub, FFM, hạ tầng đã qua kiểm thử thành phần, gồm kiểm thử tải của EIDM với giả định mọi người dùng đều vào qua EIDM; môi trường kiểm thử đầu cuối sẵn sàng; nhà bảo hiểm kết nối thử thành công & Tăng nguồn lực trước 2/2013; nếu muộn, giảm phạm vi đợt 1 \\
 Cổng 3: quyết định ra mắt (3/9/2013) & Kiểm thử đầu cuối đạt; kiểm thử tải đạt mức tải mục tiêu ước lượng trước từ số bang tham gia, số người dùng dự kiến và hệ số an toàn, gồm cả EIDM; không còn lỗi nghiêm trọng mở; ATO đầy đủ; phương án dự phòng (hàng đợi, đơn giấy) đã diễn tập & Ra mắt hạn chế theo nhóm người dùng hoặc lùi hạn (Bảng~\ref{tab:emv}) \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Cổng 1 không đòi ký duyệt toàn bộ yêu cầu chi tiết, vì FFM được xây theo agile: điều cần chốt sớm là phạm vi và thứ tự ưu tiên, còn yêu cầu chi tiết phải sẵn sàng trước mỗi sprint và không bị đổi giữa sprint (OIG tr.~16). CMS đã làm như vậy ở kỳ 2, với ngày dừng phát triển 7/10/2014 (OIG tr.~47, 60). Tiêu chí tải tính riêng cho EIDM, vì QSSI không biết mọi người truy cập đều phải qua EIDM nên đã ước lượng thấp năng lực (OIG tr.~33).
+Cổng 1 không đòi ký duyệt toàn bộ yêu cầu chi tiết, vì FFM được xây theo phương pháp linh hoạt: điều cần chốt sớm là phạm vi và thứ tự ưu tiên, còn yêu cầu chi tiết phải sẵn sàng trước mỗi vòng lặp và không bị đổi giữa vòng lặp (OIG tr.~16). CMS đã làm như vậy ở kỳ 2, với ngày dừng phát triển 7/10/2014 (OIG tr.~47, 60). Tiêu chí tải tính riêng cho EIDM, vì QSSI không biết mọi người truy cập đều phải qua EIDM nên đã ước lượng thấp năng lực (OIG tr.~33).
 
 \textbf{Quy tắc quyết định ở Cổng 3.} Theo cây quyết định ở Mục~\ref{sec:cay-quyet-dinh}, nếu xác suất sập ước lượng tại Cổng 3 vượt khoảng 7\% thì ra mắt theo giai đoạn; nếu mở dần không giảm được hậu quả thì lùi hạn. Xác suất sập được ước lượng từ kết quả kiểm thử tải và số lỗi nghiêm trọng còn mở, không từ ý kiến của nhà thầu.
 
@@ -306,7 +309,7 @@ Với R07, giả định về luồng người dùng qua EIDM, dịch vụ dùng
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=0.7\textwidth]{oig_hinh4.png}
-\caption{Mô tả Trung tâm điều phối kỳ đăng ký (OECC) do CMS lập tháng 9/2014 (nguồn: OIG, 2016, Figure 4)}
+\caption{Mô tả Trung tâm điều phối kỳ đăng ký (OECC) do CMS lập tháng 9/2014 (nguồn: OIG, 2016, hình 4)}
 \label{fig:oig-oecc}
 \end{figure}
 
@@ -366,7 +369,7 @@ Hai nguồn khớp ở chẩn đoán chính: hạn chót chính trị lấn át 
 \label{fig:tham-chieu}
 \end{figure}
 
-\textbf{Bài trích dẫn bài báo.} OpenAlex~\cite{openalex} ghi nhận 409 bài trích dẫn, đỉnh năm 2020 với 60 bài, 65\% thuộc khoa học xã hội (Hình~\ref{fig:trich-dan}). Ba hướng làm căn cứ cho phương án. Mergel~\cite{mergel2016,mergel2019} đề xuất mua sắm mô-đun, agile và đội dịch vụ số; agile cần người chốt yêu cầu kịp thời, tức vai trò chủ dự án ở Mục~\ref{sec:de-xuat-tich-hop}. Flyvbjerg và cộng sự~\cite{flyvbjerg2022} cho thấy vượt chi phí CNTT có đuôi dày, như FFM tăng 3,6 lần, nên dự phòng 9,2\% ở Bảng~\ref{tab:du-phong} chỉ là mức tối thiểu. Gil-Garc\'{i}a và Flores-Z\'{u}\~{n}iga~\cite{gilgarcia2020} gộp triển khai với sự chấp nhận của người dân, ủng hộ tiêu chí (iii) và việc mở dần theo nhóm người dùng. Các bài khác~\cite{toots2019,choi2020,hafseld2021} nhấn mạnh yếu tố tổ chức và quá trình học hỏi trong dự án số khu vực công.
+\textbf{Bài trích dẫn bài báo.} OpenAlex~\cite{openalex} ghi nhận 409 bài trích dẫn, đỉnh năm 2020 với 60 bài, 65\% thuộc khoa học xã hội (Hình~\ref{fig:trich-dan}). Ba hướng làm căn cứ cho phương án. Mergel~\cite{mergel2016,mergel2019} đề xuất mua sắm theo mô-đun, phát triển linh hoạt và đội dịch vụ số; phát triển linh hoạt cần người chốt yêu cầu kịp thời, tức vai trò chủ dự án ở Mục~\ref{sec:de-xuat-tich-hop}. Flyvbjerg và cộng sự~\cite{flyvbjerg2022} cho thấy vượt chi phí CNTT có đuôi dày, như FFM tăng 3,6 lần, nên dự phòng 9,2\% ở Bảng~\ref{tab:du-phong} chỉ là mức tối thiểu. Gil-Garc\'{i}a và Flores-Z\'{u}\~{n}iga~\cite{gilgarcia2020} gộp triển khai với sự chấp nhận của người dân, ủng hộ tiêu chí (iii) và việc mở dần theo nhóm người dùng. Các bài khác~\cite{toots2019,choi2020,hafseld2021} nhấn mạnh yếu tố tổ chức và quá trình học hỏi trong dự án số khu vực công.
 
 \begin{figure}[!htb]
 \centering
