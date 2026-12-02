@@ -15,7 +15,7 @@ Luồng dữ liệu: bảng DB → kết nối `Access_<Bảng>` → bảng ở 
 
 | Bảng / Hình | Sheet (A: T1, B: T2, C: T3) | Bảng DB hoặc `TS_` | Thử khi demo |
 |---|---|---|---|
-| Bảng 1.2, Bảng A.1 | `A1_MocThoiGian` | `MocThoiGian` | |
+| Bảng 1.2 | `A1_MocThoiGian` | `MocThoiGian` | |
 | Bảng 2.1 | `A2_DieuLe` | - | |
 | Bảng 2.2, Hình 2.1 | `A3_CacBen` | `BenLienQuan`, `ThamSo` | Đổi `QuyenLuc` một bên từ 2 lên 4, Refresh All |
 | Bảng 2.3, Hình 2.2 | `A4_WBS` | `CongViecWBS` | |
@@ -33,7 +33,7 @@ Luồng dữ liệu: bảng DB → kết nối `Access_<Bảng>` → bảng ở 
 | Hình 3.1 | `A18_MonteCarloGoc` (dữ liệu `A18b_MC_TongHop`, `A18c_MC_LanLap`: kết quả XLRisk 20.000 lần, chép từ T2) | - | |
 | Hình 3.3 | `A8_ChiPhi` | `HopDong` | |
 | Bảng 3.5 | `A19_EVM` | `ThamSo`, `HopDong` | Đổi `ThamSo.ACpt` |
-| Hình 3.4, Bảng A.2 | `A23_XuongCa` (dữ liệu `A22_NguyenNhanOIG`) | `PhatHienOIG` | |
+| Hình 3.4, Bảng A.1 | `A23_XuongCa` (dữ liệu `A22_NguyenNhanOIG`) | `PhatHienOIG` | |
 | Hình 3.5 | `A24_Pareto` | `PhatHienOIG`, `ThamSo` | Đổi `ThamSo.NguongPareto` |
 | Bảng 3.8 | `A25_NenTienDo` | `NenTienDo`, `ThamSo` | Đặt B21 = 1, 2, 3, chạy Solver |
 | Hình 3.7 | `A26_KenhTruyenThong` | `ThamSo` | Đổi `ThamSo.DieuThem_OIS` |

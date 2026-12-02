@@ -2,19 +2,14 @@
 \label{chuong:tong-quan}
 
 Nguồn chính là báo cáo tình huống của Văn phòng Tổng thanh tra Bộ Y tế Mỹ (OIG)~\cite{oig2016}, số trang ghi theo số in ở chân trang (``OIG tr.''); số người đăng ký lấy từ ASPE~\cite{aspe2013nov,aspe2013dec,aspe2014jan,aspe2014feb,aspe2014mar,aspe2014may}.
-
 \section{Giới thiệu dự án HealthCare.gov}
 \label{sec:gioi-thieu}
 
 \subsection{Bối cảnh và mục tiêu}
 
-Đạo luật Chăm sóc sức khỏe hợp túi tiền (ACA) ký ngày 23/3/2010 yêu cầu phần lớn người dân có bảo hiểm y tế. Luật cũng yêu cầu mỗi bang có một sàn bảo hiểm y tế hoạt động ``vào hoặc trước ngày 1/1/2014'' (OIG tr.~1). Sàn bảo hiểm là một chợ trực tuyến do nhà nước vận hành. Tại một \emph{đầu mối duy nhất}, người dân xem các gói bảo hiểm tư nhân đạt chuẩn, được xác định điều kiện hưởng hỗ trợ, rồi mua gói (OIG tr.~1).
+Đạo luật Chăm sóc sức khỏe hợp túi tiền (ACA) ký ngày 23/3/2010 yêu cầu phần lớn người dân có bảo hiểm y tế và mỗi bang có một sàn bảo hiểm hoạt động ``vào hoặc trước ngày 1/1/2014''. Sàn là một chợ trực tuyến do nhà nước vận hành: tại một \emph{đầu mối duy nhất}, người dân xem các gói bảo hiểm tư nhân đạt chuẩn, được xác định điều kiện hưởng Medicaid (bảo hiểm y tế công cho người thu nhập thấp) hoặc tín dụng thuế đóng phí, rồi mua gói (OIG tr.~1, 70). Bang có thể tự lập sàn (SBM); bang nào không lập thì liên bang vận hành thay qua sàn liên bang (FFM), với cửa vào là website HealthCare.gov (OIG tr.~1--2). Trong báo cáo, FFM còn chỉ khối phần mềm lõi của sàn này (Bảng~\ref{tab:thanh-phan}). Kỳ đăng ký đầu kéo dài từ 1/10/2013 đến 31/3/2014.
 
-Bang có thể tự lập sàn, gọi là sàn bang (SBM). Bang nào không lập thì chính phủ liên bang vận hành thay qua sàn liên bang (FFM) (OIG tr.~1). Ở kỳ đăng ký đầu, 36 bang dùng sàn liên bang (OIG tr.~27). Trong báo cáo, FFM còn chỉ khối phần mềm lõi của sàn này (Bảng~\ref{tab:thanh-phan}). Website HealthCare.gov là cửa vào của sàn liên bang (OIG tr.~2).
-
-Qua sàn, người dân được xét hai loại hỗ trợ chính. Medicaid là chương trình bảo hiểm y tế công cho người thu nhập thấp, do CMS quản lý ở cấp liên bang (OIG tr.~1). Tín dụng thuế đóng phí là khoản liên bang trả hằng tháng cho nhà bảo hiểm để giảm một phần phí của người mua (OIG tr.~70). Kỳ đăng ký đầu tiên kéo dài từ 1/10/2013 đến 31/3/2014 (OIG tr.~1).
-
-Từ 1/2011, Trung tâm Dịch vụ Medicare và Medicaid (CMS) chịu trách nhiệm xây dựng sàn (OIG tr.~1, 67). Năm 2010, lãnh đạo Bộ Y tế (HHS) có ý kiến cho rằng chỉ khoảng 8 bang dùng sàn liên bang, thấp hơn nhiều so với con số 36 bang thực tế (OIG tr.~6, 27). OIG nhận định việc phát triển HealthCare.gov đã đối mặt với ``rủi ro thất bại cao, do yêu cầu kỹ thuật phức tạp, thời hạn cố định và mức độ bất định cao về sứ mệnh, phạm vi và kinh phí'' (OIG tr.~i).
+Từ 1/2011, Trung tâm Dịch vụ Medicare và Medicaid (CMS) chịu trách nhiệm xây dựng sàn (OIG tr.~1, 67). Năm 2010, lãnh đạo Bộ Y tế (HHS) có ý kiến cho rằng chỉ khoảng 8 bang dùng sàn liên bang; thực tế là 36 bang (OIG tr.~6, 27). OIG nhận định dự án đối mặt với ``rủi ro thất bại cao, do yêu cầu kỹ thuật phức tạp, thời hạn cố định và mức độ bất định cao về sứ mệnh, phạm vi và kinh phí'' (OIG tr.~i).
 
 \subsection{Kiến trúc và phạm vi hệ thống}
 
@@ -68,13 +63,11 @@ Data Services Hub & Chuyển dữ liệu giữa sàn liên bang, sàn bang, cơ 
 \par\smallskip{\footnotesize Nguồn: OIG tr.~7--8, 11, 14, 67.}
 \end{figure}
 
-Các con số chi phí thường gặp đo những phạm vi khác nhau. Khoảng 840 triệu USD là số GAO tính cho toàn hệ thống và các thành phần hỗ trợ mà CMS đã cam kết chi đến 3/2014~\cite{gao2014}. Mức 464 triệu USD tăng lên 824 triệu USD là giá trị ước tính ban đầu và giá trị cập nhật đầu năm 2014 của sáu hợp đồng chính (OIG tr.~42). Quỹ 1 tỷ USD là quỹ thực hiện ACA nói chung, và HHS đã chuyển hơn một nửa quỹ này cho IRS và các bộ khác (OIG tr.~7). HealthCare.gov thực chất là một chương trình gồm 60 hợp đồng (OIG tr.~13). Phân tích định lượng của báo cáo chỉ bao quát sáu hợp đồng chính; các phần khác được xét định tính.
+Các con số chi phí thường gặp đo những phạm vi khác nhau: khoảng 840 triệu USD là số GAO tính cho toàn hệ thống và các thành phần hỗ trợ mà CMS đã cam kết chi đến 3/2014~\cite{gao2014}; 464 và 824 triệu USD là giá trị ban đầu và cập nhật đầu 2014 của sáu hợp đồng chính (OIG tr.~42); 1 tỷ USD là quỹ thực hiện ACA nói chung, hơn một nửa đã chuyển cho IRS và các bộ khác (OIG tr.~7). HealthCare.gov là một chương trình gồm 60 hợp đồng (OIG tr.~13); phân tích định lượng chỉ bao quát sáu hợp đồng chính, các phần khác được xét định tính.
 
 \subsection{Cách phát triển hệ thống}
 
-CGI Federal xây FFM theo phương pháp linh hoạt. Công việc chia thành các vòng lặp ngắn, thường hai tuần; mỗi vòng cho ra một phần chạy được để kiểm thử. Cách này cho phép lập trình phần này khi yêu cầu của phần khác chưa chốt. OIG ghi nhận CMS không xác định yêu cầu nghiệp vụ ở đầu mỗi vòng lặp và thường đổi yêu cầu giữa vòng, làm nhiều phần dở dang (OIG tr.~16).
-
-Ba khái niệm kỹ thuật được dùng nhiều trong báo cáo. \emph{MarkLogic} là một nền tảng cơ sở dữ liệu NoSQL, lưu dữ liệu dưới dạng tài liệu thay vì bảng. Tháng 1/2012, CMS chỉ định CGI Federal dùng MarkLogic, dù cả hai bên đều ít người có kinh nghiệm với nền tảng này (OIG tr.~16--17). \emph{Account Lite} là phiên bản đơn giản của chức năng tạo tài khoản, dùng trước kỳ đăng ký. CMS yêu cầu chức năng này từ 5/2013 và muốn chạy từ 1/7/2013 (OIG tr.~24). Cuối cùng, mỗi phần của hệ thống phải có giấy phép vận hành (ATO) trước khi chạy. \emph{ATO đầy đủ} thường có hạn 1--3 năm và đi kèm hồ sơ kiểm thử an toàn thông tin. \emph{ATO tạm} chỉ cho chạy 6 tháng, với điều kiện hoàn tất kiểm thử bảo mật trong thời gian đó. FFM nhận ATO tạm ngày 27/9/2013 và ATO đầy đủ ngày 12/3/2014 (OIG tr.~29).
+CGI Federal xây FFM theo phương pháp linh hoạt, chia thành các vòng lặp ngắn, thường hai tuần, mỗi vòng cho ra một phần chạy được. OIG ghi nhận CMS không xác định yêu cầu nghiệp vụ ở đầu mỗi vòng lặp và thường đổi yêu cầu giữa vòng, làm nhiều phần dở dang (OIG tr.~16). Ba khái niệm kỹ thuật dùng nhiều trong báo cáo: \emph{MarkLogic} là nền tảng cơ sở dữ liệu NoSQL mà CMS chỉ định cho CGI tháng 1/2012, dù cả hai bên đều ít kinh nghiệm với nó (OIG tr.~16--17); \emph{Account Lite} là phiên bản đơn giản của chức năng tạo tài khoản, CMS yêu cầu từ 5/2013 và muốn chạy từ 1/7/2013 (OIG tr.~24); \emph{giấy phép vận hành} (ATO) bắt buộc trước khi chạy, ATO đầy đủ có hạn 1--3 năm kèm hồ sơ kiểm thử an toàn thông tin, còn ATO tạm chỉ cho chạy 6 tháng với điều kiện hoàn tất kiểm thử bảo mật trong thời gian đó (OIG tr.~29).
 
 \subsection{Các mốc phát triển chính}
 
@@ -106,7 +99,7 @@ Khoảng 8/7/2013 & Account Lite không kịp ngày dự kiến 1/7/2013; một 
 \end{tabularx}
 \end{table}
 
-\textbf{Ngày ra mắt và đợt sửa chữa.} Ngày 1/10/2013, HealthCare.gov có 250.000 người dùng đồng thời, gấp khoảng năm lần số dự kiến. Website bắt đầu gián đoạn trong vòng hai giờ; cả ngày chỉ sáu người nộp đơn và chọn được gói (OIG tr.~32). Lượng truy cập cao không phải nguyên nhân duy nhất, vì phần lõi của hệ thống cũng có lỗi hiệu năng. Điểm nghẽn trước mắt là EIDM. Mọi người dùng đều phải qua EIDM để tạo tài khoản, nhưng QSSI không biết điều này nên tính thiếu công suất (OIG tr.~32--33). Ngày 22/10, HHS cử lãnh đạo mới cho việc sửa chữa và huy động thêm kỹ sư từ các công ty công nghệ; báo cáo gọi đây là đợt tăng cường kỹ thuật. Ngày 24/10, CMS thuê QSSI làm đơn vị tích hợp hệ thống để điều phối các nhà thầu (OIG tr.~34--36, 68). Tỷ lệ thời gian website hoạt động tăng từ 42\% đầu tháng 11 lên hơn 90\% cuối tháng 11. Đến 1/12/2013, website chịu được hơn 35.000 người dùng đồng thời (OIG tr.~39).
+Ngày ra mắt, lượng truy cập gấp khoảng năm lần dự kiến không phải nguyên nhân duy nhất: phần lõi của hệ thống có lỗi hiệu năng, và điểm nghẽn trước mắt là EIDM, vì QSSI không biết mọi người dùng đều phải qua EIDM nên tính thiếu công suất (OIG tr.~32--33). Từ 22/10/2013, HHS cử lãnh đạo mới và huy động thêm kỹ sư từ các công ty công nghệ, báo cáo gọi là \emph{đợt tăng cường kỹ thuật} (OIG tr.~34--36).
 
 \section{Khung đánh giá thành công}
 \label{sec:thanh-cong}
@@ -170,7 +163,7 @@ Với $N = 20.000$, sai số chuẩn lớn nhất là 0,35 điểm phần trăm.
 \section{Quy trình và mức chi tiết phân tích}
 \label{sec:quy-trinh}
 
-Hình~\ref{fig:quy-trinh} tóm tắt quy trình của báo cáo. Số liệu từ OIG và ASPE được nhập vào 10 bảng trong Access, mỗi dòng ghi trang nguồn. Excel đọc dữ liệu từ Access để tính toán; XLRisk chạy mô phỏng Monte Carlo; MS Project lập lịch. Kết quả được dùng lần lượt cho ba chương sau.
+Số liệu từ OIG và ASPE được nhập vào 10 bảng trong Access, mỗi dòng ghi trang nguồn; Excel đọc dữ liệu từ Access để tính toán, XLRisk chạy mô phỏng Monte Carlo, MS Project lập lịch (Hình~\ref{fig:quy-trinh}).
 
 \begin{figure}[!htb]
 \centering
@@ -192,7 +185,5 @@ Hình~\ref{fig:quy-trinh} tóm tắt quy trình của báo cáo. Số liệu t�
 \label{fig:quy-trinh}
 \end{figure}
 
-Dữ liệu được dùng ở bốn mức chi tiết. Mức chi tiết nhất là 70 mốc thời gian lấy từ Phụ lục B của OIG. Từ các mốc này, lịch MS Project gồm 42 công việc, còn WBS gồm 34 gói việc thuộc 8 nhóm cấp 1. Để tính CPM và mô phỏng Monte Carlo, giai đoạn xây dựng được gộp thành 9 hoạt động.
-
-Thời gian trong các mô hình tính bằng tháng kể từ ngày ký hợp đồng FFM và Hub 30/9/2011, coi là tháng 0. Hạn ra mắt 1/10/2013 ứng với tháng 24,05. Hệ thống được coi là \emph{sẵn sàng ra mắt} khi đã kiểm thử đầu cuối và có ATO đầy đủ.
+Dữ liệu được dùng ở bốn mức chi tiết: 70 mốc thời gian lấy từ Phụ lục B của OIG; lịch MS Project 42 công việc; WBS 34 gói việc thuộc 8 nhóm cấp 1; và 9 hoạt động của giai đoạn xây dựng dùng cho CPM và mô phỏng Monte Carlo. Thời gian trong các mô hình tính bằng tháng kể từ ngày ký hợp đồng FFM và Hub 30/9/2011, coi là tháng 0. Hạn ra mắt 1/10/2013 ứng với tháng 24,05. Hệ thống được coi là \emph{sẵn sàng ra mắt} khi đã kiểm thử đầu cuối và có ATO đầy đủ.
 

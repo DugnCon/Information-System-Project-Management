@@ -1,7 +1,7 @@
 \chapter{Tái thiết kế phương án quản lý dự án}
 \label{chuong:de-xuat}
 
-Kế hoạch dưới đây đặt người lập vào vị trí chủ dự án ngày 30/9/2011, khi hợp đồng FFM và Hub vừa được ký, với cùng hạn 1/10/2013, cùng mục tiêu và cùng ngân sách ban đầu. Thứ tự ưu tiên theo chuỗi ``5 lần hỏi tại sao'' ở Mục~\ref{sec:nguyen-nhan-goc}: xử lý trước Tích hợp và Phạm vi, hai nguyên nhân gốc, rồi đến Chất lượng, nơi lỗi biểu hiện. Điểm $S_m$ ở Bảng~\ref{tab:tong-hop-mien} cho biết lĩnh vực nào có mặt nhiều trong thất bại, không cho biết lĩnh vực nào cần sửa trước; vì vậy Chất lượng đứng hạng 1 nhưng không được xử lý đầu tiên. Mỗi quyết định dựa trên một kết quả ở Chương~\ref{chuong:ap-dung} hoặc một bài học của OIG (tr.~61--66). Bảng~\ref{tab:anh-xa} nối từng vấn đề đã chẩn đoán với biện pháp và mục trình bày.
+Kế hoạch dưới đây đặt người lập vào vị trí chủ dự án ngày 30/9/2011, khi hợp đồng FFM và Hub vừa được ký, với cùng hạn 1/10/2013, cùng mục tiêu và cùng ngân sách ban đầu. Thứ tự ưu tiên theo chuỗi nhân quả ở Mục~\ref{sec:nguyen-nhan-goc} chứ không theo điểm $S_m$: xử lý trước Tích hợp và Phạm vi, hai nguyên nhân gốc, rồi đến Chất lượng, nơi lỗi biểu hiện. Mỗi quyết định dựa trên một kết quả ở Chương~\ref{chuong:ap-dung} hoặc một bài học của OIG (tr.~61--66). Bảng~\ref{tab:anh-xa} nối từng vấn đề đã chẩn đoán với biện pháp và mục trình bày.
 
 \begin{table}[!htb]
 \centering
@@ -26,7 +26,7 @@ Thêm 60 người quá muộn; 66 kênh, cảnh báo bị phân mảnh (\ref{sec
 \section{Mô hình quản trị và phân quyền}
 \label{sec:de-xuat-tich-hop}
 
-Chuỗi ``5 lần hỏi tại sao'' ở Mục~\ref{sec:nguyen-nhan-goc} dừng ở việc không có chủ dự án, nên quyết định đầu tiên là cơ cấu điều hành (Bảng~\ref{tab:dieu-hanh}); mỗi vai trò lấp một chỗ trống mà OIG đã ghi nhận.
+Chuỗi nhân quả dừng ở việc không có chủ dự án, nên quyết định đầu tiên là cơ cấu điều hành (Bảng~\ref{tab:dieu-hanh}); mỗi vai trò lấp một chỗ trống mà OIG đã ghi nhận.
 
 \begin{table}[!htb]
 \centering
@@ -123,7 +123,7 @@ C6 & Ký hợp đồng hạ tầng sớm 4 tháng & Mua sắm & Bài học 2: CM
 
 \begin{table}[!htb]
 \centering
-\caption{Kết quả Monte Carlo (20.000 lần lặp mỗi phương án; trễ trung bình tính bằng tháng)}
+\caption[Kết quả Monte Carlo các phương án]{Kết quả Monte Carlo (20.000 lần lặp mỗi phương án; trễ trung bình tính bằng tháng)}
 \label{tab:mc-ket-qua}
 \footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lcccc@{}}
@@ -187,7 +187,7 @@ Lịch đề xuất trong Microsoft Project gồm 9 hoạt động với thời 
 
 \begin{table}[!htb]
 \centering
-\caption{CPM của kế hoạch đề xuất (thời lượng khả dĩ nhất, tháng từ 30/9/2011)}
+\caption[CPM của kế hoạch đề xuất]{CPM của kế hoạch đề xuất (thời lượng khả dĩ nhất, tháng từ 30/9/2011)}
 \label{tab:cpm-de-xuat}
 \footnotesize
 \begin{tabular}{@{}lcccccc@{}}
@@ -213,8 +213,8 @@ Kết thúc & \multicolumn{2}{c}{27,5 (14/1/2014)} & \multicolumn{4}{c}{21,65 (2
 
 \begin{figure}[!htb]
 \centering
-\includegraphics[width=0.92\textwidth]{msp_ke_hoach_de_xuat.png}
-\caption{Lịch đề xuất cho HealthCare.gov trong Microsoft Project (ngày ghi theo tháng/ngày/năm; màu đỏ: đường găng)}
+\includegraphics[width=0.86\textwidth]{msp_ke_hoach_de_xuat.png}
+\caption[Lịch đề xuất trong Microsoft Project]{Lịch đề xuất cho HealthCare.gov trong Microsoft Project (ngày ghi theo tháng/ngày/năm; màu đỏ: đường găng)}
 \label{fig:msp-de-xuat}
 \end{figure}
 
@@ -254,7 +254,7 @@ Dự phòng rủi ro chỉ được dùng khi một rủi ro trong sổ đăng k
 
 \begin{table}[!htb]
 \centering
-\caption{Thời điểm các ngưỡng SPI($t$) lẽ ra đã báo động, tính trên số liệu thực tế}
+\caption[Thời điểm các ngưỡng SPI($t$) lẽ ra đã báo động]{Thời điểm các ngưỡng SPI($t$) lẽ ra đã báo động, tính trên số liệu thực tế}
 \label{tab:nguong-evm}
 \footnotesize
 \begin{tabularx}{\textwidth}{@{}Xccccr@{}}
@@ -328,12 +328,12 @@ Với R07, giả định về luồng người dùng qua EIDM, dịch vụ dùng
 
 \begin{figure}[!htb]
 \centering
-\includegraphics[width=0.7\textwidth]{oig_hinh4.png}
-\caption{Mô tả Trung tâm điều phối kỳ đăng ký (OECC) do CMS lập tháng 9/2014 (nguồn: OIG, 2016, hình 4)}
+\includegraphics[width=0.56\textwidth]{oig_hinh4.png}
+\caption[Trung tâm điều phối kỳ đăng ký (OECC)]{Mô tả Trung tâm điều phối kỳ đăng ký (OECC) do CMS lập tháng 9/2014 (nguồn: OIG, 2016, hình 4)}
 \label{fig:oig-oecc}
 \end{figure}
 
-Đầu mối tổng hợp này CMS chỉ lập sau sự cố. Tháng 9/2014, gần một năm sau ngày ra mắt, CMS lập OECC đặt tại CCIIO, gom việc liên lạc và điều phối mọi thành phần dự án vào một văn phòng nhỏ, chuyển thông tin qua lại giữa các nhóm chính sách, vận hành, truyền thông và kỹ thuật, và giữ kênh họp mở với XOC (Hình~\ref{fig:oig-oecc}; OIG tr.~48). Kế hoạch đề xuất đặt chức năng này ngay từ 2011, chia cho hai đầu mối: đơn vị tích hợp gom thông tin kỹ thuật, PMO gom trạng thái chung lên bảng điều khiển mà mọi bên cùng xem.
+Đầu mối tổng hợp này CMS chỉ lập sau sự cố: tháng 9/2014, CMS lập OECC tại CCIIO, gom liên lạc và điều phối giữa các nhóm chính sách, vận hành, truyền thông và kỹ thuật, giữ kênh họp mở với XOC (Hình~\ref{fig:oig-oecc}; OIG tr.~48). Kế hoạch đề xuất đặt chức năng này từ 2011, chia cho đơn vị tích hợp (thông tin kỹ thuật) và PMO (trạng thái chung trên bảng điều khiển).
 
 \begin{table}[!htb]
 \centering
@@ -358,11 +358,11 @@ Tải đạt được trong kiểm thử / tải mục tiêu (gồm cả EIDM) &
 \section{Cơ sở học thuật cho phương án}
 \label{sec:tai-lieu}
 
-\textbf{Bài báo trục.} Anthopoulos và cộng sự~\cite{anthopoulos2016} (\emph{Government Information Quarterly}, 2016) phân loại lý do thất bại của dự án chính phủ điện tử thành khoảng cách thiết kế -- thực tế, quản lý dự án kém và lập kế hoạch phi thực tế, rồi áp dụng vào HealthCare.gov bằng nguồn báo chí. Bài báo thu phí nên nội dung lấy theo tóm tắt; Husin~\cite{husin2018} nhận xét cách dựng phân loại chưa được mô tả rõ. Bảng~\ref{tab:doi-chieu-oig} đối chiếu các nhóm này với OIG~\cite{oig2016}, nguồn dựa trên phỏng vấn 86 người và khoảng 2,5 triệu tài liệu nội bộ (OIG tr.~i, 3); việc gán lĩnh vực PMBOK~\cite{pmbok6} là diễn giải của báo cáo.
+Anthopoulos và cộng sự~\cite{anthopoulos2016} (\emph{Government Information Quarterly}, 2016) phân loại lý do thất bại của dự án chính phủ điện tử thành khoảng cách thiết kế -- thực tế, quản lý dự án kém và lập kế hoạch phi thực tế, rồi áp dụng vào HealthCare.gov bằng nguồn báo chí; bài báo thu phí nên nội dung lấy theo tóm tắt, và Husin~\cite{husin2018} nhận xét cách dựng phân loại chưa được mô tả rõ. Bảng~\ref{tab:doi-chieu-oig} đối chiếu các nhóm này với OIG~\cite{oig2016}, nguồn dựa trên phỏng vấn 86 người và khoảng 2,5 triệu tài liệu nội bộ (OIG tr.~i, 3); việc gán lĩnh vực PMBOK~\cite{pmbok6} là diễn giải của báo cáo.
 
 \begin{table}[!htb]
 \centering
-\caption{Nhóm nguyên nhân trong tóm tắt bài báo đối chiếu với phát hiện của OIG}
+\caption[Nhóm nguyên nhân trong bài báo đối chiếu với OIG]{Nhóm nguyên nhân trong tóm tắt bài báo đối chiếu với phát hiện của OIG}
 \label{tab:doi-chieu-oig}
 \footnotesize
 \begin{tabularx}{\textwidth}{@{}L{3.1cm}XL{2.6cm}@{}}
@@ -378,30 +378,28 @@ Quản lý dự án kém & Không có chủ nghiệp vụ (tr.~10); không kiể
 \end{tabularx}
 \end{table}
 
-Hai nguồn khớp ở chẩn đoán chính: hạn chót chính trị lấn át kế hoạch kỹ thuật. Nguồn báo chí chỉ thấy triệu chứng; OIG có tài liệu nội bộ nên thấy cơ chế bên trong, là phần Chương~\ref{chuong:ap-dung} gán vào từng lĩnh vực kiến thức.
-
-\textbf{Tài liệu bài báo tham chiếu.} Theo Crossref, bài báo có 79 tài liệu tham chiếu, năm trung vị khoảng 2008; nhóm lớn nhất là thất bại hoặc thành công dự án CNTT (26 mục) và chính phủ điện tử (20 mục), rất ít tài liệu về chuẩn quản lý dự án (Hình~\ref{fig:tham-chieu}). Các nguyên nhân của HealthCare.gov vì vậy không mới: thất bại tùy cách định nghĩa và giai đoạn~\cite{pinto1990}, ra mắt dù biết chưa ổn~\cite{fairley2003}, dấu hiệu cảnh báo bị bỏ qua~\cite{kappelman2006}, dự án quá lớn~\cite{goldfinch2007} và yếu tố chính trị, liên tổ chức trong dự án công~\cite{gauld2007,loukis2011,janssen2012} đều đã được mô tả trước năm 2013.
+Hai nguồn khớp ở chẩn đoán chính, hạn chót chính trị lấn át kế hoạch kỹ thuật; nguồn báo chí chỉ thấy triệu chứng, còn OIG thấy cơ chế bên trong mà Chương~\ref{chuong:ap-dung} gán vào từng lĩnh vực.
 
 \begin{figure}[!htb]
 \centering
-\includegraphics[width=0.66\textwidth]{tai_lieu_tham_chieu.png}
-\caption{Tài liệu bài báo tham chiếu theo chủ đề (a) và năm xuất bản (b) (dữ liệu Crossref)}
+\begin{minipage}[t]{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{tai_lieu_tham_chieu.png}
+\caption[Tài liệu bài báo tham chiếu]{Tài liệu bài báo tham chiếu theo chủ đề (a) và năm xuất bản (b) (dữ liệu Crossref)}
 \label{fig:tham-chieu}
-\end{figure}
-
-\textbf{Bài trích dẫn bài báo.} OpenAlex~\cite{openalex} ghi nhận 409 bài trích dẫn, đỉnh năm 2020 với 60 bài, 65\% thuộc khoa học xã hội (Hình~\ref{fig:trich-dan}). Các bài đọc kỹ được chọn theo hai tiêu chí: (1) có từ 50 lượt trích dẫn trở lên theo OpenAlex (48 trên 409 bài); (2) bàn trực tiếp về quản lý hoặc triển khai dự án hệ thống thông tin, ưu tiên dự án khu vực công. Bài nhiều trích dẫn nhưng lệch chủ đề, như quản trị thích ứng hay lãnh đạo điện tử, không được chọn. Bảy bài được chọn có từ 55 đến 347 lượt trích dẫn. Ba hướng làm căn cứ cho phương án. Mergel~\cite{mergel2016,mergel2019} đề xuất mua sắm theo mô-đun, phát triển linh hoạt và đội dịch vụ số; phát triển linh hoạt cần người chốt yêu cầu kịp thời, tức vai trò chủ dự án ở Mục~\ref{sec:de-xuat-tich-hop}. Flyvbjerg và cộng sự~\cite{flyvbjerg2022} cho thấy vượt chi phí CNTT có đuôi dày, như FFM tăng 3,6 lần, nên dự phòng 9,2\% ở Bảng~\ref{tab:du-phong} chỉ là mức tối thiểu. Gil-Garc\'{i}a và Flores-Z\'{u}\~{n}iga~\cite{gilgarcia2020} gộp triển khai với sự chấp nhận của người dân, ủng hộ tiêu chí (iii) và việc mở dần theo nhóm người dùng. Các bài khác~\cite{toots2019,choi2020,hafseld2021} nhấn mạnh yếu tố tổ chức và quá trình học hỏi trong dự án số khu vực công.
-
-\begin{figure}[!htb]
-\centering
-\includegraphics[width=0.66\textwidth]{bai_trich_dan.png}
-\caption{Bài trích dẫn bài báo theo năm (a) và lĩnh vực (b) (dữ liệu OpenAlex)}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{bai_trich_dan.png}
+\caption[Bài trích dẫn bài báo]{Bài trích dẫn bài báo theo năm (a) và lĩnh vực (b) (dữ liệu OpenAlex)}
 \label{fig:trich-dan}
+\end{minipage}
 \end{figure}
+
+Theo Crossref, bài báo có 79 tài liệu tham chiếu, năm trung vị khoảng 2008, chủ yếu về thất bại hoặc thành công dự án CNTT (26 mục) và chính phủ điện tử (20 mục) (Hình~\ref{fig:tham-chieu}). Các nguyên nhân của HealthCare.gov vì vậy không mới: thất bại tùy cách định nghĩa~\cite{pinto1990}, ra mắt dù biết chưa ổn~\cite{fairley2003}, cảnh báo bị bỏ qua~\cite{kappelman2006}, dự án quá lớn~\cite{goldfinch2007}, yếu tố chính trị và liên tổ chức trong dự án công~\cite{gauld2007,loukis2011,janssen2012} đều đã được mô tả trước năm 2013. OpenAlex~\cite{openalex} ghi nhận 409 bài trích dẫn, đỉnh năm 2020 (Hình~\ref{fig:trich-dan}); bảy bài được đọc kỹ (từ 50 lượt trích dẫn trở lên và bàn trực tiếp về quản lý dự án hệ thống thông tin, ưu tiên khu vực công). Mergel~\cite{mergel2016,mergel2019} đề xuất mua sắm theo mô-đun và phát triển linh hoạt, vốn cần người chốt yêu cầu kịp thời, tức vai trò chủ dự án. Flyvbjerg và cộng sự~\cite{flyvbjerg2022} cho thấy vượt chi phí CNTT có đuôi dày, như FFM tăng 3,6 lần, nên dự phòng 9,2\% chỉ là mức tối thiểu. Gil-Garc\'{i}a và Flores-Z\'{u}\~{n}iga~\cite{gilgarcia2020} gộp triển khai với sự chấp nhận của người dân, ủng hộ việc mở dần theo nhóm người dùng; các bài khác~\cite{toots2019,choi2020,hafseld2021} nhấn mạnh yếu tố tổ chức và học hỏi trong dự án số khu vực công.
 
 \section{Đánh giá hiệu quả phương án}
 \label{sec:so-sanh}
 
-Cách xử lý từng lĩnh vực đã nêu ở Bảng~\ref{tab:anh-xa}. Bảng~\ref{tab:so-sanh} so sánh hai kế hoạch theo các chỉ số định lượng.
+Bảng~\ref{tab:so-sanh} so sánh hai kế hoạch theo các chỉ số định lượng; cách xử lý từng lĩnh vực đã nêu ở Bảng~\ref{tab:anh-xa}.
 
 \begin{table}[!htb]
 \centering
@@ -424,11 +422,11 @@ Quyết định ra mắt & Ra mắt đầy đủ, EMV $-221$ & Theo Cổng 3; ra
 \end{tabularx}
 \end{table}
 
-\textbf{Tính khả thi.} Phần lớn biện pháp trong kế hoạch không phải ý tưởng mới: CMS đã tự làm chúng sau sự cố (Bảng~\ref{tab:cms-sau-su-co}). Như vậy các biện pháp làm được trong điều kiện của CMS; điểm khác của kế hoạch là làm chúng từ 2011 thay vì sau khi website đã sập.
+\textbf{Tính khả thi.} Phần lớn biện pháp đã được CMS tự làm sau sự cố (Bảng~\ref{tab:cms-sau-su-co}), nên làm được trong điều kiện của CMS; điểm khác là làm chúng từ 2011 thay vì sau khi website đã sập.
 
 \begin{table}[!htb]
 \centering
-\caption{Việc CMS đã làm sau sự cố, bài học OIG và biện pháp tương ứng trong kế hoạch}
+\caption[Việc CMS đã làm sau sự cố và biện pháp tương ứng]{Việc CMS đã làm sau sự cố, bài học OIG và biện pháp tương ứng trong kế hoạch}
 \label{tab:cms-sau-su-co}
 \footnotesize
 \begin{tabularx}{\textwidth}{@{}XL{4.2cm}L{4.2cm}@{}}
@@ -446,5 +444,5 @@ Thuê CEO của sàn liên bang 8/2014 (52) & Bài học 1: giao rõ người l�
 \end{tabularx}
 \end{table}
 
-Kế hoạch đề xuất có ba hạn chế. Thứ nhất, nó được lập khi đã biết kết quả: tại 30/9/2011, hạn ra mắt còn là 1/7/2013 (OIG tr.~80, chú thích 67), còn số bang, danh sách hạng mục phải hoãn và thời lượng thực tế dùng để hiệu chỉnh PERT đều có sau. Thứ hai, xác suất kịp hạn phụ thuộc giả định G11, nên điều chắc chắn hơn là \emph{thứ tự} giữa hai kế hoạch. Thứ ba, ngân sách đề xuất chưa gồm chi phí của các biện pháp; chúng đáng làm nếu tổng chi phí nhỏ hơn khoảng cách 294,1 triệu USD ở Bảng~\ref{tab:du-phong}.
+Kế hoạch có ba hạn chế: được lập khi đã biết kết quả (tại 30/9/2011, hạn ra mắt còn là 1/7/2013, OIG tr.~80, chú thích 67; số bang và thời lượng thực tế đều có sau); xác suất kịp hạn phụ thuộc G11, nên điều chắc chắn hơn là \emph{thứ tự} giữa hai kế hoạch; ngân sách chưa gồm chi phí của các biện pháp, vốn đáng làm nếu tổng chi phí nhỏ hơn khoảng cách 294,1 triệu USD (Bảng~\ref{tab:du-phong}).
 

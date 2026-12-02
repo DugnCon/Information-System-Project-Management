@@ -238,11 +238,11 @@ Set-Notes $s "Khi dựng lại điều lệ dự án từ OIG, ô quan trọng n
 
 # ===== 5 =====
 $s = New-Content "Hồ sơ (2): cấu trúc phân rã công việc (WBS)"
-Add-Pic $s "wbs.png" 32 100 896 260 | Out-Null
+Add-Pic $s "wbs.png" 32 100 600 376 | Out-Null
 Add-Txt $s @(
   "WBS có 8 nhóm, 34 gói việc, dựng từ các mốc trong OIG; nhóm 7 và 8 là việc phát sinh sau ra mắt.",
   "Gói 3.1 (chốt yêu cầu) trễ khoảng 181 ngày: bản mô tả công việc FFM chỉ có yêu cầu chung và không ai ký duyệt.",
-  "Bản tiếng Tây Ban Nha và SHOP chỉ bị hoãn vào 8–9/2013, sát ngày ra mắt.") 32 370 896 110 | Out-Null
+  "Bản tiếng Tây Ban Nha và SHOP chỉ bị hoãn vào 8–9/2013, sát ngày ra mắt.") 646 106 282 370 15 | Out-Null
 Set-Notes $s "WBS được dựng từ các mốc trong OIG: 8 nhóm, 34 gói việc. Gói yếu nhất là chốt yêu cầu: bản mô tả công việc của FFM chỉ có yêu cầu chung và không ai ký duyệt yêu cầu nghiệp vụ, nên chốt muộn khoảng 6 tháng. Bản tiếng Tây Ban Nha và SHOP chỉ bị hoãn vào 8–9/2013, lúc đó cắt phạm vi không còn giúp được tiến độ."
 
 # ===== 6 =====

@@ -1,106 +1,16 @@
-% Tệp sinh tự động từ healthcare_gov.accdb (bảng MocThoiGian, PhatHienOIG)
+% Tệp sinh tự động từ healthcare_gov.accdb (bảng PhatHienOIG)
 \chapter{Phụ lục dữ liệu}
 \label{phu-luc:du-lieu}
 
-Phụ lục liệt kê hai bảng dữ liệu gốc trong cơ sở dữ liệu Access của báo cáo (\texttt{healthcare\_gov.accdb}). Nội dung giữ nguyên như khi nhập; số trang là số trang của báo cáo OIG~\cite{oig2016}, mã G là giả định ghi ở Mục~\ref{sec:du-lieu}.
-
-\section{Mốc thời gian của dự án}
-\label{pl:moc-thoi-gian}
-
-Bảng~\ref{tab:pl-moc} gồm 70 mốc từ bảng \texttt{MocThoiGian}, xếp theo ngày.
-
-{\footnotesize
-\begin{longtable}{@{}L{1.9cm}L{10.2cm}L{2.9cm}@{}}
-\caption{70 mốc thời gian của dự án HealthCare.gov}\label{tab:pl-moc}\\
-\toprule
-\textbf{Ngày} & \textbf{Sự kiện} & \textbf{Nguồn} \\
-\midrule
-\endfirsthead
-\toprule
-\textbf{Ngày} & \textbf{Sự kiện} & \textbf{Nguồn} \\
-\midrule
-\endhead
-\bottomrule
-\endlastfoot
-23/3/2010 & Luật ACA được ký & OIG tr.1, 68 \\
-19/4/2010 & HHS lập OCIIO quản lý các sàn bảo hiểm & OIG tr.5, 68 \\
-1/7/2010 & Ra mắt website Plan Finder (làm trong 3 tháng, khoảng 17 triệu USD) & OIG tr.4, 68 \\
-26/1/2011 & HHS chuyển dự án Federal Marketplace từ OCIIO sang CMS (tách CCIIO chính sách và OIS kỹ thuật) & OIG tr.7, 68 \\
-30/9/2011 & CMS thuê CGI Federal xây FFM và QSSI xây Data Services Hub (qua IDIQ) & OIG tr.13, 68 \\
-1/11/2011 & CGI gặp MarkLogic (11–12/2011) để đánh giá nền tảng NoSQL & OIG tr.16 \\
-1/12/2011 & Quan chức kỹ thuật than không có người duy nhất ký duyệt yêu cầu nghiệp vụ & OIG tr.15 \\
-3/1/2012 & CMS chỉ định MarkLogic cho CGI bằng Technical Direction Letter (không phải Change Order) & OIG tr.17, 68 \\
-1/2/2012 & CGI bắt đầu báo hằng tuần rằng yêu cầu nghiệp vụ chậm chốt ảnh hưởng tiến độ & OIG tr.19 \\
-1/3/2012 & Bắt đầu giai đoạn 3–12/2012 nhân viên không có thẩm quyền thêm việc vào hợp đồng CGI (unauthorized commitment; vượt chi 28 triệu USD) & OIG tr.18, 79 \\
-1/6/2012 & Cố vấn kỹ thuật bắt đầu loạt 6 báo cáo (6–10/2012) gửi Administrator và lãnh đạo CCIIO & OIG tr.21 \\
-18/6/2012 & CMS thuê QSSI xây EIDM & OIG tr.68 \\
-28/6/2012 & Tòa Tối cao giữ nguyên quy định bắt buộc mua bảo hiểm & OIG tr.15, 68 \\
-7/9/2012 & TurningPoint phát hành báo cáo đầu tiên trong 11 báo cáo đánh giá & OIG tr.68 \\
-1/10/2012 & Thống đốc một bang viết thư than thiếu hướng dẫn nên chọn sàn liên bang & OIG tr.11 \\
-1/11/2012 & Terremark bắt đầu lo năng lực tính toán và hạ tầng & OIG tr.67 \\
-14/12/2012 & Hạn chót bang nộp kế hoạch tự lập sàn & OIG tr.68 \\
-1/1/2013 & Hạn chót CMS duyệt sàn bang; CMS biết 34/36 bang dùng sàn liên bang & OIG tr.21, 68 \\
-1/2/2013 & TurningPoint phát hiện FFM có nhiều lỗi code & OIG tr.22 \\
-22/3/2013 & CIO CMS ký ATO 3 năm cho EIDM & OIG tr.29, 68 \\
-1/4/2013 & Báo cáo TurningPoint nêu Top 10 Risks (gồm năng lực tải và lệch chuẩn kiến trúc CNTT) & OIG tr.21 \\
-1/4/2013 & Giám đốc OAGM ra bản ghi nhớ hướng dẫn về unauthorized commitment & OIG tr.53 \\
-30/4/2013 & CMS chốt đơn đăng ký HealthCare.gov và gửi các bang & OIG tr.68 \\
-1/5/2013 & CMS yêu cầu CGI làm Account Lite (dự kiến ra mắt 1/7/2013) & OIG tr.24, 68 \\
-1/6/2013 & CMS mới chốt chính sách đơn Medicaid hợp nhất (quyền lợi gói chốt 2/2013) & OIG tr.21 \\
-26/7/2013 & Quản lý kỹ thuật HealthCare.gov xin trợ giúp từ các bộ phận khác & OIG tr.25, 68 \\
-30/7/2013 & Account Lite ra mắt thất bại (105 lỗi) & OIG tr.24, 30, 68 \\
-1/8/2013 & Kiểm tra tại chỗ CGI phát hiện thực hành code kém & OIG tr.22, 68 \\
-1/8/2013 & Điều thêm 60 người (39 OIS, 21 nơi khác) vào 51 người đang làm, tăng 117\% & OIG tr.25, 26 \\
-20/8/2013 & CGI trình ảnh chụp phần mềm thay vì demo trực tiếp & OIG tr.23, 30, 68 \\
-20/8/2013 & Họp 20–23/8 cắt phạm vi gồm CuidadoDeSalud.gov (tối thiểu: nhận thông tin/xác định điều kiện/chọn gói) & OIG tr.26, 68 \\
-3/9/2013 & Administrator được báo quyết định hoãn CuidadoDeSalud.gov & OIG tr.26 \\
-6/9/2013 & CIO CMS ký ATO 3 năm cho Hub & OIG tr.29, 68 \\
-20/9/2013 & Họp cắt phạm vi gồm công cụ anonymous shopper & OIG tr.68 \\
-24/9/2013 & CISO nêu lo ngại FFM chưa đáp ứng yêu cầu bảo mật do thiếu kiểm thử & OIG tr.29, 30 \\
-26/9/2013 & Kiểm thử hiệu năng thấy tải thấp; CMS yêu cầu Terremark tăng gấp đôi năng lực trong 72 giờ & OIG tr.29, 68 \\
-26/9/2013 & CMS công bố hoãn website SHOP sang 11/2013 & OIG tr.26--27 \\
-27/9/2013 & Administrator ký ATO tạm 6 tháng cho FFM & OIG tr.29, 68 \\
-29/9/2013 & EIDM sập; Administrator email CTO Mỹ rằng website sẵn sàng ra mắt & OIG tr.30 \\
-1/10/2013 & Chính phủ đóng cửa 16 ngày (1–16/10); nhân sự chủ chốt còn khoảng 1/3 & OIG tr.34, 68 \\
-1/10/2013 & Cuối 10/2013 hai lần sập thiết bị Terremark (ngừng 24 giờ và 36 giờ); dời trung tâm chỉ huy về Columbia (XOC) & OIG tr.35, 38 \\
-1/10/2013 & Ra mắt HealthCare.gov, bắt đầu kỳ đăng ký 1; 250.000 người dùng đồng thời (gấp 5 lần dự kiến), sập trong 2 giờ, chỉ 6 người chọn được gói & OIG tr.32, 52, 68 \\
-22/10/2013 & HHS công bố lãnh đạo mới cho việc sửa website (tech surge); CTO Mỹ lập đội công nghệ ad hoc & OIG tr.34--35, 81 \\
-24/10/2013 & CMS thuê QSSI làm tích hợp hệ thống & OIG tr.36, 68 \\
-1/11/2013 & 10 phiên điều trần trước Quốc hội tính đến cuối tháng 11 & OIG tr.37 \\
-27/11/2013 & Công bố hoãn SHOP đến kỳ đăng ký 2 & OIG tr.39 \\
-1/12/2013 & Accenture trình đề xuất thay CGI; kiểm thử bảo mật bổ sung FFM & OIG tr.29, 42 \\
-1/12/2013 & Mốc cải thiện đạt: hơn 35.000 người dùng đồng thời, website hoạt động hơn 90\% thời gian & OIG tr.39, 68 \\
-24/12/2013 & Hạn đăng ký cho bảo hiểm từ 1/1 dời từ 15/12 sang 24/12; 49.156 người dùng đồng thời ngày cuối & OIG tr.40 \\
-11/1/2014 & Accenture bắt đầu làm nhà thầu FFM (letter contract rồi sole source) & OIG tr.42, 69 \\
-1/2/2014 & Còn khoảng 2.6 triệu/2.9 triệu trường hợp dữ liệu không khớp chưa xử lý & OIG tr.40 \\
-1/3/2014 & EIDM sập; người dùng chờ trong waiting room tới 45 phút & OIG tr.41 \\
-12/3/2014 & CIO CMS ký ATO 1 năm cho FFM & OIG tr.29, 69 \\
-31/3/2014 & Kết thúc kỳ đăng ký 1 (5.4 triệu chọn gói qua Federal Marketplace) & OIG tr.42, 69 \\
-1/4/2014 & HHS ban hành hướng dẫn lập kế hoạch mua sắm mới & OIG tr.53 \\
-8/4/2014 & Họp 3 ngày (8–10/4) ưu tiên tàn nhẫn; cắt khoảng một nửa hạng mục & OIG tr.46, 69 \\
-20/6/2014 & CMS thuê Principal Deputy Administrator mới & OIG tr.52, 69 \\
-26/8/2014 & CMS thuê Marketplace CEO (kiêm Giám đốc CCIIO) & OIG tr.52, 62, 69 \\
-1/9/2014 & Lập OECC (điều phối nghiệp vụ kỳ đăng ký) & OIG tr.48, 69 \\
-7/9/2014 & Soft launch App 2.0 & OIG tr.69 \\
-27/9/2014 & Ra mắt IMAS thay thế phần tạo tài khoản & OIG tr.69 \\
-7/10/2014 & Pens Down; bắt đầu kiểm thử end-to-end FFM & OIG tr.47, 69 \\
-15/11/2014 & Bắt đầu kỳ đăng ký 2 (37 bang; không sập) & OIG tr.51--52, 69 \\
-16/12/2014 & Bắt đầu tự động tái đăng ký & OIG tr.69 \\
-1/2/2015 & CMS thay đổi lớn cơ cấu tổ chức & OIG tr.56, 69 \\
-15/2/2015 & Kết thúc kỳ đăng ký 2 & OIG tr.69 \\
-21/2/2015 & Ra mắt SLS & OIG tr.69 \\
-25/6/2015 & Tòa Tối cao cho phép tín dụng thuế ở mọi sàn & OIG tr.69 \\
-7/10/2015 & CMS gửi thư phản hồi đồng ý khuyến nghị của OIG & OIG tr.75--76 \\
-1/11/2015 & Bắt đầu kỳ đăng ký 3 (đóng 31/1/2016) & OIG tr.59, 69 \\
-\end{longtable}}
+Phụ lục liệt kê bảng \texttt{PhatHienOIG} trong cơ sở dữ liệu Access của báo cáo (\texttt{healthcare\_gov.accdb}), giữ nguyên như khi nhập; số trang là số trang của báo cáo OIG~\cite{oig2016}. Danh sách đầy đủ 70 mốc thời gian (bảng \texttt{MocThoiGian}) nằm trong cơ sở dữ liệu và bảng tính của dự án; các mốc chính đã có ở Bảng~\ref{tab:dong-thoi-gian} và Hình~\ref{fig:msp-gantt}.
 
 \section{Phát hiện của OIG đã mã hóa}
 \label{pl:phat-hien}
 
-Bảng~\ref{tab:pl-phat-hien} gồm 50 phát hiện từ bảng \texttt{PhatHienOIG}. Mỗi phát hiện được gán một nhóm nguyên nhân, một lĩnh vực chính và có thể thêm một lĩnh vực phụ theo giả định G19. Việc mã hóa do một người làm. Đây là dữ liệu đầu vào của biểu đồ xương cá, Pareto (Mục~\ref{sec:nguyen-nhan-goc}) và chỉ số (i) của bảng xếp hạng (Mục~\ref{sec:dong-gop-mien}).
+Bảng~\ref{tab:pl-phat-hien} gồm 50 phát hiện. Mỗi phát hiện được gán một nhóm nguyên nhân, một lĩnh vực chính và có thể thêm một lĩnh vực phụ theo giả định G19; việc mã hóa do một người làm. Đây là dữ liệu đầu vào của biểu đồ xương cá, Pareto (Mục~\ref{sec:nguyen-nhan-goc}) và chỉ số (i) của bảng xếp hạng (Mục~\ref{sec:dong-gop-mien}).
 
-{\footnotesize\setlength{\tabcolsep}{4pt}
-\begin{longtable}{@{}L{0.8cm}L{6.1cm}L{1.6cm}L{2.2cm}L{1.8cm}L{1.8cm}@{}}
+{\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}L{0.8cm}L{6.6cm}L{1.1cm}L{2.2cm}L{1.8cm}L{1.8cm}@{}}
 \caption{50 phát hiện của OIG và cách mã hóa}\label{tab:pl-phat-hien}\\
 \toprule
 \textbf{Mã} & \textbf{Phát hiện} & \textbf{Trang OIG} & \textbf{Nhóm nguyên nhân} & \textbf{Lĩnh vực chính} & \textbf{Lĩnh vực phụ} \\

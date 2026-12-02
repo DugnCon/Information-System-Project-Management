@@ -1,7 +1,7 @@
 \chapter{Tái lập hồ sơ quản lý dự án}
 \label{chuong:ho-so}
 
-CMS không công bố các sản phẩm quản lý dự án, và một số có thể chưa từng tồn tại: tài liệu ``khái niệm vận hành'' năm 2011 không được phát hành (OIG tr.~12), sổ đăng ký rủi ro chính thức không được nhắc tới trong báo cáo OIG. Chín sản phẩm dưới đây vì vậy được dựng từ dữ kiện có nguồn trong OIG~\cite{oig2016}; mỗi mục kết thúc bằng nhận xét ngắn về điều dự án thực tế thiếu.
+CMS không công bố các sản phẩm quản lý dự án, và một số có thể chưa từng tồn tại. Chín sản phẩm dưới đây vì vậy được dựng từ dữ kiện có nguồn trong OIG~\cite{oig2016}; mỗi mục kết thúc bằng nhận xét và đối chiếu với sản phẩm dự án thực tế có hay không (``Thực tế'').
 \section{Điều lệ dự án}
 \label{sec:charter}
 
@@ -33,9 +33,7 @@ Nhà thầu chính & CGI Federal (FFM), QSSI (Hub, EIDM, tích hợp từ 10/201
 \end{tabularx}
 \end{table}
 
-\textbf{Nhận xét.} Hai ô ``chủ dự án'' và ``giám đốc dự án'' đều trống trên thực tế: CEO dự án được khuyến nghị từ cuối 2011 (OIG tr.~10) nhưng đến 8/2014 mới được thuê (OIG tr.~52). Tiêu chí thành công thiếu cách đo, vì nguồn không nêu năng lực tải thiết kế. Hạn 1/10/2013 còn bị hiểu nhầm là hạn luật định, trong khi luật chỉ yêu cầu bảo hiểm có hiệu lực từ 1/1/2014 (OIG tr.~28).
-
-\textbf{Thực tế dự án:} không có điều lệ. Lãnh đạo CMS không bao giờ tuyên bố một ``chủ nghiệp vụ'' chịu trách nhiệm chung (OIG tr.~10), và tài liệu khái niệm vận hành năm 2011 không được phát hành như dự định (OIG tr.~12).
+\textbf{Nhận xét.} Hai ô ``chủ dự án'' và ``giám đốc dự án'' đều trống: CEO dự án được khuyến nghị từ cuối 2011 (OIG tr.~10) nhưng đến 8/2014 mới được thuê (OIG tr.~52). Tiêu chí thành công thiếu cách đo, vì nguồn không nêu năng lực tải thiết kế. Hạn 1/10/2013 còn bị hiểu nhầm là hạn luật định, trong khi luật chỉ yêu cầu bảo hiểm có hiệu lực từ 1/1/2014 (OIG tr.~28). \emph{Thực tế:} không có điều lệ; tài liệu khái niệm vận hành năm 2011 không được phát hành như dự định (OIG tr.~12).
 
 \section{Danh mục các bên liên quan}
 \label{sec:stakeholder}
@@ -74,14 +72,12 @@ Bảng~\ref{tab:stakeholder} liệt kê 16 bên liên quan. Vai trò lấy từ 
 
 \begin{figure}[!htb]
 \centering
-\includegraphics[width=0.6\textwidth]{ma_tran_cac_ben.png}
+\includegraphics[width=0.52\textwidth]{ma_tran_cac_ben.png}
 \caption{Ma trận quyền lực -- quan tâm của 16 bên liên quan}
 \label{fig:ma-tran-cac-ben}
 \end{figure}
 
-\textbf{Nhận xét.} Mười trên 16 bên rơi vào ô ``quản lý chặt'' (Hình~\ref{fig:ma-tran-cac-ben}), gồm cả các bên có lợi ích trái nhau như Nhà Trắng (muốn đúng hạn) và nhà bảo hiểm (muốn được kiểm thử). Các bên nội bộ (Bộ trưởng HHS, Giám đốc CMS, CCIIO, OIS) đều chỉ ``hỗ trợ'', không bên nào ``dẫn dắt'' với tư cách chủ dự án. Đánh giá độc lập và nhà bảo hiểm ít quyền lực nhưng nắm thông tin quan trọng.
-
-\textbf{Thực tế dự án:} không có thông tin. OIG không nhắc tới danh mục các bên liên quan hay bản phân tích các bên liên quan nào của CMS.
+\textbf{Nhận xét.} Mười trên 16 bên rơi vào ô ``quản lý chặt'' (Hình~\ref{fig:ma-tran-cac-ben}), gồm cả các bên có lợi ích trái nhau như Nhà Trắng (muốn đúng hạn) và nhà bảo hiểm (muốn được kiểm thử). Các bên nội bộ (Bộ trưởng HHS, Giám đốc CMS, CCIIO, OIS) đều chỉ ``hỗ trợ'', không bên nào ``dẫn dắt'' với tư cách chủ dự án. Đánh giá độc lập và nhà bảo hiểm ít quyền lực nhưng nắm thông tin quan trọng. \emph{Thực tế:} OIG không nhắc tới danh mục hay bản phân tích các bên liên quan nào của CMS.
 
 \section{Cấu trúc phân rã công việc (WBS)}
 \label{sec:wbs}
@@ -109,26 +105,27 @@ WBS được dựng theo các mốc có trong OIG, gồm 8 nhóm cấp 1 và 34 
 \end{tabularx}
 \end{table}
 
-\begin{figure}[!htb]
+\afterpage{%
+\begin{landscape}
+\begin{figure}[p]
 \centering
-\includegraphics[width=\textwidth]{wbs.png}
-\caption{WBS của HealthCare.gov dựng từ các mốc trong OIG (8 nhóm cấp 1 xếp thành hai hàng)}
+\includegraphics[width=\linewidth,height=0.88\textheight,keepaspectratio]{wbs.png}
+\caption[WBS của HealthCare.gov]{WBS của HealthCare.gov dựng từ các mốc trong OIG (8 nhóm cấp 1, 34 gói việc cấp 2)}
 \label{fig:wbs}
 \end{figure}
+\end{landscape}}
 
-\textbf{Nhận xét.} Gói 3.1 (xác định và chốt yêu cầu) là điểm yếu nhất: bản mô tả công việc của FFM ``chỉ chứa các yêu cầu kỹ thuật chung được xác định rất rộng'' (OIG tr.~14), và không có người duy nhất ký duyệt yêu cầu nghiệp vụ (OIG tr.~15). Phạm vi bị cắt quá muộn: bản tiếng Tây Ban Nha hoãn ngày 20--23/8/2013, SHOP hoãn ngày 26/9/2013 (OIG tr.~26--27).
-
-\textbf{Thực tế dự án:} không có thông tin về WBS. OIG chỉ cho biết phạm vi FFM nằm trong bản mô tả công việc với yêu cầu ``được xác định rất rộng'' (OIG tr.~14); không thấy nhắc tới một cấu trúc phân rã công việc nào.
+\textbf{Nhận xét.} Gói 3.1 (xác định và chốt yêu cầu) là điểm yếu nhất: bản mô tả công việc của FFM ``chỉ chứa các yêu cầu kỹ thuật chung được xác định rất rộng'' (OIG tr.~14), và không có người duy nhất ký duyệt yêu cầu nghiệp vụ (OIG tr.~15). Phạm vi bị cắt quá muộn: bản tiếng Tây Ban Nha hoãn ngày 20--23/8/2013, SHOP hoãn ngày 26/9/2013 (OIG tr.~26--27). \emph{Thực tế:} OIG không nhắc tới một cấu trúc phân rã công việc nào; phạm vi FFM chỉ nằm trong bản mô tả công việc nói trên.
 
 \section{Lịch dự án và biểu đồ Gantt}
 \label{sec:gantt}
 
-Lịch được lập trong Microsoft Project với hai đường cơ sở: kế hoạch ban đầu (ra mắt 1/7/2013) và kế hoạch sau khi dời sang 1/10/2013 (OIG tr.~80, chú thích 67). Mỗi công việc có ngày thực tế, liên kết kết thúc -- bắt đầu và các trường tùy biến ghi nguồn, đơn vị thực hiện, loại số liệu kế hoạch (``nguồn'', ``suy ra'' hoặc ``giả định G1--G4''). Hình~\ref{fig:msp-gantt} là chế độ xem Gantt theo dõi của 42 công việc (thanh trên: thực tế, thanh dưới: đường cơ sở); Bảng~\ref{tab:do-tre} liệt kê độ trễ các mốc chính.
+Lịch được lập trong Microsoft Project với hai đường cơ sở: kế hoạch ban đầu (ra mắt 1/7/2013) và kế hoạch sau khi dời sang 1/10/2013 (OIG tr.~80, chú thích 67). Mỗi công việc có ngày thực tế, liên kết kết thúc -- bắt đầu và các trường ghi nguồn, đơn vị thực hiện, loại số liệu kế hoạch (``nguồn'', ``suy ra'' hoặc ``giả định G1--G4''). Hình~\ref{fig:msp-gantt} là Gantt theo dõi của 42 công việc (thanh trên: thực tế, thanh dưới: đường cơ sở); Bảng~\ref{tab:do-tre} liệt kê độ trễ các mốc chính.
 
 \begin{figure}[!htb]
 \centering
-\includegraphics[width=0.85\textwidth]{msp_tracking_gantt.png}
-\caption{Lịch dự án HealthCare.gov trong Microsoft Project (chế độ xem Gantt theo dõi, 2010--2015)}
+\includegraphics[width=0.78\textwidth]{msp_tracking_gantt.png}
+\caption[Lịch dự án HealthCare.gov trong Microsoft Project]{Lịch dự án HealthCare.gov trong Microsoft Project (chế độ xem Gantt theo dõi, 2010--2015)}
 \label{fig:msp-gantt}
 \end{figure}
 
@@ -157,9 +154,7 @@ Lịch được lập trong Microsoft Project với hai đường cơ sở: kế
 \end{tabularx}
 \end{table}
 
-\textbf{Nhận xét.} ``Ra mắt đúng hạn'' chỉ đúng về hình thức: các mốc phản ánh việc hệ thống dùng được trễ từ 2 tháng (6.2, 6.3) đến 13,5 tháng (SHOP). Dự án giữ ngày ra mắt bằng cách đổi phạm vi và chất lượng lấy thời gian: bỏ kiểm thử đầu cuối, thay ATO đầy đủ bằng ATO tạm. Account Lite thất bại ngày 30/7/2013 là dấu hiệu sớm, nhưng từ 1/2013 đến 10/2013 không có thảo luận chính thức nào về việc lùi hạn (OIG tr.~24, 28).
-
-\textbf{Thực tế dự án:} có lịch. Lịch chi tiết của từng nhóm phát triển được tổng hợp thành lịch tổng thể tích hợp (integrated master schedule) do CIISG duy trì; tuy vậy thay đổi yêu cầu không được ghi nhận kịp thời, nên lịch có thể đã che giấu vấn đề về tiến độ (OIG tr.~18).
+\textbf{Nhận xét.} ``Ra mắt đúng hạn'' chỉ đúng về hình thức: các mốc phản ánh việc hệ thống dùng được trễ từ 2 tháng (6.2, 6.3) đến 13,5 tháng (SHOP). Dự án giữ ngày ra mắt bằng cách đổi phạm vi và chất lượng lấy thời gian: bỏ kiểm thử đầu cuối, thay ATO đầy đủ bằng ATO tạm. Account Lite thất bại ngày 30/7/2013 là dấu hiệu sớm, nhưng từ 1/2013 đến 10/2013 không có thảo luận chính thức nào về việc lùi hạn (OIG tr.~24, 28). \emph{Thực tế:} có lịch tổng thể tích hợp do CIISG duy trì, nhưng thay đổi yêu cầu không được ghi nhận kịp thời nên lịch có thể đã che giấu vấn đề tiến độ (OIG tr.~18).
 
 \section{Đường cơ sở chi phí}
 \label{sec:cost-baseline}
@@ -170,7 +165,7 @@ OIG chỉ công bố giá trị ước tính ban đầu và cập nhật (``tín
 \centering
 \caption{Giá trị 6 hợp đồng chính: ban đầu và cập nhật đầu 2014 (triệu USD)}
 \label{tab:hop-dong}
-\small\setlength{\tabcolsep}{4pt}
+\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
 \textbf{Hợp đồng (nhà thầu)} & \textbf{Ban đầu} & \textbf{Đầu 2014} & \textbf{Tăng} & \textbf{Tăng (\%)} & \textbf{\% khoản tăng} \\
@@ -189,14 +184,12 @@ Tổng 6 hợp đồng & 464 & 824 & 360 & 77,6 & 100\% \\
 
 \begin{figure}[!htb]
 \centering
-\includegraphics[width=0.66\textwidth]{evm_duong_s.png}
-\caption{Đường cơ sở chi phí và các điểm EVM tại ngày ra mắt (EV, AC theo giả định G6, G7)}
+\includegraphics[width=0.56\textwidth]{evm_duong_s.png}
+\caption[Đường cơ sở chi phí và các điểm EVM tại ngày ra mắt]{Đường cơ sở chi phí và các điểm EVM tại ngày ra mắt (EV, AC theo giả định G6, G7)}
 \label{fig:evm-s}
 \end{figure}
 
-\textbf{Nhận xét.} FFM và Hub chiếm 27,4\% ngân sách ban đầu nhưng 72,2\% khoản tăng (Bảng~\ref{tab:hop-dong}): khoản vượt tập trung vào hai thành phần trên đường găng kỹ thuật. Nguồn không cho thấy ngân sách có khoản dự phòng rủi ro nào, nên mọi khoản phát sinh đều hiện ra như vượt chi (phân tích ở Mục~\ref{sec:pt-chi-phi}).
-
-\textbf{Thực tế dự án:} có một phần. Giữa năm 2012 CMS lập một bản ngân sách cho thấy khoảng chênh lớn giữa chi phí dự báo để hoàn thành và kinh phí sẵn có (OIG tr.~12); OIG không nhắc tới đường cơ sở chi phí theo thời gian hay khoản dự phòng.
+\textbf{Nhận xét.} FFM và Hub chiếm 27,4\% ngân sách ban đầu nhưng 72,2\% khoản tăng (Bảng~\ref{tab:hop-dong}): khoản vượt tập trung vào hai thành phần trên đường găng kỹ thuật. Nguồn không cho thấy ngân sách có khoản dự phòng rủi ro nào, nên mọi khoản phát sinh đều hiện ra như vượt chi (phân tích ở Mục~\ref{sec:pt-chi-phi}). \emph{Thực tế:} có một phần; giữa 2012 CMS lập một bản ngân sách cho thấy khoảng chênh lớn giữa chi phí dự báo và kinh phí sẵn có (OIG tr.~12), nhưng không có đường cơ sở theo thời gian hay khoản dự phòng.
 
 \section{Kế hoạch nguồn lực}
 \label{sec:resource}
@@ -227,14 +220,12 @@ Nhân sự CMS trực tiếp & CMS & 51 người, cộng 60 người điều th�
 \end{tabularx}
 \end{table}
 
-\textbf{Nhận xét.} Nguồn không có phân bổ nhân lực theo thời gian, nên kế hoạch chỉ dựng được ở mức vai trò -- đơn vị. Nhân sự CMS tăng 117\% trong 2 tháng cuối, trong khi những người giỏi kỹ thuật nhất (CTO, CIO CMS, phần lớn OIS) không được huy động (OIG tr.~25). Vai trò thiếu nhất là \emph{đơn vị tích hợp hệ thống}: CMS tự nhận vai trò này (OIG tr.~22) và chỉ thuê QSSI ngày 24/10/2013, ba tuần sau sự cố.
-
-\textbf{Thực tế dự án:} không có thông tin về kế hoạch nguồn lực. OIG chỉ ghi rằng nhân lực không được tăng đáng kể cho tới chưa đầy 2 tháng trước ra mắt (OIG tr.~25).
+\textbf{Nhận xét.} Nguồn không có phân bổ nhân lực theo thời gian, nên kế hoạch chỉ dựng được ở mức vai trò -- đơn vị. Nhân sự CMS tăng 117\% trong 2 tháng cuối, trong khi những người giỏi kỹ thuật nhất (CTO, CIO CMS, phần lớn OIS) không được huy động (OIG tr.~25). Vai trò thiếu nhất là \emph{đơn vị tích hợp hệ thống}: CMS tự nhận vai trò này (OIG tr.~22) và chỉ thuê QSSI ngày 24/10/2013, ba tuần sau sự cố. \emph{Thực tế:} OIG không nhắc tới kế hoạch nguồn lực; nhân lực không được tăng đáng kể cho tới chưa đầy 2 tháng trước ra mắt (OIG tr.~25).
 
 \section{Sổ đăng ký rủi ro}
 \label{sec:risk-register}
 
-Sổ đăng ký (Bảng~\ref{tab:risk-register}) gồm 16 rủi ro, mỗi rủi ro có dấu hiệu hoặc cảnh báo ghi trong OIG. Điểm $P$, $I$ được chấm tại thời điểm dấu hiệu đầu tiên của từng rủi ro xuất hiện (cột dấu hiệu ghi thời điểm đó), không phải tại một ngày chung cho cả sổ (G12). Chủ sở hữu và tác nhân kích hoạt của các rủi ro hàng đầu được nêu ở Bảng~\ref{tab:ung-pho} (Chương~\ref{chuong:de-xuat}). Cột ``MP'' cho biết rủi ro được đưa vào mô hình Monte Carlo dưới dạng sự kiện (R03, R04, R07, Chương~\ref{chuong:ap-dung}) hoặc biện pháp (C1--C6, Chương~\ref{chuong:de-xuat}).
+Sổ đăng ký (Bảng~\ref{tab:risk-register}) gồm 16 rủi ro có dấu hiệu ghi trong OIG. Điểm $P$, $I$ được chấm tại thời điểm dấu hiệu đầu tiên của từng rủi ro (G12); chủ sở hữu và tác nhân kích hoạt của các rủi ro hàng đầu ở Bảng~\ref{tab:ung-pho}. Cột ``MP'' cho biết rủi ro vào mô hình Monte Carlo dưới dạng sự kiện (R03, R04, R07) hoặc biện pháp (C1--C6).
 
 {\footnotesize
 \begin{longtable}{@{}L{0.7cm}L{3.0cm}L{4.0cm}cccL{3.5cm}L{0.9cm}@{}}
@@ -268,14 +259,12 @@ R16 & Gián đoạn ngoài kiểm soát & Đóng cửa chính phủ, nhân sự 
 
 \begin{figure}[!htb]
 \centering
-\includegraphics[width=0.55\textwidth]{pim_rui_ro.png}
+\includegraphics[width=0.5\textwidth]{pim_rui_ro.png}
 \caption{Ma trận xác suất -- tác động của 16 rủi ro}
 \label{fig:pim}
 \end{figure}
 
-\textbf{Nhận xét.} Sổ có 9 rủi ro mức cao, 6 mức trung bình và 1 mức thấp (Hình~\ref{fig:pim}); cả 16 đều đã xảy ra. Sổ được dựng sau sự việc nên có thiên lệch nhìn lại, nhưng 14 rủi ro có dấu hiệu được ghi nhận trước khi ra mắt; hai rủi ro còn lại (R15, R16) chỉ xảy ra từ ngày ra mắt (OIG tr.~34, 38). Kế hoạch dự phòng ``gần như không tồn tại trước khi hệ thống sụp đổ'' (OIG tr.~65).
-
-\textbf{Thực tế dự án:} có một phần. Không có sổ đăng ký rủi ro của CMS được nêu, nhưng báo cáo tiến độ tháng 4/2013 của TurningPoint có danh sách 10 rủi ro hàng đầu của việc xây website (OIG tr.~21); danh sách này chỉ tới nhân viên kỹ thuật (OIG tr.~21--22).
+\textbf{Nhận xét.} Sổ có 9 rủi ro mức cao, 6 mức trung bình và 1 mức thấp (Hình~\ref{fig:pim}); cả 16 đều đã xảy ra. Sổ được dựng sau sự việc nên có thiên lệch nhìn lại, nhưng 14 rủi ro có dấu hiệu được ghi nhận trước khi ra mắt; hai rủi ro còn lại (R15, R16) chỉ xảy ra từ ngày ra mắt (OIG tr.~34, 38). Kế hoạch dự phòng ``gần như không tồn tại trước khi hệ thống sụp đổ'' (OIG tr.~65). \emph{Thực tế:} có một phần; không có sổ đăng ký rủi ro của CMS, nhưng báo cáo tháng 4/2013 của TurningPoint có danh sách 10 rủi ro hàng đầu, chỉ gửi tới nhân viên kỹ thuật (OIG tr.~21--22).
 
 \section{Ma trận truyền thông}
 \label{sec:truyen-thong}
@@ -305,22 +294,18 @@ Sự cố vận hành & XOC $\to$ OECC, lãnh đạo trực sự cố & Kênh h�
 \end{tabularx}
 \end{table}
 
-\textbf{Nhận xét.} Thông tin xấu có đến lãnh đạo nhưng bị phân mảnh: mỗi bên chỉ nhận một phần, và lãnh đạo không cùng hành động cũng không chia sẻ với đội kỹ thuật (OIG tr.~21, 64). Sau sự cố, CMS lập đúng những kênh mà ma trận trên mô tả: kênh họp mở giữa XOC và OECC, lãnh đạo trực sự cố 24 giờ, rà soát chuyên sâu để đưa tin xấu lên lãnh đạo (OIG tr.~48, 54--55).
-
-\textbf{Thực tế dự án:} có một phần. CCB có tồn tại, gồm đại diện OIS, CCIIO, OC, CMCS, nhưng thường hủy họp và không báo kịp thay đổi cho nhà thầu (OIG tr.~18); OIG không nhắc tới kế hoạch truyền thông chính thức nào trước ra mắt.
+\textbf{Nhận xét.} Thông tin xấu có đến lãnh đạo nhưng bị phân mảnh: mỗi bên chỉ nhận một phần, và lãnh đạo không cùng hành động cũng không chia sẻ với đội kỹ thuật (OIG tr.~21, 64). Sau sự cố, CMS lập đúng những kênh mà ma trận trên mô tả: kênh họp mở giữa XOC và OECC, lãnh đạo trực sự cố 24 giờ, rà soát chuyên sâu để đưa tin xấu lên lãnh đạo (OIG tr.~48, 54--55). \emph{Thực tế:} có một phần; CCB gồm đại diện OIS, CCIIO, OC, CMCS nhưng thường hủy họp (OIG tr.~18), và không có kế hoạch truyền thông chính thức nào trước ra mắt.
 
 \section{Bảng điều khiển dự án}
 \label{sec:dashboard}
 
-Bảng điều khiển (Hình~\ref{fig:dashboard}) là bảng trạng thái tại ngày dữ liệu 1/10/2013; riêng số người chọn gói chốt ngày 31/3/2014 và giá trị hợp đồng là bản cập nhật đầu 2014. Mỗi dòng đặt chỉ số thực tế cạnh mục tiêu hoặc kế hoạch: độ trễ và SPI($t$) của mốc website ổn định, giá trị 6 hợp đồng và CPI hàm ý, số rủi ro mức cao, số người chọn gói qua sàn liên bang và xác suất kịp hạn của kế hoạch gốc theo Monte Carlo. Cột trạng thái được Excel tự tính theo ngưỡng ghi dưới bảng (xanh: đạt; vàng: lệch trong ngưỡng cảnh báo; đỏ: vượt ngưỡng): sáu chỉ số có mục tiêu thì năm đỏ, một vàng (SPI($t$) 0,92); số người chọn gói chỉ để tham khảo vì không có mục tiêu riêng cho sàn liên bang. Biểu đồ bên dưới là độ trễ các mốc ở Bảng~\ref{tab:do-tre}.
+Bảng điều khiển (Hình~\ref{fig:dashboard}) là bảng trạng thái tại ngày dữ liệu 1/10/2013; riêng số người chọn gói chốt ngày 31/3/2014 và giá trị hợp đồng là bản cập nhật đầu 2014. Mỗi dòng đặt chỉ số thực tế cạnh mục tiêu hoặc kế hoạch; cột trạng thái được Excel tự tính theo ngưỡng ghi dưới bảng (xanh: đạt; vàng: lệch trong ngưỡng cảnh báo; đỏ: vượt ngưỡng). Sáu chỉ số có mục tiêu thì năm đỏ, một vàng (SPI($t$) 0,92); số người chọn gói chỉ để tham khảo vì không có mục tiêu riêng cho sàn liên bang. Biểu đồ bên dưới là độ trễ các mốc ở Bảng~\ref{tab:do-tre}.
 \begin{figure}[!htb]
 \centering
-\includegraphics[width=0.9\textwidth]{dashboard.png}
+\includegraphics[width=0.64\textwidth]{dashboard.png}
 \caption{Bảng điều khiển dự án HealthCare.gov}
 \label{fig:dashboard}
 \end{figure}
 
-\textbf{Nhận xét.} Các chỉ số trên đều là chỉ số trễ: chúng cho thấy dự án đã lệch kế hoạch khi việc đã xảy ra. Bảng điều khiển đề xuất ở Chương~\ref{chuong:de-xuat} thêm các chỉ số dẫn trước.
-
-\textbf{Thực tế dự án:} không có thông tin về bảng điều khiển dự án trước ra mắt. Công cụ giám sát cho số liệu tức thời (bảng điều khiển) về hiệu năng website chỉ được CMS mua trong khoảng 1/10--1/12/2013 (OIG tr.~36).
+\textbf{Nhận xét.} Các chỉ số trên đều là chỉ số trễ: chúng cho thấy dự án đã lệch kế hoạch khi việc đã xảy ra. Bảng điều khiển đề xuất ở Chương~\ref{chuong:de-xuat} thêm các chỉ số dẫn trước. \emph{Thực tế:} OIG không nhắc tới bảng điều khiển dự án trước ra mắt; công cụ giám sát hiệu năng website theo thời gian thực chỉ được mua trong khoảng 1/10--1/12/2013 (OIG tr.~36).
 
